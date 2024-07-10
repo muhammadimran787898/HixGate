@@ -227,14 +227,14 @@ const BoardingPass = () => {
                       <div className="flex fex-row m-auto justify-evenly items-center">
                         <div className="w-5/6 justify-evenly flex flex-row flex-wrap">
                           {cardsData.map((card, index) => (
-                            <div className="lg:w-full w-1/2 flex justify-center">
+                            <div className="lg:w-full w-1/2 lg:mx-0 mx-4 flex justify-center">
                               <CCard
                                 key={index}
                                 className="boarding-pass-card my-2 rounded-lg"
                                 // style={{ width: '100%' }}
                               >
                                 <div className="flex lg:flex-nowrap flex-wrap">
-                                  <div className="lg:max-w-1/3 max-w-full">
+                                  <div className="lg:w-1/3 max-w-full">
                                     <CCardBody
                                       className="text-center"
                                       style={{
@@ -283,7 +283,7 @@ const BoardingPass = () => {
                                         </div>
                                         <div
                                           className="barcode flex justify-center align-middle items-center mb-2"
-                                          style={{ margin: '6px 0', margin: 'auto' }}
+                                          style={{ margin: '6px auto' }}
                                         >
                                           <img
                                             src="https://www.barcodesinc.com/generator/image.php?code=1234567890&style=196&type=C128B&width=300&height=80&xres=1&font=3"
@@ -312,7 +312,7 @@ const BoardingPass = () => {
                                   </div>
 
                                   <CCardBody style={{ padding: '20px' }}>
-                                    <div className="flex lg:flex-nowrap flex-wrap">
+                                    <div className="flex lg:flex-nowrap flex-wrap lg:mt-8">
                                       <div className=" lg:m-4 m-0">
                                         {' '}
                                         <CCardText className="text-left">
@@ -364,7 +364,7 @@ const BoardingPass = () => {
                                           <strong>Authorization Type:</strong> {card.authType}
                                         </CCardText>
                                       </div>
-                                      <div className=" lg:mx-4">
+                                      <div className=" lg:mx-4 ">
                                         {' '}
                                         <CCardText className="text-left">
                                           <strong>Server:</strong> OpenHIM
