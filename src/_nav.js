@@ -16,6 +16,7 @@ import {
   cilContact,
   cilHome,
   cilShieldAlt,
+  cilChart,
   cilChatBubble,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
@@ -37,13 +38,13 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Home',
-    to: '/theme/colors',
+    to: '/dashboard',
     icon: <CIcon icon={cilHome} customClassName="nav-icon" />,
   },
   {
     component: CNavItem,
     name: 'Profile',
-    to: '/theme/typography',
+    to: '/kyc',
     icon: <CIcon icon={cilContact} customClassName="nav-icon" />,
   },
 
@@ -54,7 +55,7 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Boarding Passes',
-    to: '/theme/typography',
+    to: '/boardingpass',
     icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" />,
   },
   {
@@ -72,8 +73,8 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Control Tower',
-    to: '/theme/typography',
-    icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
+    to: '/dashboard',
+    icon: <CIcon icon={cilChart} customClassName="nav-icon" />,
   },
 
   {

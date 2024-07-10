@@ -38,7 +38,7 @@ const Login = () => {
       setisLoggedInAtom(true)
       setIsLogin(isLoggedIn)
       setLoggedInUser(data)
-      navigate('/profile')
+      navigate('/dashboard')
     } else {
       console.log('Signup Data: ', data)
       if (data.password !== data.confirmPassword) {
@@ -68,9 +68,9 @@ const Login = () => {
       }}
     >
       <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-center items-center bg-white dark:bg-gray-950 p-8 rounded-lg shadow-lg xl:w-1/2 w-3/4 opacity-90">
-          <div className="hidden md:flex flex-wrap items-center justify-center h-full w-1/2 text-center">
-            <p className="text-4xl my-8 mx-4 uppercase">
+        <div className="flex m-auto justify-center items-center bg-black dark:bg-gray-950 p-8 rounded-lg shadow-lg xl:w-1/2 w-3/4 opacity-90">
+          <div className="hidden md:flex flex-wrap items-center justify-center h-full w-1/2 text-center text-white">
+            <p className="text-4xl my-8 mx-4 uppercase ">
               <span className="text-blue-800">Castle</span> Developer's Portal
             </p>
             <p className="text-lg m-4">
@@ -96,7 +96,7 @@ const Login = () => {
                     <input
                       type="text"
                       placeholder="Username"
-                      className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                      className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                       {...register('username', { required: true })}
                     />
                     {errors.username && (
@@ -110,7 +110,7 @@ const Login = () => {
                     <input
                       type="password"
                       placeholder="Password"
-                      className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                      className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                       {...register('password', { required: true })}
                     />
                     {errors.password && (
@@ -128,7 +128,7 @@ const Login = () => {
                       <input
                         type="text"
                         placeholder="John"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('firstName', { required: true })}
                       />
                       {errors.firstName && (
@@ -142,7 +142,7 @@ const Login = () => {
                       <input
                         type="text"
                         placeholder="Snow"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('lastName', { required: true })}
                       />
                       {errors.lastName && (
@@ -159,7 +159,7 @@ const Login = () => {
                       <input
                         type="email"
                         placeholder="johnsnow@example.com"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('email', { required: true })}
                       />
                       {errors.email && (
@@ -173,7 +173,7 @@ const Login = () => {
                       <input
                         type="text"
                         placeholder="XXX-XXXX-XXX"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('phoneNumber', { required: true })}
                       />
                       {errors.phoneNumber && (
@@ -190,7 +190,7 @@ const Login = () => {
                       <input
                         type="password"
                         placeholder="Enter your password"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('password', { required: true })}
                       />
                       {errors.password && (
@@ -204,7 +204,7 @@ const Login = () => {
                       <input
                         type="password"
                         placeholder="Confirm your password"
-                        className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('confirmPassword', { required: true })}
                       />
                       {errors.confirmPassword && (

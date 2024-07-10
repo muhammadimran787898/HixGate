@@ -42,7 +42,7 @@ import {
 
 const Kyc = () => {
   return (
-    <CCol xs={9} className="m-auto">
+    <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
         <CCardHeader>
           <strong>Client Details</strong>
@@ -59,7 +59,7 @@ const Kyc = () => {
               <CTab aria-controls="contact-tab-pane" itemKey={2}>
                 Organization Person Details
               </CTab>
-              <CTab aria-controls="contact-tab-pane" itemKey={2}>
+              <CTab aria-controls="contact-tab-pane" itemKey={3}>
                 Submission
               </CTab>
             </CTabList>
@@ -141,7 +141,7 @@ const Kyc = () => {
 
               {/* -----------------------  Contact Person Details Data ------------------------ */}
               <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
-                <div className="bg-gray-200 px-2 py-1 rounded-md mb-4 w-3/4 m-auto">
+                <div className="bg-gray-200 px-2 py-1 rounded-md mb-4 w-5/6 m-auto">
                   <p className="font-bold">Why do we need this information?</p>
                   <p>
                     This contact will be created as a customer in the incident report platform to
@@ -190,24 +190,24 @@ const Kyc = () => {
                     type="submit"
                     style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
                   >
-                    Next
-                    <CIcon
-                      customClassName="sidebar-brand-full"
-                      icon={cilChevronCircleRightAlt}
-                      height={25}
-                    />
-                  </CButton>
-                  <CButton
-                    color="primary"
-                    type="submit"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
-                  >
                     <CIcon
                       customClassName="sidebar-brand-full"
                       icon={cilChevronCircleLeftAlt}
                       height={25}
                     />
                     Back
+                  </CButton>
+                  <CButton
+                    color="primary"
+                    type="submit"
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
+                  >
+                    Next
+                    <CIcon
+                      customClassName="sidebar-brand-full"
+                      icon={cilChevronCircleRightAlt}
+                      height={25}
+                    />
                   </CButton>
                 </div>
               </CTabPanel>

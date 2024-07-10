@@ -2,14 +2,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@keyframes kenBurnsZoom {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.05); /* Adjust the scale value for more/less zoom */
-  }
-}
 
 .parallax {
   height: 100vh;

@@ -20,9 +20,6 @@ const Login = React.lazy(() => import('./views/pages/login/Login'))
 const Register = React.lazy(() => import('./views/pages/register/Register'))
 const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
-const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
-const Client_details = React.lazy(() => import('./views/pages/kyc/Kyc'))
-const Boarding_pass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
 
 const App = () => {
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
@@ -42,15 +39,6 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const Template = () => {
-    return (
-      <div>
-        <DefaultLayout />
-        <Outlet />
-      </div>
-    )
-  }
-
   return (
     <BrowserRouter>
       <Suspense
@@ -63,9 +51,6 @@ const App = () => {
         <Routes>
           <Route path="/login" name="Login Page" element={<Login />} />
           <Route path="/register" name="Register Page" element={<Register />} />
-          <Route path="/profile" name="Profile Page" element={<Profile />} />
-          <Route path="/client-details" name="Client Details Page" element={<Client_details />} />
-          <Route path="/boardingpass" name="API Authorization Page" element={<Boarding_pass />} />
           <Route path="/404" name="Page 404" element={<Page404 />} />
           <Route path="/500" name="Page 500" element={<Page500 />} />
           <Route path="/" name="Login Page" element={<Login />} />
