@@ -1,9 +1,8 @@
 import React, { useRef, useState } from 'react'
 import _nav from '../../../_nav'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
-const toggleDropdowns = () => {
-  setShowDropdowns(!showDropdowns)
-}
+import CIcon from '@coreui/icons-react'
+import ReactImg from '../../../../src/assets/images/react.jpg'
 import {
   CCol,
   CToaster,
@@ -31,39 +30,17 @@ import {
   CListGroupItem,
   CCardLink,
 } from '@coreui/react'
-import { cilLibraryAdd, cilCopy, cil3d } from '@coreui/icons'
-import CIcon from '@coreui/icons-react'
-import ReactImg from '../../../../src/assets/images/react.jpg'
+
+import {
+  cilLibraryAdd,
+  cilCopy,
+  cilArrowRight,
+  cilFlightTakeoff,
+  cilChevronCircleRightAlt,
+  cilChevronCircleLeftAlt,
+} from '@coreui/icons'
 
 const Kyc = () => {
-  const [showDropdowns, setShowDropdowns] = useState(false)
-  const [toast, addToast] = useState(0)
-  const toaster = useRef()
-
-  const toggleDropdowns = () => {
-    setShowDropdowns(!showDropdowns)
-  }
-
-  const exampleToast = (
-    <CToast title="CoreUI for React.js">
-      <CToastHeader closeButton>
-        <svg
-          className="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <strong className="me-auto">Castle</strong>
-      </CToastHeader>
-      <CToastBody>Copied to clipboard!</CToastBody>
-    </CToast>
-  )
-
   return (
     <CCol xs={9} className="m-auto">
       <CCard className="mb-4">
@@ -77,18 +54,18 @@ const Kyc = () => {
           <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
               <CTab aria-controls="facility-tab-pane" itemKey={1}>
-                Facility Details
+                Entity Details
               </CTab>
               <CTab aria-controls="contact-tab-pane" itemKey={2}>
-                Contact Person Details
+                Organization Person Details
               </CTab>
-              <CTab aria-controls="api-tab-pane" itemKey={3}>
-                APIs Access
+              <CTab aria-controls="contact-tab-pane" itemKey={2}>
+                Submission
               </CTab>
             </CTabList>
             <CTabContent>
+              {/* -----------------------   Facility Details Data ------------------------ */}
               <CTabPanel className="py-3" aria-labelledby="facility-tab-pane" itemKey={1}>
-                {/* -----------------------   Facility Details Data ------------------------ */}
                 <CForm>
                   <div className="flex justify-evenly">
                     <div className="">
@@ -146,15 +123,25 @@ const Kyc = () => {
                     </div>
                   </div>
                 </CForm>
-                <div className="m-auto w-full">
-                  <CButton color="primary" type="submit">
+                <div className="flex m-auto w-3/4 justify-end">
+                  <CButton
+                    color="primary"
+                    type="submit"
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+                  >
                     Next
+                    <CIcon
+                      customClassName="sidebar-brand-full"
+                      icon={cilChevronCircleRightAlt}
+                      height={25}
+                    />
                   </CButton>
                 </div>
               </CTabPanel>
+
+              {/* -----------------------  Contact Person Details Data ------------------------ */}
               <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
-                {/* -----------------------  Contact Person Details Data ------------------------ */}
-                <div className="bg-gray-200 px-2 py-1 rounded-md mb-4">
+                <div className="bg-gray-200 px-2 py-1 rounded-md mb-4 w-3/4 m-auto">
                   <p className="font-bold">Why do we need this information?</p>
                   <p>
                     This contact will be created as a customer in the incident report platform to
@@ -197,203 +184,35 @@ const Kyc = () => {
 
                   <div className="mb-3"></div>
                 </CForm>
-                <div className="w-1/2 m-auto justify-evenly">
-                  <CButton color="primary" type="submit" classname="m-4">
+                <div className="flex m-auto w-3/4 justify-end ">
+                  <CButton
+                    color="primary"
+                    type="submit"
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
+                  >
                     Next
+                    <CIcon
+                      customClassName="sidebar-brand-full"
+                      icon={cilChevronCircleRightAlt}
+                      height={25}
+                    />
                   </CButton>
-                  <CButton color="primary" type="submit" classname="m-4">
+                  <CButton
+                    color="primary"
+                    type="submit"
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
+                  >
+                    <CIcon
+                      customClassName="sidebar-brand-full"
+                      icon={cilChevronCircleLeftAlt}
+                      height={25}
+                    />
                     Back
                   </CButton>
                 </div>
               </CTabPanel>
-              <CTabPanel className="py-3" aria-labelledby="api-tab-pane" itemKey={3}>
-                {/* -----------------------   APIs Access Data ------------------------ */}
-                <CCol xs={12}>
-                  <CCard className="mb-4">
-                    <CCardHeader>
-                      <strong>Get Authenticated</strong>
-                    </CCardHeader>
-                    <CCardBody>
-                      <div className="flex fex-row m-auto justify-evenly items-center">
-                        <div className="w-1/3 px-4">
-                          <div className="flex flex-col justify-center" onClick={toggleDropdowns}>
-                            <p className="text-center"> Get New Credentials</p>
-                            <CIcon
-                              customClassName="sidebar-brand-full"
-                              icon={cilLibraryAdd}
-                              height={150}
-                            />{' '}
-                          </div>
-                          {showDropdowns && (
-                            <div className="flex flex-col w-full justify-evenly">
-                              <div className="mb-3">
-                                <CFormLabel htmlFor="exampleFormControlTextarea1">
-                                  Server
-                                </CFormLabel>
-                                <CFormSelect
-                                  aria-label="Default select example"
-                                  options={[
-                                    'Select a server',
-                                    { label: 'One', value: '1' },
-                                    { label: 'Two', value: '2' },
-                                    { label: 'Three', value: '3', disabled: true },
-                                  ]}
-                                />
-                              </div>
-                              <div className="mb-3">
-                                <CFormLabel htmlFor="exampleFormControlTextarea1">
-                                  Application
-                                </CFormLabel>
-                                <CFormSelect
-                                  aria-label="Default select example"
-                                  options={[
-                                    'Select an Application',
-                                    { label: 'One', value: '1' },
-                                    { label: 'Two', value: '2' },
-                                    { label: 'Three', value: '3', disabled: true },
-                                  ]}
-                                />
-                              </div>
-                              <div className="mb-3">
-                                <CFormLabel htmlFor="exampleFormControlTextarea1">
-                                  Authorization Type
-                                </CFormLabel>
-                                <CFormSelect
-                                  aria-label="Default select example"
-                                  options={[
-                                    'Select a Type',
-                                    { label: 'UAT', value: '1' },
-                                    { label: 'Production', value: '2' },
-                                  ]}
-                                />
-                              </div>
-                              <div className="m-auto w-full">
-                                <CButton color="primary" type="submit">
-                                  Submit
-                                </CButton>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                        <div className="w-2/3 justify-evenly flex flex-row flex-wrap">
-                          <CCard className="my-2 rounded-lg" style={{ width: '18rem' }}>
-                            <CCardBody
-                              className="text-center"
-                              style={{ backgroundColor: '#4a4a4a', color: 'white' }}
-                            >
-                              <div>
-                                <CIcon icon={cil3d} height={50} />
-                                <h5 className="mt-2">App Name: HMIS </h5>
-                              </div>
-                              <CButton color="secondary" variant="outline" className="mt-2">
-                                Domain: Sandbox
-                              </CButton>
-                              <CButton color="secondary" className="mt-2">
-                                Show Credentials
-                              </CButton>
-                            </CCardBody>
-                            <CCardBody>
-                              <CCardText>Products</CCardText>
-                              <CButton color="success" className="mb-2">
-                                CASTLE EXPRESS Sandbox
-                              </CButton>
-                              <CButton color="success" className="mb-2">
-                                CASTLE Sandbox
-                              </CButton>
-                              <CCardText>
-                                <strong>API Key:</strong> h9X...
-                                <CopyToClipboard text="h9X...">
-                                  <CIcon
-                                    icon={cilCopy}
-                                    height={15}
-                                    style={{ cursor: 'pointer', marginLeft: '5px' }}
-                                    onClick={() => addToast(exampleToast)}
-                                  />
-                                </CopyToClipboard>
-                                <CToaster ref={toaster} push={toast} placement="top-end" />
-                              </CCardText>
-                              <CCardText>
-                                <strong>APIs Secret:</strong> 5ije...
-                                <CopyToClipboard text="5ije...">
-                                  <CIcon
-                                    icon={cilCopy}
-                                    height={15}
-                                    style={{ cursor: 'pointer', marginLeft: '5px' }}
-                                    onClick={() => addToast(exampleToast)}
-                                  />
-                                </CopyToClipboard>
-                                <CToaster ref={toaster} push={toast} placement="top-end" />
-                              </CCardText>
-                              <CCardText>
-                                <strong>Shortcode:</strong> N/A
-                              </CCardText>
-                              <CCardText>
-                                <strong>Created On:</strong> Tue, 9th of Jul 2024 at 21:15:56 pm
-                              </CCardText>
-                            </CCardBody>
-                          </CCard>
-                          <CCard className="my-2" style={{ width: '18rem' }}>
-                            <CCardBody
-                              className="text-center"
-                              style={{ backgroundColor: '#4a4a4a', color: 'white' }}
-                            >
-                              <div>
-                                <CIcon icon={cil3d} height={50} />
-                                <h5 className="mt-2">App Name: HMIS </h5>
-                              </div>
-                              <CButton color="secondary" variant="outline" className="mt-2">
-                                Domain: Sandbox
-                              </CButton>
-                              <CButton color="secondary" className="mt-2">
-                                Show Credentials
-                              </CButton>
-                            </CCardBody>
-                            <CCardBody>
-                              <CCardText>Products</CCardText>
-                              <CButton color="success" className="mb-2">
-                                CASTLE EXPRESS Sandbox
-                              </CButton>
-                              <CButton color="success" className="mb-2">
-                                CASTLE Sandbox
-                              </CButton>
-                              <CCardText>
-                                <strong>API Key:</strong> h9X...
-                                <CopyToClipboard text="h9X...">
-                                  <CIcon
-                                    icon={cilCopy}
-                                    height={15}
-                                    style={{ cursor: 'pointer', marginLeft: '5px' }}
-                                    onClick={() => addToast(exampleToast)}
-                                  />
-                                </CopyToClipboard>
-                                <CToaster ref={toaster} push={toast} placement="top-end" />
-                              </CCardText>
-                              <CCardText>
-                                <strong>APIs Secret:</strong> 5ije...
-                                <CopyToClipboard text="5ije...">
-                                  <CIcon
-                                    icon={cilCopy}
-                                    height={15}
-                                    style={{ cursor: 'pointer', marginLeft: '5px' }}
-                                    onClick={() => addToast(exampleToast)}
-                                  />
-                                </CopyToClipboard>
-                                <CToaster ref={toaster} push={toast} placement="top-end" />
-                              </CCardText>
-                              <CCardText>
-                                <strong>Shortcode:</strong> N/A
-                              </CCardText>
-                              <CCardText>
-                                <strong>Created On:</strong> Tue, 9th of Jul 2024 at 21:15:56 pm
-                              </CCardText>
-                            </CCardBody>
-                          </CCard>
-                        </div>
-                      </div>
-                    </CCardBody>
-                  </CCard>
-                </CCol>
-              </CTabPanel>
+
+              {/* -----------------------   END ------------------------ */}
             </CTabContent>
           </CTabs>
         </CCardBody>
