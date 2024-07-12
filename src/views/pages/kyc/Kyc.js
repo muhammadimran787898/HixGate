@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect } from 'react'
+import { useFrappeGetDoc } from 'frappe-react-sdk'
+import useSWR from 'swr'
 import _nav from '../../../_nav'
-import { CopyToClipboard } from 'react-copy-to-clipboard'
 import CIcon from '@coreui/icons-react'
-import ReactImg from '../../../../src/assets/images/react.jpg'
 import {
   CCol,
   CToaster,
@@ -41,6 +41,61 @@ import {
 } from '@coreui/icons'
 
 const Kyc = () => {
+  // ------------------------- USING REACT FRAPPER SDK---------------------
+  const { data, error, isLoading } = useFrappeGetDoc(
+    'HIE Client', // The DocType you want to fetch
+    'The Home School', // The name of the document you want to fetch
+  )
+
+  useEffect(() => {
+    if (data) {
+      console.log('Data received:', data)
+    }
+    if (error) {
+      console.error('Error:', error)
+    }
+  }, [data, error])
+
+  if (isLoading) {
+    console.log('Loading...')
+    // return <div>Loading...</div>
+  }
+
+  // ------------------------- USING USESWR ---------------------
+  const serverurl = import.meta.env.VITE_API_SERVER_URL
+  const localURL = 'http://localhost:8000/api/v2/document/HIE%20Client?fields=["*"]'
+  const apiKey = '975d97d3e46688f'
+  const apiSecret = '2266c6d39237093'
+
+  const fetcher = async (url) => {
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `token ${apiKey}:${apiSecret}`,
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error('Network response was not ok')
+    }
+    return response.json() // Return the JSON response
+  }
+
+  const { data: dataSWR, error: errorSWR } = useSWR(localURL, fetcher)
+
+  useEffect(() => {
+    if (dataSWR) {
+      console.log('Data received:', dataSWR)
+    }
+  }, [dataSWR])
+
+  if (errorSWR) {
+    console.log(errorSWR)
+  } else if (!dataSWR) {
+    console.log('Loading')
+  } else {
+    console.log(dataSWR)
+  }
+
   return (
     <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
