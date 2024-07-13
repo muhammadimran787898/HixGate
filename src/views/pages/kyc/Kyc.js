@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { useFrappeGetDoc } from 'frappe-react-sdk'
+import { useFrappeGetDoc, useFrappeGetDocList } from 'frappe-react-sdk'
 import useSWR from 'swr'
 import _nav from '../../../_nav'
 import CIcon from '@coreui/icons-react'
@@ -42,9 +42,9 @@ import {
 
 const Kyc = () => {
   // ------------------------- USING REACT FRAPPER SDK---------------------
-  const { data, error, isLoading } = useFrappeGetDoc(
-    'HIE Client', // The DocType you want to fetch
-    'The Home School', // The name of the document you want to fetch
+  const { data, error, isLoading } = useFrappeGetDocList(
+    'testdoctype', // The DocType you want to fetch
+    // 'The Home School', // The name of the document you want to fetch
   )
 
   useEffect(() => {
@@ -63,7 +63,7 @@ const Kyc = () => {
 
   // ------------------------- USING USESWR ---------------------
   const serverurl = import.meta.env.VITE_API_SERVER_URL
-  const localURL = 'http://localhost:8000/api/v2/document/HIE%20Client?fields=["*"]'
+  const localURL = 'http://localhost:8000/api/v2/document/TestDocType?fields=["*"]'
   const apiKey = '975d97d3e46688f'
   const apiSecret = '2266c6d39237093'
 
@@ -93,6 +93,7 @@ const Kyc = () => {
   } else if (!dataSWR) {
     console.log('Loading')
   } else {
+    // pass
     console.log(dataSWR)
   }
 

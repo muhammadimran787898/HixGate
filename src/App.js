@@ -1,13 +1,6 @@
 import React, { Suspense, useEffect } from 'react'
-// import { FrappeProvider } from 'frappe-react-sdk'
-import {
-  HashRouter,
-  BrowserRouter,
-  createBrowserRouter,
-  Outlet,
-  Route,
-  Routes,
-} from 'react-router-dom'
+import { FrappeProvider } from 'frappe-react-sdk'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { CSpinner, useColorModes } from '@coreui/react'
@@ -18,7 +11,6 @@ const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
 // Pages
 const Login = React.lazy(() => import('./views/pages/login/Login'))
-const Register = React.lazy(() => import('./views/pages/register/Register'))
 const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
@@ -40,23 +32,30 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const frappeConfig = {
+    url: 'http://localhost:8000/',
+    apiKey: '975d97d3e46688f',
+    apiSecret: '2266c6d39237093',
+  }
   return (
-    <BrowserRouter>
-      <Suspense
-        fallback={
-          <div className="pt-3 text-center">
-            <CSpinner color="primary" variant="grow" />
-          </div>
-        }
-      >
-        <Routes>
-          <Route path="/404" name="Page 404" element={<Page404 />} />
-          <Route path="/500" name="Page 500" element={<Page500 />} />
-          <Route path="/" name="Login Page" element={<Login />} />
-          <Route path="*" name="Home" element={<DefaultLayout />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+    <FrappeProvider config={frappeConfig}>
+      <BrowserRouter>
+        <Suspense
+          fallback={
+            <div className="pt-3 text-center">
+              <CSpinner color="primary" variant="grow" />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/404" name="Page 404" element={<Page404 />} />
+            <Route path="/500" name="Page 500" element={<Page500 />} />
+            <Route path="/" name="Login Page" element={<Login />} />
+            <Route path="*" name="Home" element={<DefaultLayout />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </FrappeProvider>
   )
 }
 
