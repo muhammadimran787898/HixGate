@@ -32,14 +32,12 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-
   const getTokenFromLocalStorage = () => {
     return `Token ${import.meta.env.VITE_API_KEY}:${import.meta.env.VITE_API_SECRET}`
   }
 
-
   const frappeConfig = {
-    url: 'http://localhost:8000/',
+    url: `${import.meta.env.VITE_FRAPPE_BASE_URL}`,
     tokenParams: {
       useToken: true,
       // token: getTokenFromLocalStorage(),

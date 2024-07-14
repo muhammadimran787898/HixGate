@@ -81,8 +81,8 @@ const Kyc = () => {
   }
 
   // ------------------------- USING USESWR ---------------------
-  const serverurl = import.meta.env.VITE_API_SERVER_URL
-  const localURL = 'http://localhost:8000/api/v2/document/HIE%20Client?fields=["*"]'
+  const serverurl = import.meta.env.VITE_FRAPPE_BASE_URL
+  const localURL = `${serverurl}/api/v2/document/HIE%20Client?fields=["*"]`
   const apiKey = import.meta.env.VITE_API_KEY
   const apiSecret = import.meta.env.VITE_API_SECRET
 
