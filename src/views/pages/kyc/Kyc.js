@@ -43,13 +43,32 @@ import {
 const Kyc = () => {
   // ------------------------- USING REACT FRAPPER SDK---------------------
   const { data, error, isLoading } = useFrappeGetDocList(
-    'testdoctype', // The DocType you want to fetch
-    // 'The Home School', // The name of the document you want to fetch
+    'HIE Client', // The DocType you want to fetch
+    // 'Tiberbu', // The name of the document you want to fetch
+    {
+      /** Fields to be fetched - Optional */
+      fields: ['industry', 'organization_name'],
+      /** Filters to be applied - SQL AND operation */
+      filters: [],
+      /** Filters to be applied - SQL OR operation */
+      orFilters: [],
+      /** Fetch from nth document in filtered and sorted list. Used for pagination  */
+      limit_start: 0,
+      /** Number of documents to be fetched. Default is 20  */
+      limit: 10,
+      /** Sort results by field and order  */
+      orderBy: {
+        field: 'creation',
+        order: 'desc',
+      },
+      /** Fetch documents as a dictionary */
+      asDict: false,
+    },
   )
 
   useEffect(() => {
     if (data) {
-      console.log('Data received:', data)
+      console.log('Data received using Frappe-React-SDK:', data)
     }
     if (error) {
       console.error('Error:', error)
@@ -63,9 +82,9 @@ const Kyc = () => {
 
   // ------------------------- USING USESWR ---------------------
   const serverurl = import.meta.env.VITE_API_SERVER_URL
-  const localURL = 'http://localhost:8000/api/v2/document/TestDocType?fields=["*"]'
-  const apiKey = '975d97d3e46688f'
-  const apiSecret = '2266c6d39237093'
+  const localURL = 'http://localhost:8000/api/v2/document/HIE%20Client?fields=["*"]'
+  const apiKey = import.meta.env.VITE_API_KEY
+  const apiSecret = import.meta.env.VITE_API_SECRET
 
   const fetcher = async (url) => {
     const response = await fetch(url, {
@@ -84,7 +103,7 @@ const Kyc = () => {
 
   useEffect(() => {
     if (dataSWR) {
-      console.log('Data received:', dataSWR)
+      console.log('Data received using useSWR:', dataSWR)
     }
   }, [dataSWR])
 
@@ -93,8 +112,7 @@ const Kyc = () => {
   } else if (!dataSWR) {
     console.log('Loading')
   } else {
-    // pass
-    console.log(dataSWR)
+    console.log('else clause')
   }
 
   return (
