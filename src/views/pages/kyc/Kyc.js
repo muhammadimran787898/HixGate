@@ -145,10 +145,15 @@ const Kyc = () => {
       },
     }))
   }
+  const handleNextTab = () => {
+    console.log(`Switching to tab: ${activeTab + 1}`)
+    setActiveTab((prevActiveTab) => prevActiveTab + 1) // Functional update pattern
+  }
 
-  const handleNextTab = () => setActiveTab(activeTab + 1)
-  const handlePrevTab = () => setActiveTab(activeTab - 1)
-
+  const handlePrevTab = () => {
+    console.log(`Switching to tab: ${activeTab - 1}`)
+    setActiveTab((prevActiveTab) => Math.max(prevActiveTab - 1, 1)) // Prevent going below tab 1
+  }
   return (
     <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
@@ -166,9 +171,6 @@ const Kyc = () => {
               </CTab>
               <CTab aria-controls="contact-tab-pane" itemKey={2}>
                 Contact Persons Details
-              </CTab>
-              <CTab aria-controls="submission-tab-pane" itemKey={3}>
-                Submission
               </CTab>
             </CTabList>
             <CTabContent>
@@ -266,7 +268,10 @@ const Kyc = () => {
                           id="officePhoneNumber"
                           placeholder="Enter Phone Number"
                           aria-label="official phone number"
-                          {...register('officePhoneNumber', { required: true, pattern: /^\d+$/ })}
+                          {...register('officePhoneNumber', {
+                            required: true,
+                            pattern: /^\d{10}$/,
+                          })}
                         />
                         {errors.officePhoneNumber && (
                           <span className="text-red-600 text-sm">
@@ -289,7 +294,7 @@ const Kyc = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="flex m-auto w-3/4 justify-end">
+                  {/* <div className="flex m-auto w-3/4 justify-end">
                     <CButton
                       color="primary"
                       onClick={handleNextTab}
@@ -302,7 +307,7 @@ const Kyc = () => {
                         height={25}
                       />
                     </CButton>
-                  </div>
+                  </div> */}
                 </CForm>
               </CTabPanel>
 
@@ -389,7 +394,7 @@ const Kyc = () => {
                             aria-label="primary official number"
                             {...register('primaryContact.officialNumber', {
                               required: true,
-                              pattern: /^\d+$/,
+                              pattern: /^\d{10}$/, // This validates only 10 digits
                             })}
                           />
                           {errors.primaryContact?.officialNumber && (
@@ -480,7 +485,7 @@ const Kyc = () => {
                             aria-label="secondary official number"
                             {...register('secondaryContact.officialNumber', {
                               required: true,
-                              pattern: /^\d+$/,
+                              pattern: /^\d{10}$/,
                             })}
                           />
                           {errors.secondaryContact?.officialNumber && (
@@ -492,8 +497,45 @@ const Kyc = () => {
                       </div>
                     </div>
                   </div>
+                  <div className="flex m-auto w-3/4 justify-end">
+                    <CButton
+                      color="primary"
+                      onClick={handleSubmit(onSubmit)}
+                      style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+                    >
+                      Submit
+                      <CIcon
+                        customClassName="sidebar-brand-full"
+                        icon="cil-chevron-circle-right-alt"
+                        height={25}
+                      />
+                    </CButton>
+                  </div>
 
-                  <div className="flex m-auto w-3/4 justify-end mt-4">
+                  {/* Submission Data */}
+                  <CTabPanel className="py-3" aria-labelledby="submission-tab-pane" itemKey={3}>
+                    <div className="flex m-auto w-3/4 justify-end">
+                      <CButton
+                        color="primary"
+                        onClick={handleSubmit(onSubmit)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          marginRight: '2rem',
+                        }}
+                      >
+                        Submit
+                        <CIcon
+                          customClassName="sidebar-brand-full"
+                          icon="cil-chevron-circle-right-alt"
+                          height={25}
+                        />
+                      </CButton>
+                    </div>
+                  </CTabPanel>
+
+                  {/* <div className="flex m-auto w-3/4 justify-end mt-4">
                     <CButton
                       color="primary"
                       onClick={handlePrevTab}
@@ -518,26 +560,8 @@ const Kyc = () => {
                         height={25}
                       />
                     </CButton>
-                  </div>
+                  </div> */}
                 </CForm>
-              </CTabPanel>
-
-              {/* Submission Data */}
-              <CTabPanel className="py-3" aria-labelledby="submission-tab-pane" itemKey={3}>
-                <div className="flex m-auto w-3/4 justify-end">
-                  <CButton
-                    color="primary"
-                    onClick={handleSubmit(onSubmit)}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-                  >
-                    Submit
-                    <CIcon
-                      customClassName="sidebar-brand-full"
-                      icon="cil-chevron-circle-right-alt"
-                      height={25}
-                    />
-                  </CButton>
-                </div>
               </CTabPanel>
             </CTabContent>
           </CTabs>
