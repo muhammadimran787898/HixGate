@@ -44,6 +44,7 @@ import { useForm, useFieldArray } from 'react-hook-form'
 const Kyc = () => {
   const [activeTab, setActiveTab] = useState(1)
   const currentDate = new Date().toISOString().split('T')[0]
+  const [selectedIndustry, setSelectedIndustry] = useState('')
 
   console.log(activeTab)
   // ------------------------- USING REACT FRAPPER SDK---------------------
@@ -132,7 +133,21 @@ const Kyc = () => {
   } = useForm()
 
   const onSubmit = (data) => {
-    console.log(data) // Handle submission logic here
+    console.log('data') // Handle submission logic here
+    //   db.createDoc('HIE Client', {
+    //     industry: data.industry,
+    //     organization_name: data.organization_name,
+    //     description_of_services_offered: data.description_of_services_offered,
+    //     physical_address: data.physical_address,
+    //     pin_number: data.pin_number,
+    //     business_type: data.business_type,
+    //     date_of_registration: data.date_of_registration,
+    //     contact_name: data.contact_name,
+    //     contact_person_email: data.contact_person_email,
+    //     contact_telephone: data.contact_telephone
+    //   })
+    //     .then((doc) => console.log(doc))
+    //     .catch((error) => console.error(error))
   }
 
   const handleInputChange = (e, section, field) => {
@@ -154,6 +169,42 @@ const Kyc = () => {
     console.log(`Switching to tab: ${activeTab - 1}`)
     setActiveTab((prevActiveTab) => Math.max(prevActiveTab - 1, 1)) // Prevent going below tab 1
   }
+
+  const industries = [
+    {
+      name: 'Public Healthcare Facility',
+      description: 'Facilities providing healthcare services to the public',
+    },
+    {
+      name: 'Private Healthcare Facility',
+      description: 'Privately-owned healthcare facilities offering medical services',
+    },
+    {
+      name: 'Health Informatics',
+      description: 'Field focused on the management and analysis of health information',
+    },
+    {
+      name: 'Data Analytics or Research',
+      description: 'Analyzing health data and conducting research for insights',
+    },
+    {
+      name: 'Non Governmental Organization(NGO)',
+      description: 'Organizations working in healthcare without government control',
+    },
+    {
+      name: 'Government Parastatal or Department',
+      description: 'Government-affiliated organizations involved in healthcare',
+    },
+    {
+      name: 'HealthTech or MedTech',
+      description: 'Companies developing technology solutions for healthcare',
+    },
+  ]
+
+  const handleIndustryChange = (e) => {
+    setSelectedIndustry(e.target.value)
+  }
+
   return (
     <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
@@ -177,8 +228,8 @@ const Kyc = () => {
               {/* Facility Details Data */}
               <CTabPanel className="py-3" aria-labelledby="facility-tab-pane" itemKey={1}>
                 <CForm onSubmit={handleSubmit(onSubmit)}>
-                  <div className="flex justify-evenly">
-                    <div className="">
+                  <div className="flex justify-evenly ">
+                    <div className="max-w-1/3">
                       <div className="mb-3">
                         <CFormLabel htmlFor="organizationName">
                           Organization Name <span className="text-red-600 text-md">*</span>
@@ -188,7 +239,7 @@ const Kyc = () => {
                           id="organizationName"
                           placeholder="Enter Organization Name"
                           aria-label="organization name"
-                          {...register('organizationName', { required: true })}
+                          {...register('organization_name', { required: true })}
                         />
                         {errors.organizationName && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -200,16 +251,28 @@ const Kyc = () => {
                         </CFormLabel>
                         <CFormSelect
                           id="industry"
-                          aria-label="Default select example"
-                          {...register('industry', { required: true })}
+                          aria-label="Select Industry"
+                          onChange={handleIndustryChange}
+                          value={selectedIndustry}
+                          required
                         >
                           <option value="">Select an Industry</option>
-                          <option value="1">One</option>
-                          <option value="2">Two</option>
-                          <option value="3">Three</option>
+                          {industries.map((industry, index) => (
+                            <option key={index} value={industry.name}>
+                              {industry.name}
+                            </option>
+                          ))}
                         </CFormSelect>
                         {errors.industry && (
                           <span className="text-red-600 text-sm">This field is required</span>
+                        )}
+                        {selectedIndustry && (
+                          <div className="text-sm text-gray-800 mt-2 mx-1 bg-blue-300 p-2 rounded-md text-wrap break-words">
+                            {
+                              industries.find((industry) => industry.name === selectedIndustry)
+                                ?.description
+                            }
+                          </div>
                         )}
                       </div>
                       <div className="mb-3">
@@ -219,7 +282,7 @@ const Kyc = () => {
                         <CFormTextarea
                           id="physicalAddress"
                           rows={3}
-                          {...register('physicalAddress', { required: true })}
+                          {...register('physical_address', { required: true })}
                         />
                         {errors.physicalAddress && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -234,14 +297,14 @@ const Kyc = () => {
                           id="kraPin"
                           placeholder="Enter KRA PIN"
                           aria-label="kra pin number"
-                          {...register('kraPin', { required: true })}
+                          {...register('pin_number', { required: true })}
                         />
                         {errors.kraPin && (
                           <span className="text-red-600 text-sm">This field is required</span>
                         )}
                       </div>
                     </div>
-                    <div className="">
+                    <div className="max-w-1/3">
                       <div className="mb-3">
                         <CFormLabel htmlFor="officeEmail">
                           Office Email <span className="text-red-600 text-sm">*</span>
@@ -251,7 +314,7 @@ const Kyc = () => {
                           id="officeEmail"
                           placeholder="name@example.com"
                           aria-label="office email"
-                          {...register('officeEmail', { required: true, pattern: /^\S+@\S+$/i })}
+                          {...register('office_email', { required: true, pattern: /^\S+@\S+$/i })}
                         />
                         {errors.officeEmail && (
                           <span className="text-red-600 text-sm">
@@ -268,7 +331,7 @@ const Kyc = () => {
                           id="officePhoneNumber"
                           placeholder="Enter Phone Number"
                           aria-label="official phone number"
-                          {...register('officePhoneNumber', {
+                          {...register('telephone_no', {
                             required: true,
                             pattern: /^\d{10}$/,
                           })}
@@ -280,13 +343,28 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
+                        <CFormLabel htmlFor="kraPin">
+                          Business Type <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
+                        <CFormInput
+                          type="text"
+                          id="BusinessType"
+                          placeholder="Enter Business Type"
+                          aria-label="Business Type"
+                          {...register('business_type', { required: true })}
+                        />
+                        {errors.kraPin && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
+                      </div>
+                      <div className="mb-3">
                         <CFormLabel htmlFor="dateOfRegistration">
                           Date of Registration <span className="text-red-600 text-md">*</span>
                         </CFormLabel>
                         <CFormInput
                           type="date"
                           id="dateOfRegistration"
-                          {...register('dateOfRegistration', { required: true })}
+                          {...register('pin_number', { required: true })}
                         />
                         {errors.dateOfRegistration && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -294,20 +372,6 @@ const Kyc = () => {
                       </div>
                     </div>
                   </div>
-                  {/* <div className="flex m-auto w-3/4 justify-end">
-                    <CButton
-                      color="primary"
-                      onClick={handleNextTab}
-                      style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-                    >
-                      Next
-                      <CIcon
-                        customClassName="sidebar-brand-full"
-                        icon="cil-chevron-circle-right-alt"
-                        height={25}
-                      />
-                    </CButton>
-                  </div> */}
                 </CForm>
               </CTabPanel>
 
@@ -321,30 +385,55 @@ const Kyc = () => {
                       <div className="w-full">
                         <div className="mb-3">
                           <CFormLabel htmlFor="primaryFirstName">
-                            First Name <span className="text-red-600 text-md">*</span>
+                            Full Names <span className="text-red-600 text-md">*</span>
                           </CFormLabel>
                           <CFormInput
                             type="text"
                             id="primaryFirstName"
                             aria-label="primary first name"
-                            {...register('primaryContact.firstName', { required: true })}
+                            {...register('primaryContact.contact_name', { required: true })}
                           />
                           {errors.primaryContact?.firstName && (
                             <span className="text-red-600 text-sm">This field is required</span>
                           )}
                         </div>
+
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryLastName">
-                            Last Name <span className="text-red-600 text-md">*</span>
+                          <CFormLabel htmlFor="primaryContactEmail">
+                            Contact Email <span className="text-red-600 text-md">*</span>
                           </CFormLabel>
                           <CFormInput
-                            type="text"
-                            id="primaryLastName"
-                            aria-label="primary last name"
-                            {...register('primaryContact.lastName', { required: true })}
+                            type="email"
+                            id="primaryContactEmail"
+                            aria-label="primary contact email"
+                            {...register('primaryContact.contact_person_email', {
+                              required: true,
+                              pattern: /^\S+@\S+$/i,
+                            })}
                           />
-                          {errors.primaryContact?.lastName && (
-                            <span className="text-red-600 text-sm">This field is required</span>
+                          {errors.primaryContact?.contactEmail && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid email
+                            </span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryOfficialNumber">
+                            Official Number <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
+                          <CFormInput
+                            type="tel"
+                            id="primaryOfficialNumber"
+                            aria-label="primary official number"
+                            {...register('primaryContact.contact_telephone', {
+                              required: true,
+                              pattern: /^\d{10}$/, // This validates only 10 digits
+                            })}
+                          />
+                          {errors.primaryContact?.officialNumber && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid phone number
+                            </span>
                           )}
                         </div>
                         <div className="mb-3">
@@ -365,44 +454,6 @@ const Kyc = () => {
                             <span className="text-red-600 text-sm">This field is required</span>
                           )}
                         </div>
-                        <div className="mb-3">
-                          <CFormLabel htmlFor="primaryContactEmail">
-                            Contact Email <span className="text-red-600 text-md">*</span>
-                          </CFormLabel>
-                          <CFormInput
-                            type="email"
-                            id="primaryContactEmail"
-                            aria-label="primary contact email"
-                            {...register('primaryContact.contactEmail', {
-                              required: true,
-                              pattern: /^\S+@\S+$/i,
-                            })}
-                          />
-                          {errors.primaryContact?.contactEmail && (
-                            <span className="text-red-600 text-sm">
-                              This field is required and must be a valid email
-                            </span>
-                          )}
-                        </div>
-                        <div className="mb-3">
-                          <CFormLabel htmlFor="primaryOfficialNumber">
-                            Official Number <span className="text-red-600 text-md">*</span>
-                          </CFormLabel>
-                          <CFormInput
-                            type="tel"
-                            id="primaryOfficialNumber"
-                            aria-label="primary official number"
-                            {...register('primaryContact.officialNumber', {
-                              required: true,
-                              pattern: /^\d{10}$/, // This validates only 10 digits
-                            })}
-                          />
-                          {errors.primaryContact?.officialNumber && (
-                            <span className="text-red-600 text-sm">
-                              This field is required and must be a valid phone number
-                            </span>
-                          )}
-                        </div>
                       </div>
                     </div>
 
@@ -412,47 +463,17 @@ const Kyc = () => {
                       <div className="w-full">
                         <div className="mb-3">
                           <CFormLabel htmlFor="secondaryFirstName">
-                            First Name <span className="text-red-600 text-md">*</span>
+                            Full Names <span className="text-red-600 text-md">*</span>
                           </CFormLabel>
                           <CFormInput
                             type="text"
                             id="secondaryFirstName"
                             aria-label="secondary first name"
-                            {...register('secondaryContact.firstName', { required: true })}
+                            {...register('secondaryContact.secondary_contact_fullnames', {
+                              required: true,
+                            })}
                           />
                           {errors.secondaryContact?.firstName && (
-                            <span className="text-red-600 text-sm">This field is required</span>
-                          )}
-                        </div>
-                        <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryLastName">
-                            Last Name <span className="text-red-600 text-md">*</span>
-                          </CFormLabel>
-                          <CFormInput
-                            type="text"
-                            id="secondaryLastName"
-                            aria-label="secondary last name"
-                            {...register('secondaryContact.lastName', { required: true })}
-                          />
-                          {errors.secondaryContact?.lastName && (
-                            <span className="text-red-600 text-sm">This field is required</span>
-                          )}
-                        </div>
-                        <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryRole">
-                            Role <span className="text-red-600 text-md">*</span>
-                          </CFormLabel>
-                          <CFormSelect
-                            id="secondaryRole"
-                            aria-label="secondary role"
-                            {...register('secondaryContact.role', { required: true })}
-                          >
-                            <option value="">Select a Role</option>
-                            <option value="manager">Manager</option>
-                            <option value="supervisor">Supervisor</option>
-                            <option value="staff">Staff</option>
-                          </CFormSelect>
-                          {errors.secondaryContact?.role && (
                             <span className="text-red-600 text-sm">This field is required</span>
                           )}
                         </div>
@@ -494,13 +515,30 @@ const Kyc = () => {
                             </span>
                           )}
                         </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryRole">
+                            Role <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
+                          <CFormSelect
+                            id="secondaryRole"
+                            aria-label="secondary role"
+                            {...register('secondaryContact.role', { required: true })}
+                          >
+                            <option value="">Select a Role</option>
+                            <option value="manager">Manager</option>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="staff">Staff</option>
+                          </CFormSelect>
+                          {errors.secondaryContact?.role && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
                   <div className="flex m-auto w-3/4 justify-end">
                     <CButton
                       color="primary"
-                      onClick={handleSubmit(onSubmit)}
                       style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                     >
                       Submit
@@ -572,3 +610,20 @@ const Kyc = () => {
 }
 
 export default Kyc
+
+// {
+//   /* <div className="flex m-auto w-3/4 justify-end">
+//                     <CButton
+//                       color="primary"
+//                       onClick={handleNextTab}
+//                       style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+//                     >
+//                       Next
+//                       <CIcon
+//                         customClassName="sidebar-brand-full"
+//                         icon="cil-chevron-circle-right-alt"
+//                         height={25}
+//                       />
+//                     </CButton>
+//                   </div> */
+// }
