@@ -178,7 +178,9 @@ const Kyc = () => {
                   <div className="flex justify-evenly">
                     <div className="">
                       <div className="mb-3">
-                        <CFormLabel htmlFor="organizationName">Organization Name</CFormLabel>
+                        <CFormLabel htmlFor="organizationName">
+                          Organization Name <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
                         <CFormInput
                           type="text"
                           id="organizationName"
@@ -191,7 +193,9 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
-                        <CFormLabel htmlFor="industry">Industry</CFormLabel>
+                        <CFormLabel htmlFor="industry">
+                          Industry <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
                         <CFormSelect
                           id="industry"
                           aria-label="Default select example"
@@ -207,7 +211,9 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
-                        <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
+                        <CFormLabel htmlFor="physicalAddress">
+                          Physical Address <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
                         <CFormTextarea
                           id="physicalAddress"
                           rows={3}
@@ -218,7 +224,9 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
-                        <CFormLabel htmlFor="kraPin">KRA PIN Number</CFormLabel>
+                        <CFormLabel htmlFor="kraPin">
+                          KRA PIN Number <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
                         <CFormInput
                           type="text"
                           id="kraPin"
@@ -233,7 +241,9 @@ const Kyc = () => {
                     </div>
                     <div className="">
                       <div className="mb-3">
-                        <CFormLabel htmlFor="officeEmail">Office Email</CFormLabel>
+                        <CFormLabel htmlFor="officeEmail">
+                          Office Email <span className="text-red-600 text-sm">*</span>
+                        </CFormLabel>
                         <CFormInput
                           type="text"
                           id="officeEmail"
@@ -248,7 +258,9 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
-                        <CFormLabel htmlFor="officePhoneNumber">Official Phone Number</CFormLabel>
+                        <CFormLabel htmlFor="officePhoneNumber">
+                          Official Phone Number <span className="text-red-600 text-sm">*</span>
+                        </CFormLabel>
                         <CFormInput
                           type="tel"
                           id="officePhoneNumber"
@@ -263,13 +275,12 @@ const Kyc = () => {
                         )}
                       </div>
                       <div className="mb-3">
-                        <CFormLabel htmlFor="dateOfRegistration">Date of Registration</CFormLabel>
+                        <CFormLabel htmlFor="dateOfRegistration">
+                          Date of Registration <span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
                         <CFormInput
                           type="date"
                           id="dateOfRegistration"
-                          readOnly
-                          aria-label="date of registration"
-                          value={new Date().toLocaleDateString()}
                           {...register('dateOfRegistration', { required: true })}
                         />
                         {errors.dateOfRegistration && (
@@ -299,13 +310,14 @@ const Kyc = () => {
               <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
                 <CForm onSubmit={handleSubmit(onSubmit)}>
                   <div className="py-3 flex flex-row justify-center">
-
                     {/* Primary Contact */}
                     <div className="flex flex-col justify-start align-middle items-start w-1/3 mx-8 border-1 border-gray-250 rounded-lg p-4">
                       <p className="font-semibold text-xl text-primary">Primary Contact</p>
                       <div className="w-full">
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryFirstName">First Name</CFormLabel>
+                          <CFormLabel htmlFor="primaryFirstName">
+                            First Name <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="text"
                             id="primaryFirstName"
@@ -317,7 +329,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryLastName">Last Name</CFormLabel>
+                          <CFormLabel htmlFor="primaryLastName">
+                            Last Name <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="text"
                             id="primaryLastName"
@@ -329,7 +343,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryRole">Role</CFormLabel>
+                          <CFormLabel htmlFor="primaryRole">
+                            Role <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormSelect
                             id="primaryRole"
                             aria-label="primary role"
@@ -345,7 +361,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryContactEmail">Contact Email</CFormLabel>
+                          <CFormLabel htmlFor="primaryContactEmail">
+                            Contact Email <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="email"
                             id="primaryContactEmail"
@@ -362,7 +380,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="primaryOfficialNumber">Official Number</CFormLabel>
+                          <CFormLabel htmlFor="primaryOfficialNumber">
+                            Official Number <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="tel"
                             id="primaryOfficialNumber"
@@ -386,7 +406,9 @@ const Kyc = () => {
                       <p className="font-semibold text-xl text-primary">Secondary Contact</p>
                       <div className="w-full">
                         <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryFirstName">First Name</CFormLabel>
+                          <CFormLabel htmlFor="secondaryFirstName">
+                            First Name <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="text"
                             id="secondaryFirstName"
@@ -398,7 +420,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryLastName">Last Name</CFormLabel>
+                          <CFormLabel htmlFor="secondaryLastName">
+                            Last Name <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="text"
                             id="secondaryLastName"
@@ -410,7 +434,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryRole">Role</CFormLabel>
+                          <CFormLabel htmlFor="secondaryRole">
+                            Role <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormSelect
                             id="secondaryRole"
                             aria-label="secondary role"
@@ -426,7 +452,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryContactEmail">Contact Email</CFormLabel>
+                          <CFormLabel htmlFor="secondaryContactEmail">
+                            Contact Email <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="email"
                             id="secondaryContactEmail"
@@ -443,7 +471,9 @@ const Kyc = () => {
                           )}
                         </div>
                         <div className="mb-3">
-                          <CFormLabel htmlFor="secondaryOfficialNumber">Official Number</CFormLabel>
+                          <CFormLabel htmlFor="secondaryOfficialNumber">
+                            Official Number <span className="text-red-600 text-md">*</span>
+                          </CFormLabel>
                           <CFormInput
                             type="tel"
                             id="secondaryOfficialNumber"
