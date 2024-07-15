@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useFrappeGetDoc, useFrappeGetDocList } from 'frappe-react-sdk'
 import useSWR from 'swr'
 import _nav from '../../../_nav'
@@ -39,8 +39,13 @@ import {
   cilChevronCircleRightAlt,
   cilChevronCircleLeftAlt,
 } from '@coreui/icons'
+import { useForm, useFieldArray } from 'react-hook-form'
 
 const Kyc = () => {
+  const [activeTab, setActiveTab] = useState(1)
+  const currentDate = new Date().toISOString().split('T')[0]
+
+  console.log(activeTab)
   // ------------------------- USING REACT FRAPPER SDK---------------------
   const { data, error, isLoading } = useFrappeGetDocList(
     'HIE Client', // The DocType you want to fetch
@@ -112,8 +117,37 @@ const Kyc = () => {
   } else if (!dataSWR) {
     console.log('Loading')
   } else {
-    console.log('else clause')
+    // console.log('else clause')
   }
+
+  // ----------------- FORM HANDLING --------------
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setValue,
+    control,
+    trigger,
+    getValues,
+  } = useForm()
+
+  const onSubmit = (data) => {
+    console.log(data) // Handle submission logic here
+  }
+
+  const handleInputChange = (e, section, field) => {
+    const value = e.target.value
+    setFormValues((prevValues) => ({
+      ...prevValues,
+      [section]: {
+        ...prevValues[section],
+        [field]: value,
+      },
+    }))
+  }
+
+  const handleNextTab = () => setActiveTab(activeTab + 1)
+  const handlePrevTab = () => setActiveTab(activeTab - 1)
 
   return (
     <CCol xs={12} className="m-auto">
@@ -125,168 +159,356 @@ const Kyc = () => {
           <p className="text-body-secondary small">
             Kindly fill the information below as part of KYC
           </p>
-          <CTabs activeItemKey={1}>
+          <CTabs activeItemKey={activeTab} onActiveItemChange={setActiveTab}>
             <CTabList variant="underline-border">
               <CTab aria-controls="facility-tab-pane" itemKey={1}>
                 Entity Details
               </CTab>
               <CTab aria-controls="contact-tab-pane" itemKey={2}>
-                Organization Person Details
+                Contact Persons Details
               </CTab>
-              <CTab aria-controls="contact-tab-pane" itemKey={3}>
+              <CTab aria-controls="submission-tab-pane" itemKey={3}>
                 Submission
               </CTab>
             </CTabList>
             <CTabContent>
-              {/* -----------------------   Facility Details Data ------------------------ */}
+              {/* Facility Details Data */}
               <CTabPanel className="py-3" aria-labelledby="facility-tab-pane" itemKey={1}>
-                <CForm>
+                <CForm onSubmit={handleSubmit(onSubmit)}>
                   <div className="flex justify-evenly">
                     <div className="">
                       <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">Industry</CFormLabel>
-                        <CFormSelect
-                          aria-label="Default select example"
-                          options={[
-                            'Select an Industry',
-                            { label: 'One', value: '1' },
-                            { label: 'Two', value: '2' },
-                            { label: 'Three', value: '3', disabled: true },
-                          ]}
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">
-                          Physical Address
-                        </CFormLabel>
-                        <CFormTextarea id="exampleFormControlTextarea1" rows={3}></CFormTextarea>
-                      </div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">
-                          KRA PIN Number
-                        </CFormLabel>
+                        <CFormLabel htmlFor="organizationName">Organization Name</CFormLabel>
                         <CFormInput
                           type="text"
-                          placeholder="Default input"
-                          aria-label="default input example"
+                          id="organizationName"
+                          placeholder="Enter Organization Name"
+                          aria-label="organization name"
+                          {...register('organizationName', { required: true })}
                         />
+                        {errors.organizationName && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
+                      </div>
+                      <div className="mb-3">
+                        <CFormLabel htmlFor="industry">Industry</CFormLabel>
+                        <CFormSelect
+                          id="industry"
+                          aria-label="Default select example"
+                          {...register('industry', { required: true })}
+                        >
+                          <option value="">Select an Industry</option>
+                          <option value="1">One</option>
+                          <option value="2">Two</option>
+                          <option value="3">Three</option>
+                        </CFormSelect>
+                        {errors.industry && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
+                      </div>
+                      <div className="mb-3">
+                        <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
+                        <CFormTextarea
+                          id="physicalAddress"
+                          rows={3}
+                          {...register('physicalAddress', { required: true })}
+                        />
+                        {errors.physicalAddress && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
+                      </div>
+                      <div className="mb-3">
+                        <CFormLabel htmlFor="kraPin">KRA PIN Number</CFormLabel>
+                        <CFormInput
+                          type="text"
+                          id="kraPin"
+                          placeholder="Enter KRA PIN"
+                          aria-label="kra pin number"
+                          {...register('kraPin', { required: true })}
+                        />
+                        {errors.kraPin && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
                       </div>
                     </div>
-
                     <div className="">
                       <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlInput1">Office Email</CFormLabel>
+                        <CFormLabel htmlFor="officeEmail">Office Email</CFormLabel>
                         <CFormInput
                           type="text"
-                          id="exampleFormControlInput1"
+                          id="officeEmail"
                           placeholder="name@example.com"
-                          name="office_email"
+                          aria-label="office email"
+                          {...register('officeEmail', { required: true, pattern: /^\S+@\S+$/i })}
                         />
+                        {errors.officeEmail && (
+                          <span className="text-red-600 text-sm">
+                            This field is required and must be a valid email
+                          </span>
+                        )}
                       </div>
-
                       <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">
-                          Offical Phone Number
-                        </CFormLabel>
+                        <CFormLabel htmlFor="officePhoneNumber">Official Phone Number</CFormLabel>
                         <CFormInput
-                          type="text"
-                          placeholder="Phone Number"
-                          aria-label="default input example"
+                          type="tel"
+                          id="officePhoneNumber"
+                          placeholder="Enter Phone Number"
+                          aria-label="official phone number"
+                          {...register('officePhoneNumber', { required: true, pattern: /^\d+$/ })}
                         />
+                        {errors.officePhoneNumber && (
+                          <span className="text-red-600 text-sm">
+                            This field is required and must be a valid phone number
+                          </span>
+                        )}
+                      </div>
+                      <div className="mb-3">
+                        <CFormLabel htmlFor="dateOfRegistration">Date of Registration</CFormLabel>
+                        <CFormInput
+                          type="date"
+                          id="dateOfRegistration"
+                          readOnly
+                          aria-label="date of registration"
+                          value={new Date().toLocaleDateString()}
+                          {...register('dateOfRegistration', { required: true })}
+                        />
+                        {errors.dateOfRegistration && (
+                          <span className="text-red-600 text-sm">This field is required</span>
+                        )}
                       </div>
                     </div>
                   </div>
+                  <div className="flex m-auto w-3/4 justify-end">
+                    <CButton
+                      color="primary"
+                      onClick={handleNextTab}
+                      style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+                    >
+                      Next
+                      <CIcon
+                        customClassName="sidebar-brand-full"
+                        icon="cil-chevron-circle-right-alt"
+                        height={25}
+                      />
+                    </CButton>
+                  </div>
                 </CForm>
+              </CTabPanel>
+
+              {/* Contact Person Details Data */}
+              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
+                <CForm onSubmit={handleSubmit(onSubmit)}>
+                  <div className="py-3 flex flex-row justify-center">
+
+                    {/* Primary Contact */}
+                    <div className="flex flex-col justify-start align-middle items-start w-1/3 mx-8 border-1 border-gray-250 rounded-lg p-4">
+                      <p className="font-semibold text-xl text-primary">Primary Contact</p>
+                      <div className="w-full">
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryFirstName">First Name</CFormLabel>
+                          <CFormInput
+                            type="text"
+                            id="primaryFirstName"
+                            aria-label="primary first name"
+                            {...register('primaryContact.firstName', { required: true })}
+                          />
+                          {errors.primaryContact?.firstName && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryLastName">Last Name</CFormLabel>
+                          <CFormInput
+                            type="text"
+                            id="primaryLastName"
+                            aria-label="primary last name"
+                            {...register('primaryContact.lastName', { required: true })}
+                          />
+                          {errors.primaryContact?.lastName && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryRole">Role</CFormLabel>
+                          <CFormSelect
+                            id="primaryRole"
+                            aria-label="primary role"
+                            {...register('primaryContact.role', { required: true })}
+                          >
+                            <option value="">Select a Role</option>
+                            <option value="manager">Manager</option>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="staff">Staff</option>
+                          </CFormSelect>
+                          {errors.primaryContact?.role && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryContactEmail">Contact Email</CFormLabel>
+                          <CFormInput
+                            type="email"
+                            id="primaryContactEmail"
+                            aria-label="primary contact email"
+                            {...register('primaryContact.contactEmail', {
+                              required: true,
+                              pattern: /^\S+@\S+$/i,
+                            })}
+                          />
+                          {errors.primaryContact?.contactEmail && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid email
+                            </span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="primaryOfficialNumber">Official Number</CFormLabel>
+                          <CFormInput
+                            type="tel"
+                            id="primaryOfficialNumber"
+                            aria-label="primary official number"
+                            {...register('primaryContact.officialNumber', {
+                              required: true,
+                              pattern: /^\d+$/,
+                            })}
+                          />
+                          {errors.primaryContact?.officialNumber && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid phone number
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Secondary Contact */}
+                    <div className="flex flex-col justify-start items-start w-1/3 mx-8 border-1 border-gray-250 rounded-lg p-4">
+                      <p className="font-semibold text-xl text-primary">Secondary Contact</p>
+                      <div className="w-full">
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryFirstName">First Name</CFormLabel>
+                          <CFormInput
+                            type="text"
+                            id="secondaryFirstName"
+                            aria-label="secondary first name"
+                            {...register('secondaryContact.firstName', { required: true })}
+                          />
+                          {errors.secondaryContact?.firstName && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryLastName">Last Name</CFormLabel>
+                          <CFormInput
+                            type="text"
+                            id="secondaryLastName"
+                            aria-label="secondary last name"
+                            {...register('secondaryContact.lastName', { required: true })}
+                          />
+                          {errors.secondaryContact?.lastName && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryRole">Role</CFormLabel>
+                          <CFormSelect
+                            id="secondaryRole"
+                            aria-label="secondary role"
+                            {...register('secondaryContact.role', { required: true })}
+                          >
+                            <option value="">Select a Role</option>
+                            <option value="manager">Manager</option>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="staff">Staff</option>
+                          </CFormSelect>
+                          {errors.secondaryContact?.role && (
+                            <span className="text-red-600 text-sm">This field is required</span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryContactEmail">Contact Email</CFormLabel>
+                          <CFormInput
+                            type="email"
+                            id="secondaryContactEmail"
+                            aria-label="secondary contact email"
+                            {...register('secondaryContact.contactEmail', {
+                              required: true,
+                              pattern: /^\S+@\S+$/i,
+                            })}
+                          />
+                          {errors.secondaryContact?.contactEmail && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid email
+                            </span>
+                          )}
+                        </div>
+                        <div className="mb-3">
+                          <CFormLabel htmlFor="secondaryOfficialNumber">Official Number</CFormLabel>
+                          <CFormInput
+                            type="tel"
+                            id="secondaryOfficialNumber"
+                            aria-label="secondary official number"
+                            {...register('secondaryContact.officialNumber', {
+                              required: true,
+                              pattern: /^\d+$/,
+                            })}
+                          />
+                          {errors.secondaryContact?.officialNumber && (
+                            <span className="text-red-600 text-sm">
+                              This field is required and must be a valid phone number
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex m-auto w-3/4 justify-end mt-4">
+                    <CButton
+                      color="primary"
+                      onClick={handlePrevTab}
+                      style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
+                    >
+                      <CIcon
+                        customClassName="sidebar-brand-full"
+                        icon="cil-chevron-circle-left-alt"
+                        height={25}
+                      />
+                      Back
+                    </CButton>
+                    <CButton
+                      color="primary"
+                      onClick={handleNextTab}
+                      style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
+                    >
+                      Next
+                      <CIcon
+                        customClassName="sidebar-brand-full"
+                        icon="cil-chevron-circle-right-alt"
+                        height={25}
+                      />
+                    </CButton>
+                  </div>
+                </CForm>
+              </CTabPanel>
+
+              {/* Submission Data */}
+              <CTabPanel className="py-3" aria-labelledby="submission-tab-pane" itemKey={3}>
                 <div className="flex m-auto w-3/4 justify-end">
                   <CButton
                     color="primary"
-                    type="submit"
+                    onClick={handleSubmit(onSubmit)}
                     style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
-                    Next
+                    Submit
                     <CIcon
                       customClassName="sidebar-brand-full"
-                      icon={cilChevronCircleRightAlt}
+                      icon="cil-chevron-circle-right-alt"
                       height={25}
                     />
                   </CButton>
                 </div>
               </CTabPanel>
-
-              {/* -----------------------  Contact Person Details Data ------------------------ */}
-              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
-                <div className="bg-gray-200 px-2 py-1 rounded-md mb-4 w-5/6 m-auto">
-                  <p className="font-bold">Why do we need this information?</p>
-                  <p>
-                    This contact will be created as a customer in the incident report platform to
-                    enable support. An alert will be sent to this acocunt for user activation
-                  </p>
-                </div>
-                <CForm>
-                  <div className="flex justify-evenly">
-                    <div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">First Name</CFormLabel>
-                        <CFormTextarea id="exampleFormControlTextarea1" rows={1}></CFormTextarea>
-                      </div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">Last Name</CFormLabel>
-                        <CFormTextarea id="exampleFormControlTextarea1" rows={1}></CFormTextarea>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">Contact Email</CFormLabel>
-                        <CFormInput
-                          type="email"
-                          //   placeholder="Email Address"
-                          aria-label="default input example"
-                        />
-                      </div>
-                      <div className="mb-3">
-                        <CFormLabel htmlFor="exampleFormControlTextarea1">
-                          Offical Number
-                        </CFormLabel>
-                        <CFormInput
-                          type="text"
-                          //   placeholder="Phone Number"
-                          aria-label="default input example"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mb-3"></div>
-                </CForm>
-                <div className="flex m-auto w-3/4 justify-end ">
-                  <CButton
-                    color="primary"
-                    type="submit"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
-                  >
-                    <CIcon
-                      customClassName="sidebar-brand-full"
-                      icon={cilChevronCircleLeftAlt}
-                      height={25}
-                    />
-                    Back
-                  </CButton>
-                  <CButton
-                    color="primary"
-                    type="submit"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
-                  >
-                    Next
-                    <CIcon
-                      customClassName="sidebar-brand-full"
-                      icon={cilChevronCircleRightAlt}
-                      height={25}
-                    />
-                  </CButton>
-                </div>
-              </CTabPanel>
-
-              {/* -----------------------   END ------------------------ */}
             </CTabContent>
           </CTabs>
         </CCardBody>
