@@ -33,10 +33,10 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const userToken = `Token ${import.meta.env.VITE_API_KEY}:${import.meta.env.VITE_API_SECRET}`
+  const userToken = `Token ${import.meta.env.VITE_FRAPPE_USER_API_KEY}:${import.meta.env.VITE_FRAPPE_USER_API_SECRET}`
 
   const frappeConfig = {
-    url: `${import.meta.env.VITE_FRAPPE_BASE_URL}`,
+    url: `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}`,
     tokenParams: {
       useToken: true,
       // token: userToken,

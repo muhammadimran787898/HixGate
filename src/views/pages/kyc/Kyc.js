@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import {
-  useFrappeGetDoc,
-  useFrappeGetDocList,
-  useFrappePostCall,
-  useFrappeCreateDoc,
-  // useFrapePostDocCall,
-} from 'frappe-react-sdk'
-import useSWR from 'swr'
+import { useFrappeGetDocList, useFrappeCreateDoc } from 'frappe-react-sdk'
 import _nav from '../../../_nav'
 import CIcon from '@coreui/icons-react'
 import {
@@ -26,56 +19,28 @@ import {
   CFormLabel,
   CFormTextarea,
   CFormSelect,
-  CToastBody,
-  CToast,
-  CToastHeader,
-  CCardImage,
-  CCardTitle,
-  CCardText,
-  CListGroup,
-  CListGroupItem,
-  CCardLink,
 } from '@coreui/react'
 
-import {
-  cilLibraryAdd,
-  cilCopy,
-  cilArrowRight,
-  cilFlightTakeoff,
-  cilChevronCircleRightAlt,
-  cilChevronCircleLeftAlt,
-} from '@coreui/icons'
+import { cilCheckCircle } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 
 const Kyc = () => {
   const [activeTab, setActiveTab] = useState(1)
-  const currentDate = new Date().toISOString().split('T')[0]
   const [selectedIndustry, setSelectedIndustry] = useState('')
 
-  // ------------------------- USING REACT FRAPPER SDK---------------------
-  const { data, error, isLoading } = useFrappeGetDocList(
-    'HIE Client', // The DocType you want to fetch
-    // 'Tiberbu', // The name of the document you want to fetch
-    {
-      /** Fields to be fetched - Optional */
-      fields: ['industry', 'organization_name'],
-      /** Filters to be applied - SQL AND operation */
-      filters: [],
-      /** Filters to be applied - SQL OR operation */
-      orFilters: [],
-      /** Fetch from nth document in filtered and sorted list. Used for pagination  */
-      limit_start: 0,
-      /** Number of documents to be fetched. Default is 20  */
-      limit: 10,
-      /** Sort results by field and order  */
-      orderBy: {
-        field: 'creation',
-        order: 'desc',
-      },
-      /** Fetch documents as a dictionary */
-      asDict: false,
+  // ------------------------- CRUD USING REACT FRAPPE SDK---------------------
+  const { data, error, isLoading } = useFrappeGetDocList('HIE Client', {
+    fields: ['industry', 'organization_name'],
+    filters: [],
+    orFilters: [],
+    limit_start: 0,
+    limit: 10,
+    orderBy: {
+      field: 'creation',
+      order: 'desc',
     },
-  )
+    asDict: false,
+  })
 
   useEffect(() => {
     if (data) {
@@ -89,41 +54,6 @@ const Kyc = () => {
   if (isLoading) {
     console.log('Loading...')
     // return <div>Loading...</div>
-  }
-
-  // ------------------------- USING USESWR ---------------------
-  const serverurl = import.meta.env.VITE_FRAPPE_BASE_URL
-  const localURL = `${serverurl}/api/v2/document/HIE%20Client?fields=["*"]`
-  const apiKey = import.meta.env.VITE_API_KEY
-  const apiSecret = import.meta.env.VITE_API_SECRET
-
-  const fetcher = async (url) => {
-    const response = await fetch(url, {
-      headers: {
-        Authorization: `token ${apiKey}:${apiSecret}`,
-      },
-    })
-
-    if (!response.ok) {
-      throw new Error('Network response was not ok')
-    }
-    return response.json() // Return the JSON response
-  }
-
-  const { data: dataSWR, error: errorSWR } = useSWR(localURL, fetcher)
-
-  useEffect(() => {
-    if (dataSWR) {
-      console.log('Data received using useSWR:', dataSWR)
-    }
-  }, [dataSWR])
-
-  if (errorSWR) {
-    console.log(errorSWR)
-  } else if (!dataSWR) {
-    console.log('Loading')
-  } else {
-    // console.log('else clause')
   }
 
   // ----------------- FORM HANDLING --------------
@@ -141,9 +71,15 @@ const Kyc = () => {
   const { createDoc, loading, postError, isCompleted, reset } = useFrappeCreateDoc()
 
   const submitContactDetails = (data) => {
-    console.log(data) // Handle submission logic here
+    console.log(data)
+
     try {
-      const result = createDoc('HIE Client', data)
+      const formattedData = {
+        ...data,
+        telephone_no: `+${data.telephone_no.slice(0, 3)}-${data.telephone_no.slice(3)}`,
+        contact_telephone: `+${data.contact_telephone.slice(0, 3)}-${data.contact_telephone.slice(3)}`,
+      }
+      const result = createDoc('HIE Client', formattedData)
       console.log(result)
     } catch (e) {
       console.error('Error creating document:', postError)
@@ -151,20 +87,6 @@ const Kyc = () => {
       console.log('finally')
     }
   }
-
-  // const resetCall = () => {
-  //   reset()
-  // }
-
-  // if (loading) {
-  //   console.log('Loading')
-  // }
-  // if (error) {
-  //   console.log(error)
-  // }
-  // if (result) {
-  //   console.log(result)
-  // }
 
   const handleInputChange = (e, section, field) => {
     const value = e.target.value
@@ -259,9 +181,9 @@ const Kyc = () => {
                           id="organizationName"
                           placeholder="Enter Organization Name"
                           aria-label="organization name"
-                          {...register('organization_name', { required: false })}
+                          {...register('organization_name', { required: 'This field is required' })}
                         />
-                        {errors.organizationName && (
+                        {errors.organization_name && (
                           <span className="text-red-600 text-sm">This field is required</span>
                         )}
                       </div>
@@ -274,7 +196,7 @@ const Kyc = () => {
                           aria-label="Select Industry"
                           onChange={handleIndustryChange}
                           // value={selectedIndustry}
-                          {...register('industry', { required: false })}
+                          {...register('industry', { required: true })}
                         >
                           <option value="">Select an Industry</option>
                           {industries.map((industry, index) => (
@@ -302,9 +224,9 @@ const Kyc = () => {
                         <CFormTextarea
                           id="physicalAddress"
                           rows={3}
-                          {...register('physical_address', { required: false })}
+                          {...register('physical_address', { required: 'This field is required' })}
                         />
-                        {errors.physicalAddress && (
+                        {errors.physical_address && (
                           <span className="text-red-600 text-sm">This field is required</span>
                         )}
                       </div>
@@ -317,28 +239,40 @@ const Kyc = () => {
                           id="kraPin"
                           placeholder="Enter KRA PIN"
                           aria-label="kra pin number"
-                          {...register('pin_number', { required: false })}
+                          {...register('pin_number', {
+                            required: 'PIN Number is required',
+                            pattern: {
+                              value: /^[a-zA-Z0-9]{10}$/,
+                              message: 'Enter a valid PIN number',
+                            },
+                          })}
                         />
-                        {errors.kraPin && (
-                          <span className="text-red-600 text-sm">This field is required</span>
+                        {errors.pin_number && (
+                          <span className="text-red-600 text-sm">{errors.pin_number.message}</span>
                         )}
                       </div>
                     </div>
                     <div className="max-w-1/3">
                       <div className="mb-3">
                         <CFormLabel htmlFor="officeEmail">
-                          Office Email <span className="text-red-600 text-sm">*</span>
+                          Office Email <span className="text-red-600 text-md">*</span>
                         </CFormLabel>
                         <CFormInput
                           type="text"
                           id="officeEmail"
                           placeholder="name@example.com"
                           aria-label="office email"
-                          {...register('office_email', { required: false, pattern: /^\S+@\S+$/i })}
+                          {...register('office_email', {
+                            required: 'This field is required',
+                            pattern: {
+                              value: /^\S+@\S+$/i,
+                              message: 'Enter a valid email',
+                            },
+                          })}
                         />
-                        {errors.officeEmail && (
+                        {errors.office_email && (
                           <span className="text-red-600 text-sm">
-                            This field is required and must be a valid email
+                            {errors.office_email.message}
                           </span>
                         )}
                       </div>
@@ -349,16 +283,19 @@ const Kyc = () => {
                         <CFormInput
                           type="tel"
                           id="officePhoneNumber"
-                          placeholder="Enter Phone Number"
+                          placeholder="254xxxxxxxxx"
                           aria-label="official phone number"
                           {...register('telephone_no', {
-                            required: false,
-                            pattern: /^\d{10}$/,
+                            required: 'This field is required',
+                            pattern: {
+                              value: /^\d{12}$/,
+                              message: 'Enter a valid phone number including the country code',
+                            },
                           })}
                         />
-                        {errors.officePhoneNumber && (
+                        {errors.telephone_no && (
                           <span className="text-red-600 text-sm">
-                            This field is required and must be a valid phone number
+                            {errors.telephone_no.message}
                           </span>
                         )}
                       </div>
@@ -371,10 +308,12 @@ const Kyc = () => {
                           id="BusinessType"
                           placeholder="Enter Business Type"
                           aria-label="Business Type"
-                          {...register('business_type', { required: false })}
+                          {...register('business_type', { required: 'This field is required' })}
                         />
-                        {errors.kraPin && (
-                          <span className="text-red-600 text-sm">This field is required</span>
+                        {errors.business_type && (
+                          <span className="text-red-600 text-sm">
+                            {errors.business_type.message}
+                          </span>
                         )}
                       </div>
                       <div className="mb-3">
@@ -384,10 +323,14 @@ const Kyc = () => {
                         <CFormInput
                           type="date"
                           id="dateOfRegistration"
-                          {...register('pin_number', { required: false })}
+                          {...register('date_of_registration', {
+                            required: 'This field is required',
+                          })}
                         />
-                        {errors.dateOfRegistration && (
-                          <span className="text-red-600 text-sm">This field is required</span>
+                        {errors.date_of_registration && (
+                          <span className="text-red-600 text-sm">
+                            {errors.date_of_registration.required}
+                          </span>
                         )}
                       </div>
                     </div>
@@ -408,12 +351,12 @@ const Kyc = () => {
                         </CFormLabel>
                         <CFormInput
                           type="text"
-                          id="primaryFirstName"
-                          aria-label="primary first name"
-                          {...register('contact_name', { required: false })}
+                          id="contact_name"
+                          aria-label="contact_name"
+                          {...register('contact_name', { required: true })}
                         />
-                        {errors.primaryContact?.firstName && (
-                          <span className="text-red-600 text-sm">This field is required</span>
+                        {errors.contact_name && (
+                          <span className="text-red-600 text-sm">This is a required field</span>
                         )}
                       </div>
 
@@ -426,13 +369,13 @@ const Kyc = () => {
                           id="primaryContactEmail"
                           aria-label="primary contact email"
                           {...register('contact_person_email', {
-                            required: false,
+                            required: true,
                             pattern: /^\S+@\S+$/i,
                           })}
                         />
-                        {errors.primaryContact?.contactEmail && (
+                        {errors.contact_person_email && (
                           <span className="text-red-600 text-sm">
-                            This field is required and must be a valid email
+                            This is a required field
                           </span>
                         )}
                       </div>
@@ -442,16 +385,20 @@ const Kyc = () => {
                         </CFormLabel>
                         <CFormInput
                           type="tel"
+                          placeholder="254xxxxxxxxx"
                           id="primaryOfficialNumber"
                           aria-label="primary official number"
                           {...register('contact_telephone', {
-                            required: false,
-                            pattern: /^\d{10}$/, // This validates only 10 digits
+                            required: 'Phone number is required',
+                            pattern: {
+                              value: /^\d{12}$/,
+                              message: 'Enter a valid phone number with country code',
+                            },
                           })}
                         />
-                        {errors.primaryContact?.officialNumber && (
+                        {errors.contact_telephone && (
                           <span className="text-red-600 text-sm">
-                            This field is required and must be a valid phone number
+                            {errors.contact_telephone.message}
                           </span>
                         )}
                       </div>
@@ -462,14 +409,14 @@ const Kyc = () => {
                         <CFormSelect
                           id="primaryRole"
                           aria-label="primary role"
-                          {...register('role', { required: false })}
+                          {...register('role', { required: true })}
                         >
                           <option value="">Select a Role</option>
                           <option value="manager">Manager</option>
                           <option value="supervisor">Supervisor</option>
                           <option value="staff">Staff</option>
                         </CFormSelect>
-                        {errors.primaryContact?.role && (
+                        {errors.role && (
                           <span className="text-red-600 text-sm">This field is required</span>
                         )}
                       </div>
@@ -522,15 +469,20 @@ const Kyc = () => {
                         <CFormInput
                           type="tel"
                           id="secondaryOfficialNumber"
+                          placeholder="254xxxxxxxxx"
                           aria-label="secondary official number"
                           {...register('secondaryContact.officialNumber', {
                             required: false,
-                            pattern: /^\d{10}$/,
+                            pattern: {
+                              value: /^\d{12}$/,
+                              message:
+                                'Phone number must be a 12-digit number including the country code',
+                            },
                           })}
                         />
                         {errors.secondaryContact?.officialNumber && (
                           <span className="text-red-600 text-sm">
-                            This field is required and must be a valid phone number
+                            Please enter a valid number with country code
                           </span>
                         )}
                       </div>
@@ -562,12 +514,8 @@ const Kyc = () => {
                     color="primary"
                     style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
-                    Submit
-                    <CIcon
-                      customClassName="sidebar-brand-full"
-                      icon="cil-chevron-circle-right-alt"
-                      height={25}
-                    />
+                    Save
+                    <CIcon customClassName="sidebar-brand-full" icon={cilCheckCircle} height={25} />
                   </CButton>
                 </div>
               </CTabPanel>
