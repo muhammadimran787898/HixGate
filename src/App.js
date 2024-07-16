@@ -33,20 +33,16 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const getTokenFromLocalStorage = () => {
-    return `Token ${import.meta.env.VITE_API_KEY}:${import.meta.env.VITE_API_SECRET}`
-  }
+  const userToken = `Token ${import.meta.env.VITE_API_KEY}:${import.meta.env.VITE_API_SECRET}`
 
   const frappeConfig = {
     url: `${import.meta.env.VITE_FRAPPE_BASE_URL}`,
     tokenParams: {
       useToken: true,
-      // token: getTokenFromLocalStorage(),
+      // token: userToken,
       type: 'token',
     },
   }
-
- 
 
   useEffect(() => {
     // Assuming you have the user's name and email stored in your state or context
@@ -70,6 +66,9 @@ const App = () => {
     }
   }, [])
 
+  const tawkto_property_id = import.meta.env.VITE_TAWK_TO_PROPERTY_ID
+  const tawkto_widget_id = import.meta.env.VITE_TAWK_TO_WIDGET_ID
+
   return (
     <FrappeProvider {...frappeConfig}>
       <BrowserRouter>
@@ -80,7 +79,7 @@ const App = () => {
             </div>
           }
         >
-          <TawkMessengerReact propertyId="669510a9becc2fed69250094" widgetId="1i2r4i5s4" />
+          <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
           <Routes>
             <Route path="/404" name="Page 404" element={<Page404 />} />
             <Route path="/500" name="Page 500" element={<Page500 />} />
