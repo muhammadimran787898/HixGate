@@ -1,10 +1,8 @@
 import '../../../Customcss.css'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { useAtomValue, useSetAtom } from 'jotai'
-import { isLoggedInAtom, loggedInUserAtom } from '../../../atoms'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 
@@ -21,11 +19,11 @@ const LoginForm = () => {
 
   // ------------------------- USING FRAPPE AUTH -------------------------
 
-  const { isValidating, isLoading, login, error, getUserCookie } = useFrappeAuth()
+  const { isValidating, isLoading, login } = useFrappeAuth()
 
   const loginHandler = (data) => {
-    // login({ username: data.username, password: data.password })
-    login({ username: 'administrator', password: 'password24' })
+    login({ username: data.username, password: data.password })
+      // login({ username: 'administrator', password: 'password24' })
       .then((res) => {
         console.log(res)
         navigate('/dashboard')

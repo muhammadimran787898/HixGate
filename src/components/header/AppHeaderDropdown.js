@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
   CAvatar,
   CBadge,
@@ -26,23 +26,39 @@ import avatar8 from './../../assets/images/avatars/8.jpg'
 
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
+import { eraseCookie, getCookie } from '../Cookies'
 
 const AppHeaderDropdown = () => {
-  const { logout, currentUser } = useFrappeAuth()
+  const { logout } = useFrappeAuth()
   const navigate = useNavigate()
+  const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))
 
   const logoutHandler = () => {
     logout()
+    eraseCookie('username')
     navigate('/')
   }
+
+  const getInitials = (fullName) => {
+    const names = fullName.split(' ')
+    if (names.length === 1) {
+      return names[0].charAt(0).toUpperCase() // Only first name available
+    } else {
+      return `${names[0].charAt(0).toUpperCase()}${names[names.length - 1].charAt(0).toUpperCase()}` // First and last name initials
+    }
+  }
+
+  const avatarName = getInitials(currentUserDisplayName)
+
   return (
     <CDropdown variant="nav-item">
-      <CDropdownToggle placement="bottom-end" className="py-0 pe-0" caret={false}>
-        <CAvatar src={avatar8} size="md" />
+      <CDropdownToggle placement="bottom-end" className="py-0 pe-" caret={false}>
+        {/* <CAvatar src={avatar8} size="md" /> */}
+        <div className=" bg-gray-500 p-1.5 rounded-full min-w-8 text-center">{avatarName}</div>
       </CDropdownToggle>
       <CDropdownMenu className="pt-0" placement="bottom-end">
-        <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">
-          {currentUser}
+        <CDropdownHeader className="bg-body-secondary fw-semibold mb-">
+          {currentUserDisplayName}
         </CDropdownHeader>
         {/* <CDropdownItem href="#">
           <CIcon icon={cilBell} className="me-2" />
@@ -52,7 +68,7 @@ const AppHeaderDropdown = () => {
           </CBadge>
         </CDropdownItem> */}
 
-        <CDropdownItem href="#">
+        <CDropdownItem href="#" onClick={() => navigate('/kyc')}>
           <CIcon icon={cilUser} className="me-2" />
           Profile
         </CDropdownItem>
