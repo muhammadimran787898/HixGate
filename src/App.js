@@ -6,12 +6,14 @@ import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
+import LoginForm from './views/pages/loginpage/LoginPage'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
 // Pages
-const Login = React.lazy(() => import('./views/pages/login/Login'))
+const LoginPage = React.lazy(() => import('./views/pages/loginpage/LoginPage'))
+const Signup = React.lazy(() => import('./views/pages/signup/Signup'))
 const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
@@ -83,7 +85,9 @@ const App = () => {
           <Routes>
             <Route path="/404" name="Page 404" element={<Page404 />} />
             <Route path="/500" name="Page 500" element={<Page500 />} />
-            <Route path="/" name="Login Page" element={<Login />} />
+            <Route path="/" name="Login Page" element={<LoginPage />} />
+            <Route path="/login" name="Login Page" element={<LoginPage />} />
+            <Route path="/signup" name="Signup Page" element={<Signup />} />
             <Route path="*" name="Home" element={<DefaultLayout />} />
           </Routes>
         </Suspense>

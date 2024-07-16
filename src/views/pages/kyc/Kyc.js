@@ -140,9 +140,10 @@ const Kyc = () => {
   ]
 
   const handleIndustryChange = (e) => {
-    console.log(e)
-    setSelectedIndustry(e.target.value)
-    setValue('industry', value)
+    const selectedValue = e.target.value
+    console.log(selectedValue);
+    setSelectedIndustry(selectedValue)
+    setValue('industry', selectedValue) 
   }
 
   return (
@@ -374,9 +375,7 @@ const Kyc = () => {
                           })}
                         />
                         {errors.contact_person_email && (
-                          <span className="text-red-600 text-sm">
-                            This is a required field
-                          </span>
+                          <span className="text-red-600 text-sm">This is a required field</span>
                         )}
                       </div>
                       <div className="mb-3">

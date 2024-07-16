@@ -6,13 +6,15 @@ import { useNavigate } from 'react-router-dom'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { isLoggedInAtom, loggedInUserAtom } from '../../../atoms'
 import { atom } from 'jotai'
+import { useFrappeAuth } from 'frappe-react-sdk'
+import { CCallout } from '@coreui/react'
 
 const Login = () => {
+  const [loginError, setLoginError] = useState('')
   const [isLogin, setIsLogin] = useState(true)
   const {
     register,
     handleSubmit,
-    watch,
     reset,
     formState: { errors },
   } = useForm()
@@ -21,25 +23,39 @@ const Login = () => {
 
   // isLoggedIn will always be up to date with what is in 'isLoggedInAtom'
   const isLoggedIn = useAtomValue(isLoggedInAtom)
-  const loggedInUser = useAtomValue(loggedInUserAtom)
 
   // the usesetAtom is a function that will allow updating the value of the Atom
   const setLoggedInUser = useSetAtom(loggedInUserAtom)
   const setisLoggedInAtom = useSetAtom(isLoggedInAtom)
 
+  // ------------------------- USING FRAPPE AUTH -------------------------
+
+  const { isValidating, isLoading, login, error, getUserCookie } = useFrappeAuth()
+
   const onSubmit = (data) => {
-    // Reset custom error
+    console.log(data)
     setCustomError('')
 
-    // Handle login logic here
+    // ----- LOGIN LOGIC --------
     if (isLogin) {
-      console.log('Login Data: ', data)
+      login({ username: data.username, password: data.password })
+        .then((res) => {
+          console.log(res)
+          navigate('/dashboard')
+        })
+        .catch((err) => {
+          setLoginError(err)
+          console.log(err)
+        })
 
       setisLoggedInAtom(true)
       setIsLogin(isLoggedIn)
       setLoggedInUser(data)
-      navigate('/dashboard')
+
+      reset()
+      return
     } else {
+      // ----- SIGNUP LOGIC --------
       console.log('Signup Data: ', data)
       if (data.password !== data.confirmPassword) {
         setCustomError('Passwords do not match. Please try again!')
@@ -47,17 +63,15 @@ const Login = () => {
       } else {
         // setCustomError("Passwords do not match. Please try again!");
       }
-      // Handle signup logic here, then redirect to login
       setIsLogin(true)
-      navigate('/login')
+      navigate('/')
     }
     reset()
   }
 
-  useEffect(() => {
-    console.log(isLoggedIn)
-    console.log(isLogin)
-  }, [isLoggedIn])
+  useEffect(() => {}, [isLoggedIn])
+
+  if (isLoading) return <div>loading...</div>
 
   return (
     <section
@@ -87,136 +101,18 @@ const Login = () => {
               onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-2 mt-8 text-left"
             >
-              {isLogin ? (
-                <>
-                  <div>
-                    <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                      Username
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Username"
-                      className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                      {...register('username', { required: true })}
-                    />
-                    {errors.username && (
-                      <p className="text-red-500 text-sm">Username is required</p>
-                    )}
-                  </div>
-                  <div>
-                    <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                      Password
-                    </label>
-                    <input
-                      type="password"
-                      placeholder="Password"
-                      className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                      {...register('password', { required: true })}
-                    />
-                    {errors.password && (
-                      <p className="text-red-500 text-sm">Password is required</p>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        First Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="John"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('firstName', { required: true })}
-                      />
-                      {errors.firstName && (
-                        <p className="text-red-500 text-sm">First Name is required</p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        Last Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="Snow"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('lastName', { required: true })}
-                      />
-                      {errors.lastName && (
-                        <p className="text-red-500 text-sm">Last Name is required</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-8">
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="johnsnow@example.com"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('email', { required: true })}
-                      />
-                      {errors.email && (
-                        <p className="text-red-500 text-sm">Email Address is required</p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        Phone Number
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="XXX-XXXX-XXX"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('phoneNumber', { required: true })}
-                      />
-                      {errors.phoneNumber && (
-                        <p className="text-red-500 text-sm">Phone Number is required</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-8">
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        Password
-                      </label>
-                      <input
-                        type="password"
-                        placeholder="Enter your password"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('password', { required: true })}
-                      />
-                      {errors.password && (
-                        <p className="text-red-500 text-sm">Password is required</p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                        Confirm Password
-                      </label>
-                      <input
-                        type="password"
-                        placeholder="Confirm your password"
-                        className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('confirmPassword', { required: true })}
-                      />
-                      {errors.confirmPassword && (
-                        <p className="text-red-500 text-sm">Confirmation Password is required</p>
-                      )}
-                    </div>
-                  </div>
-                </>
-              )}
+              {isLogin ? <></> : <></>}
               {customError && <p className="text-red-500 text-sm w-full">{customError}</p>}
+              {loginError && (
+                <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                  {loginError.message}
+                </CCallout>
+              )}
 
-              <button className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+              <button
+                className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
+                disabled={isLoading}
+              >
                 <span>{isLogin ? 'Login' : 'Sign Up'}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
