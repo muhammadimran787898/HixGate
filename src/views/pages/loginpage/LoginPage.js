@@ -24,7 +24,7 @@ const LoginForm = () => {
   const { isValidating, isLoading, login, error, getUserCookie } = useFrappeAuth()
 
   const loginHandler = (data) => {
-    login({ username: data.username, password: data.password })
+    // login({ username: data.username, password: data.password })
     login({ username: 'administrator', password: 'password24' })
       .then((res) => {
         console.log(res)
