@@ -68,7 +68,7 @@ const AppHeaderDropdown = () => {
           </CBadge>
         </CDropdownItem> */}
 
-        <CDropdownItem href="#" onClick={() => navigate('/kyc')}>
+        <CDropdownItem href="#" onClick={() => navigate('/profile')}>
           <CIcon icon={cilUser} className="me-2" />
           Profile
         </CDropdownItem>

@@ -103,8 +103,7 @@ const routes = [
   { path: '/notifications/modals', name: 'Modals', element: Modals },
   { path: '/notifications/toasts', name: 'Toasts', element: Toasts },
   { path: '/widgets', name: 'Widgets', element: Widgets },
-  { path: '/profile', name: 'profile', element: Profile },
-  { path: '/kyc', name: 'profile', element: ClientDetails },
+  { path: '/profile', name: 'profile', element: ClientDetails },
   { path: '/boardingPass', name: 'profile', element: BoardingPass },
 ]
 

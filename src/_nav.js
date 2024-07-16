@@ -44,7 +44,7 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Profile',
-    to: '/kyc',
+    to: '/profile',
     icon: <CIcon icon={cilContact} customClassName="nav-icon" />,
   },
 
