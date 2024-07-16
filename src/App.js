@@ -2,6 +2,7 @@ import React, { Suspense, useEffect } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
@@ -45,6 +46,30 @@ const App = () => {
     },
   }
 
+ 
+
+  useEffect(() => {
+    // Assuming you have the user's name and email stored in your state or context
+    const user = {
+      name: 'Michelle', // Replace with your user's name
+      email: 'Michellemwangim@gmail.com', // Replace with your user's email
+    }
+
+    if (window.Tawk_API) {
+      window.Tawk_API.onLoad = function () {
+        window.Tawk_API.setAttributes(
+          {
+            name: user.name,
+            email: user.email,
+          },
+          function (error) {
+            console.log(error)
+          },
+        )
+      }
+    }
+  }, [])
+
   return (
     <FrappeProvider {...frappeConfig}>
       <BrowserRouter>
@@ -55,6 +80,7 @@ const App = () => {
             </div>
           }
         >
+          <TawkMessengerReact propertyId="669510a9becc2fed69250094" widgetId="1i2r4i5s4" />
           <Routes>
             <Route path="/404" name="Page 404" element={<Page404 />} />
             <Route path="/500" name="Page 500" element={<Page500 />} />

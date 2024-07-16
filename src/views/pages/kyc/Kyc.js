@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { useFrappeGetDoc, useFrappeGetDocList } from 'frappe-react-sdk'
+import {
+  useFrappeGetDoc,
+  useFrappeGetDocList,
+  useFrappePostCall,
+  useFrappeCreateDoc,
+  // useFrapePostDocCall,
+} from 'frappe-react-sdk'
 import useSWR from 'swr'
 import _nav from '../../../_nav'
 import CIcon from '@coreui/icons-react'
@@ -46,7 +52,6 @@ const Kyc = () => {
   const currentDate = new Date().toISOString().split('T')[0]
   const [selectedIndustry, setSelectedIndustry] = useState('')
 
-  console.log(activeTab)
   // ------------------------- USING REACT FRAPPER SDK---------------------
   const { data, error, isLoading } = useFrappeGetDocList(
     'HIE Client', // The DocType you want to fetch
@@ -132,23 +137,35 @@ const Kyc = () => {
     getValues,
   } = useForm()
 
-  const onSubmit = (data) => {
-    console.log('data') // Handle submission logic here
-    //   db.createDoc('HIE Client', {
-    //     industry: data.industry,
-    //     organization_name: data.organization_name,
-    //     description_of_services_offered: data.description_of_services_offered,
-    //     physical_address: data.physical_address,
-    //     pin_number: data.pin_number,
-    //     business_type: data.business_type,
-    //     date_of_registration: data.date_of_registration,
-    //     contact_name: data.contact_name,
-    //     contact_person_email: data.contact_person_email,
-    //     contact_telephone: data.contact_telephone
-    //   })
-    //     .then((doc) => console.log(doc))
-    //     .catch((error) => console.error(error))
+  // ------------------ POST REQUEST ----------------------
+  const { createDoc, loading, postError, isCompleted, reset } = useFrappeCreateDoc()
+
+  const submitContactDetails = async (data) => {
+    console.log(data) // Handle submission logic here
+    try {
+      const result = await createDoc('HIE Client', data)
+      console.log('Document created successfully:', result)
+    } catch (e) {
+      console.error('Error creating document:', postError)
+      
+    } finally {
+      console.log('finally')
+    }
   }
+
+  // const resetCall = () => {
+  //   reset()
+  // }
+
+  // if (loading) {
+  //   console.log('Loading')
+  // }
+  // if (error) {
+  //   console.log(error)
+  // }
+  // if (result) {
+  //   console.log(result)
+  // }
 
   const handleInputChange = (e, section, field) => {
     const value = e.target.value
@@ -226,8 +243,8 @@ const Kyc = () => {
             </CTabList>
             <CTabContent>
               {/* Facility Details Data */}
-              <CTabPanel className="py-3" aria-labelledby="facility-tab-pane" itemKey={1}>
-                <CForm onSubmit={handleSubmit(onSubmit)}>
+              <CForm onSubmit={handleSubmit(submitContactDetails)}>
+                <CTabPanel className="py-3" aria-labelledby="facility-tab-pane" itemKey={1}>
                   <div className="flex justify-evenly ">
                     <div className="max-w-1/3">
                       <div className="mb-3">
@@ -239,7 +256,7 @@ const Kyc = () => {
                           id="organizationName"
                           placeholder="Enter Organization Name"
                           aria-label="organization name"
-                          {...register('organization_name', { required: true })}
+                          {...register('organization_name', { required: false })}
                         />
                         {errors.organizationName && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -282,7 +299,7 @@ const Kyc = () => {
                         <CFormTextarea
                           id="physicalAddress"
                           rows={3}
-                          {...register('physical_address', { required: true })}
+                          {...register('physical_address', { required: false })}
                         />
                         {errors.physicalAddress && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -297,7 +314,7 @@ const Kyc = () => {
                           id="kraPin"
                           placeholder="Enter KRA PIN"
                           aria-label="kra pin number"
-                          {...register('pin_number', { required: true })}
+                          {...register('pin_number', { required: false })}
                         />
                         {errors.kraPin && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -314,7 +331,7 @@ const Kyc = () => {
                           id="officeEmail"
                           placeholder="name@example.com"
                           aria-label="office email"
-                          {...register('office_email', { required: true, pattern: /^\S+@\S+$/i })}
+                          {...register('office_email', { required: false, pattern: /^\S+@\S+$/i })}
                         />
                         {errors.officeEmail && (
                           <span className="text-red-600 text-sm">
@@ -332,7 +349,7 @@ const Kyc = () => {
                           placeholder="Enter Phone Number"
                           aria-label="official phone number"
                           {...register('telephone_no', {
-                            required: true,
+                            required: false,
                             pattern: /^\d{10}$/,
                           })}
                         />
@@ -351,7 +368,7 @@ const Kyc = () => {
                           id="BusinessType"
                           placeholder="Enter Business Type"
                           aria-label="Business Type"
-                          {...register('business_type', { required: true })}
+                          {...register('business_type', { required: false })}
                         />
                         {errors.kraPin && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -364,7 +381,7 @@ const Kyc = () => {
                         <CFormInput
                           type="date"
                           id="dateOfRegistration"
-                          {...register('pin_number', { required: true })}
+                          {...register('pin_number', { required: false })}
                         />
                         {errors.dateOfRegistration && (
                           <span className="text-red-600 text-sm">This field is required</span>
@@ -372,12 +389,10 @@ const Kyc = () => {
                       </div>
                     </div>
                   </div>
-                </CForm>
-              </CTabPanel>
+                </CTabPanel>
 
-              {/* Contact Person Details Data */}
-              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
-                <CForm onSubmit={handleSubmit(onSubmit)}>
+                {/* Contact Person Details Data */}
+                <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={2}>
                   <div className="py-3 flex flex-row justify-center">
                     {/* Primary Contact */}
                     <div className="flex flex-col justify-start align-middle items-start w-1/3 mx-8 border-1 border-gray-250 rounded-lg p-4">
@@ -391,7 +406,7 @@ const Kyc = () => {
                             type="text"
                             id="primaryFirstName"
                             aria-label="primary first name"
-                            {...register('primaryContact.contact_name', { required: true })}
+                            {...register('primaryContact.contact_name', { required: false })}
                           />
                           {errors.primaryContact?.firstName && (
                             <span className="text-red-600 text-sm">This field is required</span>
@@ -407,7 +422,7 @@ const Kyc = () => {
                             id="primaryContactEmail"
                             aria-label="primary contact email"
                             {...register('primaryContact.contact_person_email', {
-                              required: true,
+                              required: false,
                               pattern: /^\S+@\S+$/i,
                             })}
                           />
@@ -426,7 +441,7 @@ const Kyc = () => {
                             id="primaryOfficialNumber"
                             aria-label="primary official number"
                             {...register('primaryContact.contact_telephone', {
-                              required: true,
+                              required: false,
                               pattern: /^\d{10}$/, // This validates only 10 digits
                             })}
                           />
@@ -443,7 +458,7 @@ const Kyc = () => {
                           <CFormSelect
                             id="primaryRole"
                             aria-label="primary role"
-                            {...register('primaryContact.role', { required: true })}
+                            {...register('primaryContact.role', { required: false })}
                           >
                             <option value="">Select a Role</option>
                             <option value="manager">Manager</option>
@@ -470,7 +485,7 @@ const Kyc = () => {
                             id="secondaryFirstName"
                             aria-label="secondary first name"
                             {...register('secondaryContact.secondary_contact_fullnames', {
-                              required: true,
+                              required: false,
                             })}
                           />
                           {errors.secondaryContact?.firstName && (
@@ -486,7 +501,7 @@ const Kyc = () => {
                             id="secondaryContactEmail"
                             aria-label="secondary contact email"
                             {...register('secondaryContact.contactEmail', {
-                              required: true,
+                              required: false,
                               pattern: /^\S+@\S+$/i,
                             })}
                           />
@@ -505,7 +520,7 @@ const Kyc = () => {
                             id="secondaryOfficialNumber"
                             aria-label="secondary official number"
                             {...register('secondaryContact.officialNumber', {
-                              required: true,
+                              required: false,
                               pattern: /^\d{10}$/,
                             })}
                           />
@@ -522,7 +537,7 @@ const Kyc = () => {
                           <CFormSelect
                             id="secondaryRole"
                             aria-label="secondary role"
-                            {...register('secondaryContact.role', { required: true })}
+                            {...register('secondaryContact.role', { required: false })}
                           >
                             <option value="">Select a Role</option>
                             <option value="manager">Manager</option>
@@ -538,6 +553,8 @@ const Kyc = () => {
                   </div>
                   <div className="flex m-auto w-3/4 justify-end">
                     <CButton
+                      onClick={handleSubmit(submitContactDetails)}
+                      type="submit"
                       color="primary"
                       style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                     >
@@ -549,58 +566,8 @@ const Kyc = () => {
                       />
                     </CButton>
                   </div>
-
-                  {/* Submission Data */}
-                  <CTabPanel className="py-3" aria-labelledby="submission-tab-pane" itemKey={3}>
-                    <div className="flex m-auto w-3/4 justify-end">
-                      <CButton
-                        color="primary"
-                        onClick={handleSubmit(onSubmit)}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          marginRight: '2rem',
-                        }}
-                      >
-                        Submit
-                        <CIcon
-                          customClassName="sidebar-brand-full"
-                          icon="cil-chevron-circle-right-alt"
-                          height={25}
-                        />
-                      </CButton>
-                    </div>
-                  </CTabPanel>
-
-                  {/* <div className="flex m-auto w-3/4 justify-end mt-4">
-                    <CButton
-                      color="primary"
-                      onClick={handlePrevTab}
-                      style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
-                    >
-                      <CIcon
-                        customClassName="sidebar-brand-full"
-                        icon="cil-chevron-circle-left-alt"
-                        height={25}
-                      />
-                      Back
-                    </CButton>
-                    <CButton
-                      color="primary"
-                      onClick={handleNextTab}
-                      style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '5px' }}
-                    >
-                      Next
-                      <CIcon
-                        customClassName="sidebar-brand-full"
-                        icon="cil-chevron-circle-right-alt"
-                        height={25}
-                      />
-                    </CButton>
-                  </div> */}
-                </CForm>
-              </CTabPanel>
+                </CTabPanel>
+              </CForm>
             </CTabContent>
           </CTabs>
         </CCardBody>
@@ -611,19 +578,17 @@ const Kyc = () => {
 
 export default Kyc
 
-// {
-//   /* <div className="flex m-auto w-3/4 justify-end">
-//                     <CButton
-//                       color="primary"
-//                       onClick={handleNextTab}
-//                       style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-//                     >
-//                       Next
-//                       <CIcon
-//                         customClassName="sidebar-brand-full"
-//                         icon="cil-chevron-circle-right-alt"
-//                         height={25}
-//                       />
-//                     </CButton>
-//                   </div> */
-// }
+// db.createDoc('HIE Client', {
+//   industry: data.industry,
+//   organization_name: data.organization_name,
+//   description_of_services_offered: data.description_of_services_offered,
+//   physical_address: data.physical_address,
+//   pin_number: data.pin_number,
+//   business_type: data.business_type,
+//   date_of_registration: data.date_of_registration,
+//   contact_name: data.contact_name,
+//   contact_person_email: data.contact_person_email,
+//   contact_telephone: data.contact_telephone,
+// })
+//   .then((doc) => console.log(doc))
+//   .catch((error) => console.error(error))
