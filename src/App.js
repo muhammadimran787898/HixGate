@@ -7,6 +7,7 @@ import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 import LoginForm from './views/pages/loginpage/LoginPage'
+import UserProvider from './components/UserContext'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -81,15 +82,17 @@ const App = () => {
             </div>
           }
         >
-          <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
-          <Routes>
-            <Route path="/404" name="Page 404" element={<Page404 />} />
-            <Route path="/500" name="Page 500" element={<Page500 />} />
-            <Route path="/" name="Login Page" element={<LoginPage />} />
-            <Route path="/login" name="Login Page" element={<LoginPage />} />
-            <Route path="/signup" name="Signup Page" element={<Signup />} />
-            <Route path="*" name="Home" element={<DefaultLayout />} />
-          </Routes>
+          <UserProvider>
+            <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
+            <Routes>
+              <Route path="/404" name="Page 404" element={<Page404 />} />
+              <Route path="/500" name="Page 500" element={<Page500 />} />
+              <Route path="/" name="Login Page" element={<LoginPage />} />
+              <Route path="/login" name="Login Page" element={<LoginPage />} />
+              <Route path="/signup" name="Signup Page" element={<Signup />} />
+              <Route path="*" name="Home" element={<DefaultLayout />} />
+            </Routes>
+          </UserProvider>
         </Suspense>
       </BrowserRouter>
     </FrappeProvider>

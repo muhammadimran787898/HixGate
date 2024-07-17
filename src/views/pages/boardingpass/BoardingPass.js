@@ -5,7 +5,7 @@ import CIcon from '@coreui/icons-react'
 import { cilLibraryAdd, cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
-import ReactImg from '../../../../src/assets/images/react.jpg'
+import { useCurrentUser } from '../../../components/UserContext'
 import {
   CCol,
   CToaster,
@@ -41,6 +41,9 @@ const BoardingPass = () => {
   const [showCredentials, setShowCredentials] = useState({})
   const [showDropdowns, setShowDropdowns] = useState(false)
   const toaster = useRef()
+  const currentUserDetails = useCurrentUser()
+
+  console.log(currentUserDetails)
 
   const toggleDropdowns = () => {
     setShowDropdowns(!showDropdowns)
@@ -227,7 +230,10 @@ const BoardingPass = () => {
                       <div className="flex fex-row m-auto justify-evenly items-center">
                         <div className="w-5/6 justify-evenly flex flex-row flex-wrap">
                           {cardsData.map((card, index) => (
-                            <div className="lg:w-full w-1/2 lg:mx-0 mx-4 flex justify-center">
+                            <div
+                              key={index}
+                              className="lg:w-full w-1/2 lg:mx-0 mx-4 flex justify-center"
+                            >
                               <CCard
                                 key={index}
                                 className="boarding-pass-card my-2 rounded-lg"
