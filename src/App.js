@@ -1,9 +1,9 @@
-import React, { Suspense, useEffect } from 'react'
+import React, { Suspense, useEffect, useRef } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
-
+import { useFrappeAuth } from 'frappe-react-sdk'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 import LoginForm from './views/pages/loginpage/LoginPage'
@@ -19,8 +19,11 @@ const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
 const App = () => {
+  // const { currentUser } = useFrappeAuth()
+
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
   const storedTheme = useSelector((state) => state.theme)
+  const tawkMessengerRef = useRef()
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.href.split('?')[1])
@@ -47,26 +50,25 @@ const App = () => {
     },
   }
 
-  useEffect(() => {
-    // Assuming you have the user's name and email stored in your state or context
-    const user = {
-      name: 'Michelle', // Replace with your user's name
-      email: 'Michellemwangim@gmail.com', // Replace with your user's email
-    }
+  // console.log(currentUser)
 
-    if (window.Tawk_API) {
-      window.Tawk_API.onLoad = function () {
-        window.Tawk_API.setAttributes(
-          {
-            name: user.name,
-            email: user.email,
-          },
-          function (error) {
-            console.log(error)
-          },
-        )
-      }
-    }
+  const handlePassCurrentUserDetails = () => {
+    window.Tawk_API.setAttributes(
+      {
+        name: 'user.name',
+        email: 'user.email',
+      },
+      function (error) {
+        if (error) {
+          console.log('Error setting Tawk.to attributes:', error)
+        } else {
+          console.log('Tawk.to attributes set successfully')
+        }
+      },
+    )
+  }
+  useEffect(() => {
+    console.log('loaded')
   }, [])
 
   const tawkto_property_id = import.meta.env.VITE_TAWK_TO_PROPERTY_ID

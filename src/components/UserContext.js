@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import React, { Children, useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { createContext, useContext } from 'react'
 import { useAtom, atom } from 'jotai'
 import { currentUserDetailsAtom } from './Atoms'

@@ -23,7 +23,7 @@ const LoginForm = () => {
 
   const loginHandler = (data) => {
     login({ username: data.username, password: data.password })
-      // login({ username: 'administrator', password: 'password24' })
+    // login({ username: 'administrator', password: 'password24' })
       .then((res) => {
         navigate('/dashboard')
       })

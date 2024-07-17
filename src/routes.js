@@ -56,6 +56,7 @@ const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
 const ClientDetails = React.lazy(() => import('./views/pages/kyc/Kyc'))
 const BoardingPass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
+const RegistrationConfirmation = React.lazy(() => import('./components/RegistrationConfirmation'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -105,6 +106,7 @@ const routes = [
   { path: '/widgets', name: 'Widgets', element: Widgets },
   { path: '/profile', name: 'profile', element: ClientDetails },
   { path: '/boardingPass', name: 'profile', element: BoardingPass },
+  { path: '/regconf', name: 'profile', element: RegistrationConfirmation },
 ]
 
 export default routes
