@@ -53,10 +53,13 @@ const Toasts = React.lazy(() => import('./views/notifications/toasts/Toasts'))
 const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 
 // Custom Routes
-const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
 const ClientDetails = React.lazy(() => import('./views/pages/kyc/Kyc'))
 const BoardingPass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
-const RegistrationConfirmation = React.lazy(() => import('./components/RegistrationConfirmation'))
+const EmptyState = React.lazy(() => import('./components/EmptyState'))
+const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
+const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
+const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
+const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -104,9 +107,13 @@ const routes = [
   { path: '/notifications/modals', name: 'Modals', element: Modals },
   { path: '/notifications/toasts', name: 'Toasts', element: Toasts },
   { path: '/widgets', name: 'Widgets', element: Widgets },
-  { path: '/profile', name: 'profile', element: ClientDetails },
-  { path: '/boardingPass', name: 'profile', element: BoardingPass },
-  { path: '/regconf', name: 'profile', element: RegistrationConfirmation },
+  { path: '/profile', name: 'Profile', element: ClientDetails },
+  { path: '/boarding-pass', name: 'Boarding Pass', element: BoardingPass },
+  { path: '/empty', name: 'empty', element: EmptyState },
+  { path: '/control-tower', name: 'Control Tower', element: ControlTower },
+  { path: '/hangar', name: 'Hangar', element: Hangar },
+  { path: '/docs', name: 'Docs', element: Docs },
+  { path: '/settings', name: 'Settings', element: Settings },
 ]
 
 export default routes

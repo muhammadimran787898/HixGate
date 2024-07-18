@@ -101,7 +101,6 @@ const Login = () => {
               onSubmit={handleSubmit(onSubmit)}
               className="grid grid-cols-1 gap-2 mt-8 text-left"
             >
-              {isLogin ? <></> : <></>}
               {customError && <p className="text-red-500 text-sm w-full">{customError}</p>}
               {loginError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">

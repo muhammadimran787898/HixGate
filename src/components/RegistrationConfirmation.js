@@ -2,6 +2,9 @@ import '../'
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
+// import UndrawVerify from '../assets/undraw/undraw_verify.svg'
+import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+
 import {
   CCard,
   CCardBody,
@@ -43,8 +46,12 @@ const RegistrationConfirmation = () => {
   }
 
   return (
-    <CCard className=" w-5/6 m-auto bg-white px-4 py-4 max-w-2xl p-6 shadow-lg rounded-lg">
+    <CCard className=" w-11/12 m-auto bg-white px-4 py-4 max-w-2xl p-6 shadow-lg rounded-lg">
       <CCardHeader className="text-center mb-1 bg-gray-100">
+        {/* SVG */}
+        <div className="mb-4 ">
+          <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-40" />
+        </div>
         <h2 className="text-2xl font-bold">Verify Your Details</h2>
         <p className="text-gray-600 ">
           Confirm that the information below is correct and submit to sign up.
@@ -57,20 +64,20 @@ const RegistrationConfirmation = () => {
         >
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div>
-              <label className="block mb-2 text-md text-gray-900 ">First Name</label>
+              <label className="block mb-2 text-md text-gray-600 ">First Name</label>
               <input
                 type="text"
-                placeholder="first"
+                placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('firstName', { required: true })}
               />
               {errors.firstName && <p className="text-red-500 text-sm">First Name is required</p>}
             </div>
             <div>
-              <label className="block mb-2 text-md text-gray-900 ">Middle Name</label>
+              <label className="block mb-2 text-md text-gray-600 ">Middle Name</label>
               <input
                 type="text"
-                placeholder="middle"
+                placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('middle_name', { required: true })}
               />
@@ -80,7 +87,7 @@ const RegistrationConfirmation = () => {
               <label className="block mb-2 text-md text-gray-600 ">Last Name</label>
               <input
                 type="text"
-                placeholder="last"
+                placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('lastName', { required: true })}
               />
@@ -88,12 +95,12 @@ const RegistrationConfirmation = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-2">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 mt-3">
             <div>
               <label className="block mb-2 text-md text-gray-600 ">Email Address</label>
               <input
                 type="email"
-                placeholder="username@example.com"
+                placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('email', { required: true })}
               />
@@ -103,13 +110,23 @@ const RegistrationConfirmation = () => {
               <label className="block mb-2 text-md text-gray-600 ">Phone Number</label>
               <input
                 type="text"
-                placeholder="XXX-XXXX-XXX"
+                placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('phoneNumber', { required: true })}
               />
               {errors.phoneNumber && (
                 <p className="text-red-500 text-sm">Phone Number is required</p>
               )}
+            </div>
+            <div>
+              <label className="block mb-2 text-md text-gray-600 ">Gender</label>
+              <input
+                type="text"
+                placeholder=""
+                className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('gender', { required: true })}
+              />
+              {errors.lastName && <p className="text-red-500 text-sm">Gender is required</p>}
             </div>
           </div>
 
@@ -143,28 +160,6 @@ const RegistrationConfirmation = () => {
               {signupError.message}
             </CCallout>
           )}
-          <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-2">
-            <div className="flex justify-center mt-2 mr-2">
-              <CFormCheck
-                id="agreeToTerms"
-                name="agreeToTerms"
-                // label="I agree"
-                {...register('agreeToTerms', { required: true })}
-              />
-            </div>
-            <p className="text-center text-sm text-gray-700">
-              By proceeding, you agree to our{' '}
-              <a href="#" className="text-blue-600">
-                Terms and Conditions
-              </a>{' '}
-              and{' '}
-              <a href="#" className="text-blue-600">
-                Privacy Policy
-              </a>
-              , consenting to the collection, use, and sharing of your information as described
-              therein.
-            </p>
-          </div>
 
           <button
             className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"

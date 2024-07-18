@@ -5,12 +5,15 @@ import { useAtom, atom } from 'jotai'
 import { currentUserDetailsAtom } from './Atoms'
 import { getCookie } from './Cookies'
 import { useFrappeAuth } from 'frappe-react-sdk'
+import { useNavigate } from 'react-router-dom'
 
 const UserContext = createContext()
 
 const UserProvider = ({ children }) => {
   const { currentUser } = useFrappeAuth()
   const [currentUserDetails, setCurrentUserDetails] = useAtom(currentUserDetailsAtom)
+const navigate = useNavigate()
+
 
   useEffect(() => {
     const updateUserDetails = () => {
@@ -32,3 +35,11 @@ export default UserProvider
 export const useCurrentUser = () => {
   return useContext(UserContext)
 }
+
+// export const loginRedirect = () => {
+//   if (getCookie('user_id')) {
+//     navigate('/dashboard')
+//   } else {
+//     navigate('/login')
+//   }
+// }

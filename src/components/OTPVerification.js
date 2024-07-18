@@ -15,7 +15,7 @@ import CIcon from '@coreui/icons-react'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 
-const OTPVerification = ({onNext}) => {
+const OTPVerification = ({ onNext }) => {
   const navigate = useNavigate()
 
   const [otpDigits, setOtpDigits] = useState(['', '', '', ''])
@@ -31,15 +31,19 @@ const OTPVerification = ({onNext}) => {
 
   // Function to handle form submission
   const handleSubmit = (e) => {
-    const otpCode = e.target.value
-    e.preventDefault()
+    if (buttonText == 'Send OTP') {
+      const otpCode = e.target.value
+      e.preventDefault()
 
-    console.log('Submitted OTP:', otpCode)
-    setOtpSent(true)
+      console.log('Submitted OTP:', otpCode)
+      setOtpSent(true)
 
-    setButtonText('Submit')
-    onNext()
+      setButtonText('Submit')
+    } else {
+      onNext()
+    }
   }
+
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <CCard className="w-full max-w-md p-6 shadow-lg rounded-lg">

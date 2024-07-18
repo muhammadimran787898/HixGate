@@ -1,11 +1,18 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { CCard, CCardBody, CCardHeader, CButton, CCardFooter } from '@coreui/react'
+import { CCard, CCardBody, CCardHeader, CButton, CCardFooter, CFormCheck } from '@coreui/react'
 
+import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 
 const RegistrationInfo = ({ onNext }) => {
   const navigate = useNavigate()
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm()
   const handleProceed = () => {
     onNext()
   }
@@ -20,7 +27,16 @@ const RegistrationInfo = ({ onNext }) => {
             Get access to a vast pool of functionalities and APIs for your applications. Enroll on
             Castle by completing the form with your information.
           </p>
-          <div className="bg-blue-50 p-4 rounded-lg mb-6">
+          {/* --- Privacy policy --- */}
+          <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-2">
+            <div className="flex justify-center mt-2 mr-2">
+              <CFormCheck
+                id="agreeToTerms"
+                name="agreeToTerms"
+                // label="I agree"
+                {...register('agreeToTerms', { required: true })}
+              />
+            </div>
             <p className="text-center text-sm text-gray-700">
               By proceeding, you agree to our{' '}
               <a href="#" className="text-blue-600">
@@ -35,19 +51,19 @@ const RegistrationInfo = ({ onNext }) => {
             </p>
           </div>
           <div className="text-center">
-            <CButton color="primary" className="px-4 py-2" onClick={handleProceed}>
+            <CButton color="primary w-full mt-4" className="px-4 py-2" onClick={handleProceed}>
               Proceed
             </CButton>
           </div>
-          <CCardFooter className="text-center mt-4">
-            <p className="text-gray-600">
-              Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
-              </span>
-            </p>
-          </CCardFooter>
         </CCardBody>
+        <CCardFooter className="text-center mt-4">
+          <p className="text-gray-600">
+            Already have an account?{' '}
+            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
+              Sign In
+            </span>
+          </p>
+        </CCardFooter>
       </CCard>
     </div>
   )
