@@ -16,16 +16,51 @@ import {
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
 import { cifKe } from '@coreui/icons'
+import { useForm } from 'react-hook-form'
+import useSWR, { mutate } from 'swr'
+import axios from 'axios'
+
+const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
+const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+const basicAuth = `token ${CR_USERNAME}:${CR_PASSWORD}`
+
+const fetcher = async (url) => {
+  const response = await axios.get(url)
+  return response.data
+}
 
 const IdentityVerification = ({ onNext }) => {
-  const [selectedOption, setSelectedOption] = useState('')
+  const { register, handleSubmit, setValue } = useForm()
+  const [selectedOption, setSelectedOption] = useState('National ID')
+  const [url, setUrl] = useState(null)
 
-  const handleOptionChange = (value) => {
-    setSelectedOption(value)
+  const handleOptionChange = (option) => {
+    setSelectedOption(option)
+    setValue('identification_type', option)
   }
-  const handleProceed = () => {
+
+  const handleProceed = async (formData) => {
+    const payload = {
+      identification_type: formData.identification_type,
+      identification_number: formData.identification_number,
+    }
+    const url = `${CR_BASE_URL}/client-registry/fetch-client?payload=${payload}`
+    setUrl(url)
+
+  }
+
+  const { data, error } = useSWR(url, fetcher)
+
+  if (error) {
+    console.error('Error fetching data:', error)
+  }
+
+  if (data) {
+    console.log('Fetched data:', data)
     onNext()
   }
+
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <CCard className="w-full max-w-lg p-6 shadow-lg rounded-lg">
@@ -34,14 +69,14 @@ const IdentityVerification = ({ onNext }) => {
           <p className="text-gray-600">Enter your details below to be verified</p>
         </CCardHeader>
         <CCardBody>
-          <CForm>
+          <CForm onSubmit={handleSubmit(handleProceed)}>
             <div className="my-2 text-left">
               <CFormLabel className="block text-gray-700 mb-2 text-left">Select ID Type</CFormLabel>
               <CRow>
                 <CCol>
                   <div
                     className={`p-2 rounded-md ${
-                      selectedOption === 'kenyan'
+                      selectedOption === 'National ID'
                         ? 'bg-blue-100 border-blue-500'
                         : 'bg-white border-gray-300'
                     } border-2`}
@@ -49,11 +84,12 @@ const IdentityVerification = ({ onNext }) => {
                     <CFormCheck
                       type="radio"
                       id="kenyanCitizen"
-                      name="citizenshipOption"
-                      value="kenyan"
+                      name="identification_type"
+                      value="National ID"
                       label="Kenyan Citizen"
-                      checked={selectedOption === 'kenyan'}
-                      onChange={() => handleOptionChange('kenyan')}
+                      checked={selectedOption === 'National ID'}
+                      onChange={() => handleOptionChange('National ID')}
+                      {...register('identification_type', { required: true })}
                     />
                   </div>
                 </CCol>
@@ -68,11 +104,13 @@ const IdentityVerification = ({ onNext }) => {
                     <CFormCheck
                       type="radio"
                       id="foreignResident"
-                      name="citizenshipOption"
+                      name="identification_type"
                       value="foreign"
                       label="Foreign Resident"
                       checked={selectedOption === 'foreign'}
                       onChange={() => handleOptionChange('foreign')}
+                      disabled
+                      {...register('identification_type')}
                     />
                   </div>
                 </CCol>
@@ -80,7 +118,10 @@ const IdentityVerification = ({ onNext }) => {
             </div>
             <div className="my-2 text-left">
               <CFormLabel>ID Number</CFormLabel>
-              <CFormInput placeholder="Enter your ID number" />
+              <CFormInput
+                placeholder="Enter your ID number"
+                {...register('identification_number', { required: true })}
+              />
             </div>
             <div className="my-2 text-left">
               <CFormLabel>Phone Number</CFormLabel>
@@ -93,13 +134,14 @@ const IdentityVerification = ({ onNext }) => {
                   type="text"
                   className="rounded-l-none rounded-r-md border border-gray-300"
                   placeholder="712345678"
+                  {...register('phoneNumber', { required: true })}
                 />
               </div>
               <CFormText className="mt-2">
                 A verification code will be sent to the provided phone number for authentication
               </CFormText>
             </div>
-            <CButton color="primary" className="w-full py-2 mt-4" onClick={handleProceed}>
+            <CButton type="submit" color="primary" className="w-full py-2 mt-4">
               Proceed
             </CButton>
           </CForm>

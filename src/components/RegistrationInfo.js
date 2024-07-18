@@ -17,8 +17,8 @@ const RegistrationInfo = ({ onNext }) => {
         </CCardHeader>
         <CCardBody>
           <p className="text-center mb-6">
-            Get access to a vast pool of fucntionalities for your applications. Enroll on Castle by
-            completing the form with your information.
+            Get access to a vast pool of functionalities and APIs for your applications. Enroll on
+            Castle by completing the form with your information.
           </p>
           <div className="bg-blue-50 p-4 rounded-lg mb-6">
             <p className="text-center text-sm text-gray-700">

@@ -40,7 +40,7 @@ const SignupForm = () => {
     reset()
   }
 
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(1)
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
