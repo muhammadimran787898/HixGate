@@ -91,7 +91,7 @@ const App = () => {
               <Route path="/500" name="Page 500" element={<Page500 />} />
               <Route path="/" name="Login Page" element={<LoginPage />} />
               <Route path="/login" name="Login Page" element={<LoginPage />} />
-              <Route path="/signup" name="Signup Page" element={<Signup />} />
+              <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />
             </Routes>
           </UserProvider>
