@@ -23,10 +23,14 @@ import axios from 'axios'
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const basicAuth = `token ${CR_USERNAME}:${CR_PASSWORD}`
+const encodedCredentials = `btoa ${CR_USERNAME}:${CR_PASSWORD}`
 
 const fetcher = async (url) => {
-  const response = await axios.get(url)
+  const response = await axios.get(url, {
+    headers: {
+      Authorization: `Basic ${encodedCredentials}`,
+    },
+  })
   return response.data
 }
 
@@ -47,13 +51,13 @@ const IdentityVerification = ({ onNext }) => {
     }
     const url = `${CR_BASE_URL}/client-registry/fetch-client?payload=${payload}`
     setUrl(url)
-
   }
 
   const { data, error } = useSWR(url, fetcher)
 
   if (error) {
     console.error('Error fetching data:', error)
+    onNext()
   }
 
   if (data) {

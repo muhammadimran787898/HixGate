@@ -15,7 +15,7 @@ import CIcon from '@coreui/icons-react'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 
-const OTPVerification = () => {
+const OTPVerification = ({onNext}) => {
   const navigate = useNavigate()
 
   const [otpDigits, setOtpDigits] = useState(['', '', '', ''])
@@ -38,6 +38,7 @@ const OTPVerification = () => {
     setOtpSent(true)
 
     setButtonText('Submit')
+    onNext()
   }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
