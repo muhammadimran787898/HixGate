@@ -52,7 +52,7 @@ const RegistrationConfirmation = () => {
         <div className="mb-4 ">
           <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-40" />
         </div>
-        <h2 className="text-2xl font-bold">Verify Your Details</h2>
+        <h2 className="text-2xl font-bold">Verify Your Details and Create Your Account</h2>
         <p className="text-gray-600 ">
           Confirm that the information below is correct and submit to sign up.
         </p>

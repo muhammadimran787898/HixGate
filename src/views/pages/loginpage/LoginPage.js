@@ -26,7 +26,7 @@ const LoginForm = () => {
     // login({ username: data.username, password: data.password })
     login({ username: 'administrator', password: 'password24' })
       .then((res) => {
-        navigate('/dashboard')
+        navigate('/control-tower')
       })
       .catch((err) => {
         setLoginError(err)

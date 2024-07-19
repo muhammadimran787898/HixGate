@@ -19,6 +19,7 @@ import { cifKe } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import useSWR, { mutate } from 'swr'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
@@ -38,6 +39,7 @@ const IdentityVerification = ({ onNext }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [url, setUrl] = useState(null)
+  const navigate = useNavigate()
 
   const handleOptionChange = (option) => {
     setSelectedOption(option)
@@ -153,9 +155,9 @@ const IdentityVerification = ({ onNext }) => {
         <CCardFooter className="text-center">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <a href="#" className="text-blue-600">
+            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
               Sign In
-            </a>
+            </span>
           </p>
         </CCardFooter>
       </CCard>
