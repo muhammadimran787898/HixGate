@@ -11,36 +11,69 @@ import {
   CFormInput,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
-
+import useSWR from 'swr'
+import axios from 'axios'
+import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 
+const fetcher = async (url, method = 'POST', body) => {
+  const response = await axios({
+    method,
+    url,
+    data: body,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  })
+  return response.data
+}
+
 const OTPVerification = ({ onNext }) => {
   const navigate = useNavigate()
-
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm()
   const [otpDigits, setOtpDigits] = useState(['', '', '', ''])
-  const [buttonText, setButtonText] = useState('Send OTP')
   const [otpSent, setOtpSent] = useState(false)
+  const [url, setUrl] = useState(null)
 
-  // Function to handle change in OTP input
   const handleOtpInputChange = (index, value) => {
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
     setOtpDigits(newOtpDigits)
   }
 
-  // Function to handle form submission
-  const handleSubmit = (e) => {
-    if (buttonText == 'Send OTP') {
-      const otpCode = e.target.value
-      e.preventDefault()
-
-      console.log('Submitted OTP:', otpCode)
+  const handleSendOtp = async () => {
+    const data = {
+      phone: '+254700562291',
+    }
+    try {
+      const response = await fetcher(
+        `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
+        'POST',
+        data,
+      )
+      console.log('OTP Send Response:', response)
       setOtpSent(true)
+    } catch (error) {
+      console.error('Failed to send OTP:', error)
+    }
+  }
 
-      setButtonText('Submit')
-    } else {
-      onNext()
+  const handleVerifyOtp = async () => {
+    const otp = otpDigits.join('')
+    try {
+      const response = await fetcher(
+        `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
+        'POST',
+        { otp },
+      )
+      console.log('OTP Verify Response:', response)
+    } catch (error) {
+      console.error('Failed to verify OTP:', error)
     }
   }
 
@@ -72,35 +105,35 @@ const OTPVerification = ({ onNext }) => {
           </div>
 
           {/* OTP Input */}
-          <form onSubmit={handleSubmit}>
-            {!otpSent ? (
-              <p>Click below to send OTP to your registered mobile number.</p>
-            ) : (
-              <>
-                <p>Please enter the OTP sent to your mobile number.</p>
-                <div className="flex justify-center mb-4">
-                  <CInputGroup className="otp-input-group">
-                    {otpDigits.map((digit, index) => (
-                      <CFormInput
-                        key={index}
-                        className="otp-input m-2 text-center border-2"
-                        maxLength="1"
-                        value={digit}
-                        onChange={(e) => handleOtpInputChange(index, e.target.value)}
-                      />
-                    ))}
-                  </CInputGroup>
-                </div>
-              </>
-            )}
 
-            {/* Button to Submit OTP */}
-            <div className="text-center">
+          {!otpSent ? (
+            <form onSubmit={handleSubmit(handleSendOtp)}>
+              <p>Click below to send OTP to your registered mobile number.</p>
               <CButton type="submit" color="primary" className="w-full py-2">
-                {buttonText}
+                Send OTP
               </CButton>
-            </div>
-          </form>
+            </form>
+          ) : (
+            <form onSubmit={handleSubmit(handleVerifyOtp)}>
+              <p>Please enter the OTP sent to your mobile number.</p>
+              <div className="flex justify-center mb-4">
+                <CInputGroup className="otp-input-group">
+                  {otpDigits.map((digit, index) => (
+                    <CFormInput
+                      key={index}
+                      className="otp-input m-2 text-center border-2"
+                      maxLength="1"
+                      value={digit}
+                      onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                    />
+                  ))}
+                </CInputGroup>
+              </div>
+              <CButton type="submit" color="primary" className="w-full py-2">
+                Submit
+              </CButton>
+            </form>
+          )}
 
           <CCardFooter className="text-center mt-4">
             <p className="text-gray-600">

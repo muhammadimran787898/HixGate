@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 // import UndrawVerify from '../assets/undraw/undraw_verify.svg'
 import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import axios from 'axios'
 
 import {
   CCard,
@@ -16,6 +17,19 @@ import {
 } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
+
+const fetcher = async (url, method = 'POST', body) => {
+  const response = await axios({
+    method,
+    url,
+    data: body,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+    },
+  })
+  return response.data
+}
 
 const RegistrationConfirmation = () => {
   const [signupError, setSignupError] = useState('')
@@ -31,22 +45,41 @@ const RegistrationConfirmation = () => {
   // ------------------------- USING FRAPPE AUTH -------------------------
   const { isLoading } = useFrappeAuth()
 
-  const signupHandler = () => {
-    console.log('Signup Data: ', data)
-    if (data.password !== data.confirmPassword) {
+  const signupHandler = async (data) => {
+    const testingData = {
+      first_name: 'Sam',
+      middle_name: 'Chum',
+      last_name: 'Klam',
+      email: 'scm@mail.com',
+      phoneNumber: '+254723321567',
+      gender: 'Female',
+      password: 'iwou4983jrded983',
+      confirmPassword: 'iwou4983jrded983',
+    }
+    console.log('Signup Data: ', testingData)
+
+    if (testingData.password !== testingData.confirmPassword) {
       setCustomError('Passwords do not match. Please try again!')
       return
     } else {
-      // setCustomError("Passwords do not match. Please try again!");
+      console.log('uy7utuyt')
+      try {
+        const response = await fetcher(
+          `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.register_user`,
+          'POST',
+          testingData,
+        )
+        console.log('Success Response:', response)
+      } catch (error) {
+        console.error('Failed to create user:', error)
+      }
     }
-    setIsLogin(true)
     navigate('/login')
-
     reset()
   }
 
   return (
-    <CCard className=" w-11/12 m-auto bg-white px-4 py-4 max-w-2xl p-6 shadow-lg rounded-lg">
+    <CCard className=" w-full m-auto bg-white px-1 py-4 max-w-2xl p-6 shadow-lg rounded-lg">
       <CCardHeader className="text-center mb-1 bg-gray-100">
         {/* SVG */}
         <div className="mb-4 ">

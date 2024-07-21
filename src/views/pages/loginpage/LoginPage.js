@@ -137,7 +137,7 @@ const LoginForm = () => {
             </CCardBody>
             <CCardFooter className="text-center mt-1">
               <p className="text-gray-600">
-                Already have an account?{' '}
+                Don't have an account?{' '}
                 <span
                   className="text-blue-600 cursor-pointer"
                   onClick={() => navigate('/register')}

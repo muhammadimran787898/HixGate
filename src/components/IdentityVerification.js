@@ -47,6 +47,7 @@ const IdentityVerification = ({ onNext }) => {
   }
 
   const handleProceed = async (formData) => {
+    console.log(formData)
     const payload = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
