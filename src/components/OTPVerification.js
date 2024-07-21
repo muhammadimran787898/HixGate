@@ -79,7 +79,7 @@ const OTPVerification = ({ onNext }) => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <CCard className="w-full max-w-md p-6 shadow-lg rounded-lg">
+      <CCard className="w-full max-w-xl p-6 shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">

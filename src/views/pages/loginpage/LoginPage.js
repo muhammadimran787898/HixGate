@@ -23,8 +23,8 @@ const LoginForm = () => {
   const { isValidating, isLoading, login } = useFrappeAuth()
 
   const loginHandler = (data) => {
-    // login({ username: data.username, password: data.password })
-    login({ username: 'administrator', password: 'password24' })
+    login({ username: data.username, password: data.password })
+      // login({ username: 'administrator', password: 'password24' })
       .then((res) => {
         navigate('/control-tower')
       })
@@ -42,10 +42,10 @@ const LoginForm = () => {
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
       <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-evenly items-center dark:bg-gray-100 py-4 px-0 rounded-lg shadow-lg xl:w-full w-full h-full opacity-90">
+        <div className="flex m-auto justify-evenly items-center dark:bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
-            className="hidden md:flex bg-black flex-wrap rounded-xl  h-full w-2/3 text-center text-white"
+            className="hidden md:flex bg-black flex-wrap  h-full w-2/3 text-center text-white"
             style={{
               backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
               backgroundRepeat: 'no-repeat',
@@ -66,7 +66,8 @@ const LoginForm = () => {
           </div>
 
           {/* -------------LOGIN PROCESS ----------------- */}
-          <CCard className="w-full max-w-lg p-6 shadow-lg rounded-lg">
+          {/* <CCard className="w-full max-w-lg p-6 shadow-lg rounded-lg"> */}
+          <CCard className="px-8 m-4 xl:w-5/12 lg:w:1/3 w-5/6">
             <CCardHeader className="text-center mb-4">
               {/* SVG Illustration */}
               <div className="mb-4">

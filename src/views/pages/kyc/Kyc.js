@@ -19,8 +19,9 @@ import {
   CFormLabel,
   CFormTextarea,
   CFormSelect,
+  CFormCheck,
 } from '@coreui/react'
-
+import CustomFetcher from '../../../components/CustomFetcher'
 import { cilCheckCircle } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 
@@ -141,9 +142,27 @@ const Kyc = () => {
 
   const handleIndustryChange = (e) => {
     const selectedValue = e.target.value
-    console.log(selectedValue);
+    console.log(selectedValue)
     setSelectedIndustry(selectedValue)
-    setValue('industry', selectedValue) 
+    setValue('industry', selectedValue)
+  }
+
+  const accountActivationHandler = async (data) => {
+    const testingData = {
+      email: 'scm@mail.com',
+    }
+    const url = `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.deactivate_user`
+    try {
+      // Use mutate to trigger the request and update SWR cache
+      const response = await mutate(
+        [url, token, testingData],
+        fetcher(url, token, testingData),
+        false,
+      )
+      console.log('Response:', response)
+    } catch (error) {
+      console.error('Error:', error)
+    }
   }
 
   return (
@@ -165,6 +184,9 @@ const Kyc = () => {
               </CTab>
               <CTab aria-controls="contact-tab-pane" itemKey={2}>
                 Contact Persons Details
+              </CTab>
+              <CTab aria-controls="contact-tab-pane" itemKey={3}>
+                Active Account
               </CTab>
             </CTabList>
             <CTabContent>
@@ -517,6 +539,22 @@ const Kyc = () => {
                     <CIcon customClassName="sidebar-brand-full" icon={cilCheckCircle} height={25} />
                   </CButton>
                 </div>
+              </CTabPanel>
+
+              {/* Contact Person Details Data */}
+              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={3}>
+                <CForm onSubmit={handleSubmit(accountActivationHandler)}>
+                  <CFormCheck
+                    type="checkbox"
+                    id="Active"
+                    label="Deactivate"
+                    {...register('active')}
+                  />
+
+                  <CButton type="submit" color="primary">
+                    Submit
+                  </CButton>
+                </CForm>
               </CTabPanel>
             </CTabContent>
           </CTabs>

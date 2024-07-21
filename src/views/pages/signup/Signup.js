@@ -16,7 +16,7 @@ const SignupForm = () => {
 
   // ------------------------- USING FRAPPE AUTH -------------------------
 
-  const [step, setStep] = useState(3)
+  const [step, setStep] = useState(0)
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
@@ -58,17 +58,17 @@ const SignupForm = () => {
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
       <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-evenly items-center dark:bg-gray-100 p-1 rounded-lg shadow-lg xl:w-full w-full h-full opacity-90">
+        <div className="flex m-auto justify-evenly items-center dark:bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
-            className="hidden md:flex bg-black flex-wrap rounded-xl  h-full w-1/2 text-center text-white"
+            className="hidden md:flex bg-black flex-wrap h-full max-w-7/12 text-center text-white"
             style={{
               backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1494621930069-4fd4b2e24a11?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=715&q=80')`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: 'cover',
               backgroundPosition: 'top',
               opacity: 0.95,
-              width: '100%',
+              width: '70%',
             }}
           >
             <div className="m-auto w-2/3">
@@ -82,7 +82,7 @@ const SignupForm = () => {
             </div>
           </div>
           {/* ------------------- CASTLE REGISTRATION PROCESS -------------------*/}
-          <div id="registrationProcess" className="p-0">
+          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6">
             {renderStep()}
           </div>
         </div>

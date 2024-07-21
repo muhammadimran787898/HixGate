@@ -17,8 +17,8 @@ const RegistrationInfo = ({ onNext }) => {
     onNext()
   }
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <CCard className="w-full max-w-lg p-6 shadow-lg rounded-lg">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-0">
+      <CCard className="w-full max-w-xl p-0 shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
           <h2 className="text-2xl font-bold">Register on the Castle Developer Portal</h2>
         </CCardHeader>

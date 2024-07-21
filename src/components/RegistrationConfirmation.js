@@ -79,7 +79,7 @@ const RegistrationConfirmation = () => {
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-4 max-w-2xl p-6 shadow-lg rounded-lg">
+    <CCard className=" w-full m-auto bg-white px-1 py-4 max-w-2xl p-1 shadow-lg rounded-lg">
       <CCardHeader className="text-center mb-1 bg-gray-100">
         {/* SVG */}
         <div className="mb-4 ">
