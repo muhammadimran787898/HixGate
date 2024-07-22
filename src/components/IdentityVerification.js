@@ -3,6 +3,7 @@ import CIcon from '@coreui/icons-react'
 import {
   CCard,
   CCardBody,
+  CCallout,
   CCardHeader,
   CButton,
   CForm,
@@ -39,6 +40,7 @@ const IdentityVerification = ({ onNext }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [isTermsChecked, setIsTermsChecked] = useState(false)
+  const [idVerificationError, setIdVerificationError] = useState('')
 
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
@@ -53,7 +55,6 @@ const IdentityVerification = ({ onNext }) => {
   }
 
   const handleProceed = async (formData) => {
-    setIsTermsChecked(!isTermsChecked)
     console.log(formData)
     const payload = {
       identification_type: formData.identification_type,
@@ -67,11 +68,13 @@ const IdentityVerification = ({ onNext }) => {
 
   if (error) {
     console.error('Error fetching data:', error)
-    onNext()
+    // setIdVerificationError(error)
+    return
   }
 
   if (data) {
     console.log('Fetched data:', data)
+    // setIsTermsChecked(!isTermsChecked)
     onNext()
   }
 
@@ -136,6 +139,11 @@ const IdentityVerification = ({ onNext }) => {
                 placeholder="Enter your ID number"
                 {...register('identification_number', { required: true })}
               />
+              {idVerificationError && (
+                <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                  {idVerificationError.message}
+                </CCallout>
+              )}
             </div>
             {/* --- Privacy policy --- */}
             <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
