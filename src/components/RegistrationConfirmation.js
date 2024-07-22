@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 // import UndrawVerify from '../assets/undraw/undraw_verify.svg'
 import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
-
+import maskData from './DataMasking'
 import {
   CCard,
   CCardBody,
@@ -31,12 +31,13 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const RegistrationConfirmation = () => {
+const RegistrationConfirmation = ({ userDataFromCR }) => {
   const [signupError, setSignupError] = useState('')
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm()
   const [customError, setCustomError] = useState('')
@@ -45,37 +46,42 @@ const RegistrationConfirmation = () => {
   // ------------------------- USING FRAPPE AUTH -------------------------
   const { isLoading } = useFrappeAuth()
 
-  const signupHandler = async (data) => {
-    const testingData = {
-      first_name: 'Sam',
-      middle_name: 'Chum',
-      last_name: 'Klam',
-      email: 'scm@mail.com',
-      phoneNumber: '+254723321567',
-      gender: 'Female',
-      password: 'iwou4983jrded983',
-      confirmPassword: 'iwou4983jrded983',
-    }
-    console.log('Signup Data: ', testingData)
+  const maskedUserData = maskData(userDataFromCR)
 
-    if (testingData.password !== testingData.confirmPassword) {
+  useEffect(() => {
+    Object.keys(maskedUserData).forEach((key) => {
+      setValue(key, maskedUserData[key])
+    })
+  }, [setValue])
+
+  const signupHandler = async (data) => {
+    // console.log('Signup Data: ', data)
+
+    if (data.password !== data.confirmPassword) {
       setCustomError('Passwords do not match. Please try again!')
       return
-    } else {
-      console.log('uy7utuyt')
-      try {
-        const response = await fetcher(
-          `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.register_user`,
-          'POST',
-          testingData,
-        )
-        console.log('Success Response:', response)
-      } catch (error) {
-        console.error('Failed to create user:', error)
-      }
     }
-    navigate('/login')
-    reset()
+
+    const newUserData = {
+      ...userDataFromCR,
+      password: data.password,
+    }
+    console.log(newUserData)
+    try {
+      const response = await fetcher(
+        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.register_user`,
+        'POST',
+        newUserData,
+      )
+
+      console.log('Success Response:', response)
+      reset()
+      navigate('/login')
+    } catch (error) {
+      setSignupError(error.response.data._server_messages)
+      console.error(error.response.data._server_messages)
+    } finally {
+    }
   }
 
   return (
@@ -102,7 +108,8 @@ const RegistrationConfirmation = () => {
                 type="text"
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('firstName', { required: true })}
+                {...register('first_name', { required: true })}
+                readOnly
               />
               {errors.firstName && <p className="text-red-500 text-sm">First Name is required</p>}
             </div>
@@ -113,6 +120,7 @@ const RegistrationConfirmation = () => {
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('middle_name', { required: true })}
+                readOnly
               />
               {errors.firstName && <p className="text-red-500 text-sm">Middle Name is required</p>}
             </div>
@@ -122,7 +130,8 @@ const RegistrationConfirmation = () => {
                 type="text"
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('lastName', { required: true })}
+                {...register('last_name', { required: true })}
+                readOnly
               />
               {errors.lastName && <p className="text-red-500 text-sm">Last Name is required</p>}
             </div>
@@ -136,6 +145,7 @@ const RegistrationConfirmation = () => {
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('email', { required: true })}
+                readOnly
               />
               {errors.email && <p className="text-red-500 text-sm">Email Address is required</p>}
             </div>
@@ -146,6 +156,7 @@ const RegistrationConfirmation = () => {
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('phoneNumber', { required: true })}
+                readOnly
               />
               {errors.phoneNumber && (
                 <p className="text-red-500 text-sm">Phone Number is required</p>
@@ -158,6 +169,7 @@ const RegistrationConfirmation = () => {
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('gender', { required: true })}
+                readOnly
               />
               {errors.lastName && <p className="text-red-500 text-sm">Gender is required</p>}
             </div>

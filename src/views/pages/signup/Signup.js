@@ -1,21 +1,19 @@
 import '../../../Customcss.css'
 import React, { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
 import IdentityVerification from '../../../components/IdentityVerification'
 import RegistrationInfo from '../../../components/RegistrationInfo'
 import OTPVerification from '../../../components/OTPVerification'
 import RegistrationConfirmation from '../../../components/RegistrationConfirmation'
 
 const SignupForm = () => {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm()
-
-  // ------------------------- USING FRAPPE AUTH -------------------------
-
+  const [userDataFromCR, setUserDataFromCR] = useState({
+    first_name: 'Samantha',
+    middle_name: 'Chumantha',
+    last_name: 'Klamintha',
+    email: 'scmmintha@mail.com',
+    phoneNumber: '0700562291',
+    gender: 'Female',
+  })
   const [step, setStep] = useState(1)
 
   // Reset step when navigating away or forward/back in the browser
@@ -44,11 +42,24 @@ const SignupForm = () => {
       case 0:
         return <RegistrationInfo onNext={nextStep} />
       case 1:
-        return <IdentityVerification onNext={nextStep} onPrev={prevStep} />
+        return (
+          <IdentityVerification
+            onNext={nextStep}
+            onPrev={prevStep}
+            setUserDataFromCR={setUserDataFromCR}
+          />
+        )
       case 2:
-        return <OTPVerification onNext={nextStep} onPrev={prevStep} />
+        return (
+          <OTPVerification onNext={nextStep} onPrev={prevStep} userDataFromCR={userDataFromCR} />
+        )
       case 3:
-        return <RegistrationConfirmation />
+        return (
+          <RegistrationConfirmation
+            userDataFromCR={userDataFromCR}
+            setUserDataFromCR={setUserDataFromCR}
+          />
+        )
 
       default:
         return null

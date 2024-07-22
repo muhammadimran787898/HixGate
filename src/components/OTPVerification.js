@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -16,29 +17,40 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
+import maskData from './DataMasking'
+
+const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
 
 const fetcher = async (url, method = 'POST', body) => {
+  // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
   const response = await axios({
     method,
     url,
     data: body,
     headers: {
       'Content-Type': 'application/json',
+      Authorization: `Basic ${encodedCredentials}`,
     },
   })
   return response.data
 }
 
-const OTPVerification = ({ onNext }) => {
+const OTPVerification = ({ onNext, userDataFromCR }) => {
+  const phone = userDataFromCR.phoneNumber
+  const phoneNumberObject = { phoneNumber: phone }
+  const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
   const navigate = useNavigate()
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm()
-  const [otpDigits, setOtpDigits] = useState(['', '', '', ''])
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const [otpSent, setOtpSent] = useState(false)
   const [url, setUrl] = useState(null)
+  const [otp_record, setOTPRecord] = useState('')
 
   const handleOtpInputChange = (index, value) => {
     const newOtpDigits = [...otpDigits]
@@ -50,31 +62,49 @@ const OTPVerification = ({ onNext }) => {
     const data = {
       phone: '+254700562291',
     }
+
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
+        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
+        'http://localhost:3001/api/tiberbu-send-otp',
         'POST',
         data,
       )
-      console.log('OTP Send Response:', response)
-      setOtpSent(true)
+      console.log('Successful Response:', response)
+      if (response.message) {
+        setOTPRecord(response.message.otp_record)
+        setOtpSent(true)
+      } else {
+        console.error('Failed to send OTP:', response)
+      }
     } catch (error) {
-      console.error('Failed to send OTP:', error)
+      console.error('Error fetching data:', error)
     }
   }
 
   const handleVerifyOtp = async () => {
     const otp = otpDigits.join('')
+    const otpVerificationData = {
+      otp_record: otp_record,
+      otp: otp,
+    }
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
+        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
+        'http://localhost:3001/api/tiberbu-validate-otp',
         'POST',
-        { otp },
+        otpVerificationData,
       )
       console.log('OTP Verify Response:', response)
+      if (response.message.status == 'Valid') {
+        console.log('OTP Verification Successful')
+        onNext()
+      }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
+      onNext()
     }
+    // setOtpSent(false)
   }
 
   return (
@@ -97,7 +127,7 @@ const OTPVerification = ({ onNext }) => {
             </div>
             <div>
               <p className="text-blue-700 font-semibold">Send code to this number</p>
-              <p className="text-gray-700">+254 721615662</p>
+              <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
             <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
               <CIcon icon={cilCheckCircle} width={20} style={{ '--ci-primary-color': 'blue' }} />
@@ -105,15 +135,7 @@ const OTPVerification = ({ onNext }) => {
           </div>
 
           {/* OTP Input */}
-
           {otpSent ? (
-            <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p>Click below to send OTP to your registered mobile number.</p>
-              <CButton type="submit" color="primary" className="w-full py-2">
-                Send OTP
-              </CButton>
-            </form>
-          ) : (
             <form onSubmit={handleSubmit(handleVerifyOtp)}>
               <p>Please enter the OTP sent to your mobile number.</p>
               <div className="flex justify-center mb-4">
@@ -131,6 +153,13 @@ const OTPVerification = ({ onNext }) => {
               </div>
               <CButton type="submit" color="primary" className="w-full py-2">
                 Submit
+              </CButton>
+            </form>
+          ) : (
+            <form onSubmit={handleSubmit(handleSendOtp)}>
+              <p>Click below to send OTP to the registered mobile number.</p>
+              <CButton type="submit" color="primary" className="w-full py-2">
+                Send OTP
               </CButton>
             </form>
           )}

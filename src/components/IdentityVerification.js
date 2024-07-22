@@ -23,20 +23,29 @@ import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
+const LOCAL_PROXY_BASE_URL = import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = `btoa ${CR_USERNAME}:${CR_PASSWORD}`
+const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
 
-const fetcher = async (url) => {
-  const response = await axios.get(url, {
-    headers: {
-      Authorization: `Basic ${encodedCredentials}`,
-    },
-  })
-  return response.data
+const fetcher = async (url, method = 'GET', body = null) => {
+  try {
+    const response = await axios({
+      method,
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${encodedCredentials}`, // Add your credentials here
+      },
+    })
+    return response.data
+  } catch (error) {
+    console.error('Error fetching data:', error)
+    throw error
+  }
 }
 
-const IdentityVerification = ({ onNext }) => {
+const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [isTermsChecked, setIsTermsChecked] = useState(false)
@@ -56,26 +65,36 @@ const IdentityVerification = ({ onNext }) => {
 
   const handleProceed = async (formData) => {
     console.log(formData)
+
+    // Create payload object
     const payload = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
     }
-    const url = `${CR_BASE_URL}/client-registry/fetch-client?payload=${payload}`
-    setUrl(url)
-  }
+    const formattedPayload = JSON.stringify(payload)
+    const url = `${LOCAL_PROXY_BASE_URL}/client-registry/fetch-client?payload=${formattedPayload}`
 
-  const { data, error } = useSWR(url, fetcher)
+    console.log(url)
 
-  if (error) {
-    console.error('Error fetching data:', error)
-    // setIdVerificationError(error)
-    return
-  }
-
-  if (data) {
-    console.log('Fetched data:', data)
-    // setIsTermsChecked(!isTermsChecked)
-    onNext()
+    try {
+      const response = await fetcher(url, 'GET')
+      console.log('Fetched data:', response)
+      const fullData = response.message.result[0]
+      const retrievedData = {
+        cr_id: fullData.id,
+        first_name: fullData.first_name,
+        middle_name: fullData.middle_name,
+        last_name: fullData.last_name,
+        gender: fullData.gender,
+        email: fullData.email,
+        phoneNumber: fullData.phone,
+        citizenship: fullData.fullData,
+      }
+      setUserDataFromCR(retrievedData)
+      onNext()
+    } catch (error) {
+      console.error('Error fetching data:', error)
+    }
   }
 
   return (
