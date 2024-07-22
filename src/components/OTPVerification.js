@@ -106,7 +106,7 @@ const OTPVerification = ({ onNext }) => {
 
           {/* OTP Input */}
 
-          {!otpSent ? (
+          {otpSent ? (
             <form onSubmit={handleSubmit(handleSendOtp)}>
               <p>Click below to send OTP to your registered mobile number.</p>
               <CButton type="submit" color="primary" className="w-full py-2">

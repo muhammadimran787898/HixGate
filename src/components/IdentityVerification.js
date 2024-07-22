@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import CIcon from '@coreui/icons-react'
 import {
   CCard,
@@ -38,6 +38,8 @@ const fetcher = async (url) => {
 const IdentityVerification = ({ onNext }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
+  const [isTermsChecked, setIsTermsChecked] = useState(false)
+
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
 
@@ -46,7 +48,12 @@ const IdentityVerification = ({ onNext }) => {
     setValue('identification_type', option)
   }
 
+  const handleCheckboxChange = (e) => {
+    setIsTermsChecked(e.target.checked)
+  }
+
   const handleProceed = async (formData) => {
+    setIsTermsChecked(!isTermsChecked)
     console.log(formData)
     const payload = {
       identification_type: formData.identification_type,
@@ -70,10 +77,10 @@ const IdentityVerification = ({ onNext }) => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl  shadow-lg rounded-lg">
+      <CCard className="w-full max-w-xl shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
           <h2 className="text-2xl font-bold">Register to create an account with Castle</h2>
-          <p className="text-gray-600">Enter your details below to be verified</p>
+          <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>
           <CForm onSubmit={handleSubmit(handleProceed)}>
@@ -130,25 +137,35 @@ const IdentityVerification = ({ onNext }) => {
                 {...register('identification_number', { required: true })}
               />
             </div>
-            <div className="my-2 text-left">
-              <CFormLabel>Phone Number</CFormLabel>
-              <div className="flex items-center">
-                <span className="inline-flex items-center px-3 py-2 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
-                  <CIcon icon={cifKe} alt="KE" className="mr-2" height={20} />
-                  +254
-                </span>
-                <CFormInput
-                  type="text"
-                  className="rounded-l-none rounded-r-md border border-gray-300"
-                  placeholder="712345678"
-                  {...register('phoneNumber', { required: true })}
+            {/* --- Privacy policy --- */}
+            <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
+              <div className="flex justify-center mt-2 mr-2">
+                <CFormCheck
+                  id="agreeToTerms"
+                  name="agreeToTerms"
+                  onClick={handleCheckboxChange}
+                  {...register('agreeToTerms', { required: true })}
                 />
               </div>
-              <CFormText className="mt-2">
-                A verification code will be sent to the provided phone number for authentication
-              </CFormText>
+              <p className="text-center text-sm text-gray-700">
+                By proceeding, you agree to our{' '}
+                <a href="#" className="text-blue-600">
+                  Terms and Conditions
+                </a>{' '}
+                and{' '}
+                <a href="#" className="text-blue-600">
+                  Privacy Policy
+                </a>
+                , consenting to the collection, use, and sharing of your information as described
+                therein.
+              </p>
             </div>
-            <CButton type="submit" color="primary" className="w-full py-2 mt-4">
+            <CButton
+              type="submit"
+              color="primary"
+              className="w-full py-2 mt-4"
+              disabled={!isTermsChecked}
+            >
               Proceed
             </CButton>
           </CForm>
@@ -167,3 +184,25 @@ const IdentityVerification = ({ onNext }) => {
 }
 
 export default IdentityVerification
+
+// PHONE NUMBER INPUT
+{
+  /* <div className="my-2 text-left">
+<CFormLabel>Phone Number</CFormLabel>
+<div className="flex items-center">
+  <span className="inline-flex items-center px-3 py-2 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+    <CIcon icon={cifKe} alt="KE" className="mr-2" height={20} />
+    +254
+  </span>
+  <CFormInput
+    type="text"
+    className="rounded-l-none rounded-r-md border border-gray-300"
+    placeholder="712345678"
+    {...register('phoneNumber', { required: true })}
+  />
+</div>
+<CFormText className="mt-2">
+  A verification code will be sent to the provided phone number for authentication
+</CFormText>
+</div> */
+}

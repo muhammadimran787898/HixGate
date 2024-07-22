@@ -153,12 +153,7 @@ const Kyc = () => {
     }
     const url = `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.deactivate_user`
     try {
-      // Use mutate to trigger the request and update SWR cache
-      const response = await mutate(
-        [url, token, testingData],
-        fetcher(url, token, testingData),
-        false,
-      )
+      const response = await fetcher(url, token, testingData)
       console.log('Response:', response)
     } catch (error) {
       console.error('Error:', error)
