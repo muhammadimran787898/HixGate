@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
 import CIcon from '@coreui/icons-react'
-import { cilCopy, cilArrowRight, cilFlightTakeoff, cilCheckCircle } from '@coreui/icons'
+import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import { CCol, CCard, CCardBody, CCardHeader, CTabPanel, CButton, CCardText } from '@coreui/react'
@@ -93,7 +93,7 @@ const AuthorizedAPIs = () => {
                       </div>
                       <CButton
                         color="primary"
-                        className="mt-2 w-full"
+                        className="mt-0 w-full"
                         onClick={() => handleShowCredentials(index)}
                       >
                         {showCredentials[index] ? (

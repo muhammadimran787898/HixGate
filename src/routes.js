@@ -1,4 +1,5 @@
 import React from 'react'
+import Protected from './Protected'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -107,13 +108,71 @@ const routes = [
   { path: '/notifications/modals', name: 'Modals', element: Modals },
   { path: '/notifications/toasts', name: 'Toasts', element: Toasts },
   { path: '/widgets', name: 'Widgets', element: Widgets },
-  { path: '/profile', name: 'Profile', element: ClientDetails },
-  { path: '/boarding-pass', name: 'Boarding Pass', element: BoardingPass },
-  { path: '/empty', name: 'empty', element: EmptyState },
-  { path: '/control-tower', name: 'Control Tower', element: ControlTower },
-  { path: '/hangar', name: 'Hangar', element: Hangar },
-  { path: '/docs', name: 'Docs', element: Docs },
-  { path: '/settings', name: 'Settings', element: Settings },
+
+  // ----------------- CUSTOM PATHS -----------------
+  {
+    path: '/profile',
+    name: 'Profile',
+    element: (
+      <Protected>
+        <ClientDetails />
+      </Protected>
+    ),
+  },
+  {
+    path: '/boarding-pass',
+    name: 'Boarding Pass',
+    element: (
+      <Protected>
+        <BoardingPass />
+      </Protected>
+    ),
+  },
+  {
+    path: '/empty',
+    name: 'empty',
+    element: (
+      <Protected>
+        <EmptyState />
+      </Protected>
+    ),
+  },
+  {
+    path: '/control-tower',
+    name: 'Control Tower',
+    element: (
+      <Protected>
+        <ControlTower />
+      </Protected>
+    ),
+  },
+  {
+    path: '/hangar',
+    name: 'Hangar',
+    element: (
+      <Protected>
+        <Hangar />
+      </Protected>
+    ),
+  },
+  {
+    path: '/docs',
+    name: 'Docs',
+    element: (
+      <Protected>
+        <Docs />
+      </Protected>
+    ),
+  },
+  {
+    path: '/settings',
+    name: 'Settings',
+    element: (
+      <Protected>
+        <Settings />
+      </Protected>
+    ),
+  },
 ]
 
 export default routes

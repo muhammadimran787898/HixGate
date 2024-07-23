@@ -98,12 +98,13 @@ const App = () => {
               theme="light"
             />
             <Routes>
-              <Route path="/404" name="Page 404" element={<Page404 />} />
               <Route path="/500" name="Page 500" element={<Page500 />} />
               <Route path="/" name="Login Page" element={<LoginPage />} />
               <Route path="/login" name="Login Page" element={<LoginPage />} />
               <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />
+              {/* <Route path="*" name="Page 404" element={<Page404 />} /> */}
+
             </Routes>
           </UserProvider>
         </Suspense>
