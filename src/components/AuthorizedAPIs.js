@@ -1,27 +1,13 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
 import CIcon from '@coreui/icons-react'
-import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
+import { cilCopy, cilArrowRight, cilFlightTakeoff, cilCheckCircle } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
-import {
-  CCol,
-  CToaster,
-  CCard,
-  CCardBody,
-  CCardHeader,
-  CTabPanel,
-  CButton,
-  CToastBody,
-  CToast,
-  CToastHeader,
-  CCardText,
-} from '@coreui/react'
-
+import { CCol, CCard, CCardBody, CCardHeader, CTabPanel, CButton, CCardText } from '@coreui/react'
+import { toastNotification } from './ToastNotifications'
 const AuthorizedAPIs = () => {
-  const [toast, addToast] = useState(0)
   const [showCredentials, setShowCredentials] = useState({})
-  const toaster = useRef()
   const cardsData = [
     {
       entityName: 'Avenue Hospital',
@@ -50,25 +36,6 @@ const AuthorizedAPIs = () => {
     // Add more card data as needed
   ]
 
-  const exampleToast = (
-    <CToast title="CoreUI for React.js">
-      <CToastHeader closeButton>
-        <svg
-          className="rounded me-2"
-          width="20"
-          height="20"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          role="img"
-        >
-          <rect width="100%" height="100%" fill="#007aff"></rect>
-        </svg>
-        <strong className="me-auto">Castle</strong>
-      </CToastHeader>
-      <CToastBody>Copied to clipboard!</CToastBody>
-    </CToast>
-  )
 
   const handleShowCredentials = (index) => {
     setShowCredentials((prevState) => ({
@@ -159,10 +126,11 @@ const AuthorizedAPIs = () => {
                               icon={cilCopy}
                               height={15}
                               style={{ cursor: 'pointer', marginLeft: '5px' }}
-                              onClick={() => addToast(exampleToast)}
+                              onClick={() =>
+                                toastNotification('Successfully copied to clipboard!', 'success')
+                              }
                             />
                           </CopyToClipboard>
-                          <CToaster ref={toaster} push={toast} placement="top-end" />
                         </CCardText>
                         <CCardText>
                           <strong>APIs Secret:</strong>{' '}
@@ -174,10 +142,11 @@ const AuthorizedAPIs = () => {
                               icon={cilCopy}
                               height={15}
                               style={{ cursor: 'pointer', marginLeft: '5px' }}
-                              onClick={() => addToast(exampleToast)}
+                              onClick={() =>
+                                toastNotification('Successfully copied to clipboard!', 'success')
+                              }
                             />
                           </CopyToClipboard>
-                          <CToaster ref={toaster} push={toast} placement="top-end" />
                         </CCardText>
                         <CCardText className="text-left">
                           <strong>Licensed sub-entities :</strong> {card.subEntities.length}

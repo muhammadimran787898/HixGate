@@ -3,11 +3,11 @@ import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
-import { useFrappeAuth } from 'frappe-react-sdk'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
-import LoginForm from './views/pages/loginpage/LoginPage'
 import UserProvider from './components/UserContext'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -86,6 +86,17 @@ const App = () => {
         >
           <UserProvider>
             <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
+            <ToastContainer
+              position="top-right"
+              autoClose={3000}
+              hideProgressBar={true}
+              newestOnTop={true}
+              closeOnClick
+              rtl={false}
+              draggable
+              pauseOnHover
+              theme="light"
+            />
             <Routes>
               <Route path="/404" name="Page 404" element={<Page404 />} />
               <Route path="/500" name="Page 500" element={<Page500 />} />

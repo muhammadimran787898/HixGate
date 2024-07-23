@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import CIcon from '@coreui/icons-react'
+import { toastNotification } from './ToastNotifications'
+
 import {
   CCard,
   CCardBody,
@@ -11,16 +13,16 @@ import {
   CFormInput,
   CRow,
   CCol,
-  CFormText,
+  CAlert,
   CCardFooter,
   CFormCheck,
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
-import { cifKe } from '@coreui/icons'
+import { cilCheckCircle } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
-import useSWR, { mutate } from 'swr'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import { extractUserError } from './ExractErrors'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const LOCAL_PROXY_BASE_URL = import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL
@@ -35,7 +37,7 @@ const fetcher = async (url, method = 'GET', body = null) => {
       url,
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${encodedCredentials}`, // Add your credentials here
+        Authorization: `Basic ${encodedCredentials}`,
       },
     })
     return response.data
@@ -45,7 +47,7 @@ const fetcher = async (url, method = 'GET', body = null) => {
   }
 }
 
-const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
+const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signupError }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [isTermsChecked, setIsTermsChecked] = useState(false)
@@ -64,8 +66,6 @@ const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
   }
 
   const handleProceed = async (formData) => {
-    console.log(formData)
-
     // Create payload object
     const payload = {
       identification_type: formData.identification_type,
@@ -74,11 +74,12 @@ const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
     const formattedPayload = JSON.stringify(payload)
     const url = `${LOCAL_PROXY_BASE_URL}/client-registry/fetch-client?payload=${formattedPayload}`
 
-    console.log(url)
-
     try {
       const response = await fetcher(url, 'GET')
       console.log('Fetched data:', response)
+      if (response.message.total == 0) {
+        setSignupError('Sorry, this user does not exist.')
+      }
       const fullData = response.message.result[0]
       const retrievedData = {
         cr_id: fullData.id,
@@ -88,12 +89,15 @@ const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
         gender: fullData.gender,
         email: fullData.email,
         phoneNumber: fullData.phone,
-        citizenship: fullData.fullData,
+        citizenship: fullData.citizenship,
       }
       setUserDataFromCR(retrievedData)
+      toastNotification('Successfully retrieved data', 'success')
       onNext()
     } catch (error) {
       console.error('Error fetching data:', error)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
     }
   }
 
@@ -164,6 +168,15 @@ const IdentityVerification = ({ onNext, setUserDataFromCR }) => {
                 </CCallout>
               )}
             </div>
+            {signupError && (
+              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                {signupError}
+              </CCallout>
+            )}
+            <CAlert color="success" className="d-flex align-items-center">
+              <CIcon icon={cilCheckCircle} className="flex-shrink-0 me-2" width={24} height={24} />
+              <div>An example success alert with an icon</div>
+            </CAlert>
             {/* --- Privacy policy --- */}
             <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
               <div className="flex justify-center mt-2 mr-2">

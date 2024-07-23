@@ -6,15 +6,16 @@ import OTPVerification from '../../../components/OTPVerification'
 import RegistrationConfirmation from '../../../components/RegistrationConfirmation'
 
 const SignupForm = () => {
+  const [signupError, setSignupError] = useState('')
   const [userDataFromCR, setUserDataFromCR] = useState({
     first_name: 'Samantha',
     middle_name: 'Chumantha',
     last_name: 'Klamintha',
-    email: 'scmmintha@mail.com',
-    phoneNumber: '0700562291',
+    email: 'britishsam@mail.com',
+    phoneNumber: '+254700562291',
     gender: 'Female',
   })
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(2)
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
@@ -47,17 +48,27 @@ const SignupForm = () => {
             onNext={nextStep}
             onPrev={prevStep}
             setUserDataFromCR={setUserDataFromCR}
+            signupError={signupError}
+            setSignupError={setSignupError}
           />
         )
       case 2:
         return (
-          <OTPVerification onNext={nextStep} onPrev={prevStep} userDataFromCR={userDataFromCR} />
+          <OTPVerification
+            onNext={nextStep}
+            onPrev={prevStep}
+            userDataFromCR={userDataFromCR}
+            signupError={signupError}
+            setSignupError={setSignupError}
+          />
         )
       case 3:
         return (
           <RegistrationConfirmation
             userDataFromCR={userDataFromCR}
             setUserDataFromCR={setUserDataFromCR}
+            signupError={signupError}
+            setSignupError={setSignupError}
           />
         )
 

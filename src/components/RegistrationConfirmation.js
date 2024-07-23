@@ -2,10 +2,11 @@ import '../'
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-// import UndrawVerify from '../assets/undraw/undraw_verify.svg'
+import { toastNotification } from './ToastNotifications'
 import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
 import maskData from './DataMasking'
+import { extractUserError } from './ExractErrors'
 import {
   CCard,
   CCardBody,
@@ -31,8 +32,7 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const RegistrationConfirmation = ({ userDataFromCR }) => {
-  const [signupError, setSignupError] = useState('')
+const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError }) => {
   const {
     register,
     handleSubmit,
@@ -40,7 +40,6 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
     setValue,
     formState: { errors },
   } = useForm()
-  const [customError, setCustomError] = useState('')
   const navigate = useNavigate()
 
   // ------------------------- USING FRAPPE AUTH -------------------------
@@ -55,10 +54,10 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
   }, [setValue])
 
   const signupHandler = async (data) => {
-    // console.log('Signup Data: ', data)
+    console.log('Signup Data: ', data)
 
     if (data.password !== data.confirmPassword) {
-      setCustomError('Passwords do not match. Please try again!')
+      setSignupError('Passwords do not match. Please try again!')
       return
     }
 
@@ -66,6 +65,7 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
       ...userDataFromCR,
       password: data.password,
     }
+
     console.log(newUserData)
     try {
       const response = await fetcher(
@@ -75,12 +75,15 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
       )
 
       console.log('Success Response:', response)
+      toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')
     } catch (error) {
-      setSignupError(error.response.data._server_messages)
-      console.error(error.response.data._server_messages)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
+      console.error('Error response:', error)
     } finally {
+      // Any cleanup code if needed
     }
   }
 
@@ -97,6 +100,11 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
         </p>
       </CCardHeader>
       <CCardBody>
+        <div className="py-2">
+          <p className="text-left bg-gray-100 p-2 rounded-lg font-bold">
+            CLIENT REGISTRY ID: {userDataFromCR.cr_id}
+          </p>
+        </div>
         <CForm
           onSubmit={handleSubmit(signupHandler)}
           className="grid grid-cols-1 gap-2 mt-2 text-left"
@@ -119,7 +127,7 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
                 type="text"
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('middle_name', { required: true })}
+                {...register('middle_name', { required: false })}
                 readOnly
               />
               {errors.firstName && <p className="text-red-500 text-sm">Middle Name is required</p>}
@@ -199,10 +207,9 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
               )}
             </div>
           </div>
-          {customError && <p className="text-red-500 text-sm w-full">{customError}</p>}
           {signupError && (
             <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-              {signupError.message}
+              {signupError}
             </CCallout>
           )}
 
@@ -210,6 +217,7 @@ const RegistrationConfirmation = ({ userDataFromCR }) => {
             className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
             disabled={isLoading}
             // onClick={signupHandler}
+            type="submit"
           >
             <span>Sign Up</span>
             <svg

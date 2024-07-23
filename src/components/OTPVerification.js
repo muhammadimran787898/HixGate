@@ -1,23 +1,24 @@
 /* eslint-disable react/prop-types */
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { toastNotification } from './ToastNotifications'
 import {
   CCard,
   CCardBody,
   CCardHeader,
   CButton,
-  CFormText,
   CCardFooter,
   CInputGroup,
   CFormInput,
+  CCallout,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
-import useSWR from 'swr'
 import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
+import { extractUserError } from './ExractErrors'
 
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
@@ -37,10 +38,11 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerification = ({ onNext, userDataFromCR }) => {
+const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }) => {
   const phone = userDataFromCR.phoneNumber
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
+  const inputRefs = useRef([])
   const navigate = useNavigate()
   const {
     register,
@@ -49,10 +51,19 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
   } = useForm()
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const [otpSent, setOtpSent] = useState(false)
-  const [url, setUrl] = useState(null)
   const [otp_record, setOTPRecord] = useState('')
 
+  // Focus the first input when the form loads
+  useEffect(() => {
+    if (inputRefs.current[0]) {
+      inputRefs.current[0].focus()
+    }
+  }, [])
+
   const handleOtpInputChange = (index, value) => {
+    if (value && index < otpDigits.length - 1) {
+      inputRefs.current[index + 1].focus()
+    }
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
     setOtpDigits(newOtpDigits)
@@ -70,15 +81,14 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
         'POST',
         data,
       )
-      console.log('Successful Response:', response)
-      if (response.message) {
-        setOTPRecord(response.message.otp_record)
-        setOtpSent(true)
-      } else {
-        console.error('Failed to send OTP:', response)
-      }
+      console.log('Response:', response)
+      toastNotification('OTP Sent successfully', 'success')
+      setOTPRecord(response.message.otp_record)
+      setOtpSent(true)
     } catch (error) {
       console.error('Error fetching data:', error)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
     }
   }
 
@@ -97,11 +107,13 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
       )
       console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
-        console.log('OTP Verification Successful')
+        toastNotification('OTP Verification Successful', 'success')
         onNext()
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
       onNext()
     }
     // setOtpSent(false)
@@ -147,6 +159,7 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
                       maxLength="1"
                       value={digit}
                       onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                      ref={(el) => (inputRefs.current[index] = el)}
                     />
                   ))}
                 </CInputGroup>
@@ -154,6 +167,11 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
               <CButton type="submit" color="primary" className="w-full py-2">
                 Submit
               </CButton>
+              {signupError && (
+                <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                  {signupError}
+                </CCallout>
+              )}
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
@@ -161,6 +179,11 @@ const OTPVerification = ({ onNext, userDataFromCR }) => {
               <CButton type="submit" color="primary" className="w-full py-2">
                 Send OTP
               </CButton>
+              {signupError && (
+                <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                  {signupError}
+                </CCallout>
+              )}
             </form>
           )}
 
