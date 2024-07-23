@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CCard, CCardBody, CCardHeader, CButton, CCardFooter, CFormCheck } from '@coreui/react'
 
@@ -6,6 +6,8 @@ import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 
 const RegistrationInfo = ({ onNext }) => {
+  const [isTermsChecked, setIsTermsChecked] = useState(false)
+
   const navigate = useNavigate()
   const {
     register,
@@ -15,6 +17,10 @@ const RegistrationInfo = ({ onNext }) => {
   } = useForm()
   const handleProceed = () => {
     onNext()
+  }
+
+  const handleCheckboxChange = (e) => {
+    setIsTermsChecked(e.target.checked)
   }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-0">
@@ -28,12 +34,12 @@ const RegistrationInfo = ({ onNext }) => {
             Castle by completing the form with your information.
           </p>
           {/* --- Privacy policy --- */}
-          <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-2">
+          <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
             <div className="flex justify-center mt-2 mr-2">
               <CFormCheck
                 id="agreeToTerms"
                 name="agreeToTerms"
-                // label="I agree"
+                onClick={handleCheckboxChange}
                 {...register('agreeToTerms', { required: true })}
               />
             </div>
@@ -51,7 +57,12 @@ const RegistrationInfo = ({ onNext }) => {
             </p>
           </div>
           <div className="text-center">
-            <CButton color="primary w-full mt-4" className="px-4 py-2" onClick={handleProceed}>
+            <CButton
+              color="primary w-full mt-4"
+              className="px-4 py-2"
+              onClick={handleProceed}
+              disabled={!isTermsChecked}
+            >
               Proceed
             </CButton>
           </div>

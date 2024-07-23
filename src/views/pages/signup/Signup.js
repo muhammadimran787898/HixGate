@@ -4,6 +4,7 @@ import IdentityVerification from '../../../components/IdentityVerification'
 import RegistrationInfo from '../../../components/RegistrationInfo'
 import OTPVerification from '../../../components/OTPVerification'
 import RegistrationConfirmation from '../../../components/RegistrationConfirmation'
+import RedirectToAfyangu from '../../../components/RedirectToAfyangu'
 
 const SignupForm = () => {
   const [signupError, setSignupError] = useState('')
@@ -15,7 +16,7 @@ const SignupForm = () => {
     phoneNumber: '+254700562291',
     gender: 'Female',
   })
-  const [step, setStep] = useState(2)
+  const [step, setStep] = useState(0)
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
@@ -50,6 +51,8 @@ const SignupForm = () => {
             setUserDataFromCR={setUserDataFromCR}
             signupError={signupError}
             setSignupError={setSignupError}
+            step={step}
+            setStep={setStep}
           />
         )
       case 2:
@@ -71,6 +74,8 @@ const SignupForm = () => {
             setSignupError={setSignupError}
           />
         )
+      case 4:
+        return <RedirectToAfyangu />
 
       default:
         return null

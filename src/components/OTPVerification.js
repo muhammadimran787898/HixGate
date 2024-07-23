@@ -125,7 +125,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
         <CCardHeader className="text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">
-            The One-Time Password (OTP) will be sent to your registered phone number.
+            The One-Time Password (OTP) will be sent to your registered phone number for verification.
           </p>
         </CCardHeader>
         <CCardBody>
@@ -175,7 +175,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p>Click below to send OTP to the registered mobile number.</p>
+              <p>Click below to send OTP to your registered mobile number.</p>
               <CButton type="submit" color="primary" className="w-full py-2">
                 Send OTP
               </CButton>

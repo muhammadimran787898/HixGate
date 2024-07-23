@@ -61,6 +61,7 @@ const ControlTower = React.lazy(() => import('./views/pages/controltower/Control
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
+const RedirectToAfyangu = React.lazy(() => import('./components/RedirectToAfyangu'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -172,6 +173,11 @@ const routes = [
         <Settings />
       </Protected>
     ),
+  },
+  {
+    path: '/client-registry-redirect',
+    name: 'client-registry-redirect',
+    element: <RedirectToAfyangu />,
   },
 ]
 

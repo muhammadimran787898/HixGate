@@ -104,7 +104,6 @@ const App = () => {
               <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />
               {/* <Route path="*" name="Page 404" element={<Page404 />} /> */}
-
             </Routes>
           </UserProvider>
         </Suspense>

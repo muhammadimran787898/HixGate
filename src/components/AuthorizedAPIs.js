@@ -36,7 +36,6 @@ const AuthorizedAPIs = () => {
     // Add more card data as needed
   ]
 
-
   const handleShowCredentials = (index) => {
     setShowCredentials((prevState) => ({
       ...prevState,

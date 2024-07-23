@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CButton, CCard, CCardBody, CCardHeader, CAlert } from '@coreui/react'
-import unDrawRestriced from './assets/undraw/undraw_secure_login_pdn4.svg'
+import unDrawRestricted from './assets/undraw/undraw_secure_login_pdn4.svg'
 import { getCookie } from './components/Cookies'
 const Protected = ({ children }) => {
   const navigate = useNavigate()
@@ -23,12 +23,12 @@ const Unauthorized = ({ navigate }) => {
   return (
     <CCard className="text-center">
       <CCardHeader>
-        <h3>Access Denied</h3>
+        <h3>Restricted Content</h3>
       </CCardHeader>
       <CCardBody>
         <div>
           <img
-            src={unDrawRestriced}
+            src={unDrawRestricted}
             alt="No data illustration"
             className=" mx-auto w-full max-h-40"
           />

@@ -47,7 +47,14 @@ const fetcher = async (url, method = 'GET', body = null) => {
   }
 }
 
-const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signupError }) => {
+const IdentityVerification = ({
+  onNext,
+  setUserDataFromCR,
+  setSignupError,
+  signupError,
+  step,
+  setStep,
+}) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [isTermsChecked, setIsTermsChecked] = useState(false)
@@ -66,7 +73,6 @@ const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signu
   }
 
   const handleProceed = async (formData) => {
-    // Create payload object
     const payload = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
@@ -79,6 +85,7 @@ const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signu
       console.log('Fetched data:', response)
       if (response.message.total == 0) {
         setSignupError('Sorry, this user does not exist.')
+        setStep(4)
       }
       const fullData = response.message.result[0]
       const retrievedData = {
@@ -173,12 +180,9 @@ const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signu
                 {signupError}
               </CCallout>
             )}
-            <CAlert color="success" className="d-flex align-items-center">
-              <CIcon icon={cilCheckCircle} className="flex-shrink-0 me-2" width={24} height={24} />
-              <div>An example success alert with an icon</div>
-            </CAlert>
+
             {/* --- Privacy policy --- */}
-            <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
+            {/* <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
               <div className="flex justify-center mt-2 mr-2">
                 <CFormCheck
                   id="agreeToTerms"
@@ -199,12 +203,12 @@ const IdentityVerification = ({ onNext, setUserDataFromCR, setSignupError, signu
                 , consenting to the collection, use, and sharing of your information as described
                 therein.
               </p>
-            </div>
+            </div> */}
             <CButton
               type="submit"
               color="primary"
               className="w-full py-2 mt-4"
-              disabled={!isTermsChecked}
+              // disabled={!isTermsChecked}
             >
               Proceed
             </CButton>

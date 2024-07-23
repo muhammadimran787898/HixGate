@@ -1,0 +1,54 @@
+import React from 'react'
+import unDrawRedirect from '../assets/undraw/undraw_road_sign_re_3kc3.svg'
+import { CCard, CCardBody, CCardFooter, CCardHeader, CAlert, CButton } from '@coreui/react'
+import { useNavigate } from 'react-router-dom'
+
+const RedirectToAfyangu = () => {
+  const navigate = useNavigate()
+
+  const afyanguRedirect = () => {
+    window.location.href = 'https://afyayangu.go.ke/#/registration'
+  }
+
+  const loginRedirect = () => {
+    navigate('/login')
+  }
+
+  return (
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
+      <CCard className="w-full max-w-xl shadow-lg rounded-lg">
+        <CCardHeader>
+          <h3>Account Not Found</h3>
+        </CCardHeader>
+        <CCardBody>
+          <div>
+            <img
+              src={unDrawRedirect}
+              alt="No data illustration"
+              className="mx-auto w-full max-h-40"
+            />
+          </div>
+          <CAlert color="info" className="mt-4">
+            Please proceed to the Afyangu portal to create your account and then you can return here
+            to create a Castle developer account.
+          </CAlert>
+          <div className="d-flex justify-content-center my-4 w-full">
+            <CButton color="primary" className="me-2 w-1/2" onClick={afyanguRedirect}>
+              Register on Afyangu
+            </CButton>
+          </div>
+          <CCardFooter className="text-center">
+            <p className="text-gray-600">
+              Already have an account?{' '}
+              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
+                Sign In
+              </span>
+            </p>
+          </CCardFooter>
+        </CCardBody>
+      </CCard>
+    </div>
+  )
+}
+
+export default RedirectToAfyangu
