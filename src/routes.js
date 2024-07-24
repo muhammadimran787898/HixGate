@@ -61,7 +61,9 @@ const ControlTower = React.lazy(() => import('./views/pages/controltower/Control
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
-const RedirectToAfyangu = React.lazy(() => import('./components/RedirectToAfyangu'))
+const BoardingPassApplications = React.lazy(
+  () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
+)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -111,74 +113,14 @@ const routes = [
   { path: '/widgets', name: 'Widgets', element: Widgets },
 
   // ----------------- CUSTOM PATHS -----------------
-  {
-    path: '/profile',
-    name: 'Profile',
-    element: (
-      <Protected>
-        <ClientDetails />
-      </Protected>
-    ),
-  },
-  {
-    path: '/boarding-pass',
-    name: 'Boarding Pass',
-    element: (
-      <Protected>
-        <BoardingPass />
-      </Protected>
-    ),
-  },
-  {
-    path: '/empty',
-    name: 'empty',
-    element: (
-      <Protected>
-        <EmptyState />
-      </Protected>
-    ),
-  },
-  {
-    path: '/control-tower',
-    name: 'Control Tower',
-    element: (
-      <Protected>
-        <ControlTower />
-      </Protected>
-    ),
-  },
-  {
-    path: '/hangar',
-    name: 'Hangar',
-    element: (
-      <Protected>
-        <Hangar />
-      </Protected>
-    ),
-  },
-  {
-    path: '/docs',
-    name: 'Docs',
-    element: (
-      <Protected>
-        <Docs />
-      </Protected>
-    ),
-  },
-  {
-    path: '/settings',
-    name: 'Settings',
-    element: (
-      <Protected>
-        <Settings />
-      </Protected>
-    ),
-  },
-  {
-    path: '/client-registry-redirect',
-    name: 'client-registry-redirect',
-    element: <RedirectToAfyangu />,
-  },
+  { path: '/profile', name: 'Profile', element: ClientDetails },
+  { path: '/boarding-pass', name: 'Boarding Pass', element: BoardingPass },
+  { path: '/empty', name: 'empty', element: EmptyState },
+  { path: '/control-tower', name: 'Control Tower', element: ControlTower },
+  { path: '/hangar', name: 'Hangar', element: Hangar },
+  { path: '/docs', name: 'Docs', element: Docs },
+  { path: '/settings', name: 'Settings', element: Settings },
+  { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
 ]
 
 export default routes

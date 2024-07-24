@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React, { useState } from 'react'
 import CIcon from '@coreui/icons-react'
 import { toastNotification } from './ToastNotifications'
@@ -59,6 +60,7 @@ const IdentityVerification = ({
   const [selectedOption, setSelectedOption] = useState('National ID')
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
+  const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
 
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
@@ -66,10 +68,6 @@ const IdentityVerification = ({
   const handleOptionChange = (option) => {
     setSelectedOption(option)
     setValue('identification_type', option)
-  }
-
-  const handleCheckboxChange = (e) => {
-    setIsTermsChecked(e.target.checked)
   }
 
   const handleProceed = async (formData) => {
@@ -88,6 +86,12 @@ const IdentityVerification = ({
         setStep(4)
       }
       const fullData = response.message.result[0]
+
+      if (fullData.phone == '') {
+        setShowhowUpdateDetailsRedirect(true)
+        return
+      }
+
       const retrievedData = {
         cr_id: fullData.id,
         first_name: fullData.first_name,
@@ -175,43 +179,32 @@ const IdentityVerification = ({
                 </CCallout>
               )}
             </div>
+            {showUpdateDetailsRedirect && (
+              <>
+                <CAlert color="info" className="mt-4">
+                  <h3>Account Details Incomplete</h3>
+                  <br />
+                  Please proceed to the Afyangu portal to update your <strong>
+                    phone number
+                  </strong>{' '}
+                  details. You can update this information online at{' '}
+                  <a href="https://afyayangu.go.ke" target="_blank" rel="noopener noreferrer">
+                    https://afyayangu.go.ke
+                  </a>{' '}
+                  or through our USSD service by dialing <strong>*147#</strong>.
+                </CAlert>
+              </>
+            )}
             {signupError && (
               <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                 {signupError}
               </CCallout>
             )}
-
-            {/* --- Privacy policy --- */}
-            {/* <div className="flex flex-row align-top bg-blue-50 p-4 rounded-lg mt-6">
-              <div className="flex justify-center mt-2 mr-2">
-                <CFormCheck
-                  id="agreeToTerms"
-                  name="agreeToTerms"
-                  onClick={handleCheckboxChange}
-                  {...register('agreeToTerms', { required: true })}
-                />
-              </div>
-              <p className="text-center text-sm text-gray-700">
-                By proceeding, you agree to our{' '}
-                <a href="#" className="text-blue-600">
-                  Terms and Conditions
-                </a>{' '}
-                and{' '}
-                <a href="#" className="text-blue-600">
-                  Privacy Policy
-                </a>
-                , consenting to the collection, use, and sharing of your information as described
-                therein.
-              </p>
-            </div> */}
-            <CButton
-              type="submit"
-              color="primary"
-              className="w-full py-2 mt-4"
-              // disabled={!isTermsChecked}
-            >
-              Proceed
-            </CButton>
+            {!showUpdateDetailsRedirect && (
+              <CButton type="submit" color="primary" className="w-full py-2 mt-4">
+                Proceed
+              </CButton>
+            )}
           </CForm>
         </CCardBody>
         <CCardFooter className="text-center">

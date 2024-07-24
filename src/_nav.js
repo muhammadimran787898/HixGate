@@ -1,25 +1,15 @@
 import React from 'react'
 import CIcon from '@coreui/icons-react'
 import {
-  cilBell,
-  cilCalculator,
-  cilChartPie,
-  cilCursor,
   cilDescription,
+  cilSpreadsheet,
   cilApps,
-  cilNotes,
-  cilPencil,
   cilSettings,
-  cilSpeedometer,
-  cilSearch,
-  cilPeople,
   cilContact,
-  cilHome,
   cilShieldAlt,
   cilChart,
-  cilChatBubble,
 } from '@coreui/icons'
-import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
+import { CNavItem, CNavTitle } from '@coreui/react'
 
 const _nav = [
   {
@@ -40,6 +30,12 @@ const _nav = [
   },
   {
     component: CNavItem,
+    name: 'Applications',
+    to: '/boarding-pass-applications',
+    icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" />,
+  },
+  {
+    component: CNavItem,
     name: 'Docs',
     to: '/docs',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" />,
@@ -50,7 +46,7 @@ const _nav = [
     to: '/hangar',
     icon: <CIcon icon={cilApps} customClassName="nav-icon" />,
   },
- 
+
   // --------- USER MANAGEMENT ---------------
   {
     component: CNavTitle,

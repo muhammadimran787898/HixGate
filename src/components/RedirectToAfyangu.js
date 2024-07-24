@@ -29,15 +29,19 @@ const RedirectToAfyangu = () => {
             />
           </div>
           <CAlert color="info" className="mt-4">
-            Please proceed to the Afyangu portal to create your account and then you can return here
-            to create a Castle developer account.
+            Please proceed to the Afyangu portal to create your account. <br />
+            <br />
+            You can register online at{' '}
+            <a
+              href="https://afyayangu.go.ke/#/registration"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              https://afyayangu.go.ke/#/registration
+            </a>{' '}
+            or through our USSD service by dialing <strong>*147#</strong>.
           </CAlert>
-          <div className="d-flex justify-content-center my-4 w-full">
-            <CButton color="primary" className="me-2 w-1/2" onClick={afyanguRedirect}>
-              Register on Afyangu
-            </CButton>
-          </div>
-          <CCardFooter className="text-center">
+          <CCardFooter className="text-center mt-4">
             <p className="text-gray-600">
               Already have an account?{' '}
               <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

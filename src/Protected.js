@@ -21,7 +21,7 @@ const Unauthorized = ({ navigate }) => {
   }
 
   return (
-    <CCard className="text-center">
+    <CCard className="text-center w-3/4 m-auto h-screen mt-4">
       <CCardHeader>
         <h3>Restricted Content</h3>
       </CCardHeader>

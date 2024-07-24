@@ -1,47 +1,191 @@
-import React from 'react'
-import _nav from '../../../_nav'
-import {
-  CCol,
-  CCard,
-  CCardBody,
-  CCardHeader,
-  CTab,
-  CTabContent,
-  CTabList,
-  CTabs,
-} from '@coreui/react'
-import APIAccessRequest from '../../../components/APIAccessRequest'
-import AuthorizedAPIs from '../../../components/AuthorizedAPIs'
+import React, { useState } from 'react'
+import { CopyToClipboard } from 'react-copy-to-clipboard'
+import CIcon from '@coreui/icons-react'
+import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
+import { RxEyeOpen } from 'react-icons/rx'
+import { GoEyeClosed } from 'react-icons/go'
+import { CCol, CCard, CCardBody, CCardHeader, CTabPanel, CButton, CCardText } from '@coreui/react'
+import { toastNotification } from '../../../components/ToastNotifications'
+
 const BoardingPass = () => {
+  const [showCredentials, setShowCredentials] = useState({})
+  const cardsData = [
+    {
+      entityName: 'Avenue Hospital',
+      subEntities: ['AvenueCBD', 'AvenueParklands'],
+      passID: 'AVH076',
+      domain: 'Sandbox',
+      apiKey: 'h9Xjw93d339',
+      apiSecret: '5ijemj932e93',
+      createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
+      class: 'UAT',
+      authType: 'UAT',
+      products: ['Medichek', 'PracticeManager'],
+    },
+    {
+      entityName: 'Avenue Hospital',
+      subEntities: ['AvenueGigiri', 'AvenueKaren'],
+      passID: 'AKH0190',
+      domain: 'Sandbox',
+      apiKey: '9a3i239jd3',
+      apiSecret: 'k0q23jdfi3',
+      createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
+      class: 'PROD',
+      authType: 'Production',
+      products: ['Bulk', 'Medichek', 'PracticeManager'],
+    },
+    // Add more card data as needed
+  ]
+
+  const handleShowCredentials = (index) => {
+    setShowCredentials((prevState) => ({
+      ...prevState,
+      [index]: !prevState[index],
+    }))
+  }
+
   return (
-    <CCol xs={15} className="m-auto">
+    <CCol xs={12}>
       <CCard className="mb-4">
         <CCardHeader>
-          <strong>API Access Details</strong>
+          <strong>View Passes</strong>
         </CCardHeader>
         <CCardBody>
-          <p className="text-body-secondary small">
-            You can make requests for API authorizations here. You can also view the list of all the
-            authorizations given to you for different applicaions, products and sub-entities.
-          </p>
-          <CTabs activeItemKey={2}>
-            <CTabList variant="underline-border">
-              <CTab aria-controls="api-request-tab" itemKey={1}>
-                API Access Request
-              </CTab>
-              <CTab aria-controls="authorizations-tab" itemKey={2}>
-                Authorized APIs
-              </CTab>
-            </CTabList>
-            <CTabContent>
-              {/* -----------------------   APIs Access Data ------------------------ */}
-              <APIAccessRequest />
-
-              {/* -----------------------   APIs Authorized ------------------------ */}
-              <AuthorizedAPIs />
-              {/* -----------------------   END ------------------------ */}
-            </CTabContent>
-          </CTabs>
+          {cardsData.map((card, index) => (
+            <CCard key={index} className="my-3">
+              <div className="flex md:flex-row flex-col">
+                {/* -------- 1st Part Boarding Pass Section --------*/}
+                {/* <CCardBody className="text-center bg-gray-100 text-gray-800 p-4"> */}
+                <CCardBody className="text-center bg-gray-50 text-gray-900  p-4">
+                  <div>
+                    <div>
+                      <CIcon icon={cilFlightTakeoff} height={30} style={{ color: '#4B49B6' }} />
+                      <h5 className="text-xl font-bold mb-2" style={{ color: '#4B49B6' }}>
+                        {card.entityName}
+                      </h5>
+                    </div>
+                    <div className="flex justify-around items-center my-0">
+                      <div>
+                        <p className="text-md text-gray-600" style={{ color: '#4B49B6' }}>
+                          Pass ID
+                        </p>
+                        <p className="text-lg font-semibold">{card.passID}</p>
+                      </div>
+                      <div>
+                        <CIcon icon={cilArrowRight} height={30} />
+                      </div>
+                      <div>
+                        <p className="text-md text-gray-600" style={{ color: '#4B49B6' }}>
+                          Class
+                        </p>
+                        <p className="text-lg font-semibold">{card.class}</p>
+                      </div>
+                    </div>
+                    <div
+                      className="barcode flex justify-center align-middle items-center mb-2"
+                      style={{ margin: '6px auto' }}
+                    >
+                      <img
+                        src="https://www.barcodesinc.com/generator/image.php?code=1234567890&style=196&type=C128B&width=300&height=80&xres=1&font=3"
+                        alt="Barcode"
+                      />
+                    </div>
+                    <CButton
+                      color="primary"
+                      className="mt-0 w-full"
+                      onClick={() => handleShowCredentials(index)}
+                    >
+                      {showCredentials[index] ? (
+                        <div className="flex justify-center items-center">
+                          Hide Pass Credentials <RxEyeOpen className="text-lg font-bold ml-2" />
+                        </div>
+                      ) : (
+                        <div className="flex justify-center items-center">
+                          Show Pass Credentials <GoEyeClosed className="text-lg font-bold ml-2" />
+                        </div>
+                      )}
+                    </CButton>
+                  </div>
+                </CCardBody>
+                {/* -------- 2nd Part Boarding Pass Section --------*/}
+                <CCardBody style={{ padding: '20px' }}>
+                  <div className="flex lg:flex-nowrap flex-wrap ">
+                    {/* First half of boarding pass details */}
+                    <div className=" lg:m-4 m-0">
+                      <CCardText className="text-left">
+                        <strong>Entity Name:</strong> {card.entityName}
+                      </CCardText>
+                      <CCardText>
+                        <strong>API Key:</strong>{' '}
+                        {showCredentials[index] ? card.apiKey : card.apiKey.substring(0, 3) + '...'}
+                        <CopyToClipboard text={card.apiKey}>
+                          <CIcon
+                            icon={cilCopy}
+                            height={15}
+                            style={{ cursor: 'pointer', marginLeft: '5px' }}
+                            onClick={() =>
+                              toastNotification('Successfully copied to clipboard!', 'success')
+                            }
+                          />
+                        </CopyToClipboard>
+                      </CCardText>
+                      <CCardText>
+                        <strong>APIs Secret:</strong>{' '}
+                        {showCredentials[index]
+                          ? card.apiSecret
+                          : card.apiSecret.substring(0, 3) + '...'}
+                        <CopyToClipboard text={card.apiSecret}>
+                          <CIcon
+                            icon={cilCopy}
+                            height={15}
+                            style={{ cursor: 'pointer', marginLeft: '5px' }}
+                            onClick={() =>
+                              toastNotification('Successfully copied to clipboard!', 'success')
+                            }
+                          />
+                        </CopyToClipboard>
+                      </CCardText>
+                      <CCardText className="text-left">
+                        <strong>Licensed sub-entities :</strong> {card.subEntities.length}
+                      </CCardText>
+                      <CCardText className="text-left">
+                        <strong>Authorization Type:</strong> {card.authType}
+                      </CCardText>
+                    </div>
+                    {/* 2nd half of boarding pass details */}
+                    <div className=" xl:mx-4 xl:mt-0">
+                      <CCardText className="text-left">
+                        <strong>Server:</strong> OpenHIM
+                      </CCardText>
+                      <CCardText className="text-left">
+                        <div className="flex flex-row items-center flex-wrap">
+                          <strong>Sub entities:</strong>
+                          {card.subEntities.map((subEntity, index) => (
+                            <p key={index} className="bg-gray-200 p-1 m-1 rounded-lg text-sm">
+                              {subEntity}
+                            </p>
+                          ))}
+                        </div>
+                      </CCardText>
+                      <CCardText className="text-left">
+                        <div className="flex flex-row items-center flex-wrap">
+                          <strong>Products:</strong>
+                          {card.products.map((subEntity, index) => (
+                            <p key={index} className="bg-gray-200 p-1 m-1 rounded-lg text-sm">
+                              {subEntity}
+                            </p>
+                          ))}
+                        </div>
+                      </CCardText>
+                      <CCardText className="text-left">
+                        <strong>Date Created:</strong> {card.createdOn}
+                      </CCardText>
+                    </div>
+                  </div>
+                </CCardBody>
+              </div>
+            </CCard>
+          ))}
         </CCardBody>
       </CCard>
     </CCol>
@@ -49,6 +193,3 @@ const BoardingPass = () => {
 }
 
 export default BoardingPass
-{
-  /* flex lg:flex-nowrap flex-wrap justify-center m-auto */
-}
