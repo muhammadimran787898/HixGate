@@ -54,7 +54,7 @@ const Toasts = React.lazy(() => import('./views/notifications/toasts/Toasts'))
 const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 
 // Custom Routes
-const ClientDetails = React.lazy(() => import('./views/pages/kyc/Kyc'))
+const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
 const BoardingPass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
@@ -113,7 +113,7 @@ const routes = [
   { path: '/widgets', name: 'Widgets', element: Widgets },
 
   // ----------------- CUSTOM PATHS -----------------
-  { path: '/profile', name: 'Profile', element: ClientDetails },
+  { path: '/profile', name: 'Profile', element: Profile },
   { path: '/boarding-pass', name: 'Boarding Pass', element: BoardingPass },
   { path: '/empty', name: 'empty', element: EmptyState },
   { path: '/control-tower', name: 'Control Tower', element: ControlTower },

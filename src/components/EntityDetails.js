@@ -387,7 +387,7 @@ const EntityDetails = () => {
           </div>
 
           {/* Application Selecttion */}
-          <div className="mb-3 border-1 p-2 bg-gray-100 m-2">
+          {/* <div className="mb-3 border-1 p-2 bg-gray-100 m-2">
             <CFormLabel htmlFor="primaryFirstName">
               Application Name <span className="text-red-600 text-md">*</span>
             </CFormLabel>
@@ -400,7 +400,7 @@ const EntityDetails = () => {
             {errors.contact_name && (
               <span className="text-red-600 text-sm">This is a required field</span>
             )}
-          </div>
+          </div> */}
 
           <CButton type="submit" color="primary" className="w-full py-2">
             Confirm

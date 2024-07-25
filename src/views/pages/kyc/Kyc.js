@@ -88,10 +88,6 @@ const Kyc = () => {
     setActiveTab((prevActiveTab) => Math.max(prevActiveTab - 1, 1)) // Prevent going below tab 1
   }
 
-  const handleFetchOrganizationDetails = () => {
-    console.log('Fetch data')
-  }
-
   const accountActivationHandler = async (data) => {
     const testingData = {
       email: 'scm@mail.com',
@@ -104,12 +100,19 @@ const Kyc = () => {
       console.error('Error:', error)
     }
   }
+  const [activeGrp, setAcitveGrp] = useState(1)
+  console.log(activeGrp)
+
+  const handleFetchOrganizationDetails = () => {
+    setAcitveGrp(3)
+    console.log('Fetch data')
+  }
 
   return (
     <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
         <CCardBody>
-          <CTabs activeItemKey={3} className="border-0">
+          <CTabs activeItemKey={activeGrp} className="border-0">
             <CTabList variant="tabs">
               <CTab aria-controls="facility-tab-pane" itemKey={1}>
                 Entity Search

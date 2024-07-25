@@ -30,7 +30,7 @@ const Boardingpass_applications = () => {
     formState: { errors },
   } = useForm()
   const [selectedOption, setSelectedOption] = useState('production')
-  const [isVerified, setIsVerified] = useState(false)
+  const [isVerified, setIsVerified] = useState(true)
   const [showDropdowns, setShowDropdowns] = useState(false)
 
   const toggleDropdowns = () => {
@@ -56,7 +56,7 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={2}>
+          <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
               <CTab aria-controls="uat-tab-pane" itemKey={1}>
                 Flight Simulation (UAT)
@@ -68,12 +68,32 @@ const Boardingpass_applications = () => {
             <CTabContent>
               <CTabPanel className="py-3" aria-labelledby="uat-tab-pane" itemKey={1}>
                 <CForm onSubmit={handleSubmit(handleUATApplication)}>
-                  <div className="my-2 mt-4 text-left">
-                    <CFormLabel>Organization name</CFormLabel>
-                    <CFormInput
-                      placeholder="Enter a test organization name"
-                      {...register('uat_organization_name', { required: true })}
-                    />
+                  <div className="my-2 mt-2 text-left">
+                    <div>
+                      <CFormLabel>
+                        Organization name<span className="text-red-600 text-md">*</span>
+                      </CFormLabel>
+                      <CFormInput
+                        placeholder=""
+                        {...register('uat_organization_name', { required: true })}
+                      />
+                    </div>
+                    <div className="mt-2">
+                      <CFormLabel htmlFor="primaryFirstName">
+                        Application Name <span className="text-red-600 text-md">*</span>
+                      </CFormLabel>
+                      <CFormInput
+                        type="text"
+                        id="application_name"
+                        aria-label="application_name"
+                        placeholder=""
+                        {...register('application_name', { required: true })}
+                      />
+                      {errors.contact_name && (
+                        <span className="text-red-600 text-sm">This is a required field</span>
+                      )}
+                    </div>
+
                     <CAlert color="info" className="mt-4">
                       <p>
                         Selecting UAT will create a test organization. You can only have{' '}

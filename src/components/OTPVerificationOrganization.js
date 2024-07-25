@@ -124,9 +124,9 @@ const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) =>
   }
 
   return (
-    <CCard className="w-3/4 m-auto p-6  rounded-lg">
+    <div className="w-3/4 m-auto p-6  rounded-lg">
       <div className="text-center mb-4">
-        <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
+        <h2 className="text-xl font-bold ">OTP Verification</h2>
         <p className="text-gray-600">
           The One-Time Password (OTP) will be sent to the registered organization's official phone
           number for verification.
@@ -137,8 +137,8 @@ const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) =>
           <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
             <CIcon icon={cilScreenSmartphone} width={20} style={{ '--ci-primary-color': 'blue' }} />
           </div>
-          <div className='text-center'>
-            <p className="text-blue-700 font-semibold">Send code to this number</p>
+          <div className="text-center">
+            <p className="text-primary font-semibold">Send code to this number</p>
             <p className="text-gray-700">{userPhoneNumber}</p>
           </div>
           <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
@@ -186,10 +186,8 @@ const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) =>
             )}
           </form>
         )}
-
-        
       </CCardBody>
-    </CCard>
+    </div>
   )
 }
 

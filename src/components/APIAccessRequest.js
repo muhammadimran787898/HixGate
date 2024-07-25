@@ -73,6 +73,19 @@ const APIAccessRequest = () => {
                       placeholder="Enter a test organization name"
                       {...register('uat_organization_name', { required: true })}
                     />
+                    <CFormLabel htmlFor="primaryFirstName">
+                      Application Name <span className="text-red-600 text-md">*</span>
+                    </CFormLabel>
+                    <CFormInput
+                      type="text"
+                      id="application_name"
+                      aria-label="application_name"
+                      {...register('application_name', { required: true })}
+                    />
+                    {errors.contact_name && (
+                      <span className="text-red-600 text-sm">This is a required field</span>
+                    )}
+
                     <CAlert color="info" className="mt-4">
                       <p>
                         Selecting UAT will create a test organization. You can only have{' '}
@@ -82,6 +95,7 @@ const APIAccessRequest = () => {
                       </p>
                     </CAlert>
                   </div>
+
                   <CButton type="submit" color="primary" className="w-full py-2">
                     Submit Application
                   </CButton>
