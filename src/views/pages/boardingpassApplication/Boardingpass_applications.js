@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import unDrawRestricted from '../../../assets/undraw/undraw_secure_login_pdn4.svg'
 
 import {
   CCol,
@@ -29,7 +30,7 @@ const Boardingpass_applications = () => {
     formState: { errors },
   } = useForm()
   const [selectedOption, setSelectedOption] = useState('production')
-
+  const [isVerified, setIsVerified] = useState(false)
   const [showDropdowns, setShowDropdowns] = useState(false)
 
   const toggleDropdowns = () => {
@@ -88,7 +89,19 @@ const Boardingpass_applications = () => {
                 </CForm>
               </CTabPanel>
               <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={2}>
-                <Kyc />
+                {isVerified ? (
+                  <Kyc />
+                ) : (
+                  <div className="text-center text-lg font-semibold my-3">
+                    You are not authorized to view this content. Request authorization{' '}
+                    <span className="text-blue-600">here</span>.
+                    <img
+                      src={unDrawRestricted}
+                      alt="No data illustration"
+                      className=" mx-auto w-full max-h-40"
+                    />
+                  </div>
+                )}
               </CTabPanel>
             </CTabContent>
           </CTabs>

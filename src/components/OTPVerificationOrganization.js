@@ -1,0 +1,196 @@
+/* eslint-disable react/prop-types */
+import React, { useState, useRef, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { toastNotification } from './ToastNotifications'
+import {
+  CCard,
+  CCardBody,
+  CCardHeader,
+  CButton,
+  CCardFooter,
+  CInputGroup,
+  CFormInput,
+  CCallout,
+} from '@coreui/react'
+import CIcon from '@coreui/icons-react'
+import axios from 'axios'
+import { useForm } from 'react-hook-form'
+import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
+import 'tailwindcss/tailwind.css'
+import maskData from './DataMasking'
+import { extractUserError } from './ExractErrors'
+
+const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+
+const fetcher = async (url, method = 'POST', body) => {
+  // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
+  const response = await axios({
+    method,
+    url,
+    data: body,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Basic ${encodedCredentials}`,
+    },
+  })
+  return response.data
+}
+
+const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) => {
+  const orgDataFromHealthPro = {
+    name: 'TNH',
+    phoneNumber: '+54700562291',
+  }
+  const phone = orgDataFromHealthPro.phoneNumber
+  const phoneNumberObject = { phoneNumber: phone }
+  const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
+  const inputRefs = useRef([])
+  const navigate = useNavigate()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm()
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
+  const [otpSent, setOtpSent] = useState(false)
+  const [otp_record, setOTPRecord] = useState('')
+
+  // Focus the first input when the form loads
+  useEffect(() => {
+    if (inputRefs.current[0]) {
+      inputRefs.current[0].focus()
+    }
+  }, [])
+
+  const handleOtpInputChange = (index, value) => {
+    if (value && index < otpDigits.length - 1) {
+      inputRefs.current[index + 1].focus()
+    }
+    const newOtpDigits = [...otpDigits]
+    newOtpDigits[index] = value
+    setOtpDigits(newOtpDigits)
+  }
+
+  const handleSendOtp = async () => {
+    const data = {
+      phone: orgDataFromHealthPro.phoneNumber,
+    }
+
+    try {
+      const response = await fetcher(
+        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
+        'http://localhost:3001/api/tiberbu-send-otp',
+        'POST',
+        data,
+      )
+      console.log('Response:', response)
+      toastNotification('OTP Sent successfully', 'success')
+      setOTPRecord(response.message.otp_record)
+      setOtpSent(true)
+    } catch (error) {
+      console.error('Error fetching data:', error)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
+    }
+  }
+
+  const handleVerifyOtp = async () => {
+    const otp = otpDigits.join('')
+    const otpVerificationData = {
+      otp_record: otp_record,
+      otp: otp,
+    }
+    try {
+      const response = await fetcher(
+        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
+        'http://localhost:3001/api/tiberbu-validate-otp',
+        'POST',
+        otpVerificationData,
+      )
+      console.log('OTP Verify Response:', response)
+      if (response.message.status == 'Valid') {
+        toastNotification('OTP Verification Successful', 'success')
+        onNext()
+      }
+    } catch (error) {
+      console.error('Failed to verify OTP:', error)
+      const errorMessage = extractUserError(error)
+      setSignupError(errorMessage)
+      onNext()
+    }
+    // setOtpSent(false)
+  }
+
+  return (
+    <CCard className="w-3/4 m-auto p-6  rounded-lg">
+      <div className="text-center mb-4">
+        <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
+        <p className="text-gray-600">
+          The One-Time Password (OTP) will be sent to the registered organization's official phone
+          number for verification.
+        </p>
+      </div>
+      <CCardBody>
+        <div className="flex items-center justify-evenly border border-blue-300 p-4 rounded-lg mb-6">
+          <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
+            <CIcon icon={cilScreenSmartphone} width={20} style={{ '--ci-primary-color': 'blue' }} />
+          </div>
+          <div className='text-center'>
+            <p className="text-blue-700 font-semibold">Send code to this number</p>
+            <p className="text-gray-700">{userPhoneNumber}</p>
+          </div>
+          <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
+            <CIcon icon={cilCheckCircle} width={20} style={{ '--ci-primary-color': 'blue' }} />
+          </div>
+        </div>
+
+        {/* OTP Input */}
+        {otpSent ? (
+          <form onSubmit={handleSubmit(handleVerifyOtp)}>
+            <p>Please enter the OTP sent to your mobile number.</p>
+            <div className="flex justify-center mb-4">
+              <CInputGroup className="otp-input-group">
+                {otpDigits.map((digit, index) => (
+                  <CFormInput
+                    key={index}
+                    className="otp-input m-2 text-center border-2"
+                    maxLength="1"
+                    value={digit}
+                    onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                    ref={(el) => (inputRefs.current[index] = el)}
+                  />
+                ))}
+              </CInputGroup>
+            </div>
+            <CButton type="submit" color="primary" className="w-full py-2">
+              Submit
+            </CButton>
+            {signupError && (
+              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                {signupError}
+              </CCallout>
+            )}
+          </form>
+        ) : (
+          <form onSubmit={handleSubmit(handleSendOtp)}>
+            <p>Click below to send OTP to your registered mobile number.</p>
+            <CButton type="submit" color="primary" className="w-full py-2">
+              Send OTP
+            </CButton>
+            {signupError && (
+              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+                {signupError}
+              </CCallout>
+            )}
+          </form>
+        )}
+
+        
+      </CCardBody>
+    </CCard>
+  )
+}
+
+export default OTPVerificationOrganization

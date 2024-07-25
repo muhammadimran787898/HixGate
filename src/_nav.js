@@ -22,17 +22,18 @@ const _nav = [
     to: '/control-tower',
     icon: <CIcon icon={cilChart} customClassName="nav-icon" />,
   },
+
+  {
+    component: CNavItem,
+    name: 'Check-In',
+    to: '/boarding-pass-applications',
+    icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" />,
+  },
   {
     component: CNavItem,
     name: 'Boarding Passes',
     to: '/boarding-pass',
     icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" />,
-  },
-  {
-    component: CNavItem,
-    name: 'Applications',
-    to: '/boarding-pass-applications',
-    icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" />,
   },
   {
     component: CNavItem,

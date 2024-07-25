@@ -70,7 +70,7 @@ const IdentityVerification = ({
     setValue('identification_type', option)
   }
 
-  const handleProceed = async (formData) => {
+  const handleProceedForCitizen = async (formData) => {
     const payload = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
@@ -112,6 +112,7 @@ const IdentityVerification = ({
     }
   }
 
+  const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl shadow-lg rounded-lg">
@@ -120,7 +121,13 @@ const IdentityVerification = ({
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>
-          <CForm onSubmit={handleSubmit(handleProceed)}>
+          <CForm
+            onSubmit={handleSubmit(
+              selectedOption === 'National ID'
+                ? handleProceedForCitizen
+                : handleProceedForOrganization,
+            )}
+          >
             <div className="my-2 text-left">
               <CFormLabel className="block text-gray-700 mb-2 text-left">Select ID Type</CFormLabel>
               <CRow>
@@ -139,7 +146,7 @@ const IdentityVerification = ({
                       value="National ID"
                       label="Kenyan Citizen"
                       checked={selectedOption === 'National ID'}
-                      onChange={() => handleOptionChange('National ID')}
+                      onClick={() => handleOptionChange('National ID')}
                       {...register('identification_type', { required: true })}
                     />
                   </div>
@@ -147,20 +154,19 @@ const IdentityVerification = ({
                 <CCol>
                   <div
                     className={`p-2 rounded-md m-auto ${
-                      selectedOption === 'foreign'
+                      selectedOption === 'Organization'
                         ? 'bg-blue-100 border-blue-500'
                         : 'bg-white border-gray-300'
                     } border-2`}
                   >
                     <CFormCheck
                       type="radio"
-                      id="foreignResident"
+                      id="organization"
                       name="identification_type"
-                      value="foreign"
-                      label="Foreign Resident"
-                      checked={selectedOption === 'foreign'}
-                      onChange={() => handleOptionChange('foreign')}
-                      disabled
+                      value="Organization"
+                      label="Organization"
+                      checked={selectedOption === 'Organization'}
+                      onClick={() => handleOptionChange('Organization')}
                       {...register('identification_type')}
                     />
                   </div>
@@ -168,9 +174,11 @@ const IdentityVerification = ({
               </CRow>
             </div>
             <div className="my-2 text-left">
-              <CFormLabel>ID Number</CFormLabel>
+              <CFormLabel>
+                {selectedOption === 'National ID' ? 'ID Number' : 'Organization ID'}
+              </CFormLabel>
               <CFormInput
-                placeholder="Enter your ID number"
+                placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
                 {...register('identification_number', { required: true })}
               />
               {idVerificationError && (
