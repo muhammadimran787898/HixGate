@@ -88,10 +88,10 @@ const APIAccessRequest = () => {
 
                     <CAlert color="info" className="mt-4">
                       <p>
-                        Selecting UAT will create a test organization. You can only have{' '}
-                        <strong>one</strong> UAT organization. The credentials provided will be used
-                        for all your testing needs across applications. For application-specific
-                        credentials, create a production application.
+                        This will create a test organization. You can only have <strong>one</strong>{' '}
+                        UAT organization. The credentials provided will be used for all your testing
+                        needs across applications. For application-specific credentials, create a
+                        production application.
                       </p>
                     </CAlert>
                   </div>

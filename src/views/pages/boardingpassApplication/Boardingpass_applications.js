@@ -21,7 +21,7 @@ import {
   CFormCheck,
 } from '@coreui/react'
 import Kyc from '../kyc/Kyc'
-
+import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
 const Boardingpass_applications = () => {
   const {
     register,
@@ -56,7 +56,7 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={1}>
+          <CTabs activeItemKey={2}>
             <CTabList variant="underline-border">
               <CTab aria-controls="uat-tab-pane" itemKey={1}>
                 Flight Simulation (UAT)
@@ -78,28 +78,13 @@ const Boardingpass_applications = () => {
                         {...register('uat_organization_name', { required: true })}
                       />
                     </div>
-                    <div className="mt-2">
-                      <CFormLabel htmlFor="primaryFirstName">
-                        Application Name <span className="text-red-600 text-md">*</span>
-                      </CFormLabel>
-                      <CFormInput
-                        type="text"
-                        id="application_name"
-                        aria-label="application_name"
-                        placeholder=""
-                        {...register('application_name', { required: true })}
-                      />
-                      {errors.contact_name && (
-                        <span className="text-red-600 text-sm">This is a required field</span>
-                      )}
-                    </div>
 
                     <CAlert color="info" className="mt-4">
                       <p>
-                        Selecting UAT will create a test organization. You can only have{' '}
-                        <strong>one</strong> UAT organization. The credentials provided will be used
-                        for all your testing needs across applications. For application-specific
-                        credentials, create a production application.
+                        This will create a test organization. You can only have <strong>one</strong>{' '}
+                        UAT organization. The credentials provided will be used for all your testing
+                        needs across applications. For application-specific credentials, create a
+                        production application.
                       </p>
                     </CAlert>
                   </div>
@@ -110,7 +95,9 @@ const Boardingpass_applications = () => {
               </CTabPanel>
               <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={2}>
                 {isVerified ? (
-                  <Kyc />
+                  <div className="w-full mx-2 m-auto">
+                    <OrganizationRegistrationStepper />
+                  </div>
                 ) : (
                   <div className="text-center text-lg font-semibold my-3">
                     You are not authorized to view this content. Request authorization{' '}
@@ -132,3 +119,19 @@ const Boardingpass_applications = () => {
 }
 
 export default Boardingpass_applications
+
+// <div className="mt-2">
+// <CFormLabel htmlFor="primaryFirstName">
+//   Application Name <span className="text-red-600 text-md">*</span>
+// </CFormLabel>
+// <CFormInput
+//   type="text"
+//   id="application_name"
+//   aria-label="application_name"
+//   placeholder=""
+//   {...register('application_name', { required: true })}
+// />
+// {errors.contact_name && (
+//   <span className="text-red-600 text-sm">This is a required field</span>
+// )}
+// </div>

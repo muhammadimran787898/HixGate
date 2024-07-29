@@ -17,6 +17,8 @@ import {
   CFormLabel,
   CFormTextarea,
   CFormSelect,
+  CInputGroup,
+  CInputGroupText,
   CFormCheck,
 } from '@coreui/react'
 import { useForm } from 'react-hook-form'
@@ -108,6 +110,10 @@ const Kyc = () => {
     console.log('Fetch data')
   }
 
+  const handleSystemApplicationDetails = () => {
+    console.log('details')
+  }
+
   return (
     <CCol xs={12} className="m-auto">
       <CCard className="mb-4">
@@ -120,10 +126,14 @@ const Kyc = () => {
               <CTab aria-controls="facility-tab-pane" itemKey={2}>
                 Verification
               </CTab>
+
               <CTab aria-controls="facility-tab-pane" itemKey={3}>
                 Entity Details
               </CTab>
-              <CTab aria-controls="contact-tab-pane" itemKey={4}>
+              <CTab aria-controls="facility-tab-pane" itemKey={4}>
+                System Access
+              </CTab>
+              <CTab aria-controls="contact-tab-pane" itemKey={5}>
                 Active Account
               </CTab>
             </CTabList>
@@ -134,7 +144,7 @@ const Kyc = () => {
                   <div className="my-2 mt-2 text-left">
                     <CFormLabel>Organization ID</CFormLabel>
                     <CFormInput
-                      placeholder="Enter the organization ID"
+                      placeholder="Enter the facility Code"
                       {...register('uat_organization_name', { required: true })}
                     />
                     <CAlert color="info" className="mt-4">
@@ -143,11 +153,11 @@ const Kyc = () => {
                         application only. You can request as many credentials as needed for as many
                         applications as you have.
                       </p>
-                      <p>
+                      {/* <p>
                         You will be required to obtain verification to view this organization's
                         information through an OTP prompt sent to the Business or System
                         Adinistrator for this organization.
-                      </p>
+                      </p>  */}
                     </CAlert>
                   </div>
                   <CButton type="submit" color="primary" className="w-full py-2">
@@ -162,10 +172,74 @@ const Kyc = () => {
               </CTabPanel>
 
               {/* Entity Details Data */}
-              <EntityDetails />
+              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={3}>
+                <EntityDetails />
+              </CTabPanel>
+
+              {/* Application Details */}
+              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={4}>
+                <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
+                  <div className="my-2 mt-2 text-left">
+                    <div className="flex">
+                      <div className="w-1/2 ">
+                        <CFormLabel>
+                          System name<span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
+                        <CFormInput
+                          placeholder=""
+                          {...register('system_name', { required: true })}
+                        />
+                      </div>
+                      <div className="w-1/2 mx-2">
+                        <CFormLabel>
+                          System URL<span className="text-red-600 text-md">*</span>
+                        </CFormLabel>
+                        <CInputGroup className="mb-3">
+                          <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                          <CFormInput
+                            aria-label="Sizing example input"
+                            aria-describedby="inputGroup-sizing-default"
+                            placeholder=""
+                            {...register('system_url', { required: true })}
+                          />
+                        </CInputGroup>
+                      </div>
+                    </div>
+
+                    <div className="mt-2">
+                      <CFormLabel>
+                        Private Key<span className="text-red-600 text-md">*</span>
+                      </CFormLabel>
+                      <CFormInput placeholder="" {...register('private_key', { required: true })} />
+                    </div>
+                    <div className="mt-4">
+                      <CFormLabel>
+                        Public Key<span className="text-red-600 text-md">*</span>
+                      </CFormLabel>
+                      <CFormTextarea
+                        placeholder=""
+                        rows="5"
+                        {...register('publickey', { required: true })}
+                      />
+                    </div>
+
+                    {/* <CAlert color="info" className="mt-4">
+                     <p>
+                        This will create a test organization. You can only have <strong>one</strong>{' '}
+                        UAT organization. The credentials provided will be used for all your testing
+                        needs across applications. For application-specific credentials, create a
+                        production application.
+                      </p> 
+                    </CAlert> */}
+                  </div>
+                  <CButton type="submit" color="primary" className="w-full py-2">
+                    Send
+                  </CButton>
+                </CForm>
+              </CTabPanel>
 
               {/* Deactivate Person Details Data */}
-              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={4}>
+              <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={5}>
                 <CForm onSubmit={handleSubmit(accountActivationHandler)}>
                   <CFormCheck
                     type="checkbox"

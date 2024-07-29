@@ -38,7 +38,13 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) => {
+const OTPVerificationOrganization = ({
+  onNext,
+  setSignupError,
+  signupError,
+  handleNext,
+  handlePrev,
+}) => {
   const orgDataFromHealthPro = {
     name: 'TNH',
     phoneNumber: '+54700562291',
@@ -92,7 +98,7 @@ const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) =>
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
+      // setSignupError(errorMessage)
     }
   }
 
@@ -112,80 +118,51 @@ const OTPVerificationOrganization = ({ onNext, setSignupError, signupError }) =>
       console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
-        onNext()
+        handleNext()
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
-      onNext()
+      // setSignupError(errorMessage)
     }
-    // setOtpSent(false)
   }
 
   return (
-    <div className="w-3/4 m-auto p-6  rounded-lg">
+    <div className="w-full m-auto p-6 rounded-lg">
       <div className="text-center mb-4">
         <h2 className="text-xl font-bold ">OTP Verification</h2>
         <p className="text-gray-600">
-          The One-Time Password (OTP) will be sent to the registered organization's official phone
-          number for verification.
+          The One-Time Password (OTP) was sent registered organization's official phone number for
+          verification.
         </p>
       </div>
       <CCardBody>
-        <div className="flex items-center justify-evenly border border-blue-300 p-4 rounded-lg mb-6">
-          <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
-            <CIcon icon={cilScreenSmartphone} width={20} style={{ '--ci-primary-color': 'blue' }} />
-          </div>
-          <div className="text-center">
-            <p className="text-primary font-semibold">Send code to this number</p>
-            <p className="text-gray-700">{userPhoneNumber}</p>
-          </div>
-          <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
-            <CIcon icon={cilCheckCircle} width={20} style={{ '--ci-primary-color': 'blue' }} />
-          </div>
-        </div>
-
         {/* OTP Input */}
-        {otpSent ? (
-          <form onSubmit={handleSubmit(handleVerifyOtp)}>
-            <p>Please enter the OTP sent to your mobile number.</p>
-            <div className="flex justify-center mb-4">
-              <CInputGroup className="otp-input-group">
-                {otpDigits.map((digit, index) => (
-                  <CFormInput
-                    key={index}
-                    className="otp-input m-2 text-center border-2"
-                    maxLength="1"
-                    value={digit}
-                    onChange={(e) => handleOtpInputChange(index, e.target.value)}
-                    ref={(el) => (inputRefs.current[index] = el)}
-                  />
-                ))}
-              </CInputGroup>
-            </div>
-            <CButton type="submit" color="primary" className="w-full py-2">
-              Submit
-            </CButton>
-            {signupError && (
-              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                {signupError}
-              </CCallout>
-            )}
-          </form>
-        ) : (
-          <form onSubmit={handleSubmit(handleSendOtp)}>
-            <p>Click below to send OTP to your registered mobile number.</p>
-            <CButton type="submit" color="primary" className="w-full py-2">
-              Send OTP
-            </CButton>
-            {signupError && (
-              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                {signupError}
-              </CCallout>
-            )}
-          </form>
-        )}
+        <form onSubmit={handleSubmit(handleVerifyOtp)}>
+          <p className="text-center">Please enter the OTP.</p>
+          <div className="flex justify-center mb-4 w-1/2 m-auto">
+            <CInputGroup className="otp-input-group">
+              {otpDigits.map((digit, index) => (
+                <CFormInput
+                  key={index}
+                  className="otp-input m-2 text-center border-2"
+                  maxLength="1"
+                  value={digit}
+                  onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                  ref={(el) => (inputRefs.current[index] = el)}
+                />
+              ))}
+            </CInputGroup>
+          </div>
+          {/* <CButton type="submit" color="primary" className="w-full py-2">
+            Submit
+          </CButton> */}
+          {signupError && (
+            <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+              {signupError}
+            </CCallout>
+          )}
+        </form>
       </CCardBody>
     </div>
   )

@@ -1,4 +1,5 @@
 import { atom } from 'jotai'
+const currentStepAtom = atom(0)
 
 const currentUserDetailsAtom = atom({
   full_name: '',
@@ -6,4 +7,4 @@ const currentUserDetailsAtom = atom({
   user_image: '',
 })
 
-export { currentUserDetailsAtom }
+export { currentUserDetailsAtom, currentStepAtom }

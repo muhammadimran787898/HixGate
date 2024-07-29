@@ -61,8 +61,14 @@ const ControlTower = React.lazy(() => import('./views/pages/controltower/Control
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
+const Stepper = React.lazy(
+  () => import('./views/pages/organizationRegistrationStepper/OrganizationRegistrationStepper'),
+)
 const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
+)
+const Wizard = React.lazy(
+  () => import('./views/pages/organizationRegistrationWizard/OrganizationRegistrationWizard'),
 )
 
 const routes = [
@@ -121,6 +127,8 @@ const routes = [
   { path: '/docs', name: 'Docs', element: Docs },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
+  { path: '/wizard', name: 'wizard', element: Wizard },
+  { path: '/stepper', name: 'stepper', element: Stepper },
 ]
 
 export default routes
