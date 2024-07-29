@@ -89,13 +89,13 @@ const App = () => {
             <ToastContainer
               position="top-right"
               autoClose={3000}
-              hideProgressBar={true}
+              hideProgressBar={false}
               newestOnTop={true}
               closeOnClick
               rtl={false}
               draggable
               pauseOnHover
-              theme="light"
+              theme="colored"
             />
             <Routes>
               <Route path="/404" name="Page 404" element={<Page404 />} />

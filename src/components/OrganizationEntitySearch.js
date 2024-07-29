@@ -22,7 +22,7 @@ const OrganizationEntitySearch = ({ nextStep }) => {
     <div className="py-3" aria-labelledby="facility-tab-pane">
       <CForm onSubmit={handleSubmit(handleFetchOrganizationDetails)}>
         <div className="my-2 mt-2 text-left">
-          <CFormLabel className='font-bold'>Facility Code</CFormLabel>
+          <CFormLabel className="font-bold">Facility Code</CFormLabel>
           <CFormInput
             placeholder="Enter the Facility Code"
             {...register('uat_organization_name', { required: true })}

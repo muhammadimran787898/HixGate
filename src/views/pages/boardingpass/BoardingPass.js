@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { CopyToClipboard } from 'react-copy-to-clipboard'
 import CIcon from '@coreui/icons-react'
-import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
+import { cilCopy, cilArrowRight, cilFlightTakeoff, cilLibraryAdd } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import {
@@ -19,57 +19,9 @@ import {
   CCardText,
 } from '@coreui/react'
 import { toastNotification } from '../../../components/ToastNotifications'
-const cardsData = [
-  {
-    entityName: 'Avenue Hospital',
-    system: 'HMIS-ALL',
-    passID: 'AVH076',
-    domain: 'Sandbox',
-    apiKey: 'h9Xjw93d339',
-    apiSecret: '5ijemj932e93',
-    createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-    class: 'UAT',
-    authType: 'UAT',
-    products: ['Medichek', 'PracticeManager'],
-  },
-  {
-    entityName: 'KNH Hospital',
-    system: 'HMIS-1',
-    passID: 'AKH0190',
-    domain: 'Sandbox',
-    apiKey: '9a3i239jd3',
-    apiSecret: 'k0q23jdfi3',
-    createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-    class: 'PROD',
-    authType: 'Production',
-    products: ['Bulk', 'Medichek', 'PracticeManager'],
-  },
-  {
-    entityName: 'Nairobi Hospital',
-    system: 'HMIS-3',
-    passID: 'AKH0190',
-    domain: 'Sandbox',
-    apiKey: '9a3i239jd3',
-    apiSecret: 'k0q23jdfi3',
-    createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-    class: 'PROD',
-    authType: 'Production',
-    products: ['Bulk', 'Medichek', 'PracticeManager'],
-  },
-  {
-    entityName: 'Avenue Hospital',
-    system: 'HMIS-4',
-    passID: 'AKH0190',
-    domain: 'Sandbox',
-    apiKey: '9a3i239jd3',
-    apiSecret: 'k0q23jdfi3',
-    createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-    class: 'PROD',
-    authType: 'Production',
-    products: ['Bulk', 'Medichek', 'PracticeManager'],
-  },
-  // Add more card data as needed
-]
+import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
+import { cardsData } from '../../../dummyData/dummyData'
+
 const BoardingPass = () => {
   const [showCredentials, setShowCredentials] = useState({})
   const [selectedCard, setSelectedCard] = useState(null)
@@ -77,6 +29,7 @@ const BoardingPass = () => {
   const [classFilter, setClassFilter] = useState('')
   const [entityFilter, setEntityFilter] = useState('')
   const [passIdFilter, setPassIdFilter] = useState('')
+  const [showRequestForm, setShowRequestForm] = useState(false)
   const uniqueEntities = [...new Set(cardsData.map((card) => card.entityName))]
 
   useEffect(() => {
@@ -88,6 +41,47 @@ const BoardingPass = () => {
     )
     setFilteredCards(filtered)
   }, [classFilter, entityFilter, passIdFilter, cardsData])
+
+  const handleRequestNewAuth = () => {
+    setShowRequestForm(true)
+  }
+
+  const handleCloseRequestForm = () => {
+    setShowRequestForm(false)
+  }
+
+  const handleSubmitCredentials = async (data) => {
+    try {
+      // Here you would make your API call
+      // For this example, we'll simulate an API call
+      const response = await new Promise((resolve) =>
+        setTimeout(
+          () =>
+            resolve({
+              status: 200,
+              data: {
+                apiKey: 'new_api_key_123',
+                apiSecret: 'new_api_secret_456',
+              },
+            }),
+          1000,
+        ),
+      )
+
+      console.log('API Response:', response)
+
+      if (response.status === 200) {
+        toastNotification('New credentials generated successfully!', 'success')
+        setShowRequestForm(false)
+        // Here you might want to update your cardsData with the new credentials
+      } else {
+        toastNotification('Failed to generate new credentials', 'error')
+      }
+    } catch (error) {
+      console.error('Error:', error)
+      toastNotification('An error occurred', 'error')
+    }
+  }
 
   const handleViewMore = (card) => {
     setSelectedCard(card)
@@ -142,6 +136,15 @@ const BoardingPass = () => {
           />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <CCard className="my-3 bg-blue-100 dark:bg-blue-800">
+            <CCardBody
+              className="text-center p-4 bg-gray-50 dark:text-white flex flex-col justify-center items-center cursor-pointer"
+              onClick={handleRequestNewAuth}
+            >
+              <CIcon icon={cilLibraryAdd} height={100} className="text-gray-500  mb-2" />
+              <h5 className="text-xl font-bold ">Request New Auth</h5>
+            </CCardBody>
+          </CCard>
           {filteredCards.map((card, index) => (
             <CCard key={index} className="my-3 border rounded-lg">
               <CCardBody
@@ -231,7 +234,7 @@ const BoardingPass = () => {
           ))}
         </div>
       </CCardBody>
-
+      {/* Existing Card Details Modal */}
       <CModal
         visible={selectedCard !== null}
         onClose={handleCloseModal}
@@ -280,6 +283,21 @@ const BoardingPass = () => {
               </div>
             </div>
           )}
+        </CModalBody>
+      </CModal>
+
+      {/* New Request Credentials Modal */}
+      <CModal
+        visible={showRequestForm}
+        onClose={handleCloseRequestForm}
+        size="lg"
+        alignment="center"
+      >
+        <CModalHeader closeButton className="bg-primary dark:bg-primary dark:text-white">
+          Request New Credentials
+        </CModalHeader>
+        <CModalBody className=" ">
+          <RequestCredentialsForm cardsData={cardsData} onSubmit={handleSubmitCredentials} />
         </CModalBody>
       </CModal>
     </CCard>

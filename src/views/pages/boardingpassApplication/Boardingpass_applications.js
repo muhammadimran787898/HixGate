@@ -22,6 +22,7 @@ import {
 } from '@coreui/react'
 import Kyc from '../kyc/Kyc'
 import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
+import NewFacilityRegistration from '../../../components/NewFacilityRegistration'
 const Boardingpass_applications = () => {
   const {
     register,
@@ -56,7 +57,7 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={2}>
+          <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
               <CTab aria-controls="uat-tab-pane" itemKey={1}>
                 Flight Simulation (UAT)
@@ -66,7 +67,7 @@ const Boardingpass_applications = () => {
               </CTab>
             </CTabList>
             <CTabContent>
-              <CTabPanel className="py-3" aria-labelledby="uat-tab-pane" itemKey={1}>
+              <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={1}>
                 <CForm onSubmit={handleSubmit(handleUATApplication)}>
                   <div className="my-2 mt-2 text-left">
                     <div>
@@ -81,10 +82,9 @@ const Boardingpass_applications = () => {
 
                     <CAlert color="info" className="mt-4">
                       <p>
-                        This will create a test organization. You can only have <strong>one</strong>{' '}
-                        UAT organization. The credentials provided will be used for all your testing
-                        needs across applications. For application-specific credentials, create a
-                        production application.
+                        This will create a test organization. The credentials provided will be used
+                        for your testing needs across all applications in that <strong>one</strong>{' '}
+                        organization.
                       </p>
                     </CAlert>
                   </div>
@@ -97,6 +97,7 @@ const Boardingpass_applications = () => {
                 {isVerified ? (
                   <div className="w-full mx-2 m-auto">
                     <OrganizationRegistrationStepper />
+                    {/* <NewFacilityRegistration /> */}
                   </div>
                 ) : (
                   <div className="text-center text-lg font-semibold my-3">

@@ -22,6 +22,7 @@ import {
   CFormSelect,
   CFormCheck,
 } from '@coreui/react'
+import { industries, facilityData } from '../dummyData/dummyData'
 
 const EntityDetails = ({ handleNext }) => {
   const [activeTab, setActiveTab] = useState(1)
@@ -36,56 +37,6 @@ const EntityDetails = ({ handleNext }) => {
   //   CustomFetcher,
   // )
 
-  const facilityData = {
-    name: 'Nairobi Hospital',
-    facility_name: 'Nairobi Hospital',
-    industry: 'Data Analytics or Research',
-    parent_location: 'Ministry of Health',
-    is_group: 1,
-    root_parent: 'Ministry of Health',
-    facility_code: '14507',
-    facility_registration_number: '0000000001',
-    facility_owner: 'FREDRICK MAINA',
-    facility_owner_id_number: '1234567',
-    kra_pin: 'A001234567BN',
-    insprintWalletId: '0002340349',
-    telephone_no: '+254710468897',
-    official_email: 'email@gmail.com',
-    physical_address: 'Ngong Road, Opposite KMTC - KNH CAMPUS',
-    county: 'NAIROBI',
-    sub_county: 'KILELELSHWA',
-  }
-
-  const industries = [
-    {
-      name: 'Public Healthcare Facility',
-      description: 'Facilities providing healthcare services to the public',
-    },
-    {
-      name: 'Private Healthcare Facility',
-      description: 'Privately-owned healthcare facilities offering medical services',
-    },
-    {
-      name: 'Health Informatics',
-      description: 'Field focused on the management and analysis of health information',
-    },
-    {
-      name: 'Data Analytics or Research',
-      description: 'Analyzing health data and conducting research for insights',
-    },
-    {
-      name: 'Non Governmental Organization(NGO)',
-      description: 'Organizations working in healthcare without government control',
-    },
-    {
-      name: 'Government Parastatal or Department',
-      description: 'Government-affiliated organizations involved in healthcare',
-    },
-    {
-      name: 'HealthTech or MedTech',
-      description: 'Companies developing technology solutions for healthcare',
-    },
-  ]
   // if (facilityError || industriesError) return <CAlert color="red">Failed to load</CAlert>
   // if (!facilityData || !industries) return <CAlert>Loading...</CAlert>
 
@@ -192,7 +143,7 @@ const EntityDetails = ({ handleNext }) => {
       console.error('Error:', error)
     }
   }
-  
+
   return (
     <form className="flex flex-wrap justify-between w-full m-auto">
       <div className="w-full md:w-1/2 p-2">
