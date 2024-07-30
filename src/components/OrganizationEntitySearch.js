@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { CForm, CFormLabel, CFormInput, CAlert, CButton } from '@coreui/react'
+import { CForm, CFormLabel, CFormInput, CSpinner, CAlert, CButton } from '@coreui/react'
 import { fetcher } from './CustomFetcher'
 import { extractUserError } from './ExractErrors'
+import { toastNotification } from './ToastNotifications'
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord, otp_record }) => {
   const {
     register,
@@ -12,28 +13,35 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord, o
 
   const [facilityNotFound, setFacilityNotFound] = useState(false)
   const [facility, setFacility] = useState('null')
-  
+  const [isLoading, setIsLoading] = useState(false)
 
   const onSubmit = async (data) => {
     console.log('Form data:', data)
+    setIsLoading(true)
     const result = await handleOrganizationSearch(data)
     setFacilityNotFound(!result)
+    setIsLoading(false)
   }
 
   const handleOrganizationSearch = async (data) => {
     console.log('Organization Search Data:', data)
     // Call API here
     if (facility) {
-      await handleSendOtp()
-      setCurrentStep(currentStep + 1)
-      return true
+      try {
+        await handleSendOtp()
+        setCurrentStep(currentStep + 1)
+        return true
+      } catch (error) {
+        console.error('Error sending OTP:', error)
+        toastNotification('Error sending OTP', 'error')
+        return false
+      }
     } else {
       return false
     }
   }
   const handleSendOtp = async () => {
-    const data = {
-      // phone: orgDataFromHealthPro.phoneNumber,
+    const phoneNumber = {
       phone: '+254700562291',
     }
 
@@ -42,10 +50,8 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord, o
         // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
         'http://localhost:3001/api/tiberbu-send-otp',
         'POST',
-        data,
+        phoneNumber,
       )
-      console.log('Response:', response)
-      console.log(response.message.otp_record)
       toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
     } catch (error) {
@@ -79,8 +85,17 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord, o
           </CAlert>
         </div>
         <div className="flex justify-end mt-4">
-          <CButton className="w-full" type="submit" color="primary" disabled={!isValid}>
-            Next
+          <CButton
+            className="w-full"
+            type="submit"
+            color="primary"
+            disabled={!isValid || isLoading}
+          >
+            {isLoading ? (
+              <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
+            ) : (
+              'Next'
+            )}
           </CButton>
         </div>
       </CForm>
