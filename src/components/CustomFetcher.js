@@ -1,4 +1,9 @@
 // fetcher.js
+import axios from 'axios'
+const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+
 const CustomFetcher = async (url, token, data) => {
   const response = await fetch(url, {
     method: 'POST',
@@ -19,4 +24,17 @@ const CustomFetcher = async (url, token, data) => {
   return response.json()
 }
 
-export default CustomFetcher
+const fetcher = async (url, method = 'POST', body) => {
+  const response = await axios({
+    method,
+    url,
+    data: body,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Basic ${encodedCredentials}`,
+    },
+  })
+  return response.data
+}
+
+export { fetcher, CustomFetcher }

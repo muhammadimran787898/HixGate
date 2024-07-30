@@ -9,50 +9,46 @@ import {
   CFormTextarea,
   CButton,
   CFormSelect,
+  CFormCheck,
 } from '@coreui/react'
 import { toastNotification } from './ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
-const RequestCredentialsForm = () => {
+
+const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
   const {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm()
+  } = useForm({
+    defaultValues: {
+      applications: [
+        'Client Registry',
+        'Social Health Registry',
+        'Health Workers Registry',
+        'Health Fund Registry',
+        'Transaction S',
+      ],
+    },
+  })
 
-  // Extract unique organizations from cardsData
   const uniqueOrganizations = useMemo(() => {
     return [...new Set(cardsData.map((card) => card.entityName))]
   }, [cardsData])
 
+  const applicationOptions = [
+    'Client Registry',
+    'Social Health Registry',
+    'Health Workers Registry',
+    'Health Fund Registry',
+    'Transaction S',
+    'Clinical Decision Support',
+  ]
+
   const handleSystemApplicationDetails = async (data) => {
-    try {
-      // Here you would normally make a POST request to your API
-      // For this example, we'll simulate an API response
-      const response = await new Promise((resolve) =>
-        setTimeout(
-          () =>
-            resolve({
-              status: 200,
-              data: {
-                apiKey: 'generated_api_key_123',
-                apiSecret: 'generated_api_secret_456',
-              },
-            }),
-          1000,
-        ),
-      )
-
-      console.log('API Response:', response)
-
-      if (response.status === 200) {
-        toastNotification('Credentials generated successfully!', 'success')
-      } else {
-        toastNotification('Failed to generate credentials', 'error')
-      }
-    } catch (error) {
-      console.error('Error:', error)
-      toastNotification('An error occurred', 'error')
-    }
+    console.log(data)
+    // API CALL
+    toastNotification('Authorization sent successfully', 'success')
+    setCurrentStep(currentStep + 1)
   }
 
   return (
@@ -60,7 +56,7 @@ const RequestCredentialsForm = () => {
       <div className="my-2 mt-2 text-left">
         <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel>
+            <CFormLabel htmlFor="organization">
               Organization<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
@@ -68,7 +64,7 @@ const RequestCredentialsForm = () => {
               control={control}
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
-                <CFormSelect {...field}>
+                <CFormSelect id="organization" {...field}>
                   <option value="">Select an organization</option>
                   {uniqueOrganizations.map((org, index) => (
                     <option key={index} value={org}>
@@ -83,14 +79,16 @@ const RequestCredentialsForm = () => {
             )}
           </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel>
+            <CFormLabel htmlFor="system_name">
               System name<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
               name="system_name"
               control={control}
               rules={{ required: 'System name is required' }}
-              render={({ field }) => <CFormInput {...field} placeholder="Enter system name" />}
+              render={({ field }) => (
+                <CFormInput id="system_name" {...field} placeholder="Enter system name" />
+              )}
             />
             {errors.system_name && (
               <span className="text-red-500">{errors.system_name.message}</span>
@@ -99,7 +97,7 @@ const RequestCredentialsForm = () => {
         </div>
 
         <div className="mb-4">
-          <CFormLabel>
+          <CFormLabel htmlFor="system_url">
             System URL<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <CInputGroup>
@@ -114,14 +112,16 @@ const RequestCredentialsForm = () => {
                   message: 'Enter a valid URL',
                 },
               }}
-              render={({ field }) => <CFormInput {...field} placeholder="example.com" />}
+              render={({ field }) => (
+                <CFormInput id="system_url" {...field} placeholder="example.com" />
+              )}
             />
           </CInputGroup>
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
 
         <div className="mb-4">
-          <CFormLabel>
+          <CFormLabel htmlFor="private_key">
             Private Key<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <Controller
@@ -129,14 +129,19 @@ const RequestCredentialsForm = () => {
             control={control}
             rules={{ required: 'Private key is required' }}
             render={({ field }) => (
-              <CFormInput {...field} type="password" placeholder="Enter private key" />
+              <CFormInput
+                id="private_key"
+                {...field}
+                type="password"
+                placeholder="Enter private key"
+              />
             )}
           />
           {errors.private_key && <span className="text-red-500">{errors.private_key.message}</span>}
         </div>
 
         <div className="mb-4">
-          <CFormLabel>
+          <CFormLabel htmlFor="public_key">
             Public Key<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <Controller
@@ -144,10 +149,37 @@ const RequestCredentialsForm = () => {
             control={control}
             rules={{ required: 'Public key is required' }}
             render={({ field }) => (
-              <CFormTextarea {...field} rows="5" placeholder="Enter public key" />
+              <CFormTextarea id="public_key" {...field} rows="5" placeholder="Enter public key" />
             )}
           />
           {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+        </div>
+
+        <div className="mb-4">
+          <CFormLabel>HIE Applications</CFormLabel>
+          <Controller
+            name="applications"
+            control={control}
+            render={({ field }) => (
+              <div className="grid grid-cols-4">
+                {applicationOptions.map((app) => (
+                  <CFormCheck
+                    key={app}
+                    id={`app-${app}`}
+                    label={app}
+                    checked={field.value.includes(app)}
+                    className="my-1"
+                    onChange={(e) => {
+                      const updatedApps = e.target.checked
+                        ? [...field.value, app]
+                        : field.value.filter((a) => a !== app)
+                      field.onChange(updatedApps)
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          />
         </div>
       </div>
 

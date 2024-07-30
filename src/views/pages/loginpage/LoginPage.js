@@ -66,7 +66,6 @@ const LoginForm = () => {
           </div>
 
           {/* -------------LOGIN PROCESS ----------------- */}
-          {/* <CCard className="w-full max-w-lg p-6 shadow-lg rounded-lg"> */}
           <CCard className="px-8 m-4 xl:w-5/12 lg:w:1/3 w-5/6">
             <CCardHeader className="text-center mb-4">
               {/* SVG Illustration */}

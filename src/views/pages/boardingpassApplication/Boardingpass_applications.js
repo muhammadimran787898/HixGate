@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import unDrawRestricted from '../../../assets/undraw/undraw_secure_login_pdn4.svg'
-
+import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
 import {
   CCol,
   CCard,
@@ -11,18 +11,14 @@ import {
   CForm,
   CFormLabel,
   CFormInput,
-  CRow,
   CAlert,
   CTab,
   CTabContent,
   CTabList,
   CTabPanel,
   CTabs,
-  CFormCheck,
 } from '@coreui/react'
-import Kyc from '../kyc/Kyc'
-import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
-import NewFacilityRegistration from '../../../components/NewFacilityRegistration'
+
 const Boardingpass_applications = () => {
   const {
     register,
@@ -57,7 +53,7 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={1}>
+          <CTabs activeItemKey={2}>
             <CTabList variant="underline-border">
               <CTab aria-controls="uat-tab-pane" itemKey={1}>
                 Flight Simulation (UAT)

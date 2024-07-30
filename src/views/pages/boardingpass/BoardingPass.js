@@ -138,10 +138,10 @@ const BoardingPass = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           <CCard className="my-3 bg-blue-100 dark:bg-blue-800">
             <CCardBody
-              className="text-center p-4 bg-gray-50 dark:text-white flex flex-col justify-center items-center cursor-pointer"
+              className="text-center p-4  flex flex-col justify-center items-center cursor-pointer"
               onClick={handleRequestNewAuth}
             >
-              <CIcon icon={cilLibraryAdd} height={100} className="text-gray-500  mb-2" />
+              <CIcon icon={cilLibraryAdd} height={100} color="white" className=" mb-2" />
               <h5 className="text-xl font-bold ">Request New Auth</h5>
             </CCardBody>
           </CCard>
@@ -293,7 +293,7 @@ const BoardingPass = () => {
         size="lg"
         alignment="center"
       >
-        <CModalHeader closeButton className="bg-primary dark:bg-primary dark:text-white">
+        <CModalHeader closeButton className="font-bold">
           Request New Credentials
         </CModalHeader>
         <CModalBody className=" ">
