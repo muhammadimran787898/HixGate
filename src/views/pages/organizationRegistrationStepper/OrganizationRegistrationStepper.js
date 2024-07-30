@@ -6,13 +6,15 @@ import OTPVerificationOrganization from '../../../components/OTPVerificationOrga
 import EntityDetails from '../../../components/EntityDetails'
 import Confirmation from '../../../components/Confirmation'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
+import ProdRequestIntro from '../../../components/ProdRequestIntro'
 
 const steps = [
-  { id: 1, name: 'Find Facility' },
-  { id: 2, name: 'Verification' },
-  { id: 3, name: 'Facility Details' },
-  { id: 4, name: 'Authentication Request' },
-  { id: 5, name: 'Confirmation' },
+  { id: 1, name: 'Intro' },
+  { id: 2, name: 'Find Facility' },
+  { id: 3, name: 'Verification' },
+  { id: 4, name: 'Facility Details' },
+  { id: 5, name: 'Authentication Request' },
+  { id: 6, name: 'Confirmation' },
 ]
 
 const OrganizationRegistrationStepper = () => {
@@ -39,6 +41,9 @@ const OrganizationRegistrationStepper = () => {
       </Stepper>
       <div className="p-4 mt-2 border rounded-lg">
         {currentStep === 0 && (
+          <ProdRequestIntro currentStep={currentStep} setCurrentStep={setCurrentStep} />
+        )}
+        {currentStep === 1 && (
           <OrganizationEntitySearch
             currentStep={currentStep}
             setCurrentStep={setCurrentStep}
@@ -46,14 +51,14 @@ const OrganizationRegistrationStepper = () => {
             setOTPRecord={setOTPRecord}
           />
         )}
-        {currentStep === 1 && <OTPVerificationOrganization otp_record={otp_record} />}
-        {currentStep === 2 && (
+        {currentStep === 2 && <OTPVerificationOrganization otp_record={otp_record} />}
+        {currentStep === 3 && (
           <EntityDetails currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
-        {currentStep === 3 && (
+        {currentStep === 4 && (
           <RequestCredentialsForm currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
-        {currentStep === 4 && <Confirmation />}
+        {currentStep === 5 && <Confirmation />}
       </div>
     </div>
   )
