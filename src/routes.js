@@ -67,9 +67,6 @@ const Stepper = React.lazy(
 const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
 )
-const Wizard = React.lazy(
-  () => import('./views/pages/organizationRegistrationWizard/OrganizationRegistrationWizard'),
-)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -127,7 +124,6 @@ const routes = [
   { path: '/docs', name: 'Docs', element: Docs },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
-  { path: '/wizard', name: 'wizard', element: Wizard },
   { path: '/stepper', name: 'stepper', element: Stepper },
 ]
 

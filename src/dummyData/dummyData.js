@@ -102,4 +102,89 @@ const facilityData = {
   sub_county: 'KILELELSHWA',
 }
 
-export { cardsData, industries, facilityData }
+const appsData = [
+  {
+    id: 1,
+    title: 'Slack Web API',
+    views: 1270,
+    stars: 65,
+    description:
+      'Interact with the Slack platform using its HTTP RPC-based Web API for seamless integration.',
+    category: 'Communication',
+    bgColor: '#4A154B',
+    logoUrl: 'https://a.slack-edge.com/80588/marketing/img/icons/icon_slack_hash_colored.png',
+  },
+  {
+    id: 2,
+    title: 'GitHub REST API',
+    views: 2450,
+    stars: 132,
+    description:
+      'Access GitHub resources and perform various operations on repositories, issues, and more.',
+    category: 'Developer Tools',
+    bgColor: '#24292e',
+    logoUrl: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png',
+  },
+  {
+    id: 3,
+    title: 'Stripe Payments API',
+    views: 1890,
+    stars: 98,
+    description: 'Integrate secure payment processing into your applications with ease.',
+    category: 'Finance',
+    bgColor: '#6772e5',
+    logoUrl: 'https://stripe.com/img/v3/home/twitter.png',
+  },
+  {
+    id: 4,
+    title: 'Twilio SMS API',
+    views: 1560,
+    stars: 76,
+    description: 'Send and receive SMS messages programmatically through your applications.',
+    category: 'Communication',
+    bgColor: '#F22F46',
+    logoUrl: 'https://www.twilio.com/assets/icons/twilio-icon-512x512-dca8c6a1919f40a3.png',
+  },
+  {
+    id: 5,
+    title: 'OpenWeatherMap API',
+    views: 2100,
+    stars: 88,
+    description:
+      'Access current weather data, forecasts, and historical data for any location worldwide.',
+    category: 'Weather',
+    bgColor: '#EB6E4B',
+    logoUrl:
+      'https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png',
+  },
+]
+
+const appCategories = [
+  'Accounting',
+  'Analytics',
+  'Business',
+  'Communication',
+  'Customer Relations',
+  'Developer',
+  'E-Commerce',
+  'Extension',
+  'Featured',
+  'Frappe CRM (Integration)',
+  'Healthcare',
+  'Human Resources',
+  'Integrations',
+  'Localization',
+  'Marketing',
+  'Mobile',
+  'Non-Profit',
+  'Productivity',
+  'Retail',
+  'Storage',
+  'Support',
+  'Themes',
+  'Utilities',
+  'Website',
+]
+
+
+export { cardsData, appCategories, industries, facilityData, appsData }
