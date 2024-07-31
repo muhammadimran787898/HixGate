@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+import Multiselect from './Multiselect'
 import {
   CForm,
   CFormLabel,
@@ -13,7 +14,7 @@ import {
 } from '@coreui/react'
 import { toastNotification } from './ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
-
+import { defaultAppOptions } from '../dummyData/dummyData'
 const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
   const {
     control,
@@ -21,13 +22,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      applications: [
-        'Client Registry',
-        'Social Health Registry',
-        'Health Workers Registry',
-        'Health Fund Registry',
-        'Transaction S',
-      ],
+      applications: defaultAppOptions || [],
     },
   })
 
@@ -35,17 +30,13 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
     return [...new Set(cardsData.map((card) => card.entityName))]
   }, [cardsData])
 
-  const applicationOptions = [
-    'Client Registry',
-    'Social Health Registry',
-    'Health Workers Registry',
-    'Health Fund Registry',
-    'Transaction S',
-    'Clinical Decision Support',
-  ]
-
   const handleSystemApplicationDetails = async (data) => {
-    console.log(data)
+    const formattedData = {
+      ...data,
+      applications: data.applications.map((app) => app.value),
+    }
+
+    console.log(formattedData)
     // API CALL
     toastNotification('Authorization sent successfully', 'success')
     setCurrentStep(currentStep + 1)
@@ -95,7 +86,6 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             )}
           </div>
         </div>
-
         <div className="mb-4">
           <CFormLabel htmlFor="system_url">
             System URL<span className="text-red-600 text-md">*</span>
@@ -119,7 +109,6 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           </CInputGroup>
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
-
         <div className="mb-4">
           <CFormLabel htmlFor="private_key">
             Private Key<span className="text-red-600 text-md">*</span>
@@ -139,7 +128,6 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           />
           {errors.private_key && <span className="text-red-500">{errors.private_key.message}</span>}
         </div>
-
         <div className="mb-4">
           <CFormLabel htmlFor="public_key">
             Public Key<span className="text-red-600 text-md">*</span>
@@ -154,33 +142,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           />
           {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
         </div>
-
-        <div className="mb-4">
-          <CFormLabel>HIE Applications</CFormLabel>
-          <Controller
-            name="applications"
-            control={control}
-            render={({ field }) => (
-              <div className="grid grid-cols-4">
-                {applicationOptions.map((app) => (
-                  <CFormCheck
-                    key={app}
-                    id={`app-${app}`}
-                    label={app}
-                    checked={field.value.includes(app)}
-                    className="my-1"
-                    onChange={(e) => {
-                      const updatedApps = e.target.checked
-                        ? [...field.value, app]
-                        : field.value.filter((a) => a !== app)
-                      field.onChange(updatedApps)
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-          />
-        </div>
+        <Multiselect control={control} />
       </div>
 
       <CButton type="submit" color="primary" className="w-full py-2">

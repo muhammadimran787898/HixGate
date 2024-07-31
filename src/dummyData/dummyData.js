@@ -186,5 +186,31 @@ const appCategories = [
   'Website',
 ]
 
+const applicationOptions = [
+  {
+    label: 'Standard',
+    options: [
+      { value: 'Client Registry', label: 'Client Registry' },
+      { value: 'Social Health Registry', label: 'Social Health Registry' },
+      { value: 'Health Workers Registry', label: 'Health Workers Registry' },
+      { value: 'Health Fund Registry', label: 'Health Fund Registry' },
+      { value: 'Transaction Something', label: 'Transaction Something' },
+    ],
+  },
+  {
+    label: 'Advanced',
+    options: [{ value: 'Clinical Decision Support', label: 'Clinical Decision Support' }],
+  },
+]
 
-export { cardsData, appCategories, industries, facilityData, appsData }
+const defaultAppOptions = applicationOptions[0].options
+
+export {
+  applicationOptions,
+  defaultAppOptions,
+  cardsData,
+  appCategories,
+  industries,
+  facilityData,
+  appsData,
+}

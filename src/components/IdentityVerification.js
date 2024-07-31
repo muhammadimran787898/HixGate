@@ -27,6 +27,7 @@ import { extractUserError } from './ExractErrors'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const LOCAL_PROXY_BASE_URL = import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL
+// const LOCAL_PROXY_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
 const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
