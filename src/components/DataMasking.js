@@ -1,14 +1,15 @@
 const maskData = (data) => {
   const maskString = (str) => {
-    if (!str) return str
+    if (typeof str !== 'string') return str
     if (str.length <= 2) return str
     const firstTwo = str.slice(0, 2)
     return `${firstTwo}${'*'.repeat(str.length - 2)}`
   }
 
   const maskEmail = (email) => {
-    if (!email) return email
+    if (typeof email !== 'string') return email
     const [localPart, domain] = email.split('@')
+    if (!domain) return maskString(email) // Handle case where email doesn't contain @
     if (localPart.length <= 2) return `${localPart}*@${domain}`
     const firstTwo = localPart.slice(0, 2)
     const lastChar = localPart.slice(-1)
@@ -16,7 +17,7 @@ const maskData = (data) => {
   }
 
   const maskPhoneNumber = (phone) => {
-    if (!phone) return phone
+    if (typeof phone !== 'string') return phone
     if (phone.length <= 7) return phone
     const firstSix = phone.slice(0, 7)
     const lastDigit = phone.slice(-1)
@@ -24,13 +25,13 @@ const maskData = (data) => {
   }
 
   const maskFully = (str) => {
-    if (!str) return str
+    if (typeof str !== 'string') return str
     return '*'.repeat(str.length)
   }
 
   const maskedData = {}
   for (const key in data) {
-    if (!data[key]) {
+    if (data[key] === null || data[key] === undefined) {
       maskedData[key] = data[key]
     } else if (key === 'email' || key === 'official_email') {
       maskedData[key] = maskEmail(data[key])
@@ -38,7 +39,6 @@ const maskData = (data) => {
       maskedData[key] = maskPhoneNumber(data[key])
     } else if (
       [
-        'name',
         'cr_id',
         'facility_code',
         'facility_name',

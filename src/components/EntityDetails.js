@@ -1,6 +1,14 @@
 import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import { CButton, CFormInput, CFormLabel, CFormTextarea, CFormSelect, CAlert } from '@coreui/react'
+import {
+  CButton,
+  CFormInput,
+  CFormLabel,
+  CFormTextarea,
+  CSpinner,
+  CFormSelect,
+  CAlert,
+} from '@coreui/react'
 import { industries } from '../dummyData/dummyData'
 import { fetcher } from './CustomFetcher'
 import { toastNotification } from './ToastNotifications'
@@ -13,7 +21,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
-
+  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -26,7 +34,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       industry: '',
     },
   })
-
+  const [selectedIndustry, setSelectedIndustry] = useState('')
   const handleIndustryChange = (e) => {
     const selectedValue = e.target.value
     setSelectedIndustry(selectedValue)
@@ -35,12 +43,18 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
 
   const onSubmit = async (data) => {
     console.log('Submitted data:', facilityData)
+    setIsLoading(true)
 
     try {
       const response = await fetcher(
-        'http://localhost:3001/api/submit-entity-details',
+        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
         'POST',
-        maskedFacilityData,
+        facilityData,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+          },
+        },
       )
       console.log('API Response:', response)
       toastNotification('Entity details submitted successfully', 'success')
@@ -50,6 +64,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       console.error('Failed to submit entity details:', error)
       const errorMessage = extractUserError(error)
       toastNotification(errorMessage, 'error')
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -150,9 +166,16 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           <CFormTextarea id="physicalAddress" {...register('physical_address')} readOnly rows={2} />
         </div>
       </div>
-      <div className="flex w-full justify-end mt-4">
-        <CButton className="w-full" type="submit" color="primary">
-          Next
+      <div className="flex justify-end mt-4">
+        <CButton className="w-full" type="submit" color="primary" disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
+              <span className="ml-2">Loading</span>
+            </>
+          ) : (
+            'Next'
+          )}
         </CButton>
       </div>
     </form>
