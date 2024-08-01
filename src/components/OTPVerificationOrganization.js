@@ -4,15 +4,11 @@ import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 import { toastNotification } from './ToastNotifications'
 import { extractUserError } from './ExractErrors'
-import { fetcher } from './CustomFetcher'
+import axios from 'axios'
 
-const PROXY_BASE_URL = import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL
 const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }) => {
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const inputRefs = useRef([])
-  useEffect(() => {
-    console.log('otp_record in OTPVerificationOrganization:', otp_record)
-  }, [otp_record])
 
   const {
     handleSubmit,
@@ -36,24 +32,32 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   }
 
   const handleVerifyOtp = async () => {
+    console.log(otp_record)
     const otp = otpDigits.join('')
     const otpVerificationData = {
       otp_record: otp_record,
       otp: otp,
     }
-    console.log(otpVerificationData)
+
     try {
-      const response = await fetcher(
-        `${PROXY_BASE_URL}/tiberbu-validate-otp`,
-        'POST',
+      const response = await axios.post(
+        `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
         otpVerificationData,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+          },
+        },
       )
-      console.log('OTP Verify Response:', response)
-      if (response.message.status === 'Valid') {
+
+      console.log('OTP Verify Response:', response.d)
+
+      if (response.data.message && response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         setCurrentStep(currentStep + 1)
       } else {
-        setError('otp', { type: 'manual', message: 'Invalid OTP' })
+        const errorMessage = response.data.message.error_message || 'Invalid OTP'
+        setError('otp', { type: 'manual', message: errorMessage })
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
@@ -95,7 +99,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
           )}
           <div className="flex justify-end mt-4">
             <CButton className="w-full" type="submit" color="primary">
-              Next
+              Verify OTP
             </CButton>
           </div>
         </form>

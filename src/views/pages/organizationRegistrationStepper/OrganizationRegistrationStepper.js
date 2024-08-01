@@ -51,7 +51,13 @@ const OrganizationRegistrationStepper = () => {
             setOTPRecord={setOTPRecord}
           />
         )}
-        {currentStep === 2 && <OTPVerificationOrganization otp_record={otp_record} />}
+        {currentStep === 2 && (
+          <OTPVerificationOrganization
+            currentStep={currentStep}
+            setCurrentStep={setCurrentStep}
+            otp_record={otp_record}
+          />
+        )}
         {currentStep === 3 && (
           <EntityDetails currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
