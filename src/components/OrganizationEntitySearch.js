@@ -4,6 +4,11 @@ import { CForm, CFormLabel, CFormInput, CSpinner, CAlert, CButton } from '@coreu
 import axios from 'axios'
 import { toastNotification } from './ToastNotifications'
 import { extractUserError } from './ExractErrors'
+import { useAtom } from 'jotai'
+import { facilityCodeAtom } from './atoms/Atoms'
+
+
+
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
     register,
@@ -11,6 +16,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     formState: { errors, isValid },
   } = useForm({ mode: 'onChange' })
 
+  const [, setFacilityCode] = useAtom(facilityCodeAtom)
   const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState(null)
 
@@ -31,6 +37,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
       if (response.data.message && response.data.message.otp_record) {
         setOTPRecord(response.data.message.otp_record)
+        setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
         setCurrentStep(currentStep + 1)
       } else {

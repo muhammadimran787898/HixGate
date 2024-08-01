@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react'
 import { createContext, useContext } from 'react'
 import { useAtom, atom } from 'jotai'
-import { currentUserDetailsAtom } from './Atoms'
+import { currentUserDetailsAtom } from './atoms/Atoms'
 import { getCookie } from './Cookies'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'

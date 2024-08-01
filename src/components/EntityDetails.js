@@ -1,22 +1,28 @@
 import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { CButton, CFormInput, CFormLabel, CFormTextarea, CFormSelect, CAlert } from '@coreui/react'
-import { industries, facilityData } from '../dummyData/dummyData'
+import { industries } from '../dummyData/dummyData'
 import { fetcher } from './CustomFetcher'
 import { toastNotification } from './ToastNotifications'
 import { extractUserError } from './ExractErrors'
+import { useAtom } from 'jotai'
+import { facilityDataAtom } from './atoms/Atoms'
+import maskData from './DataMasking'
 
 const EntityDetails = ({ currentStep, setCurrentStep }) => {
-  // const [selectedIndustry, setSelectedIndustry] = useState('')
+  const [facilityDataResponse] = useAtom(facilityDataAtom)
+  const facilityData = facilityDataResponse.message[0]
+  const maskedFacilityData = maskData(facilityData)
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    control, reset
+    control,
+    reset,
   } = useForm({
     defaultValues: {
-      ...facilityData,
+      ...maskedFacilityData,
       industry: '',
     },
   })
@@ -28,14 +34,13 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   }
 
   const onSubmit = async (data) => {
-    console.log('Submitted data:', data)
+    console.log('Submitted data:', facilityData)
 
     try {
-      // Replace with your actual API endpoint
       const response = await fetcher(
         'http://localhost:3001/api/submit-entity-details',
         'POST',
-        data,
+        maskedFacilityData,
       )
       console.log('API Response:', response)
       toastNotification('Entity details submitted successfully', 'success')

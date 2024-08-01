@@ -1,6 +1,4 @@
 const maskData = (data) => {
-  // console.log(data)
-
   const maskString = (str) => {
     if (!str) return str
     if (str.length <= 2) return str
@@ -25,16 +23,42 @@ const maskData = (data) => {
     return `${firstSix}${'*'.repeat(phone.length - 8)}${lastDigit}`
   }
 
+  const maskFully = (str) => {
+    if (!str) return str
+    return '*'.repeat(str.length)
+  }
+
   const maskedData = {}
   for (const key in data) {
     if (!data[key]) {
       maskedData[key] = data[key]
-    } else if (key === 'email') {
+    } else if (key === 'email' || key === 'official_email') {
       maskedData[key] = maskEmail(data[key])
-    } else if (key === 'phoneNumber') {
+    } else if (key === 'phoneNumber' || key === 'telephone_no') {
       maskedData[key] = maskPhoneNumber(data[key])
-    } else if (key === 'cr_id') {
-      // No action needed
+    } else if (
+      [
+        'name',
+        'cr_id',
+        'facility_code',
+        'facility_name',
+        'industry',
+        'county',
+        'sub_county',
+        'physical_address',
+      ].includes(key)
+    ) {
+      maskedData[key] = data[key] // No masking for these fields
+    } else if (
+      [
+        'facility_registration_number',
+        'facility_owner',
+        'facility_owner_id_number',
+        'kra_pin',
+        'finsprint_wallet_id',
+      ].includes(key)
+    ) {
+      maskedData[key] = maskFully(data[key])
     } else {
       maskedData[key] = maskString(data[key])
     }
