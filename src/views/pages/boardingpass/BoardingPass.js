@@ -5,7 +5,6 @@ import { cilCopy, cilArrowRight, cilFlightTakeoff, cilLibraryAdd } from '@coreui
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import {
-  CCol,
   CCard,
   CCardBody,
   CFormSelect,
@@ -14,9 +13,7 @@ import {
   CModal,
   CModalBody,
   CModalHeader,
-  CTabPanel,
   CButton,
-  CCardText,
 } from '@coreui/react'
 import { toastNotification } from '../../../components/ToastNotifications'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
@@ -52,8 +49,6 @@ const BoardingPass = () => {
 
   const handleSubmitCredentials = async (data) => {
     try {
-      // Here you would make your API call
-      // For this example, we'll simulate an API call
       const response = await new Promise((resolve) =>
         setTimeout(
           () =>

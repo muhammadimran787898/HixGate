@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Select from 'react-select'
 import { Controller } from 'react-hook-form'
 import { applicationOptions, defaultAppOptions } from '../dummyData/dummyData'

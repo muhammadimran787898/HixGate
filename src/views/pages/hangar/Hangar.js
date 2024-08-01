@@ -1,32 +1,18 @@
 import React, { useState } from 'react'
-import EmptyPage from '../../../components/EmptyState'
-import {
-  CContainer,
-  CRow,
-  CCol,
-  CCard,
-  CCardBody,
-  CCardTitle,
-  CCardText,
-  CCardHeader,
-  CFormInput,
-  CButton,
-  CImage,
-} from '@coreui/react'
-import { appCategories } from '../../../dummyData/dummyData'
-import AppsList from '../../../components/apps/AppsList'
+import EmptyPage from '@src/components/EmptyState'
+import { Hangar } from '@src/components/hangar'
 
-const Hangar = () => {
+const HangarPage = () => {
   const [data, setControlData] = useState('null')
 
   if (data == null) {
     return <EmptyPage />
   } else {
-    return <AppsList />
+    return <Hangar />
   }
 }
 
-export default Hangar
+export default HangarPage
 
 //       <CRow>
 //         <CCol md="4">
