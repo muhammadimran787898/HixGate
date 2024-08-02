@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
+import axios from 'axios'
 import {
   CButton,
   CFormInput,
@@ -43,13 +44,19 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
 
   const onSubmit = async (data) => {
     console.log('Submitted data:', facilityData)
+    const updatedFacilityData = {
+      ...facilityData,
+      contact_person_email: 'test@mail.com',
+      contact_telephone: '+254700562291',
+      industry: data.industry,
+    }
+    console.log(updatedFacilityData)
     setIsLoading(true)
 
     try {
-      const response = await fetcher(
+      const response = await axios.post(
         `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
-        'POST',
-        facilityData,
+        updatedFacilityData,
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
@@ -62,6 +69,15 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       setCurrentStep(currentStep + 1)
     } catch (error) {
       console.error('Failed to submit entity details:', error)
+      if (error.response) {
+        console.error('Error data:', error.response.data)
+        console.error('Error status:', error.response.status)
+        console.error('Error headers:', error.response.headers)
+      } else if (error.request) {
+        console.error('Error request:', error.request)
+      } else {
+        console.error('Error message:', error.message)
+      }
       const errorMessage = extractUserError(error)
       toastNotification(errorMessage, 'error')
     } finally {
@@ -75,10 +91,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       className="flex flex-wrap justify-between w-full m-auto"
     >
       <div className="w-full md:w-1/2 p-2">
-        <div className="mb-3">
-          <CFormLabel htmlFor="name">Name</CFormLabel>
-          <CFormInput type="text" id="name" {...register('name')} readOnly />
-        </div>
         <div className="mb-3">
           <CFormLabel htmlFor="facilityName">Facility Name</CFormLabel>
           <CFormInput type="text" id="facilityName" {...register('facility_name')} readOnly />

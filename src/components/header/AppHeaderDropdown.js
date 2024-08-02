@@ -1,7 +1,5 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import {
-  CAvatar,
-  CBadge,
   CDropdown,
   CDropdownDivider,
   CDropdownHeader,
@@ -9,20 +7,8 @@ import {
   CDropdownMenu,
   CDropdownToggle,
 } from '@coreui/react'
-import {
-  cilBell,
-  cilCreditCard,
-  cilCommentSquare,
-  cilEnvelopeOpen,
-  cilFile,
-  cilLockLocked,
-  cilSettings,
-  cilTask,
-  cilUser,
-} from '@coreui/icons'
+import { cilLockLocked, cilSettings, cilUser } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
-
-import avatar8 from './../../assets/images/avatars/8.jpg'
 
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
@@ -32,7 +18,7 @@ const AppHeaderDropdown = () => {
   const { logout } = useFrappeAuth()
   const navigate = useNavigate()
   const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))
-
+  console.log(currentUserDisplayName)
   const logoutHandler = () => {
     logout()
     eraseCookie('username')
@@ -42,7 +28,7 @@ const AppHeaderDropdown = () => {
   const getInitials = (fullName) => {
     const names = fullName.split(' ')
     if (names.length === 1) {
-      return names[0].charAt(0).toUpperCase() // Only first name available
+      return names[0].charAt(0).toUpperCase()
     } else {
       return `${names[0].charAt(0).toUpperCase()}${names[names.length - 1].charAt(0).toUpperCase()}` // First and last name initials
     }

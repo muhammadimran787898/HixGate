@@ -40,6 +40,7 @@ const maskData = (data) => {
     } else if (
       [
         'cr_id',
+        'name',
         'facility_code',
         'facility_name',
         'industry',
@@ -48,7 +49,7 @@ const maskData = (data) => {
         'physical_address',
       ].includes(key)
     ) {
-      maskedData[key] = data[key] // No masking for these fields
+      maskedData[key] = data[key]
     } else if (
       [
         'facility_registration_number',
@@ -56,6 +57,8 @@ const maskData = (data) => {
         'facility_owner_id_number',
         'kra_pin',
         'finsprint_wallet_id',
+        'parent_location',
+        'root_parent',
       ].includes(key)
     ) {
       maskedData[key] = maskFully(data[key])

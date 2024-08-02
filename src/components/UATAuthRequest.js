@@ -26,6 +26,18 @@ const UATAuthRequest = ({ currentStep, setCurrentStep }) => {
           </CFormLabel>
           <CFormInput placeholder="" {...register('uat_organization_name', { required: true })} />
         </div>
+        <div className="mt-3">
+          <CFormLabel>
+            System URL<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <CFormInput placeholder="" {...register('system_url', { required: true })} />
+        </div>
+        <div className="mt-3">
+          <CFormLabel>
+            Callback URL<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <CFormInput placeholder="" {...register('callback_url', { required: true })} />
+        </div>
 
         <CAlert color="info" className="mt-4">
           <p>
