@@ -7,7 +7,7 @@ import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCard, CCallout, CCardBody, CCardFooter, CCardHeader } from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 
-const LoginForm = () => {
+const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
   const {
     register,
@@ -24,7 +24,6 @@ const LoginForm = () => {
 
   const loginHandler = (data) => {
     login({ username: data.username, password: data.password })
-      // login({ username: 'administrator', password: 'password24' })
       .then((res) => {
         navigate('/control-tower')
       })
@@ -42,7 +41,7 @@ const LoginForm = () => {
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
       <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-evenly items-center dark:bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
+        <div className="flex m-auto justify-evenly items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
             className="hidden md:flex bg-black flex-wrap  h-full w-2/3 text-center text-white"
@@ -66,16 +65,19 @@ const LoginForm = () => {
           </div>
 
           {/* -------------LOGIN PROCESS ----------------- */}
-          <CCard className="px-8 m-4 xl:w-5/12 lg:w:1/3 w-5/6">
-            <CCardHeader className="text-center mb-4">
+          <CCard
+            style={{ backgroundColor: '#f7fafc' }}
+            className=" px-8 m-4 xl:w-5/12 lg:w:1/3 w-5/6 "
+          >
+            <CCardHeader className="text-center mb-4 ">
               {/* SVG Illustration */}
               <div className="mb-4">
                 <img src={UndrawLogin} alt="Login illustration" className="w-full h-auto" />
               </div>
-              <h2 className="text-2xl font-bold">Login to Castle Developer Portal</h2>
+              <h2 className="text-2xl font-bold text-gray-800">Login to Castle Developer Portal</h2>
             </CCardHeader>
             <CCardBody>
-              <p>Enter your username and password to login</p>
+              <p className="text-gray-700">Enter your username and password to login</p>
               <form
                 onSubmit={handleSubmit(loginHandler)}
                 className="grid grid-cols-1 gap-2 mt-8 text-left"
@@ -153,4 +155,4 @@ const LoginForm = () => {
   )
 }
 
-export default LoginForm
+export default LoginPage

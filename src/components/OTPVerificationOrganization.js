@@ -207,8 +207,3 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 
 export default OTPVerificationOrganization
 
-// Now once the verification is successful, i need us to call another endpoint using the fetch_facility_details function . This one will be to fetch the actial facility details of the code that was entered by the user. It will return this object below.
-// That means that that faility code entered in step one, should be available to this verification component and other components in this stepper.
-// And also, once the OTP is verified AND data is returned by this new API call and stored somewhere in an acessible state to all stepper components: 1. Then and only then can we move to the next step. 2. I need that data to be avilable in the next component and the others after that.
-// How can we make that happen. For context, these components are steps in a stepper.
-// Here we can useSWR since it is a get request. ALso while the data loads, let us use the spinner we used in the other component before navigating to the next step

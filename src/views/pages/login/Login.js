@@ -36,35 +36,35 @@ const Login = () => {
     setCustomError('')
 
     // ----- LOGIN LOGIC --------
-    if (isLogin) {
-      login({ username: data.username, password: data.password })
-        .then((res) => {
-          console.log(res)
-          navigate('/dashboard')
-        })
-        .catch((err) => {
-          setLoginError(err)
-          console.log(err)
-        })
+    // if (isLogin) {
+    //   login({ username: data.username, password: data.password })
+    //     .then((res) => {
+    //       console.log(res)
+    //       navigate('/dashboard')
+    //     })
+    //     .catch((err) => {
+    //       setLoginError(err)
+    //       console.log(err)
+    //     })
 
-      setisLoggedInAtom(true)
-      setIsLogin(isLoggedIn)
-      setLoggedInUser(data)
+    //   setisLoggedInAtom(true)
+    //   setIsLogin(isLoggedIn)
+    //   setLoggedInUser(data)
 
-      reset()
-      return
-    } else {
-      // ----- SIGNUP LOGIC --------
-      console.log('Signup Data: ', data)
-      if (data.password !== data.confirmPassword) {
-        setCustomError('Passwords do not match. Please try again!')
-        return
-      } else {
-        // setCustomError("Passwords do not match. Please try again!");
-      }
-      setIsLogin(true)
-      navigate('/')
-    }
+    //   reset()
+    //   return
+    // } else {
+    //   // ----- SIGNUP LOGIC --------
+    //   console.log('Signup Data: ', data)
+    //   if (data.password !== data.confirmPassword) {
+    //     setCustomError('Passwords do not match. Please try again!')
+    //     return
+    //   } else {
+    //     // setCustomError("Passwords do not match. Please try again!");
+    //   }
+    //   setIsLogin(true)
+    //   navigate('/')
+    // }
     reset()
   }
 

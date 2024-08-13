@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const AppCard = ({ title, views, stars, description, category }) => {
+const AppCard = ({ title, views, stars, description, category, page }) => {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
@@ -24,11 +24,11 @@ const AppCard = ({ title, views, stars, description, category }) => {
               Documentation
             </button>
             <button className=" px-4 py-2 text-sm bg-green-600 text-white rounded hover:bg-green-600 transition-colors duration-200">
-              Get
+              {page === 'all_apps' ? 'Launch' : 'Get'}
             </button>
           </div>
         ) : (
-          <span className="inline-block px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700">
+          <span className="inline-block px-3 py-1 text-xs rounded-full bg-green-200 text-gray-700">
             {category}
           </span>
         )}

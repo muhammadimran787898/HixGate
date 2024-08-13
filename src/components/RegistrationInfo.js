@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CCard, CCardBody, CCardHeader, CButton, CCardFooter, CFormCheck } from '@coreui/react'
 
@@ -23,13 +23,15 @@ const RegistrationInfo = ({ onNext }) => {
     setIsTermsChecked(e.target.checked)
   }
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-0">
-      <CCard className="w-full max-w-xl p-0 shadow-lg rounded-lg">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-0 ">
+      <div className="w-full max-w-xl p-2 shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
-          <h2 className="text-2xl font-bold">Register on the Castle Developer Portal</h2>
+          <h2 className="text-2xl font-bold text-gray-700">
+            Register on the Castle Developer Portal
+          </h2>
         </CCardHeader>
         <CCardBody>
-          <p className="text-center mb-6">
+          <p className="text-center mb-6 text-gray-600">
             Get access to a vast pool of functionalities and APIs for your applications. Enroll on
             Castle by completing the form with your information.
           </p>
@@ -75,7 +77,7 @@ const RegistrationInfo = ({ onNext }) => {
             </span>
           </p>
         </CCardFooter>
-      </CCard>
+      </div>
     </div>
   )
 }

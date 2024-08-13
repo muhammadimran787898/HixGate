@@ -157,7 +157,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             readOnly
           />
         </div>
-        <div className="mb-3">
+        <div className="w-full  mb-3">
           <CFormLabel htmlFor="kraPinNumber">KRA PIN Number</CFormLabel>
           <CFormInput type="text" id="kraPinNumber" {...register('kra_pin')} readOnly />
         </div>
@@ -183,7 +183,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           {isLoading ? (
             <>
               <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
-              <span className="ml-2">Loading</span>
             </>
           ) : (
             'Next'

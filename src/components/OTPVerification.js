@@ -77,7 +77,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     try {
       const response = await fetcher(
         // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
-        'http://localhost:3001/api/tiberbu-send-otp',
+        `${import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL}/api/tiberbu-send-otp`,
+        // 'http://localhost:3001/api/tiberbu-send-otp',
         'POST',
         data,
       )

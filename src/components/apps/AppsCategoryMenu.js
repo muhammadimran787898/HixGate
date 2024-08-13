@@ -14,12 +14,13 @@ const AppsCategoryMenu = ({ onCategorySelect }) => {
   }, [searchTerm])
 
   const handleCategoryClick = (category) => {
+    console.log(category)
     setActiveCategory(category)
     onCategorySelect(category)
   }
 
   return (
-    <div className="w-1/4 h-screen p-2 overflow-hidden flex flex-col">
+    <div className="h-screen p-2 overflow-hidden flex flex-col bg-white rounded-lg">
       <div className="mb-4">
         <input
           type="text"

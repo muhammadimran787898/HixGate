@@ -8,6 +8,8 @@ import './scss/style.scss'
 import UserProvider from './components/UserContext'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import LandingPage from './views/pages/landing/LandingPage'
+import Apps from './components/Apps'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -99,8 +101,9 @@ const App = () => {
             />
             <Routes>
               <Route path="/404" name="Page 404" element={<Page404 />} />
+              <Route path="/" name="home" element={<LandingPage />} />
+              <Route path="/apps" name="apps" element={<Apps />} />
               <Route path="/500" name="Page 500" element={<Page500 />} />
-              <Route path="/" name="Login Page" element={<LoginPage />} />
               <Route path="/login" name="Login Page" element={<LoginPage />} />
               <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />

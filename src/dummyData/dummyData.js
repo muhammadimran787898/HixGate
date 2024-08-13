@@ -111,7 +111,7 @@ const appsData = [
     description:
       'Interact with the Slack platform using its HTTP RPC-based Web API for seamless integration.',
     category: 'Communication',
-    bgColor: '#4A154B',
+    bgColor: '#ffffff',
     logoUrl: 'https://a.slack-edge.com/80588/marketing/img/icons/icon_slack_hash_colored.png',
   },
   {
@@ -152,7 +152,7 @@ const appsData = [
     stars: 88,
     description:
       'Access current weather data, forecasts, and historical data for any location worldwide.',
-    category: 'Weather',
+    category: 'Website',
     bgColor: '#EB6E4B',
     logoUrl:
       'https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png',
@@ -160,12 +160,13 @@ const appsData = [
 ]
 
 const appCategories = [
+  'All',
   'Accounting',
   'Analytics',
   'Business',
   'Communication',
   'Customer Relations',
-  'Developer',
+  'Developer Tools',
   'E-Commerce',
   'Extension',
   'Featured',
