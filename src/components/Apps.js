@@ -28,17 +28,20 @@ import CIcon from '@coreui/icons-react'
 const Header = () => (
   <CHeader>
     <CContainer className="d-flex justify-content-between align-items-center">
-      <CHeaderBrand href="#" className="me-0">
+      <CHeaderBrand href="/" className="me-0">
         <CImage src={hixgateLogo} width={120} />
       </CHeaderBrand>
+
       <CHeaderNav className="mx-auto">
         <CNavItem>
-          <CNavLink href="/" className="">
+          <CNavLink href="/" style={{ color: 'black' }}>
             HOME
           </CNavLink>
         </CNavItem>
         <CNavItem>
-          <CNavLink href="/apps">APPS</CNavLink>
+          <CNavLink href="/apps" style={{ color: 'black' }}>
+            APPS
+          </CNavLink>
         </CNavItem>
       </CHeaderNav>
       <CHeaderNav>
@@ -51,6 +54,7 @@ const Header = () => (
     </CContainer>
   </CHeader>
 )
+
 
 const Footer = () => (
   <footer className="footer bg-light text-dark py-4 mt-4">

@@ -186,7 +186,7 @@ const LandingPage = () => {
             style={{ backgroundColor: '#096BB0', borderColor: '#096BB0', color: 'white' }}
           >
             <span>
-             Next
+              Next
               {/* <CIcon icon={cilArrowCircleRight} size="xl" /> */}
             </span>
           </CButton>
@@ -198,9 +198,10 @@ const LandingPage = () => {
   const Header = () => (
     <CHeader>
       <CContainer className="d-flex justify-content-between align-items-center">
-        <CHeaderBrand href="#" className="me-0">
+        <CHeaderBrand href="/" className="me-0">
           <CImage src={hixgateLogo} width={120} />
         </CHeaderBrand>
+
         <CHeaderNav className="mx-auto">
           <CNavItem>
             <CNavLink href="/" style={{ color: 'black' }}>
