@@ -26,7 +26,7 @@ import { useNavigate } from 'react-router-dom'
 import { extractUserError } from './ExractErrors'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
-const LOCAL_PROXY_BASE_URL = import.meta.env.VITE_LOCAL_EXPRESS_PROXY_SERVER_BASE_URL
+const CLOUD_PROXY_BASE_URL = import.meta.env.VITE_CLOUD_EXPRESS_PROXY_SERVER_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
 const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
@@ -76,7 +76,7 @@ const IdentityVerification = ({
       identification_number: formData.identification_number,
     }
     const formattedPayload = JSON.stringify(payload)
-    const url = `${LOCAL_PROXY_BASE_URL}/client-registry/fetch-client?payload=${formattedPayload}`
+    const url = `${CLOUD_PROXY_BASE_URL}/client-registry/fetch-client?payload=${formattedPayload}`
 
     try {
       const response = await fetcher(url, 'GET')
