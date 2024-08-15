@@ -5,7 +5,7 @@ import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import { CCol, CCard, CCardBody, CCardHeader, CTabPanel, CButton, CCardText } from '@coreui/react'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
 const AuthorizedAPIs = () => {
   const [showCredentials, setShowCredentials] = useState({})

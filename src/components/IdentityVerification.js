@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import React, { useState } from 'react'
 import CIcon from '@coreui/icons-react'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
 
 import {
   CCard,
@@ -23,7 +23,7 @@ import { cilCheckCircle } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { extractUserError } from './ExractErrors'
+import { extractUserError } from '../utils/ExractErrors'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.VITE_CLOUD_EXPRESS_PROXY_SERVER_BASE_URL

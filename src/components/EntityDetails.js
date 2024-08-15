@@ -12,8 +12,8 @@ import {
 } from '@coreui/react'
 import { industries } from '../dummyData/dummyData'
 import { fetcher } from './CustomFetcher'
-import { toastNotification } from './ToastNotifications'
-import { extractUserError } from './ExractErrors'
+import { toastNotification } from '../utils/ToastNotifications'
+import { extractUserError, extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
@@ -23,6 +23,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
   const [isLoading, setIsLoading] = useState(false)
+  const [newEntityError, setNewEntityError] = useState(null)
+  console.log(maskedFacilityData)
   const {
     register,
     handleSubmit,
@@ -32,7 +34,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   } = useForm({
     defaultValues: {
       ...maskedFacilityData,
-      industry: '',
+      industry: maskedFacilityData?.industry || '',
+      // industry: '',
     },
   })
   const [selectedIndustry, setSelectedIndustry] = useState('')
@@ -44,11 +47,21 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
 
   const onSubmit = async (data) => {
     console.log('Submitted data:', facilityData)
+    let contact_phone = data.contact_telephone
+    let telephone_no = facilityData.telephone_no
+
+    if (contact_phone.startsWith('0') || telephone_no.startsWith('0')) {
+      contact_phone = `+254${contact_phone.slice(1)}`
+      telephone_no = `+254${telephone_no.slice(1)}`
+    }
+    console.log(contact_phone)
     const updatedFacilityData = {
       ...facilityData,
-      contact_person_email: 'test@mail.com',
-      contact_telephone: '+254700562291',
-      industry: data.industry,
+      contact_name: data.contact_name,
+      contact_id_number: data.contact_id_number,
+      contact_person_email: data.contact_person_email,
+      contact_telephone: contact_phone,
+      telephone_no: telephone_no,
     }
     console.log(updatedFacilityData)
     setIsLoading(true)
@@ -64,22 +77,13 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         },
       )
       console.log('API Response:', response)
-      toastNotification('Entity details submitted successfully', 'success')
-      reset()
+      toastNotification('Facility Added successfully', 'success')
       setCurrentStep(currentStep + 1)
     } catch (error) {
-      console.error('Failed to submit entity details:', error)
-      if (error.response) {
-        console.error('Error data:', error.response.data)
-        console.error('Error status:', error.response.status)
-        console.error('Error headers:', error.response.headers)
-      } else if (error.request) {
-        console.error('Error request:', error.request)
-      } else {
-        console.error('Error message:', error.message)
-      }
-      const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
+      console.error('Failed to submit faility details:', error)
+      let extractederror = extractResponseError(error)
+      setNewEntityError(extractederror)
+      toastNotification(extractederror, 'error')
     } finally {
       setIsLoading(false)
     }
@@ -103,7 +107,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             rules={{ required: 'Industry is required' }}
             render={({ field }) => (
               <>
-                <CFormSelect id="industry" {...field}>
+                <CFormSelect id="industry" {...field} disabled>
                   <option value="">Select Industry</option>
                   {industries.map((industry, index) => (
                     <option key={index} value={industry.name}>
@@ -121,14 +125,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           />
           {errors.industry && <CAlert color="danger">{errors.industry.message}</CAlert>}
         </div>
-        <div className="mb-3">
-          <CFormLabel htmlFor="parentLocation">Parent Location</CFormLabel>
-          <CFormInput type="text" id="parentLocation" {...register('parent_location')} readOnly />
-        </div>
-        <div className="mb-3">
-          <CFormLabel htmlFor="rootParent">Root Parent</CFormLabel>
-          <CFormInput type="text" id="rootParent" {...register('root_parent')} readOnly />
-        </div>
       </div>
       <div className="w-full md:w-1/2 p-2">
         <div className="mb-3">
@@ -143,23 +139,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             {...register('facility_registration_number')}
             readOnly
           />
-        </div>
-        <div className="mb-3">
-          <CFormLabel htmlFor="facilityOwner">Facility Owner</CFormLabel>
-          <CFormInput type="text" id="facilityOwner" {...register('facility_owner')} readOnly />
-        </div>
-        <div className="mb-3">
-          <CFormLabel htmlFor="facilityOwnerIdNumber">Facility Owner ID Number</CFormLabel>
-          <CFormInput
-            type="text"
-            id="facilityOwnerIdNumber"
-            {...register('facility_owner_id_number')}
-            readOnly
-          />
-        </div>
-        <div className="w-full  mb-3">
-          <CFormLabel htmlFor="kraPinNumber">KRA PIN Number</CFormLabel>
-          <CFormInput type="text" id="kraPinNumber" {...register('kra_pin')} readOnly />
         </div>
       </div>
       <div className="w-full p-2">
@@ -178,7 +157,40 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           <CFormTextarea id="physicalAddress" {...register('physical_address')} readOnly rows={2} />
         </div>
       </div>
-      <div className="flex justify-end mt-4">
+      <div className="w-full p-2">
+        <div className="flex flex-wrap -mx-2 mb-3">
+          <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
+            <CFormLabel htmlFor="contact_name">Contact Name</CFormLabel>
+            <CFormInput type="text" id="contact_name" {...register('contact_name')} />
+          </div>
+          <div className="w-full md:w-1/2 px-2">
+            <CFormLabel htmlFor="contact_id_number">Contact ID Number</CFormLabel>
+            <CFormInput type="text" id="contact_id_number" {...register('contact_id_number')} />
+          </div>
+        </div>
+        <div className="flex flex-wrap -mx-2 mb-3">
+          <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
+            <CFormLabel htmlFor="contact_person_email">Contact Email</CFormLabel>
+            <CFormInput
+              type="email"
+              id="contact_person_email"
+              {...register('contact_person_email')}
+            />
+          </div>
+          <div className="w-full md:w-1/2 px-2">
+            <CFormLabel htmlFor="contact_telephone">Contact Telephone</CFormLabel>
+            <CFormInput
+              type="text"
+              id="contact_telephone"
+              {...register('contact_telephone')}
+              placeholder="Enter 0712..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col w-full justify-end mt-4">
+        {newEntityError && <CAlert color="danger">{newEntityError}</CAlert>}
         <CButton className="w-full" type="submit" color="primary" disabled={isLoading}>
           {isLoading ? (
             <>

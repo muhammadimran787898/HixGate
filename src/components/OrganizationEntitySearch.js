@@ -2,12 +2,10 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { CForm, CFormLabel, CFormInput, CSpinner, CAlert, CButton } from '@coreui/react'
 import axios from 'axios'
-import { toastNotification } from './ToastNotifications'
-import { extractUserError } from './ExractErrors'
+import { toastNotification } from '../utils/ToastNotifications'
+import { extractUserError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityCodeAtom } from './atoms/Atoms'
-
-
 
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
@@ -36,6 +34,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
       )
 
       if (response.data.message && response.data.message.otp_record) {
+        console.log(response)
         setOTPRecord(response.data.message.otp_record)
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
@@ -86,7 +85,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             {isLoading ? (
               <>
                 <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
-                <span className="ml-2">Loading</span>
+                {/* <span className="ml-2">Loading</span> */}
               </>
             ) : (
               'Next'

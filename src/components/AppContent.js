@@ -4,6 +4,7 @@ import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
 import routes from '../routes'
+import DataFetcher from '../utils/DataFetcher'
 
 const AppContent = () => {
   return (

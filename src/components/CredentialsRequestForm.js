@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import Multiselect from './Multiselect'
+import axios from 'axios'
+import { extractUserError } from '@src/utils/ExractErrors'
 import {
   CForm,
   CFormLabel,
@@ -12,10 +14,11 @@ import {
   CFormSelect,
   CFormCheck,
 } from '@coreui/react'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
+  const [isLoadind, setIsLoading] = useState(false)
   const {
     control,
     handleSubmit,
@@ -30,16 +33,40 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
     return [...new Set(cardsData.map((card) => card.entityName))]
   }, [cardsData])
 
+  const createBoardingPass = async (newBoardingPassData) => {
+    try {
+      setIsLoading(true)
+
+      const response = await axios.post(
+        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        newBoardingPassData,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+          },
+        },
+      )
+
+      console.log(response)
+
+      toastNotification('Boarding Pass created successfully', 'success')
+    } catch (error) {
+      console.error('Failed to create boarding passes:', error)
+      const errorMessage = extractUserError(error)
+      toastNotification(errorMessage, 'error')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   const handleSystemApplicationDetails = async (data) => {
     const formattedData = {
       ...data,
       applications: data.applications.map((app) => app.value),
     }
-
     console.log(formattedData)
-    // API CALL
-    toastNotification('Authorization sent successfully', 'success')
-    setCurrentStep(currentStep + 1)
+
+    createBoardingPass(formattedData)
   }
 
   return (
@@ -53,6 +80,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="organization"
               control={control}
+              defaultValue="Nairobi Hospital"
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
@@ -76,6 +104,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="system_name"
               control={control}
+              defaultValue="HRS"
               rules={{ required: 'System name is required' }}
               render={({ field }) => (
                 <CFormInput id="system_name" {...field} placeholder="Enter system name" />
@@ -86,17 +115,65 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             )}
           </div>
         </div>
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="package">
+              Package<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="package"
+              control={control}
+              defaultValue="Mango Flavor"
+              rules={{ required: 'Package is required' }}
+              render={({ field }) => (
+                <CFormSelect id="package" {...field} disabled={false}>
+                  <option value="">Select an organization</option>
+                  <option value="Mango Flavor">Emirates</option>
+                  <option value="Vanilla">Qatar Airlines</option>
+                  <option value="Kenya Airways">Kenya Airways</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.package && <span className="text-red-500">{errors.package.message}</span>}
+          </div>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="authorization_type">
+              Authorization Type<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="authorization_type"
+              control={control}
+              defaultValue="P"
+              rules={{ required: 'Authorization type is required' }}
+              render={({ field }) => (
+                <CFormSelect
+                  id="authorization_type"
+                  {...field}
+                  value={field.value || 'Prod'}
+                  disabled={true}
+                >
+                  <option value="U">UAT</option>
+                  <option value="P">Prod</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.authorization_type && (
+              <span className="text-red-500">{errors.authorization_type.message}</span>
+            )}
+          </div>
+        </div>
         <div className="mb-4">
           <CFormLabel htmlFor="system_url">
-            System URL<span className="text-red-600 text-md">*</span>
+            Base URL<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <CInputGroup>
             <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
             <Controller
-              name="system_url"
+              name="base_url"
               control={control}
+              defaultValue="hrs.com"
               rules={{
-                required: 'System URL is required',
+                required: 'Base URL is required',
                 pattern: {
                   value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                   message: 'Enter a valid URL',
@@ -110,12 +187,60 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
         <div className="mb-4">
+          <CFormLabel htmlFor="system_url">
+            Calback URL<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <CInputGroup>
+            <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+            <Controller
+              name="callback_url"
+              control={control}
+              defaultValue="hrs.com"
+
+              rules={{
+                required: 'Callback URL is required',
+                pattern: {
+                  value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                  message: 'Enter a valid URL',
+                },
+              }}
+              render={({ field }) => (
+                <CFormInput id="system_url" {...field} placeholder="example.com" />
+              )}
+            />
+          </CInputGroup>
+          {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
+        </div>
+        <div className="mb-4">
+          <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
+          <CInputGroup>
+            <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+            <Controller
+              name="validate_url"
+              control={control}
+              rules={{
+                required: false,
+                pattern: {
+                  value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                  message: 'Enter a valid URL',
+                },
+              }}
+              render={({ field }) => (
+                <CFormInput id="system_url" {...field} placeholder="example.com" />
+              )}
+            />
+          </CInputGroup>
+          {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
+        </div>
+
+        <div className="mb-4">
           <CFormLabel htmlFor="private_key">
             Private Key<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <Controller
             name="private_key"
             control={control}
+            defaultValue="kasjd903i09wjd9oqjwd"
             rules={{ required: 'Private key is required' }}
             render={({ field }) => (
               <CFormInput
@@ -135,6 +260,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           <Controller
             name="public_key"
             control={control}
+            defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
             rules={{ required: 'Public key is required' }}
             render={({ field }) => (
               <CFormTextarea id="public_key" {...field} rows="5" placeholder="Enter public key" />
@@ -142,6 +268,10 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           />
           {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
         </div>
+
+        <CFormLabel htmlFor="authorization_type">
+          Products<span className="text-red-600 text-md">*</span>
+        </CFormLabel>
         <Multiselect control={control} />
       </div>
 

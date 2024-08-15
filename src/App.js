@@ -10,6 +10,7 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import LandingPage from './views/pages/landing/LandingPage'
 import Apps from './components/Apps'
+import DataFetcher from './utils/DataFetcher'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -41,12 +42,12 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const userToken = `Token ${import.meta.env.VITE_FRAPPE_USER_API_KEY}:${import.meta.env.VITE_FRAPPE_USER_API_SECRET}`
+  const userToken = `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`
 
   const frappeConfig = {
     url: `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}`,
     tokenParams: {
-      useToken: true,
+      // useToken: true,
       // token: userToken,
       type: 'token',
     },
@@ -87,6 +88,7 @@ const App = () => {
           }
         >
           <UserProvider>
+            {/* <DataFetcher> */}
             <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
             <ToastContainer
               position="top-right"
@@ -108,6 +110,7 @@ const App = () => {
               <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />
             </Routes>
+            {/* </DataFetcher> */}
           </UserProvider>
         </Suspense>
       </BrowserRouter>

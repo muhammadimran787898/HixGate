@@ -3,8 +3,8 @@ import useSWR from 'swr'
 import { CCardBody, CInputGroup, CButton, CFormInput, CCallout } from '@coreui/react'
 import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
-import { toastNotification } from './ToastNotifications'
-import { extractUserError } from './ExractErrors'
+import { toastNotification } from '../utils/ToastNotifications'
+import { extractUserError } from '../utils/ExractErrors'
 import axios from 'axios'
 import { useAtom } from 'jotai'
 import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
@@ -91,7 +91,6 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   useEffect(() => {
     if (facilityDetails && facilityDetails.message) {
       setFacilityData(facilityDetails)
-      toastNotification('Facility details fetched successfully', 'success')
       setCurrentStep(currentStep + 1)
     }
   }, [facilityDetails, setFacilityData, setCurrentStep, currentStep])
