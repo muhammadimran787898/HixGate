@@ -13,8 +13,8 @@ const steps = [
   { id: 2, name: 'Find Facility' },
   { id: 3, name: 'Verification' },
   { id: 4, name: 'Facility Details' },
-  { id: 5, name: 'Authentication Request' },
-  { id: 6, name: 'Confirmation' },
+  { id: 5, name: 'Confirmation' },
+  { id: 6, name: 'Authentication Request' },
 ]
 
 const OrganizationRegistrationStepper = () => {
@@ -33,10 +33,17 @@ const OrganizationRegistrationStepper = () => {
         styleConfig={{
           activeBgColor: '#3b82f6',
           completedBgColor: '#3b82f6',
+          activeTextColor: '#FFFFFF',
         }}
       >
-        {steps.map((step) => (
-          <Step key={step.id} label={step.name} />
+        {steps.map((step, index) => (
+          <Step
+            key={step.id}
+            label={step.name}
+            style={{
+              backgroundColor: index === 5 && currentStep !== 5 && '#f2d268',
+            }}
+          />
         ))}
       </Stepper>
       <div className="p-4 mt-2 border rounded-lg">
@@ -62,9 +69,9 @@ const OrganizationRegistrationStepper = () => {
           <EntityDetails currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
         {currentStep === 4 && (
-          <RequestCredentialsForm currentStep={currentStep} setCurrentStep={setCurrentStep} />
+          <Confirmation currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
-        {currentStep === 5 && <Confirmation />}
+        {currentStep === 5 && <RequestCredentialsForm />}
       </div>
     </div>
   )
