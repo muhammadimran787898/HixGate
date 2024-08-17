@@ -116,7 +116,7 @@ const BoardingPass = () => {
   }
 
   const setBoardingPasses = useSetAtom(boardingPassesAtom)
-  const [organization, setOrganization] = useState('Nairobi Hospital Galleria')
+  const [organization, setOrganization] = useState('Nairobi Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
 

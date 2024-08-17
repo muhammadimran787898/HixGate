@@ -10,7 +10,7 @@ import { useFrappeGetDocList } from 'frappe-react-sdk'
 const DataFetcher = ({ children }) => {
   const setBoardingPasses = useSetAtom(boardingPassesAtom)
   const setIsLoading = useSetAtom(isLoadingAtom)
-  const [organization, setOrganization] = useState('Nairobi Hospital Galleria')
+  const [organization, setOrganization] = useState('Nairobi Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
 

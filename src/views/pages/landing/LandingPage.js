@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   CContainer,
   CRow,
@@ -19,6 +19,7 @@ import {
   CCardTitle,
   CCardText,
   CCarouselCaption,
+  CInputGroupText,
   CNavbar,
   CNavbarBrand,
   CNavbarNav,
@@ -27,6 +28,7 @@ import {
   CDropdownMenu,
   CDropdownItem,
   CLink,
+  CCardImage,
 } from '@coreui/react'
 import Stepper from 'react-stepper-horizontal'
 import {
@@ -38,6 +40,7 @@ import {
   cilArrowRight,
   cilArrowCircleRight,
   cilArrowCircleLeft,
+  cilSearch,
 } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import '@coreui/coreui/dist/css/coreui.min.css'
@@ -108,88 +111,78 @@ const LandingPage = () => {
 
   const steps = [
     {
-      icon: cilBuilding,
       title: 'Register your facility',
+      image: lights,
+      icon: 'register-svgrepo-com.svg',
       description: 'Quick and easy registration process for your healthcare facility.',
     },
     {
-      icon: cilLockLocked,
       title: 'Obtain API credentials',
+      icon: 'lock-password-unlocked-svgrepo-com.svg',
+      image: lights,
       description: 'Secure API credentials for safe and authorized access.',
     },
     {
-      icon: cilSettings,
       title: 'Integrate with your existing systems',
+      icon: 'plug-connect-svgrepo-com.svg',
+      image: lights,
       description: 'Seamless integration with your current healthcare management systems.',
     },
     {
-      icon: cilApps,
       title: 'Access multiple registries and services',
+      icon: 'data-collection-svgrepo-com.svg',
+      image: lights,
       description: 'Gain access to a wide range of healthcare registries and services.',
     },
   ]
 
   const StepCard = ({ step, index }) => (
-    <CCard className="h-100 shadow-sm hover-shadow transition-all duration-300 border-[#096BB0]">
-      <CCardBody className="d-flex flex-column align-items-center text-center">
-        <div className="rounded-circle bg-light p-3 mb-3">
-          <CIcon icon={step.icon} size="xxl" className="text-info" />
-        </div>
-        <CCardTitle className="h5 mb-3">
-          {index + 1}. {step.title}
-        </CCardTitle>
-        <CCardText>{step.description}</CCardText>
-        <CLink
-          // style={{ backgroundColor: '#096BB0', borderColor: '#096BB0' }}
-          variant="outline"
-          className="mt-auto text-[#096BB0]"
-        >
-          Learn More
-        </CLink>
-      </CCardBody>
+    <CCard
+      className="min-h-64 shadow-sm hover-shadow transition-all duration-300 border-[#096BB0] overflow-hidden"
+      style={{
+        backgroundImage: `url(${step.image})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className="bg-black bg-opacity-50 min-h-64">
+        <CCardBody className="d-flex flex-column align-items-center text-center text-white h-full">
+          <div className="rounded-circle bg-light p-3 mb-3">
+            <img src={`/${step.icon}`} alt={step.title} className="w-12 h-12" />
+          </div>
+          <CCardTitle className="h5 mb-3 text-blue-500">
+            {index + 1}. {step.title}
+          </CCardTitle>
+          <CCardText className="text-white">{step.description}</CCardText>
+          <CLink variant="outline" className="mt-auto text-blue-300 border-white">
+            Learn More
+          </CLink>
+        </CCardBody>
+      </div>
     </CCard>
   )
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStep((prevStep) => (prevStep + 1) % steps.length)
+    }, 2500)
+
+    return () => clearInterval(timer)
+  }, [steps.length])
+
   const HowItWorks = () => (
-    <CContainer className="my-5">
+    <CContainer className="mb-5 bg-transparent">
       <Stepper
         steps={steps.map((step) => ({ title: step.title }))}
         activeStep={activeStep}
         activeColor="#096BB0"
-        completeColor="#07591c"
+        completeColor="#55A040"
         activeTitleColor="#096BB0"
         completeTitleColor="#07591c"
       />
       <CRow className="justify-content-center mt-5">
-        <CCol xs={12} md={8} lg={6}>
+        <CCol xs={12} md={8} lg={8}>
           <StepCard step={steps[activeStep]} index={activeStep} />
-        </CCol>
-      </CRow>
-      <CRow className="justify-content-center mt-4">
-        <CCol xs={12} md={8} lg={6} className="d-flex justify-content-between">
-          <CButton
-            color="primary"
-            variant="outline"
-            onClick={() => setActiveStep(activeStep - 1)}
-            disabled={activeStep === 0}
-            style={{ borderColor: '#096BB0' }}
-          >
-            <span>
-              Previous
-              {/* <CIcon icon={cilArrowCircleLeft} size="xl" /> */}
-            </span>
-          </CButton>
-          <CButton
-            // color="primary"
-            onClick={() => setActiveStep(activeStep + 1)}
-            disabled={activeStep === steps.length - 1}
-            style={{ backgroundColor: '#096BB0', borderColor: '#096BB0', color: 'white' }}
-          >
-            <span>
-              Next
-              {/* <CIcon icon={cilArrowCircleRight} size="xl" /> */}
-            </span>
-          </CButton>
         </CCol>
       </CRow>
     </CContainer>
@@ -197,7 +190,7 @@ const LandingPage = () => {
 
   const Header = () => (
     <CHeader>
-      <CContainer className="d-flex justify-content-between align-items-center">
+      <CContainer className="d-flex justify-content-between align-items-center bg-transparent">
         <CHeaderBrand href="/" className="me-0">
           <CImage src={hixgateLogo} width={120} />
         </CHeaderBrand>
@@ -228,73 +221,55 @@ const LandingPage = () => {
   const [viewSearch, setViewSearch] = useState(false)
 
   const Hero = () => (
-    <div className="flex flex-col items-center text-center w-1/2 ">
-      <div className="text-gray-800">
-        <h1 className="text-4xl mb-4 text-[#096BB0]">HIXGATE API GATEWAY</h1>
-        <p className="text-2xl text-gray-600">
-          Streamline Healthcare Access with Our Integrated API Solutions
-        </p>
-
-        {/* <p className="text-xl mb-6">
-          Empowering hospitals and medical facilities with seamless connectivity to essential
-          systems and registries
-        </p> */}
-        <CInputGroup className="mb-6 max-w-md mx-auto ">
-          {viewSearch && <CFormInput placeholder="Search..." aria-label="Search more" />}
-
-          <div className="flex justify-evenly m-auto">
-            <CButton
-              type="button"
-              color="info"
-              style={{
-                backgroundColor: '#096BB0',
-                borderColor: '#096BB0',
-                color: 'white',
-              }}
-              onClick={() => setViewSearch(!viewSearch)}
-            >
-              Search Apps
-            </CButton>
-
-            <CButton
-              type="button"
-              color="success"
-              // variant="outline"
-              style={{
-                // borderColor: '#07591c',
-                color: 'white',
-                marginLeft: '2rem',
-                transition: 'all 0.3s ease',
-              }}
-              // className="hover:bg-green-600 hover:text-white"
-            >
-              Start Building &gt;&gt;
-            </CButton>
-          </div>
+    <div
+      className="flex flex-col items-center text-center w-full  bg-cover bg-center bg-no-repeat py-20 h-[470px]"
+      style={{
+        backgroundImage: "url('/SpiralLines.svg')",
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className=" bg-opacity-80 p-8 rounded-lg">
+        <CInputGroup className="mb-6 max-w-md mx-auto">
+          <CInputGroupText
+            style={{
+              backgroundColor: '#096BB0',
+              borderColor: '#096BB0',
+              color: 'white',
+            }}
+          >
+            <CIcon icon={cilSearch} size="sm" />
+          </CInputGroupText>
+          <CFormInput
+            placeholder="Search..."
+            aria-label="Search more"
+            onChange={(e) => {
+              handleAppsSearch(e)
+            }}
+          />
         </CInputGroup>
+        <div className="text-gray-800">
+          <h1 className="text-4xl mb-4 text-[#096BB0]">HIXGATE API GATEWAY</h1>
+          <p className="text-2xl text-gray-600">
+            Streamline Healthcare Access with Our Integrated API Solutions
+          </p>
+          <CButton
+            type="button"
+            color="success"
+            style={{
+              color: 'white',
+              marginLeft: '2rem',
+              transition: 'all 0.3s ease',
+            }}
+          >
+            Start Building &gt;&gt;
+          </CButton>
+        </div>
       </div>
     </div>
   )
 
   const FeaturedApps = () => (
-    <div
-      className="flex rounded-lg py-16 bg-opacity-40 max-w-full w-full bg-white"
-      // style={{
-      //   backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(${lights})`,  backgroundSize: 'cover',
-      //   backgroundPosition: 'center',
-      // }}
-    >
-      <div className="w-3/4">
-        <CCarousel controls indicators dark>
-          {featuredApps.map((feature, index) => (
-            <CCarouselItem key={index} className="p-8 text-center">
-              <h1 className="text-2xl font-semibold text-gray-600 mb-4">{feature.title}</h1>
-              <p className="text-lg text-gray-500 mb-10">{feature.description}</p>
-            </CCarouselItem>
-          ))}
-        </CCarousel>
-      </div>
-
+    <div className="flex rounded-lg py-16 bg-opacity-40 max-w-full w-5/6 m-auto bg-white">
       <div className="w-1/4 items-center m-auto text-center">
         <p className="text-4xl text-center text-[#096BB0] ">Featured Apps</p>
         <CButton
@@ -310,25 +285,42 @@ const LandingPage = () => {
           Browse All
         </CButton>
       </div>
+      <div className="w-3/4">
+        <CCarousel controls indicators dark>
+          {featuredApps.map((feature, index) => (
+            <CCarouselItem key={index} className="p-8 text-center">
+              <h1 className="text-3xl  text-[#096BB0] mb-4">{feature.title}</h1>
+              <p className="text-lg text-gray-500 mb-10">{feature.description}</p>
+            </CCarouselItem>
+          ))}
+        </CCarousel>
+      </div>
     </div>
   )
 
   const KeyFeatures = () => (
-    <div className="my-12">
-      {/* <p className="text-4xl text-center text-[#096BB0]">Key Features</p> */}
-      <div className="grid grid-cols-1 md:grid-cols-4 text-gray-800">
+    <div
+      className="my-12 py-14 bg-[#234286]"
+      style={{
+        backgroundImage: "url('/keyFeaturesBg.svg')",
+        backgroundPosition: 'right',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
+      <p className="text-4xl text-center text-[#ebf0f3]">Key Features</p>
+      <div className="grid grid-cols-1 md:grid-cols-4 text-gray-100">
         {features.map((feature, index) => (
           <div
             key={index}
             className={`p-2 mt-7 relative flex flex-col items-center text-center ${
               index < features.length - 1
-                ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-900/30'
+                ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-100/30'
                 : ''
             }`}
           >
-            <p className="flex items-center justify-center text-2xl text-gray-800">
+            <p className="flex items-center justify-center text-2xl text-gray-100">
               <span className="mr-2">
-                <CIcon icon={cilCheckCircle} height={24} style={{ color: '#096BB0' }} />
+                <CIcon icon={cilCheckCircle} height={24} style={{ color: '#ffffff' }} />
               </span>
               {feature.title}
             </p>
@@ -454,10 +446,10 @@ const LandingPage = () => {
     </footer>
   )
   return (
-    <div style={bgStyle} className="font-sans">
+    <div style={bgStyle} className="font-sans bg-white">
       <Header />
 
-      <div className="flex flex-col md:flex-row h-92 items-center justify-center gap-8 p-4 w-5/6 m-auto">
+      <div className="m-auto w-full  flex flex-col align-middle justify-center items-center">
         <Hero />
         <HowItWorks />
       </div>
