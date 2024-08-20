@@ -24,6 +24,7 @@ import {
 import { useForm } from 'react-hook-form'
 import OTPVerificationOrganization from '../../../components/OTPVerificationOrganization'
 import EntityDetails from '../../../components/EntityDetails'
+import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
 
 const Kyc = () => {
   const [activeTab, setActiveTab] = useState(1)
@@ -178,64 +179,7 @@ const Kyc = () => {
 
               {/* Application Details */}
               <CTabPanel className="py-3" aria-labelledby="contact-tab-pane" itemKey={4}>
-                <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
-                  <div className="my-2 mt-2 text-left">
-                    <div className="flex">
-                      <div className="w-1/2 ">
-                        <CFormLabel>
-                          System name<span className="text-red-600 text-md">*</span>
-                        </CFormLabel>
-                        <CFormInput
-                          placeholder=""
-                          {...register('system_name', { required: true })}
-                        />
-                      </div>
-                      <div className="w-1/2 mx-2">
-                        <CFormLabel>
-                          System URL<span className="text-red-600 text-md">*</span>
-                        </CFormLabel>
-                        <CInputGroup className="mb-3">
-                          <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-                          <CFormInput
-                            aria-label="Sizing example input"
-                            aria-describedby="inputGroup-sizing-default"
-                            placeholder=""
-                            {...register('system_url', { required: true })}
-                          />
-                        </CInputGroup>
-                      </div>
-                    </div>
-
-                    <div className="mt-2">
-                      <CFormLabel>
-                        Private Key<span className="text-red-600 text-md">*</span>
-                      </CFormLabel>
-                      <CFormInput placeholder="" {...register('private_key', { required: true })} />
-                    </div>
-                    <div className="mt-4">
-                      <CFormLabel>
-                        Public Key<span className="text-red-600 text-md">*</span>
-                      </CFormLabel>
-                      <CFormTextarea
-                        placeholder=""
-                        rows="5"
-                        {...register('publickey', { required: true })}
-                      />
-                    </div>
-
-                    {/* <CAlert color="info" className="mt-4">
-                     <p>
-                        This will create a test organization. You can only have <strong>one</strong>{' '}
-                        UAT organization. The credentials provided will be used for all your testing
-                        needs across applications. For application-specific credentials, create a
-                        production application.
-                      </p> 
-                    </CAlert> */}
-                  </div>
-                  <CButton type="submit" color="primary" className="w-full py-2">
-                    Send
-                  </CButton>
-                </CForm>
+                <RequestCredentialsForm cardsData={cardsData} />
               </CTabPanel>
 
               {/* Deactivate Person Details Data */}

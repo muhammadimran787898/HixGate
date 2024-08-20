@@ -5,36 +5,11 @@ import { cilCopy, cilArrowRight, cilFlightTakeoff } from '@coreui/icons'
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import { CCol, CCard, CCardBody, CCardHeader, CTabPanel, CButton, CCardText } from '@coreui/react'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
+import { cardsData } from '../dummyData/dummyData'
 const AuthorizedAPIs = () => {
   const [showCredentials, setShowCredentials] = useState({})
-  const cardsData = [
-    {
-      entityName: 'Avenue Hospital',
-      subEntities: ['AvenueCBD', 'AvenueParklands'],
-      passID: 'AVH076',
-      domain: 'Sandbox',
-      apiKey: 'h9Xjw93d339',
-      apiSecret: '5ijemj932e93',
-      createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-      class: 'UAT',
-      authType: 'UAT',
-      products: ['Medichek', 'PracticeManager'],
-    },
-    {
-      entityName: 'Avenue Hospital',
-      subEntities: ['AvenueGigiri', 'AvenueKaren'],
-      passID: 'AKH0190',
-      domain: 'Sandbox',
-      apiKey: '9a3i239jd3',
-      apiSecret: 'k0q23jdfi3',
-      createdOn: 'Tue, 9th of Jul 2024 at 21:15:56 pm',
-      class: 'PROD',
-      authType: 'Production',
-      products: ['Bulk', 'Medichek', 'PracticeManager'],
-    },
-    // Add more card data as needed
-  ]
+
 
   const handleShowCredentials = (index) => {
     setShowCredentials((prevState) => ({

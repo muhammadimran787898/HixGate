@@ -4,7 +4,7 @@ import UndrawNoData from '../assets/undraw/undraw_no_data_re_kwbl.svg'
 
 const EmptyPage = () => {
   return (
-    <CContainer className="flex h-[80vh] justify-center items-center bg-white">
+    <CContainer className="flex h-[80vh] justify-center items-center">
       <CRow>
         <CCol className="text-center">
           <div>

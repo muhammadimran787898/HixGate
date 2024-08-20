@@ -1,69 +1,27 @@
-/* eslint-disable react/prop-types */
 import React, { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from './ToastNotifications'
-import {
-  CCard,
-  CCardBody,
-  CCardHeader,
-  CButton,
-  CCardFooter,
-  CInputGroup,
-  CFormInput,
-  CCallout,
-} from '@coreui/react'
-import CIcon from '@coreui/icons-react'
-import axios from 'axios'
+import useSWR from 'swr'
+import { CCardBody, CInputGroup, CButton, CFormInput, CCallout } from '@coreui/react'
 import { useForm } from 'react-hook-form'
-import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from './ExractErrors'
+import { toastNotification } from '../utils/ToastNotifications'
+import { extractUserError } from '../utils/ExractErrors'
+import axios from 'axios'
+import { useAtom } from 'jotai'
+import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
 
-const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
-
-const fetcher = async (url, method = 'POST', body) => {
-  // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Basic ${encodedCredentials}`,
-    },
-  })
-  return response.data
-}
-
-const OTPVerificationOrganization = ({
-  onNext,
-  setSignupError,
-  signupError,
-  handleNext,
-  handlePrev,
-}) => {
-  const orgDataFromHealthPro = {
-    name: 'TNH',
-    phoneNumber: '+54700562291',
-  }
-  const phone = orgDataFromHealthPro.phoneNumber
-  const phoneNumberObject = { phoneNumber: phone }
-  const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
+const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }) => {
+  const [facilityCode] = useAtom(facilityCodeAtom)
+  const [, setFacilityData] = useAtom(facilityDataAtom)
+  const [isVerified, setIsVerified] = useState(false)
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const inputRefs = useRef([])
-  const navigate = useNavigate()
+
   const {
-    register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm()
-  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
-  const [otpSent, setOtpSent] = useState(false)
-  const [otp_record, setOTPRecord] = useState('')
 
-  // Focus the first input when the form loads
   useEffect(() => {
     if (inputRefs.current[0]) {
       inputRefs.current[0].focus()
@@ -79,65 +37,141 @@ const OTPVerificationOrganization = ({
     setOtpDigits(newOtpDigits)
   }
 
-  const handleSendOtp = async () => {
-    const data = {
-      phone: orgDataFromHealthPro.phoneNumber,
-    }
-
-    try {
-      const response = await fetcher(
-        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
-        'http://localhost:3001/api/tiberbu-send-otp',
-        'POST',
-        data,
-      )
-      console.log('Response:', response)
-      toastNotification('OTP Sent successfully', 'success')
-      setOTPRecord(response.message.otp_record)
-      setOtpSent(true)
-    } catch (error) {
-      console.error('Error fetching data:', error)
-      const errorMessage = extractUserError(error)
-      // setSignupError(errorMessage)
-    }
-  }
-
   const handleVerifyOtp = async () => {
     const otp = otpDigits.join('')
     const otpVerificationData = {
       otp_record: otp_record,
       otp: otp,
     }
+
     try {
-      const response = await fetcher(
-        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
-        'http://localhost:3001/api/tiberbu-validate-otp',
-        'POST',
+      const response = await axios.post(
+        `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
         otpVerificationData,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+          },
+        },
       )
+
       console.log('OTP Verify Response:', response)
-      if (response.message.status == 'Valid') {
+
+      if (response.data.message && response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
-        handleNext()
+        setIsVerified(true)
+      } else {
+        const errorMessage = response.data.message.error_message || 'Invalid OTP'
+        setError('otp', { type: 'manual', message: errorMessage })
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      // setSignupError(errorMessage)
+      setError('otp', { type: 'manual', message: errorMessage })
     }
   }
+
+  const fetcher = (url) =>
+    axios
+      .get(url, {
+        headers: {
+          Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+        },
+      })
+      .then((res) => res.data)
+
+  const { data: facilityDetails, error: facilityError } = useSWR(
+    isVerified
+      ? `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
+      : null,
+    fetcher,
+  )
+
+  console.log(facilityDetails)
+  useEffect(() => {
+    if (facilityDetails && facilityDetails.message) {
+      setFacilityData(facilityDetails)
+      setCurrentStep(currentStep + 1)
+    }
+  }, [facilityDetails, setFacilityData, setCurrentStep, currentStep])
+
+  if (facilityError) {
+    console.error('Facility Data Not Found:', facilityError)
+    const errorMessage = extractUserError(facilityError)
+    setError('Facility Data', { type: 'manual', message: errorMessage })
+  }
+
+  // const handleVerifyOtp = async () => {
+  //   const otp = otpDigits.join('')
+  //   const otpVerificationData = {
+  //     otp_record: otp_record,
+  //     otp: otp,
+  //   }
+
+  //   try {
+  //     const response = await axios.post(
+  //       `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
+  //       otpVerificationData,
+  //       {
+  //         headers: {
+  //           Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+  //         },
+  //       },
+  //     )
+
+  //     console.log('OTP Verify Response:', response)
+
+  //     if (response.data.message && response.data.message.status === 'Valid') {
+  //       toastNotification('OTP Verification Successful', 'success')
+  //       setCurrentStep(currentStep + 1)
+  //     } else {
+  //       const errorMessage = response.data.message.error_message || 'Invalid OTP'
+  //       setError('otp', { type: 'manual', message: errorMessage })
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to verify OTP:', error)
+  //     const errorMessage = extractUserError(error)
+  //     setError('otp', { type: 'manual', message: errorMessage })
+  //   }
+  // }
+
+  // const fetch_facility_details = async () => {
+  //   try {
+  //     const response = await axios.get(
+  //       `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`,
+  //       {
+  //         headers: {
+  //           Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+  //         },
+  //       },
+  //     )
+
+  //     console.log('OTP Verify Response:', response.message)
+
+  //     if (response.data.message) {
+  //       toastNotification('OTP Verification Successful', 'success')
+  //       setCurrentStep(currentStep + 1)
+  //     } else {
+  //       const errorMessage = response.data.message.error_message || 'Invalid Response'
+  //       setError('Facility Data', { type: 'manual', message: errorMessage })
+  //     }
+  //   } catch (error) {
+  //     console.error('Facility Data Not Found:', error)
+  //     const errorMessage = extractUserError(error)
+  //     setError('Facility Data', { type: 'manual', message: errorMessage })
+  //   }
+  // }
 
   return (
     <div className="w-full m-auto p-6 rounded-lg">
       <div className="text-center mb-4">
-        <h2 className="text-xl font-bold ">OTP Verification</h2>
+        <h2 className="text-xl font-bold">OTP Verification</h2>
         <p className="text-gray-600">
-          The One-Time Password (OTP) was sent registered organization's official phone number for
-          verification.
+          The One-Time Password (OTP) was sent to the registered organization's official phone
+          number for verification.
         </p>
       </div>
       <CCardBody>
-        {/* OTP Input */}
         <form onSubmit={handleSubmit(handleVerifyOtp)}>
           <p className="text-center">Please enter the OTP.</p>
           <div className="flex justify-center mb-4 w-1/2 m-auto">
@@ -154,14 +188,16 @@ const OTPVerificationOrganization = ({
               ))}
             </CInputGroup>
           </div>
-          {/* <CButton type="submit" color="primary" className="w-full py-2">
-            Submit
-          </CButton> */}
-          {signupError && (
-            <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-              {signupError}
+          {errors.otp && (
+            <CCallout className="bg-red-400 p-1 text-center text-sm border-0">
+              {errors.otp.message}
             </CCallout>
           )}
+          <div className="flex justify-end mt-4">
+            <CButton className="w-full" type="submit" color="primary">
+              Verify OTP
+            </CButton>
+          </div>
         </form>
       </CCardBody>
     </div>
@@ -169,3 +205,4 @@ const OTPVerificationOrganization = ({
 }
 
 export default OTPVerificationOrganization
+

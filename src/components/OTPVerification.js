@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
 import {
   CCard,
   CCardBody,
@@ -18,7 +18,7 @@ import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
-import { extractUserError } from './ExractErrors'
+import { extractUserError } from '../utils/ExractErrors'
 
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
@@ -76,8 +76,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
 
     try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-send-otp`,
-        'http://localhost:3001/api/tiberbu-send-otp',
+        `${import.meta.env.VITE_CLOUD_EXPRESS_PROXY_SERVER_BASE_URL}/tiberbu-send-otp`,
         'POST',
         data,
       )

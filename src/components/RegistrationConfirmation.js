@@ -1,21 +1,13 @@
 import '../'
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { toastNotification } from './ToastNotifications'
+import { toastNotification } from '../utils/ToastNotifications'
 import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
 import maskData from './DataMasking'
-import { extractUserError } from './ExractErrors'
-import {
-  CCard,
-  CCardBody,
-  CCardHeader,
-  CButton,
-  CForm,
-  CCardFooter,
-  CFormCheck,
-} from '@coreui/react'
+import { extractUserError } from '../utils/ExractErrors'
+import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 
@@ -26,7 +18,8 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+      Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+      // Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
     },
   })
   return response.data
@@ -83,7 +76,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       setSignupError(errorMessage)
       console.error('Error response:', error)
     } finally {
-      // Any cleanup code if needed
     }
   }
 

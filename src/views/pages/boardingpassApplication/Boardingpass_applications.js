@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import unDrawRestricted from '../../../assets/undraw/undraw_secure_login_pdn4.svg'
-
+import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
 import {
   CCol,
   CCard,
@@ -11,44 +11,20 @@ import {
   CForm,
   CFormLabel,
   CFormInput,
-  CRow,
   CAlert,
   CTab,
   CTabContent,
   CTabList,
   CTabPanel,
   CTabs,
-  CFormCheck,
 } from '@coreui/react'
-import Kyc from '../kyc/Kyc'
-import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
+import UATAuthRequest from '../../../components/UATAuthRequest'
+import UATAuthStepper from '../../../components/UATAuthStepper'
+
 const Boardingpass_applications = () => {
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm()
-  const [selectedOption, setSelectedOption] = useState('production')
+  const { register, handleSubmit, setValue } = useForm()
   const [isVerified, setIsVerified] = useState(true)
-  const [showDropdowns, setShowDropdowns] = useState(false)
 
-  const toggleDropdowns = () => {
-    setShowDropdowns(!showDropdowns)
-  }
-
-  const handleOptionChange = (option) => {
-    setSelectedOption(option)
-    setValue('application_type', option)
-  }
-
-  const handleUATApplication = () => {
-    console.log('UAT Application')
-  }
-
-  const handleProductionApplication = () => {
-    console.log('Production Application')
-  }
   return (
     <CCol xs={12}>
       <CCard className="mb-4">
@@ -66,34 +42,12 @@ const Boardingpass_applications = () => {
               </CTab>
             </CTabList>
             <CTabContent>
-              <CTabPanel className="py-3" aria-labelledby="uat-tab-pane" itemKey={1}>
-                <CForm onSubmit={handleSubmit(handleUATApplication)}>
-                  <div className="my-2 mt-2 text-left">
-                    <div>
-                      <CFormLabel>
-                        Organization name<span className="text-red-600 text-md">*</span>
-                      </CFormLabel>
-                      <CFormInput
-                        placeholder=""
-                        {...register('uat_organization_name', { required: true })}
-                      />
-                    </div>
-
-                    <CAlert color="info" className="mt-4">
-                      <p>
-                        This will create a test organization. You can only have <strong>one</strong>{' '}
-                        UAT organization. The credentials provided will be used for all your testing
-                        needs across applications. For application-specific credentials, create a
-                        production application.
-                      </p>
-                    </CAlert>
-                  </div>
-                  <CButton type="submit" color="primary" className="w-full py-2">
-                    Submit Application
-                  </CButton>
-                </CForm>
+              <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={1}>
+                {/* ------------------------------ */}
+                <UATAuthStepper />
               </CTabPanel>
               <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={2}>
+                {/* ------------------------------ */}
                 {isVerified ? (
                   <div className="w-full mx-2 m-auto">
                     <OrganizationRegistrationStepper />

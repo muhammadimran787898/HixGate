@@ -8,6 +8,9 @@ import './scss/style.scss'
 import UserProvider from './components/UserContext'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import LandingPage from './views/pages/landing/LandingPage'
+import Apps from './components/Apps'
+import DataFetcher from './utils/DataFetcher'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -39,12 +42,12 @@ const App = () => {
     setColorMode(storedTheme)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const userToken = `Token ${import.meta.env.VITE_FRAPPE_USER_API_KEY}:${import.meta.env.VITE_FRAPPE_USER_API_SECRET}`
+  const userToken = `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`
 
   const frappeConfig = {
     url: `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}`,
     tokenParams: {
-      useToken: true,
+      // useToken: true,
       // token: userToken,
       type: 'token',
     },
@@ -85,26 +88,29 @@ const App = () => {
           }
         >
           <UserProvider>
+            {/* <DataFetcher> */}
             <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
             <ToastContainer
               position="top-right"
               autoClose={3000}
-              hideProgressBar={true}
+              hideProgressBar={false}
               newestOnTop={true}
               closeOnClick
               rtl={false}
               draggable
               pauseOnHover
-              theme="light"
+              theme="colored"
             />
             <Routes>
               <Route path="/404" name="Page 404" element={<Page404 />} />
+              <Route path="/" name="home" element={<LandingPage />} />
+              <Route path="/apps" name="apps" element={<Apps />} />
               <Route path="/500" name="Page 500" element={<Page500 />} />
-              <Route path="/" name="Login Page" element={<LoginPage />} />
               <Route path="/login" name="Login Page" element={<LoginPage />} />
               <Route path="/register" name="Signup Page" element={<Signup />} />
               <Route path="*" name="Home" element={<DefaultLayout />} />
             </Routes>
+            {/* </DataFetcher> */}
           </UserProvider>
         </Suspense>
       </BrowserRouter>

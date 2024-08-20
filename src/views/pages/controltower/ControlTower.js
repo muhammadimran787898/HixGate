@@ -1,8 +1,14 @@
 import React, { useState } from 'react'
 import EmptyPage from '../../../components/EmptyState'
+import UserProvider from '@src/components/UserContext'
+import { useAtom, useSetAtom } from 'jotai'
+import { currentUserDetailsAtom } from '@src/components/atoms/Atoms'
 
 const ControlTower = () => {
   const [data, setControlData] = useState(null)
+  const currentUserData = useAtom(currentUserDetailsAtom)
+
+  console.log(currentUserData)
 
   if (data == null) {
     return <EmptyPage />

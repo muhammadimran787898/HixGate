@@ -1,43 +1,97 @@
-import React from 'react'
-import { CAlert, CButton, CForm, CFormInput, CFormLabel } from '@coreui/react'
+import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { CForm, CFormLabel, CFormInput, CSpinner, CAlert, CButton } from '@coreui/react'
+import axios from 'axios'
+import { toastNotification } from '../utils/ToastNotifications'
+import { extractUserError } from '../utils/ExractErrors'
+import { useAtom } from 'jotai'
+import { facilityCodeAtom } from './atoms/Atoms'
 
-const OrganizationEntitySearch = ({ nextStep }) => {
+const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
-    setValue,
-    control,
-    trigger,
-    getValues,
-  } = useForm()
+    formState: { errors, isValid },
+  } = useForm({ mode: 'onChange' })
 
-  const handleFetchOrganizationDetails = () => {
-    nextStep()
-    // console.log('Fetch data')
+  const [, setFacilityCode] = useAtom(facilityCodeAtom)
+  const [isLoading, setIsLoading] = useState(false)
+  const [apiError, setApiError] = useState(null)
+
+  const onSubmit = async (data) => {
+    setIsLoading(true)
+    setApiError(null)
+
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.send_otp`,
+        { facility_code: data.facilityCode },
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+          },
+        },
+      )
+
+      if (response.data.message && response.data.message.otp_record) {
+        console.log(response)
+        setOTPRecord(response.data.message.otp_record)
+        setFacilityCode(data.facilityCode)
+        toastNotification('OTP sent successfully', 'success')
+        setCurrentStep(currentStep + 1)
+      } else {
+        throw new Error('Unexpected response from server')
+      }
+    } catch (error) {
+      const errorMessage = extractUserError(error)
+      setApiError(errorMessage)
+      toastNotification(errorMessage, 'error')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
     <div className="py-3" aria-labelledby="facility-tab-pane">
-      <CForm onSubmit={handleSubmit(handleFetchOrganizationDetails)}>
+      <CForm onSubmit={handleSubmit(onSubmit)}>
         <div className="my-2 mt-2 text-left">
-          <CFormLabel className='font-bold'>Facility Code</CFormLabel>
+          <CFormLabel className="font-bold">Facility Code</CFormLabel>
           <CFormInput
             placeholder="Enter the Facility Code"
-            {...register('uat_organization_name', { required: true })}
+            {...register('facilityCode', { required: 'Facility Code is required' })}
           />
+          {errors.facilityCode && (
+            <p className="text-red-500 text-sm italic">{errors.facilityCode.message}</p>
+          )}
+          {apiError && (
+            <CAlert color="danger" className="mt-4">
+              {apiError}
+            </CAlert>
+          )}
           <CAlert color="info" className="mt-4">
             <p>
-              Each set of production credentials will be limited to <strong>one</strong> application
-              only. You can request as many credentials as needed for as many applications as you
-              have.
+              If successful, a One Time Pin (OTP) verification message will be sent to the facility
+              admin. Kindly contact them to receive the OTP.
             </p>
           </CAlert>
         </div>
-        {/* <CButton type="submit" color="primary" className="w-full py-2">
-          Proceed
-        </CButton> */}
+        <div className="flex justify-end mt-4">
+          <CButton
+            className="w-full"
+            type="submit"
+            color="primary"
+            disabled={!isValid || isLoading}
+          >
+            {isLoading ? (
+              <>
+                <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
+                {/* <span className="ml-2">Loading</span> */}
+              </>
+            ) : (
+              'Next'
+            )}
+          </CButton>
+        </div>
       </CForm>
     </div>
   )
