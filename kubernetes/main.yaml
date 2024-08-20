@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hix-gate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hix-gate
+  template:
+    metadata:
+      labels:
+        app: hix-gate
+    spec:
+      containers:
+        - name: hix-gate
+          image: 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate # Harbor image path
+          ports:
+            - containerPort: 80
+          imagePullPolicy: Always # Pull the image on every deployment
+          resources:
+            limits: 
+              cpu: 500m
+              memory: 128Mi
+            requests:
+              cpu: 250m
+              memory: 64Mi
+      imagePullSecrets:
+        - name: secret-key # Name of your image pull secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hix-gate-service
+spec:
+  selector:
+    app: hix-gate
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
