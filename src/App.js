@@ -77,7 +77,7 @@ const App = () => {
 
   return (
     <FrappeProvider {...frappeConfig}>
-      <BrowserRouter>
+      <BrowserRouter basename="/">
         <Suspense
           fallback={
             <div className="pt-3 text-center">
@@ -101,8 +101,8 @@ const App = () => {
             />
             <Routes>
               <Route path="/404" name="Page 404" element={<Page404 />} />
-              <Route path="/" name="home" element={<LandingPage />} />
               <Route path="/apps" name="apps" element={<Apps />} />
+              <Route path="/" name="home" element={<LandingPage />} />
               <Route path="/500" name="Page 500" element={<Page500 />} />
               <Route path="/login" name="Login Page" element={<LoginPage />} />
               <Route path="/register" name="Signup Page" element={<Signup />} />
