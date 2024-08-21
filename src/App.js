@@ -40,20 +40,21 @@ const App = () => {
     }
 
     setColorMode(storedTheme)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [])
 
-  const userToken = `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`
-
-  const frappeConfig = {
-    url: `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}`,
-    tokenParams: {
-      // useToken: true,
-      // token: userToken,
-      type: 'token',
-    },
+  const userToken = () => {
+    return `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
   }
 
-  // console.log(currentUser)
+  const frappeConfig = {
+    url: `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle`,
+    tokenParams: {
+      // useToken: true,
+      token: userToken(),
+      type: 'token',
+      credentials: 'include',
+    },
+  }
 
   const handlePassCurrentUserDetails = () => {
     window.Tawk_API.setAttributes(
@@ -70,9 +71,6 @@ const App = () => {
       },
     )
   }
-  useEffect(() => {
-    console.log('loaded')
-  }, [])
 
   const tawkto_property_id = import.meta.env.VITE_TAWK_TO_PROPERTY_ID
   const tawkto_widget_id = import.meta.env.VITE_TAWK_TO_WIDGET_ID

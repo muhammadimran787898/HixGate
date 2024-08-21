@@ -1,8 +1,7 @@
 /* eslint-disable react/prop-types */
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
 import { toastNotification } from '../utils/ToastNotifications'
-
 import {
   CCard,
   CCardBody,
@@ -17,6 +16,7 @@ import {
   CAlert,
   CCardFooter,
   CFormCheck,
+  CSpinner,
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
 import { cilCheckCircle } from '@coreui/icons'
@@ -26,7 +26,7 @@ import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
-const CLOUD_PROXY_BASE_URL = import.meta.env.VITE_CLOUD_EXPRESS_PROXY_SERVER_BASE_URL
+const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
 const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
@@ -61,6 +61,7 @@ const IdentityVerification = ({
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
@@ -71,12 +72,13 @@ const IdentityVerification = ({
   }
 
   const handleProceedForCitizen = async (formData) => {
+    setIsLoading(true)
     const payload = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
     }
     const formattedPayload = JSON.stringify(payload)
-    const url = `${CLOUD_PROXY_BASE_URL}/client-registry/fetch-client?payload=${formattedPayload}`
+    const url = `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
 
     try {
       const response = await fetcher(url, 'GET')
@@ -103,14 +105,20 @@ const IdentityVerification = ({
         citizenship: fullData.citizenship,
       }
       setUserDataFromCR(retrievedData)
-      toastNotification('Successfully retrieved data', 'success')
+      // toastNotification('Successfully retrieved data', 'success')
+      setIsLoading(false)
       onNext()
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
+      setIsLoading(false)
     }
   }
+
+  useEffect(() => {
+    setSignupError('')
+  }, [])
 
   const handleProceedForOrganization = (data) => {}
   return (
@@ -210,7 +218,17 @@ const IdentityVerification = ({
             )}
             {!showUpdateDetailsRedirect && (
               <CButton type="submit" color="primary" className="w-full py-2 mt-4">
-                Proceed
+                {isLoading ? (
+                  <>
+                    <CSpinner
+                      size="sm"
+                      variant="grow"
+                      style={{ width: '1.5rem', height: '1.5rem' }}
+                    />
+                  </>
+                ) : (
+                  'Proceed'
+                )}
               </CButton>
             )}
           </CForm>

@@ -28,7 +28,7 @@ const DataFetcher = ({ children }) => {
       )
 
       setBoardingPasses(response.data.message)
-      toastNotification('Boarding Passes retrieved successfully', 'success')
+      // toastNotification('Boarding Passes retrieved successfully', 'success')
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
       const errorMessage = extractUserError(error)

@@ -230,7 +230,7 @@ const LandingPageDark = () => {
   const Hero = () => (
     <div className="flex flex-col items-center text-center w-1/2 ">
       <div className="text-gray-800">
-        <h1 className="text-4xl mb-4 text-white">HIXGATE API GATEWAY</h1>
+        <h1 className="text-6xl mb-3 text-white">HIXGATE API GATEWAY</h1>
         <p className="text-2xl text-gray-100">
           Streamline Healthcare Access with Our Integrated API Solutions
         </p>

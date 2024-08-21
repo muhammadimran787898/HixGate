@@ -8,9 +8,6 @@ const Protected = ({ children }) => {
   const sessionID = getCookie('sid')
   const userId = getCookie('user_id')
 
-  console.log(sessionID)
-  console.log(userId)
-
   if (sessionID === 'Guest' || userId === 'Guest') {
     return <Unauthorized navigate={navigate} />
   }
@@ -36,7 +33,7 @@ const Unauthorized = ({ navigate }) => {
             className=" mx-auto w-full max-h-40"
           />
         </div>
-        <CAlert color="danger">
+        <CAlert color="danger" className="my-3">
           Sorry, you are not authorized to access this page, please login to gain access.
         </CAlert>
         <CButton color="primary" className="w-1/4" onClick={routeToLogin}>

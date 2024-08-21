@@ -6,7 +6,8 @@ import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import axios from 'axios'
 import { useSetAtom } from 'jotai'
-
+import { useFrappeGetDocList } from 'frappe-react-sdk'
+import { extractUserError } from '@src/utils/ExractErrors'
 import {
   CCard,
   CCardBody,
@@ -26,7 +27,6 @@ import { boardingPassesAtom, isLoadingAtom } from '@src/atoms'
 import { useAtomValue } from 'jotai'
 
 const BoardingPass = () => {
-  const boardingPasses = useAtomValue(boardingPassesAtom)
   const [showCredentials, setShowCredentials] = useState({})
   const [selectedCard, setSelectedCard] = useState(null)
   const [filteredCards, setFilteredCards] = useState([])
@@ -34,27 +34,30 @@ const BoardingPass = () => {
   const [organizationFilter, setOrganizationFilter] = useState('')
   const [passIdFilter, setPassIdFilter] = useState('')
   const [showRequestForm, setShowRequestForm] = useState(false)
-  const uniqueOrganizations = [...new Set(boardingPasses.map((pass) => pass.organization))]
+  const boardingPasses = useAtomValue(boardingPassesAtom)
+  const uniqueOrganizations = Array.isArray(boardingPasses)
+    ? [...new Set(boardingPasses.map((pass) => pass.organization))]
+    : []
   const [isLoading, setIsLoading] = useState(false)
-
 
   useEffect(() => {
     setFilteredCards(boardingPasses)
   }, [boardingPasses])
 
   useEffect(() => {
-    const filtered = boardingPasses.filter(
-      (pass) =>
-        (accessTypeFilter === '' || pass.access_type === accessTypeFilter) &&
-        (organizationFilter === '' ||
-          pass.organization.toLowerCase().includes(organizationFilter.toLowerCase())) &&
-        (passIdFilter === '' || pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())),
-    )
-    setFilteredCards(filtered)
+    if (Array.isArray(boardingPasses)) {
+      const filtered = boardingPasses.filter(
+        (pass) =>
+          (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
+          (organizationFilter === '' ||
+            pass.organization.toLowerCase().includes(organizationFilter.toLowerCase())) &&
+          (passIdFilter === '' || pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())),
+      )
+      setFilteredCards(filtered)
+    } else {
+      setFilteredCards([])
+    }
   }, [accessTypeFilter, organizationFilter, passIdFilter, boardingPasses])
-
-  console.log(boardingPasses)
-
   const handleRequestNewAuth = () => {
     setShowRequestForm(true)
   }
@@ -116,7 +119,7 @@ const BoardingPass = () => {
   }
 
   const setBoardingPasses = useSetAtom(boardingPassesAtom)
-  const [organization, setOrganization] = useState('Nairobi Hospital')
+  const [organization, setOrganization] = useState('Michelle Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
 
@@ -125,16 +128,17 @@ const BoardingPass = () => {
       setIsLoading(true)
 
       const response = await axios.get(
-        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
           },
         },
       )
 
       setBoardingPasses(response.data.message)
-      toastNotification('Boarding Passes retrieved successfully', 'success')
+      console.log(response)
+      toastNotification(response.data.message, 'success')
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
       const errorMessage = extractUserError(error)
@@ -143,9 +147,31 @@ const BoardingPass = () => {
       setIsLoading(false)
     }
   }
+
   useEffect(() => {
     fetchBoardingPasses()
-  }, [organization])
+  }, [showRequestForm])
+
+  // const { data, error, isValidating, mutate } = useFrappeGetDocList('Boarding Pass', {
+  //   fields: ['*'],
+  // })
+
+  // useEffect(() => {
+  //   if (data) {
+  //     setBoardingPasses(data)
+  //     setIsLoading(false)
+  //     toastNotification('Boarding Passes retrieved successfully', 'success')
+  //   }
+  //   if (error) {
+  //     setIsLoading(false)
+  //     const errorMessage = extractUserError(error)
+  //     toastNotification(errorMessage, 'error')
+  //   }
+  // }, [organization])
+
+  // const refreshBoardingPasses = async () => {
+  //   mutate()
+  // }
 
   return (
     <CCard className="mb-4 dark:bg-gray-800 ">
@@ -156,12 +182,12 @@ const BoardingPass = () => {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-64">
             <CSpinner
-              size="lg"
+              size="sm"
               variant="grow"
               className="mb-3"
-              style={{ width: '3rem', height: '3rem' }}
+              style={{ width: '1.5rem', height: '1.5rem' }}
             />
-            <p className="text-lg font-semibold">Loading Boarding Passes...</p>
+            <p className="text-md font-semibold">Loading Boarding Passes...</p>
           </div>
         ) : (
           <>
@@ -203,7 +229,7 @@ const BoardingPass = () => {
               {filteredCards.map((card, index) => (
                 <CCard key={index} className="my-3 border rounded-lg">
                   <CCardBody
-                    className={`text-center p-4 dark:text-white ${getCardBackgroundColor(card.access_type)}`}
+                    className={`text-center p-4 dark:text-white ${getCardBackgroundColor(card.authorization_type)}`}
                   >
                     <CIcon
                       icon={cilFlightTakeoff}
@@ -222,11 +248,11 @@ const BoardingPass = () => {
                       <div>
                         <p className="text-md text-gray-600 dark:text-white">Class</p>
                         <p className="text-lg font-semibold">
-                          {card.access_type === 'U'
+                          {card.authorization_type === 'U'
                             ? 'UAT'
-                            : card.access_type === 'P'
+                            : card.authorization_type === 'P'
                               ? 'PROD'
-                              : card.access_type}
+                              : card.authorization_type}
                         </p>
                       </div>
                     </div>
@@ -309,12 +335,12 @@ const BoardingPass = () => {
       >
         <CModalHeader
           closeButton
-          className={`${getCardBackgroundColor(selectedCard?.access_type)} dark:text-white`}
+          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} dark:text-white`}
         >
           {selectedCard?.organization} Details
         </CModalHeader>
         <CModalBody
-          className={`${getCardBackgroundColor(selectedCard?.access_type)} dark:text-white`}
+          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} dark:text-white`}
         >
           {selectedCard && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -327,11 +353,11 @@ const BoardingPass = () => {
                 </p>
                 <p>
                   <strong>Authorization Type:</strong>{' '}
-                  {selectedCard.access_type === 'U'
+                  {selectedCard.authorization_type === 'U'
                     ? 'UAT'
-                    : selectedCard.access_type === 'P'
+                    : selectedCard.authorization_type === 'P'
                       ? 'PROD'
-                      : selectedCard.access_type}
+                      : selectedCard.authorization_type}
                 </p>
               </div>
               <div>
@@ -370,7 +396,12 @@ const BoardingPass = () => {
           Request New Credentials
         </CModalHeader>
         <CModalBody className=" ">
-          <RequestCredentialsForm cardsData={cardsData} onSubmit={handleSubmitCredentials} />
+          <RequestCredentialsForm
+            cardsData={cardsData}
+            onSubmit={handleSubmitCredentials}
+            setShowRequestForm={setShowRequestForm}
+            showRequestForm={showRequestForm}
+          />
         </CModalBody>
       </CModal>
     </CCard>

@@ -46,11 +46,13 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
+        // `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
         otpVerificationData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+            Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
           },
         },
       )
@@ -75,14 +77,16 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     axios
       .get(url, {
         headers: {
-          Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+          // Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+          Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
         },
       })
       .then((res) => res.data)
 
   const { data: facilityDetails, error: facilityError } = useSWR(
     isVerified
-      ? `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
+      ? // ? `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
       : null,
     fetcher,
   )
@@ -205,4 +209,3 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 }
 
 export default OTPVerificationOrganization
-

@@ -18,17 +18,24 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
   const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState(null)
 
+  const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+  const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+  const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+
   const onSubmit = async (data) => {
     setIsLoading(true)
     setApiError(null)
-
+    // fetch-facility-send-otp
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.send_otp`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        // `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/fetch-facility-send-otp`,
+
         { facility_code: data.facilityCode },
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
           },
         },
       )

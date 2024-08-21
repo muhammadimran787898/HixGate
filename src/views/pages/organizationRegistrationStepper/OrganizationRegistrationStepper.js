@@ -18,7 +18,7 @@ const steps = [
 ]
 
 const OrganizationRegistrationStepper = () => {
-  const [currentStep, setCurrentStep] = useState(0)
+  const [currentStep, setCurrentStep] = useState(1)
   const [otp_record, setOTPRecord] = useState('')
 
   return (

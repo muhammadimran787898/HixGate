@@ -17,7 +17,8 @@ import {
 import { toastNotification } from '../utils/ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
-const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
+
+const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestForm}) => {
   const [isLoadind, setIsLoading] = useState(false)
   const {
     control,
@@ -36,20 +37,19 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
   const createBoardingPass = async (newBoardingPassData) => {
     try {
       setIsLoading(true)
-
       const response = await axios.post(
-        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         newBoardingPassData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
           },
         },
       )
-
-      console.log(response)
-
       toastNotification('Boarding Pass created successfully', 'success')
+      setShowRequestForm(false)
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
       const errorMessage = extractUserError(error)
@@ -80,7 +80,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="organization"
               control={control}
-              defaultValue="Nairobi Hospital"
+              defaultValue="Michelle Hospital"
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
@@ -104,7 +104,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="system_name"
               control={control}
-              defaultValue="HRS"
+              // defaultValue="HRSsssssssssssssssss"
               rules={{ required: 'System name is required' }}
               render={({ field }) => (
                 <CFormInput id="system_name" {...field} placeholder="Enter system name" />
@@ -123,11 +123,11 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="package"
               control={control}
-              defaultValue="Mango Flavor"
+              // defaultValue="Mango Flavor"
               rules={{ required: 'Package is required' }}
               render={({ field }) => (
                 <CFormSelect id="package" {...field} disabled={false}>
-                  <option value="">Select an organization</option>
+                  <option value="">Select a package</option>
                   <option value="Mango Flavor">Emirates</option>
                   <option value="Vanilla">Qatar Airlines</option>
                   <option value="Kenya Airways">Kenya Airways</option>
@@ -143,14 +143,14 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="authorization_type"
               control={control}
-              defaultValue="P"
+              // defaultValue="U"
               rules={{ required: 'Authorization type is required' }}
               render={({ field }) => (
                 <CFormSelect
                   id="authorization_type"
                   {...field}
                   value={field.value || 'Prod'}
-                  disabled={true}
+                  // disabled={true}
                 >
                   <option value="U">UAT</option>
                   <option value="P">Prod</option>
@@ -171,7 +171,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="base_url"
               control={control}
-              defaultValue="hrs.com"
+              // defaultValue="hrs.com"
               rules={{
                 required: 'Base URL is required',
                 pattern: {
@@ -195,8 +195,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
             <Controller
               name="callback_url"
               control={control}
-              defaultValue="hrs.com"
-
+              // defaultValue="hrs.com"
               rules={{
                 required: 'Callback URL is required',
                 pattern: {
@@ -240,7 +239,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           <Controller
             name="private_key"
             control={control}
-            defaultValue="kasjd903i09wjd9oqjwd"
+            // defaultValue="kasjd903i09wjd9oqjwd"
             rules={{ required: 'Private key is required' }}
             render={({ field }) => (
               <CFormInput
@@ -260,7 +259,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep }) => {
           <Controller
             name="public_key"
             control={control}
-            defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+            // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
             rules={{ required: 'Public key is required' }}
             render={({ field }) => (
               <CFormTextarea id="public_key" {...field} rows="5" placeholder="Enter public key" />
