@@ -79,7 +79,7 @@ const App = () => {
 
   return (
     <FrappeProvider {...frappeConfig}>
-      <Hashrouter basename="/">
+      <BrowserRouter basename="/">
         <Suspense
           fallback={
             <div className="pt-3 text-center">
@@ -113,7 +113,7 @@ const App = () => {
             {/* </DataFetcher> */}
           </UserProvider>
         </Suspense>
-      </Hashrouter>
+      </BrowserRouter>
     </FrappeProvider>
   )
 }
