@@ -39,7 +39,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
       setIsLoading(true)
       const response = await axios.post(
         // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         newBoardingPassData,
         {
           headers: {

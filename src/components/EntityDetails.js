@@ -70,7 +70,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     try {
       const response = await axios.post(
         // const url = `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
         // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
         updatedFacilityData,
         {

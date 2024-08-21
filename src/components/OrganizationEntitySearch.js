@@ -28,7 +28,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     // fetch-facility-send-otp
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
         // `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/fetch-facility-send-otp`,
 
         { facility_code: data.facilityCode },

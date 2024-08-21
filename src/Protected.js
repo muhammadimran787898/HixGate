@@ -8,7 +8,7 @@ const Protected = ({ children }) => {
   const sessionID = getCookie('sid')
   const userId = getCookie('user_id')
 
-  if (sessionID === 'Guest' || userId === 'Guest') {
+  if ((sessionID && sessionID === 'Guest') || (userId && userId === 'Guest')) {
     return <Unauthorized navigate={navigate} />
   }
 

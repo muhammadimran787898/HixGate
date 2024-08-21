@@ -78,7 +78,7 @@ const IdentityVerification = ({
       identification_number: formData.identification_number,
     }
     const formattedPayload = JSON.stringify(payload)
-    const url = `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
+    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
 
     try {
       const response = await fetcher(url, 'GET')

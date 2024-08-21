@@ -62,7 +62,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     console.log(newUserData)
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
         // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.register_user`,
         'POST',
         newUserData,
