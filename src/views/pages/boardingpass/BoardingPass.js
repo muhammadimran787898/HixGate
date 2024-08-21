@@ -114,7 +114,7 @@ const BoardingPass = () => {
 
   const getCardBackgroundColor = (cardClass) => {
     if (cardClass === 'U') return 'bg-gray-200 dark:bg-gray-600 text-white'
-    if (cardClass === 'P') return 'bg-green-200 dark:bg-green-600 text-white'
+    if (cardClass === 'P') return 'bg-green-100 dark:bg-green-600 text-white'
     return 'bg-white dark:bg-gray-700'
   }
 
