@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useRef } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 import { CSpinner, useColorModes } from '@coreui/react'
@@ -79,7 +79,7 @@ const App = () => {
 
   return (
     <FrappeProvider {...frappeConfig}>
-      <BrowserRouter>
+      <HashRouter>
         <Suspense
           fallback={
             <div className="pt-3 text-center">
@@ -113,7 +113,7 @@ const App = () => {
             {/* </DataFetcher> */}
           </UserProvider>
         </Suspense>
-      </BrowserRouter>
+      </HashRouter>
     </FrappeProvider>
   )
 }
