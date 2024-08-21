@@ -18,11 +18,10 @@ const AppHeaderDropdown = () => {
   const { logout } = useFrappeAuth()
   const navigate = useNavigate()
   const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))
-  console.log(currentUserDisplayName)
   const logoutHandler = () => {
     logout()
     eraseCookie('username')
-    navigate('/')
+    navigate('/login')
   }
 
   const getInitials = (fullName) => {
@@ -40,7 +39,9 @@ const AppHeaderDropdown = () => {
     <CDropdown variant="nav-item">
       <CDropdownToggle placement="bottom-end" className="py-0 pe-" caret={false}>
         {/* <CAvatar src={avatar8} size="md" /> */}
-        <div className=" bg-gray-500 p-1.5 rounded-full min-w-8 text-center">{avatarName}</div>
+        <div className=" bg-gray-500 p-1.5 text-gray-100 rounded-full min-w-8 text-center">
+          {avatarName}
+        </div>
       </CDropdownToggle>
       <CDropdownMenu className="pt-0" placement="bottom-end">
         <CDropdownHeader className="bg-body-secondary fw-semibold mb-">

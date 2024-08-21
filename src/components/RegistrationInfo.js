@@ -26,9 +26,7 @@ const RegistrationInfo = ({ onNext }) => {
     <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-0 ">
       <div className="w-full max-w-xl p-2 shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-700">
-            Register on the Castle Developer Portal
-          </h2>
+          <h2 className="text-2xl font-bold text-gray-700">Register on Hixgate</h2>
         </CCardHeader>
         <CCardBody>
           <p className="text-center mb-6 text-gray-600">

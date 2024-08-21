@@ -25,6 +25,7 @@ const LoginPage = () => {
   const loginHandler = (data) => {
     login({ username: data.username, password: data.password })
       .then((res) => {
+        console.log(res)
         navigate('/control-tower')
       })
       .catch((err) => {
@@ -55,7 +56,7 @@ const LoginPage = () => {
           >
             <div className="m-auto w-2/3">
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
-                 <span className="text-blue-400">HIXGATE </span> API GATEWAY
+                <span className="text-blue-400">HIXGATE </span> API GATEWAY
               </p>
               <p className="text-lg m-4">
                 Empowering Healthcare Innovation! <br /> We are committed to fostering the future of
@@ -74,7 +75,7 @@ const LoginPage = () => {
               <div className="mb-4">
                 <img src={UndrawLogin} alt="Login illustration" className="w-full h-auto" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-800">Login to Castle Developer Portal</h2>
+              <h2 className="text-2xl font-bold text-gray-800">Login to Hixgate</h2>
             </CCardHeader>
             <CCardBody>
               <p className="text-gray-700">Enter your username and password to login</p>

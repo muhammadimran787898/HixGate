@@ -20,9 +20,10 @@ import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
 
-const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const fetcher = async (url, method = 'POST', body) => {
   // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
@@ -71,12 +72,13 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
 
   const handleSendOtp = async () => {
     const data = {
-      phone: userDataFromCR.phoneNumber,
+      // phone: userDataFromCR.phoneNumber,
+      phone: '+254700562291',
     }
 
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_CLOUD_EXPRESS_PROXY_SERVER_BASE_URL}/tiberbu-send-otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
         'POST',
         data,
       )
@@ -99,8 +101,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     }
     try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_CR_BASE_URL}/tiberbu-validate-otp`,
-        'http://localhost:3001/api/tiberbu-validate-otp',
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
         'POST',
         otpVerificationData,
       )
