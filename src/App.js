@@ -56,11 +56,6 @@ const App = () => {
     },
   }
 
-// token b4712fd484fa532:4399e28be688705 (local)
-
-
-// token 163e0a767b31dd0:279767a14a47be1 (prod)
-// token 163e0a767b31dd0:ae3de508a8f6967
 
   const handlePassCurrentUserDetails = () => {
     window.Tawk_API.setAttributes(
