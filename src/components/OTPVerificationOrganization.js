@@ -47,7 +47,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     try {
       const response = await axios.post(
         // `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
         otpVerificationData,
         {
           headers: {

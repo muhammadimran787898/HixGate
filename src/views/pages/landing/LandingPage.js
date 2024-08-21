@@ -446,7 +446,7 @@ const LandingPage = () => {
     </footer>
   )
   return (
-    <div style={bgStyle} className="font-sans bg-white">
+    <div style={bgStyle} className="font-sans">
       <Header />
 
       <div className="m-auto w-full  flex flex-col align-middle justify-center items-center">
