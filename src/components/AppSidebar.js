@@ -16,7 +16,8 @@ import { AppSidebarNav } from './AppSidebarNav'
 import { logo } from 'src/assets/brand/logo'
 import { sygnet } from 'src/assets/brand/sygnet'
 import HIXGateLogo from 'src/assets/images/HIXGateLogo.jpeg'
-
+import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
+import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 // sidebar nav config
 import navigation from '../_nav'
 
@@ -39,7 +40,7 @@ const AppSidebar = () => {
       <CSidebarHeader className="border-bottom">
         <CSidebarBrand to="/">
           <div>
-            <img src={HIXGateLogo} alt="HIX Gate Logo" />
+            <img src={afyaLinkLogoBlue} alt="HIX Gate Logo" />
           </div>
         </CSidebarBrand>
         <CCloseButton

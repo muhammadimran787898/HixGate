@@ -100,7 +100,7 @@ const SignupForm = () => {
           >
             <div className="m-auto w-2/3">
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
-                <span className="text-blue-400">HIXGATE</span> PORTAL
+                <span className="text-blue-400">AfyaLink</span> PORTAL
               </p>
               <p className="text-lg m-4">
                 Empowering Healthcare Innovation! <br /> We are committed to fostering the future of
