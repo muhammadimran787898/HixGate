@@ -20,7 +20,7 @@ const _nav = [
     component: CNavItem,
     name: 'Control Tower',
     to: '/control-tower',
-    icon: <CIcon icon={cilChart} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilChart} customClassName="nav-icon" style={{ fill: '#176BB1' }} />,
   },
 
   {

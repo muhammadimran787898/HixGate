@@ -39,7 +39,7 @@ const AppHeaderDropdown = () => {
     <CDropdown variant="nav-item">
       <CDropdownToggle placement="bottom-end" className="py-0 pe-" caret={false}>
         {/* <CAvatar src={avatar8} size="md" /> */}
-        <div className=" bg-gray-500 p-1.5 text-gray-100 rounded-full min-w-8 text-center">
+        <div className=" bg-[#176BB1] p-1.5 text-gray-100 rounded-full min-w-8 text-center">
           {avatarName}
         </div>
       </CDropdownToggle>
