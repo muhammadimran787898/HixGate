@@ -72,8 +72,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
 
   const handleSendOtp = async () => {
     const data = {
-      // phone: userDataFromCR.phoneNumber,
-      phone: '+254700562291',
+      phone: userDataFromCR.phoneNumber,
+      // phone: '+254700562291',
     }
 
     try {

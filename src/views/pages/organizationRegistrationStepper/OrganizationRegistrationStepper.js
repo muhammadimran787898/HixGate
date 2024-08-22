@@ -26,13 +26,13 @@ const OrganizationRegistrationStepper = () => {
       <Stepper
         activeStep={currentStep}
         connectorStyleConfig={{
-          activeColor: '#3b82f6',
+          activeColor: '#176BB1',
           completedColor: '#3b82f6',
           size: 2,
         }}
         styleConfig={{
-          activeBgColor: '#3b82f6',
-          completedBgColor: '#3b82f6',
+          activeBgColor: '#176BB1',
+          completedBgColor: '#176BB1',
           activeTextColor: '#FFFFFF',
         }}
       >

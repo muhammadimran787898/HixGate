@@ -11,6 +11,10 @@ import {
 } from '@coreui/icons'
 import { CNavItem, CNavTitle } from '@coreui/react'
 
+const iconStyles = {
+  color: '#176BB1',
+}
+
 const _nav = [
   {
     component: CNavTitle,
@@ -20,32 +24,32 @@ const _nav = [
     component: CNavItem,
     name: 'Control Tower',
     to: '/control-tower',
-    icon: <CIcon icon={cilChart} customClassName="nav-icon" style={{ fill: '#176BB1' }} />,
+    icon: <CIcon icon={cilChart} customClassName="nav-icon" style={iconStyles} />,
   },
 
   {
     component: CNavItem,
     name: 'Check-In',
     to: '/boarding-pass-applications',
-    icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
     name: 'Boarding Passes',
     to: '/boarding-pass',
-    icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
     name: 'Docs',
     to: '/docs',
-    icon: <CIcon icon={cilDescription} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
     name: 'Hangar',
     to: '/hangar',
-    icon: <CIcon icon={cilApps} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
   },
 
   // --------- USER MANAGEMENT ---------------
@@ -57,14 +61,14 @@ const _nav = [
     component: CNavItem,
     name: 'Profile',
     to: '/profile',
-    icon: <CIcon icon={cilContact} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilContact} customClassName="nav-icon" style={iconStyles} />,
   },
 
   {
     component: CNavItem,
     name: 'Settings',
     to: '/settings',
-    icon: <CIcon icon={cilSettings} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilSettings} customClassName="nav-icon" style={iconStyles} />,
   },
 ]
 

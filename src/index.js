@@ -6,7 +6,7 @@ import App from './App'
 import store from './store'
 
 createRoot(document.getElementById('root')).render(
-  <Provider store={store} >
+  <Provider store={store}>
     <App />
   </Provider>,
 )
