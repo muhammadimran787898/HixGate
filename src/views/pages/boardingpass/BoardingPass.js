@@ -174,8 +174,8 @@ const BoardingPass = () => {
   // }
 
   return (
-    <CCard className="mb-4 dark:bg-gray-800 ">
-      <CCardHeader className="dark:bg-gray-700 dark:text-white">
+    <CCard className="mb-4 ">
+      <CCardHeader className="">
         <strong>Boarding Passes</strong>
       </CCardHeader>
       <CCardBody className=" dark:text-white">
