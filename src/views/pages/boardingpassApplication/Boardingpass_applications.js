@@ -24,7 +24,12 @@ import UATAuthStepper from '../../../components/UATAuthStepper'
 const Boardingpass_applications = () => {
   const { register, handleSubmit, setValue } = useForm()
   const [isVerified, setIsVerified] = useState(true)
+  const [activeKey, setActiveKey] = useState(1)
 
+  const tabStyle = (itemKey) => ({
+    color: activeKey === itemKey ? '#176BB1' : 'black',
+    fontWeight: activeKey === itemKey ? 'bold' : 'normal',
+  })
   return (
     <CCol xs={12}>
       <CCard className="mb-4">
@@ -32,22 +37,20 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={2}>
+          <CTabs activeItemKey={activeKey} onActiveItemChange={(itemKey) => setActiveKey(itemKey)}>
             <CTabList variant="underline-border">
-              <CTab aria-controls="uat-tab-pane" itemKey={1}>
+              <CTab aria-controls="uat-tab-pane" itemKey={1} style={tabStyle(1)}>
                 Flight Simulation (UAT)
               </CTab>
-              <CTab aria-controls="production-tab-pane" itemKey={2}>
+              <CTab aria-controls="production-tab-pane" itemKey={2} style={tabStyle(2)}>
                 Flight (Production)
               </CTab>
             </CTabList>
             <CTabContent>
               <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={1}>
-                {/* ------------------------------ */}
                 <UATAuthStepper />
               </CTabPanel>
               <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={2}>
-                {/* ------------------------------ */}
                 {isVerified ? (
                   <div className="w-full mx-2 m-auto">
                     <OrganizationRegistrationStepper />
