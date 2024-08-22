@@ -32,12 +32,20 @@ const Boardingpass_applications = () => {
           <strong> Select Application Type</strong>
         </CCardHeader>
         <CCardBody>
-          <CTabs activeItemKey={2}>
+          <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
-              <CTab aria-controls="uat-tab-pane" itemKey={1}>
+              <CTab
+                aria-controls="uat-tab-pane"
+                itemKey={1}
+                // style={{ color: itemKey === 1 ? '#176BB1' : 'black' }}
+              >
                 Flight Simulation (UAT)
               </CTab>
-              <CTab aria-controls="production-tab-pane" itemKey={2}>
+              <CTab
+                aria-controls="production-tab-pane"
+                itemKey={2}
+                // style={{ color: itemKey === 2 ? '#176BB1' : 'black' }}
+              >
                 Flight (Production)
               </CTab>
             </CTabList>

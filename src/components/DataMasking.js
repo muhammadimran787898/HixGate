@@ -47,6 +47,7 @@ const maskData = (data) => {
         'county',
         'sub_county',
         'physical_address',
+        'gender',
       ].includes(key)
     ) {
       maskedData[key] = data[key]

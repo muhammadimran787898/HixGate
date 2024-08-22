@@ -173,7 +173,7 @@ const LandingPage = () => {
   }, [steps.length])
 
   const HowItWorks = () => (
-    <CContainer className="mb-5 bg-transparent">
+    <CContainer className="mb-5 bg-white" data-coreui-theme="light">
       <Stepper
         steps={steps.map((step) => ({ title: step.title }))}
         activeStep={activeStep}
@@ -211,7 +211,7 @@ const LandingPage = () => {
         </CHeaderNav>
         <CHeaderNav>
           <CNavItem className="border-1 border-[#096BB0] rounded-2xl w-36 mr-4">
-            <CNavLink href="/login" className="text-[#096BB0] text-center font-bold">
+            <CNavLink href="/register" className="text-[#096BB0] text-center font-bold">
               SIGN UP
             </CNavLink>
           </CNavItem>
@@ -229,7 +229,8 @@ const LandingPage = () => {
 
   const Hero = () => (
     <div
-      className="flex flex-col items-center text-center w-full  bg-cover bg-center bg-no-repeat py-20 h-[470px] "
+      className="flex flex-col items-center bg-white text-center w-full  bg-cover bg-center bg-no-repeat py-20 h-[470px] "
+      data-coreui-theme="light"
       style={{
         backgroundImage: "url('/SpiralLines.svg')",
         backgroundPosition: 'center',
@@ -445,7 +446,7 @@ const LandingPage = () => {
 
         {/* Copyright */}
         <CRow className="mt-4">
-          <CCol xs={12} className="text-center">
+          <CCol xs={12} className="text-center ">
             <small>&copy; 2024 Hixgate, Inc.</small>
           </CCol>
         </CRow>
@@ -453,10 +454,13 @@ const LandingPage = () => {
     </footer>
   )
   return (
-    <div style={bgStyle} className="font-serif">
+    <div style={bgStyle} className="font-serif bg-white" data-coreui-theme="light">
       <Header />
 
-      <div className="m-auto w-full  flex flex-col align-middle justify-center items-center">
+      <div
+        className="m-auto w-full  flex flex-col align-middle justify-center items-center"
+        data-coreui-theme="light"
+      >
         <Hero />
         <HowItWorks />
       </div>

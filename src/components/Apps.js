@@ -22,30 +22,37 @@ import {
 } from '@coreui/react'
 import hixgateLogo from '../../src/assets/images/HIXGateLogo.jpeg'
 import whiteLights from '../../src/assets/images/whitebg.png'
+import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
+import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 import { cilCheckCircle, cilGlobeAlt, cilArrowCircleRight, cilArrowCircleLeft } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 
 const Header = () => (
   <CHeader>
-    <CContainer className="d-flex justify-content-between align-items-center">
+    <CContainer className="d-flex justify-content-between align-items-center bg-transparent">
       <CHeaderBrand href="/" className="me-0">
-        <CImage src={hixgateLogo} width={120} />
+        <CImage src={afyaLinkLogoWhite} width={200} />
       </CHeaderBrand>
 
       <CHeaderNav className="mx-auto">
         <CNavItem>
-          <CNavLink href="/" style={{ color: 'black' }}>
+          <CNavLink href="/" style={{ color: '#096BB0' }}>
             HOME
           </CNavLink>
         </CNavItem>
         <CNavItem>
-          <CNavLink href="/apps" style={{ color: 'black' }}>
+          <CNavLink href="/apps" style={{ color: '#096BB0' }}>
             APPS
           </CNavLink>
         </CNavItem>
       </CHeaderNav>
       <CHeaderNav>
-        <CNavItem className="bg-[#096BB0] rounded-2xl w-36">
+        <CNavItem className="border-1 border-[#096BB0] rounded-2xl w-36 mr-4">
+          <CNavLink href="/register" className="text-[#096BB0] text-center font-bold">
+            SIGN UP
+          </CNavLink>
+        </CNavItem>
+        <CNavItem className="bg-[#096BB0] rounded-2xl w-36 ">
           <CNavLink href="/login" className="text-white text-center font-bold">
             LOGIN
           </CNavLink>
@@ -55,21 +62,19 @@ const Header = () => (
   </CHeader>
 )
 
-
 const Footer = () => (
-  <footer className="footer bg-light text-dark py-4 mt-4">
+  <footer className="footer bg-light text-dark py-4">
     <CContainer fluid>
       <CRow>
         {/* Logo and tagline */}
-        <CCol xs={12} md={3} className="mb-4 mb-md-0">
-          <CNavbarBrand href="/" className="d-flex align-items-center mb-2">
-            <img src={hixgateLogo} alt="Hixgate Logo" height="30" />
-            {/* <span className="ms-2 h5 mb-0">Hixgate</span> */}
+        <CCol xs={12} md={3} className="mb-4 mb-md-0 items-center text-center">
+          <CNavbarBrand href="/" className="d-flex align-items-center mb-2 text-center m-auto">
+            <img src={afyaLinkLogoBlue} alt="Hixgate Logo" width="50%" className="m-auto" />
           </CNavbarBrand>
           <p className="small">All-in-one Collaborative API Development Platform</p>
-          <div className="social-icons d-flex gap-3 mb-3">
-            <CIcon icon={cilArrowCircleRight} size="xl" />
-            <CIcon icon={cilArrowCircleLeft} size="xl" />
+          <div className="flex justify-center social-icons d-flex gap-3 mb-3 m-auto">
+            <CIcon icon={cilCheckCircle} size="xl" />
+            <CIcon icon={cilCheckCircle} size="xl" />
             <CIcon icon={cilCheckCircle} size="xl" />
             <CIcon icon={cilCheckCircle} size="xl" />
             <CIcon icon={cilCheckCircle} size="xl" />
@@ -90,13 +95,13 @@ const Footer = () => (
               <h6 className="mb-3">Download</h6>
               <CNavbarNav className="flex-column">
                 <CNavItem>
-                  <CNavLink href="#">Download Hixgate</CNavLink>
+                  <CNavLink href="#">Download AfyaLink</CNavLink>
                 </CNavItem>
                 <CNavItem>
-                  <CNavLink href="#">Hixgate Web</CNavLink>
+                  <CNavLink href="#">AfyaLink Web</CNavLink>
                 </CNavItem>
                 <CNavItem>
-                  <CNavLink href="#">Hixgate CLI</CNavLink>
+                  <CNavLink href="#">AfyaLink CLI</CNavLink>
                 </CNavItem>
               </CNavbarNav>
             </CCol>
@@ -163,7 +168,7 @@ const Footer = () => (
 
       {/* Copyright */}
       <CRow className="mt-4">
-        <CCol xs={12} className="text-center">
+        <CCol xs={12} className="text-center ">
           <small>&copy; 2024 Hixgate, Inc.</small>
         </CCol>
       </CRow>

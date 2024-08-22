@@ -4,7 +4,15 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
-import { CCard, CCallout, CCardBody, CCardFooter, CCardHeader } from '@coreui/react'
+import {
+  CCard,
+  CCallout,
+  CCardBody,
+  CCardFooter,
+  CCardHeader,
+  CSpinner,
+  CButton,
+} from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 
 const LoginPage = () => {
@@ -20,9 +28,10 @@ const LoginPage = () => {
 
   // ------------------------- USING FRAPPE AUTH -------------------------
 
-  const { isValidating, isLoading, login } = useFrappeAuth()
-
+  const { isValidating, login } = useFrappeAuth()
+  const [isLoading, setIsLoading] = useState(false)
   const loginHandler = (data) => {
+    setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then((res) => {
         console.log(res)
@@ -32,8 +41,10 @@ const LoginPage = () => {
         setLoginError(err)
         console.log(err)
       })
-
-    reset()
+      .finally(() => {
+        setIsLoading(false)
+        reset()
+      })
   }
 
   const handleForgotPassword = () => {
@@ -56,7 +67,7 @@ const LoginPage = () => {
           >
             <div className="m-auto w-2/3">
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
-                <span className="text-blue-400">HIXGATE </span> API GATEWAY
+                <span className="text-blue-400">AFYALINK </span> API GATEWAY
               </p>
               <p className="text-lg m-4">
                 Empowering Healthcare Innovation! <br /> We are committed to fostering the future of
@@ -75,7 +86,7 @@ const LoginPage = () => {
               <div className="mb-4">
                 <img src={UndrawLogin} alt="Login illustration" className="w-full h-auto" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-800">Login to Hixgate</h2>
+              <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
             </CCardHeader>
             <CCardBody>
               <p className="text-gray-700">Enter your username and password to login</p>
@@ -110,24 +121,34 @@ const LoginPage = () => {
                       {loginError.message}
                     </CCallout>
                   )}
-                  <button
-                    className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-                    disabled={isLoading}
-                    // onClick={loginHandler}
-                  >
-                    <span>Login</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="w-5 h-5 rtl:-scale-x-100"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
+
+                  <button className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+                    {isLoading ? (
+                      <>
+                        <CSpinner
+                          size="sm"
+                          variant="grow"
+                          style={{ width: '1.5rem', height: '1.5rem', margin: 'auto' }}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <span>Login</span>
+
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="w-5 h-5 rtl:-scale-x-100"
+                          viewBox="0 0 20 20"
+                          fill="currentColor"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
+                      </>
+                    )}
                   </button>
                 </div>
               </form>

@@ -72,13 +72,13 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
 
   const handleSendOtp = async () => {
     const data = {
-      // phone: userDataFromCR.phoneNumber,
-      phone: '+254700562291',
+      phone: userDataFromCR.phoneNumber,
+      // phone: '+254700562291',
     }
 
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
         'POST',
         data,
       )
