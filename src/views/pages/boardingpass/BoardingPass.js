@@ -259,13 +259,25 @@ const BoardingPass = () => {
     }
   }
 
+  const getStatusColorClasses = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'approved':
+        return 'bg-green-100 text-green-600'
+      case 'rejected':
+        return 'bg-red-100 text-red-600'
+      default:
+        return 'bg-gray-100 text-gray-600'
+    }
+  }
   const BoardingPassesList = () => {
-    const pendingCards = filteredCards.filter((card) =>
-      ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()),
-    )
-    const approvedCards = filteredCards.filter(
-      (card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()),
-    )
+    const pendingCards = filteredCards
+      .filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
+
+    const approvedCards = filteredCards
+      .filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
+
     return (
       <>
         {/* FILTERS */}
@@ -419,10 +431,12 @@ const BoardingPass = () => {
         {/* APPROVED */}
         <div>
           <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">COMPLETED</h2>
-          <div className="mx-4 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="mx-4 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {approvedCards.map((card, index) => (
-              <CCard key={index} className="my-3 border rounded-lg">
-                <div className="bg-green-100 text-green-600 py-1 text-center text-sm font-semibold">
+              <CCard key={index} className="my-3 border rounded-xl">
+                <div
+                  className={`py-1 text-center text-sm font-semibold ${getStatusColorClasses(card.workflow_state)}`}
+                >
                   STATUS: {card.workflow_state?.toUpperCase()}
                 </div>
                 <CCardBody

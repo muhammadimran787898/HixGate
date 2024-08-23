@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import Multiselect from './Multiselect'
 import axios from 'axios'
-import { extractUserError } from '@src/utils/ExractErrors'
+import { extractResponseError, extractUserError } from '@src/utils/ExractErrors'
 import {
   CForm,
   CFormLabel,
@@ -48,14 +48,16 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
           },
         },
       )
-      const responseMessage = extractUserError(response)
-      console.log(responseMessage)
-      // toastNotification('Boarding Pass created successfully', 'success')
-      toastNotification(responseMessage, 'success')
+      console.log(response.data.message.slice(-1)[0])
+      const newBoardingPass = response.data.message.slice(-1)[0]
+      toastNotification(
+        `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+        'success',
+      )
       setShowRequestForm(false)
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
-      const errorMessage = extractUserError(error)
+      const errorMessage = extractResponseError(error)
       toastNotification(errorMessage, 'error')
     } finally {
       setIsLoading(false)
