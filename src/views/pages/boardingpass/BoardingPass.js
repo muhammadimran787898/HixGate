@@ -260,12 +260,14 @@ const BoardingPass = () => {
   }
 
   const BoardingPassesList = () => {
-    const pendingCards = filteredCards.filter((card) =>
-      ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()),
-    )
-    const approvedCards = filteredCards.filter(
-      (card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()),
-    )
+    const pendingCards = filteredCards
+      .filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
+
+    const approvedCards = filteredCards
+      .filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
+
     return (
       <>
         {/* FILTERS */}
