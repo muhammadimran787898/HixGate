@@ -244,6 +244,21 @@ const BoardingPass = () => {
     fetchUserOrganizations()
   }, [showRequestForm])
 
+  const getStatusStyle = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'draft':
+        return 'text-yellow-700 bg-yellow-100'
+      case 'pending':
+        return 'text-orange-500 bg-orange-200'
+      case 'approved':
+        return 'text-green-700 bg-green-100'
+      case 'cancelled':
+        return 'text-red-700 bg-red-100'
+      default:
+        return 'text-gray-700 bg-gray-100'
+    }
+  }
+
   const BoardingPassesList = () => {
     const pendingCards = filteredCards.filter((card) =>
       ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()),
@@ -281,13 +296,24 @@ const BoardingPass = () => {
         </div>
         {/* APPROVAL PENDING */}
         <div className="mb-2">
-          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">APPROVAL PENDING</h2>
+          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">PENDING</h2>
           <div className="overflow-x-auto">
             <div className="flex space-x-4 px-4 py-0" style={{ minWidth: 'max-content' }}>
               {pendingCards.map((card, index) => (
                 <CCard key={index} className="my-3 border rounded-lg">
-                  <div className="bg-green-100 text-green-600 py-1 text-center text-sm font-semibold">
-                    STATUS: {card.workflow_state?.toUpperCase()}
+                  <div className="bg-white py-2 px-3 text-center text-sm font-semibold flex items-center justify-center">
+                    <div
+                      className={`
+      inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+      ${getStatusStyle(card.workflow_state)}
+    `}
+                    >
+                      <span
+                        className="w-2 h-2 mr-1.5 rounded-full"
+                        style={{ backgroundColor: 'currentColor' }}
+                      ></span>
+                      {card.workflow_state?.toUpperCase()}
+                    </div>
                   </div>
                   <CCardBody
                     className={`text-center p-4 dark:text-white ${getCardBackgroundColor(card.authorization_type)}`}
@@ -392,7 +418,7 @@ const BoardingPass = () => {
 
         {/* APPROVED */}
         <div>
-          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">APPROVED</h2>
+          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">COMPLETED</h2>
           <div className="mx-4 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {approvedCards.map((card, index) => (
               <CCard key={index} className="my-3 border rounded-lg">
@@ -658,10 +684,12 @@ const BoardingPass = () => {
         onClose={handleCloseModal}
         size="lg"
         alignment="center"
+        //
       >
         <CModalHeader
           closeButton
-          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} dark:text-white text-lg font-semibold`}
+          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} text-white text-lg font-semibold`}
+          style={{ color: 'white' }}
         >
           {selectedCard?.organization} Details
         </CModalHeader>
@@ -670,11 +698,48 @@ const BoardingPass = () => {
         >
           {selectedCard &&
             (selectedCard.docstatus !== 1 ? (
-              <p className="mt-2 text-md text-gray-600">
-                {`Your request is currently under review with a status of ${selectedCard.workflow_state}. You will be notified via SMS once it is
-                approved. Afterwhich you will obtain credentials that you can use to obtain a token for to authorize your requests.`}
-              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p>
+                    <strong>Entity Name:</strong> {selectedCard.organization}
+                  </p>
+                  <p>
+                    <strong>Authorized Application:</strong> {selectedCard.system_name}
+                  </p>
+                  <p>
+                    <strong>Authorization Type:</strong>{' '}
+                    {selectedCard.authorization_type === 'U'
+                      ? 'UAT'
+                      : selectedCard.authorization_type === 'P'
+                        ? 'PROD'
+                        : selectedCard.authorization_type}
+                  </p>
+                </div>
+                <div>
+                  <p>
+                    <strong>Airline:</strong> {selectedCard.package}
+                  </p>
+                  <p>
+                    <strong>Products:</strong>
+                    {selectedCard.products.map((product, index) => (
+                      <span
+                        key={index}
+                        className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"
+                      >
+                        {product}
+                      </span>
+                    ))}
+                  </p>
+                  <p>
+                    <strong>Date Created:</strong> {selectedCard.creation}
+                  </p>
+                </div>
+              </div>
             ) : (
+              // <p className="mt-2 text-md text-gray-100">
+              //   {`Your request is currently under review with a status of ${selectedCard.workflow_state}. You will be notified via SMS once it is
+              //   approved. Afterwhich you will obtain credentials that you can use to obtain a token for to authorize your requests.`}
+              // </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <p>
