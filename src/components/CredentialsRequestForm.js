@@ -18,7 +18,7 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 
-const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestForm}) => {
+const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestForm }) => {
   const [isLoadind, setIsLoading] = useState(false)
   const {
     control,
@@ -48,7 +48,10 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
           },
         },
       )
-      toastNotification('Boarding Pass created successfully', 'success')
+      const responseMessage = extractUserError(response)
+      console.log(responseMessage)
+      // toastNotification('Boarding Pass created successfully', 'success')
+      toastNotification(responseMessage, 'success')
       setShowRequestForm(false)
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
@@ -143,13 +146,13 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
             <Controller
               name="authorization_type"
               control={control}
-              // defaultValue="U"
+              defaultValue="U"
               rules={{ required: 'Authorization type is required' }}
               render={({ field }) => (
                 <CFormSelect
                   id="authorization_type"
                   {...field}
-                  value={field.value || 'Prod'}
+                  value={field.value}
                   // disabled={true}
                 >
                   <option value="U">UAT</option>
