@@ -41,11 +41,11 @@ const BoardingPass = () => {
   const [organizationFilter, setOrganizationFilter] = useState('')
   const [passIdFilter, setPassIdFilter] = useState('')
   const [organizations, setOrganizations] = useState([])
-  const [selectedOrg, setSelectedOrg] = useState('')
+  const [selectedOrg, setSelectedOrg] = useState(null)
   const [showRequestForm, setShowRequestForm] = useState(false)
   const boardingPasses = useAtomValue(boardingPassesAtom)
-  const uniqueOrganizations = Array.isArray(boardingPasses)
-    ? [...new Set(boardingPasses.map((pass) => pass.organization))]
+  const uniqueOrganizations = Array.isArray(organizations)
+    ? [...new Set(organizations.map((org) => org.organization_name))]
     : []
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
@@ -189,7 +189,7 @@ const BoardingPass = () => {
     try {
       setIsLoading(true)
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user}`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
         {
           email: 'michellemwangim@gmail.com',
         },
@@ -200,13 +200,12 @@ const BoardingPass = () => {
         },
       )
 
-      console.log(response)
+      console.log(response.data.message.result)
       setOrganizations(response.data.message.result)
     } catch (error) {
-      setOrganizations(testOrganizations)
       console.error('Failed to fetch organizations:', error)
       const errorMessage = extractUserError(error)
-      // toastNotification(errorMessage, 'error')
+      toastNotification(errorMessage, 'error')
     } finally {
       setIsLoading(false)
     }
@@ -643,12 +642,14 @@ const BoardingPass = () => {
     )
   }
 
+  console.log(selectedOrg)
+
   return (
     <CCard className="mb-4 ">
       <CCardHeader>
         <strong>Boarding Passes</strong>
       </CCardHeader>
-      {selectedOrg && <BoardingPassesList />}
+      {/* {selectedOrg && <BoardingPassesList />} */}
       <CCardBody className="dark:text-white">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-64">
@@ -684,12 +685,17 @@ const BoardingPass = () => {
               </CCard>
               {organizations.map((org, index) => (
                 <div key={index} className="h-52">
-                  <OrganizationCard organization={org} onSelect={selectedOrganizationHandler} />
+                  <OrganizationCard
+                    organization={org}
+                    onSelect={() => selectedOrganizationHandler(org)}
+                  />
                 </div>
               ))}
             </div>
           </>
-        ) : null}
+        ) : (
+          <BoardingPassesList />
+        )}
       </CCardBody>
 
       {/* Existing Card Details Modal */}
