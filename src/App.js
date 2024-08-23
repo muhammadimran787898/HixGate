@@ -56,6 +56,7 @@ const App = () => {
     },
   }
 
+
   const handlePassCurrentUserDetails = () => {
     window.Tawk_API.setAttributes(
       {

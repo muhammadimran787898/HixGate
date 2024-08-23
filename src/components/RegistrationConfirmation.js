@@ -57,6 +57,9 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     const newUserData = {
       ...userDataFromCR,
       password: data.password,
+      email: data.email,
+      cr_number: userDataFromCR.cr_id,
+      // 36855548
     }
 
     console.log(newUserData)
@@ -67,7 +70,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
         'POST',
         newUserData,
       )
-
       console.log('Success Response:', response)
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
@@ -94,7 +96,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       </CCardHeader>
       <CCardBody>
         <div className="py-2">
-          <p className="text-left bg-gray-100 p-2 rounded-lg font-bold">
+          <p className="text-left dark:bg-gray-400  p-2 rounded-lg font-bold">
             CLIENT REGISTRY ID: {userDataFromCR.cr_id}
           </p>
         </div>
@@ -146,7 +148,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('email', { required: true })}
-                readOnly
               />
               {errors.email && <p className="text-red-500 text-sm">Email Address is required</p>}
             </div>
@@ -209,7 +210,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           <button
             className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
             disabled={isLoading}
-            // onClick={signupHandler}
             type="submit"
           >
             <span>Sign Up</span>
@@ -241,3 +241,71 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 }
 
 export default RegistrationConfirmation
+
+// {
+//   "resourceType": "Patient",
+//   "id": "CR1715346951912-1",
+//   "meta": {
+//       "versionId": "1",
+//       "creationTime": "2024-07-17 19:48:28.585221",
+//       "lastUpdated": "2024-08-03 22:36:18.021449",
+//       "source": "http://cr.paperless.co.ke"
+//   },
+//   "originSystem": {
+//       "system": "TIBERBU-CLIENT-PORTAL",
+//       "record_id": ""
+//   },
+//   "title": "",
+//   "first_name": "MICHELLE",
+//   "middle_name": "",
+//   "last_name": "MUTHONI",
+//   "gender": "Female",
+//   "date_of_birth": "1995-02-05",
+//   "place_of_birth": "NAIROBI",
+//   "person_with_disability": 0,
+//   "citizenship": "KENYAN",
+//   "kra_pin": "",
+//   "preferred_primary_care_network": "",
+//   "employment_type": "",
+//   "civil_status": "",
+//   "identification_type": "National ID",
+//   "identification_number": "31709830",
+//   "other_identifications": [],
+//   "dependants": [],
+//   "is_alive": 1,
+//   "deceased_datetime": "",
+//   "phone": "+254700562291",
+//   "biometrics_verified": 0,
+//   "biometrics_score": 0,
+//   "email": "michellemwangim@gmail.com",
+//   "country": "",
+//   "county": "",
+//   "sub_county": "",
+//   "ward": "",
+//   "village_estate": "",
+//   "building_house_no": "",
+//   "latitude": "",
+//   "longitude": "",
+//   "province_state_country": "",
+//   "zip_code": "",
+//   "identification_residence": "",
+//   "employer_name": "",
+//   "employer_pin": "",
+//   "disability_category": "",
+//   "disability_subcategory": "",
+//   "disability_cause": "",
+//   "in_lawful_custody": "",
+//   "admission_remand_number": "",
+//   "document_uploads": [],
+//   "photo": "",
+//   "alternative_contacts": [],
+//   "gross_income": 0,
+//   "gross_income_currency": "",
+//   "uploaded_photo": "",
+//   "postal_address": "",
+//   "estimated_contribution": 0,
+//   "city": "",
+//   "id_serial": "",
+//   "is_agent": 0,
+//   "agent_id": ""
+// }
