@@ -58,7 +58,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       ...userDataFromCR,
       password: data.password,
       email: data.email,
-      // cr_number: data.id,
+      cr_number: userDataFromCR.cr_id,
+      // 36855548
     }
 
     console.log(newUserData)
@@ -69,7 +70,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
         'POST',
         newUserData,
       )
-
       console.log('Success Response:', response)
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
@@ -96,7 +96,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       </CCardHeader>
       <CCardBody>
         <div className="py-2">
-          <p className="text-left bg-gray-100 p-2 rounded-lg font-bold">
+          <p className="text-left dark:bg-gray-400  p-2 rounded-lg font-bold">
             CLIENT REGISTRY ID: {userDataFromCR.cr_id}
           </p>
         </div>
@@ -210,7 +210,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           <button
             className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
             disabled={isLoading}
-            // onClick={signupHandler}
             type="submit"
           >
             <span>Sign Up</span>

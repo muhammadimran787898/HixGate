@@ -33,7 +33,7 @@ const maskData = (data) => {
   for (const key in data) {
     if (data[key] === null || data[key] === undefined) {
       maskedData[key] = data[key]
-    } else if (key === 'email' || key === 'official_email') {
+    } else if (key === 'official_email') {
       maskedData[key] = maskEmail(data[key])
     } else if (key === 'phoneNumber' || key === 'telephone_no') {
       maskedData[key] = maskPhoneNumber(data[key])
@@ -48,6 +48,7 @@ const maskData = (data) => {
         'sub_county',
         'physical_address',
         'gender',
+        'email',
       ].includes(key)
     ) {
       maskedData[key] = data[key]

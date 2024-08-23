@@ -11,6 +11,7 @@ import {
   CInputGroup,
   CFormInput,
   CCallout,
+  CSpinner,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import axios from 'axios'
@@ -19,7 +20,6 @@ import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
-
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -53,6 +53,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -71,6 +72,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   }
 
   const handleSendOtp = async () => {
+    setIsLoading(true)
     const data = {
       phone: userDataFromCR.phoneNumber,
       // phone: '+254700562291',
@@ -90,10 +92,13 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
+    } finally {
+      setIsLoading(false)
     }
   }
 
   const handleVerifyOtp = async () => {
+    setIsLoading(true)
     const otp = otpDigits.join('')
     const otpVerificationData = {
       otp_record: otp_record,
@@ -115,6 +120,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
       onNext()
+    } finally {
+      setIsLoading(false)
     }
     // setOtpSent(false)
   }
@@ -177,8 +184,19 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
               <p>Click below to send OTP to your registered mobile number.</p>
+
               <CButton type="submit" color="primary" className="w-full py-2">
-                Send OTP
+                {isLoading ? (
+                  <>
+                    <CSpinner
+                      size="sm"
+                      variant="grow"
+                      style={{ width: '1.5rem', height: '1.5rem' }}
+                    />
+                  </>
+                ) : (
+                  'Send OTP'
+                )}
               </CButton>
               {signupError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
