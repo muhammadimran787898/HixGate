@@ -207,6 +207,11 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
             </CCallout>
           )}
 
+          <CCallout className="bg-blue-200 w-full p-2 py-2 text-center text-sm border-0">
+            Please confirm your email address. Your account validation will be done through this
+            email.
+          </CCallout>
+
           <button
             className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
             disabled={isLoading}
