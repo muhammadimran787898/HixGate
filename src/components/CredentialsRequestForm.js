@@ -18,7 +18,12 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 
-const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestForm }) => {
+const RequestCredentialsForm = ({
+  currentStep,
+  setCurrentStep,
+  setShowRequestForm,
+  organizations,
+}) => {
   const [isLoadind, setIsLoading] = useState(false)
   const {
     control,
@@ -30,21 +35,15 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
     },
   })
 
-  const uniqueOrganizations = useMemo(() => {
-    return [...new Set(cardsData.map((card) => card.entityName))]
-  }, [cardsData])
-
   const createBoardingPass = async (newBoardingPassData) => {
     try {
       setIsLoading(true)
       const response = await axios.post(
-        // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         newBoardingPassData,
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
           },
         },
       )
@@ -90,7 +89,7 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
                   <option value="">Select an organization</option>
-                  {uniqueOrganizations.map((org, index) => (
+                  {organizations?.map((org, index) => (
                     <option key={index} value={org}>
                       {org}
                     </option>
@@ -123,19 +122,19 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
         <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
-              Package<span className="text-red-600 text-md">*</span>
+              Gateway<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
               name="package"
               control={control}
               // defaultValue="Mango Flavor"
-              rules={{ required: 'Package is required' }}
+              rules={{ required: 'Gateway is required' }}
               render={({ field }) => (
                 <CFormSelect id="package" {...field} disabled={false}>
-                  <option value="">Select a package</option>
-                  <option value="Mango Flavor">Emirates</option>
-                  <option value="Vanilla">Qatar Airlines</option>
-                  <option value="Kenya Airways">Kenya Airways</option>
+                  <option value="">Select a gateway</option>
+                  <option value="Kenya Digital Superhighway">Kenya Digital Superhighway</option>
+                  <option value="Fintech Gateway">Fintech Gateway</option>
+                  {/* <option value="Kenya Airways">Kenya Airways</option> */}
                 </CFormSelect>
               )}
             />
@@ -238,26 +237,6 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
         </div>
 
         <div className="mb-4">
-          <CFormLabel htmlFor="private_key">
-            Private Key<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="private_key"
-            control={control}
-            // defaultValue="kasjd903i09wjd9oqjwd"
-            rules={{ required: 'Private key is required' }}
-            render={({ field }) => (
-              <CFormInput
-                id="private_key"
-                {...field}
-                type="password"
-                placeholder="Enter private key"
-              />
-            )}
-          />
-          {errors.private_key && <span className="text-red-500">{errors.private_key.message}</span>}
-        </div>
-        <div className="mb-4">
           <CFormLabel htmlFor="public_key">
             Public Key<span className="text-red-600 text-md">*</span>
           </CFormLabel>
@@ -273,13 +252,40 @@ const RequestCredentialsForm = ({ currentStep, setCurrentStep, setShowRequestFor
           {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
         </div>
 
+        <div className="mb-4">
+          <CFormLabel htmlFor="private_key">
+            Private Key<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <Controller
+            name="private_key"
+            control={control}
+            // defaultValue="kasjd903i09wjd9oqjwd"
+            rules={{ required: 'Private key is required' }}
+            render={({ field }) => (
+              <CFormTextarea
+                id="private_key"
+                {...field}
+                type="password"
+                rows="5"
+                placeholder="Enter private key"
+              />
+            )}
+          />
+          {errors.private_key && <span className="text-red-500">{errors.private_key.message}</span>}
+        </div>
+
         <CFormLabel htmlFor="authorization_type">
           Products<span className="text-red-600 text-md">*</span>
         </CFormLabel>
         <Multiselect control={control} />
       </div>
 
-      <CButton type="submit" color="primary" className="w-full py-2">
+      <CButton
+        type="submit"
+        color="primary"
+        className="w-full py-2"
+        style={{ backgroundColor: '#176BB1' }}
+      >
         Generate Credentials
       </CButton>
     </CForm>

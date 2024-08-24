@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
+import { loggedInUseremail, loggedInUsername } from '@src/components/atoms/Atoms'
 import {
   CCard,
   CCallout,
@@ -14,6 +15,8 @@ import {
   CButton,
 } from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
+import { useSetAtom } from 'jotai'
+import { setCookie } from '@src/components/Cookies'
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
@@ -27,14 +30,18 @@ const LoginPage = () => {
   const navigate = useNavigate()
 
   // ------------------------- USING FRAPPE AUTH -------------------------
-
+  const setLoggedInUsername = useSetAtom(loggedInUsername)
+  const setLoggedInUserEmail = useSetAtom(loggedInUseremail)
   const { isValidating, login } = useFrappeAuth()
   const [isLoading, setIsLoading] = useState(false)
   const loginHandler = (data) => {
     setIsLoading(true)
+
     login({ username: data.username, password: data.password })
       .then((res) => {
         console.log(res)
+        setCookie('loggedInUsername', data.username.split('@')[0])
+        setCookie('loggedInUserEmail', data.username)
         navigate('/control-tower')
       })
       .catch((err) => {

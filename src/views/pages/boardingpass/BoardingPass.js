@@ -34,6 +34,7 @@ import { cardsData } from '../../../dummyData/dummyData'
 import { boardingPassesAtom, isLoadingAtom } from '@src/atoms'
 import { useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
+import { getCookie } from '@src/components/Cookies'
 
 const BoardingPass = () => {
   const [showCredentials, setShowCredentials] = useState({})
@@ -47,6 +48,7 @@ const BoardingPass = () => {
   const [selectedOrg, setSelectedOrg] = useState(null)
   const [showRequestForm, setShowRequestForm] = useState(false)
   const boardingPasses = useAtomValue(boardingPassesAtom)
+
   const uniqueOrganizations = Array.isArray(organizations)
     ? [...new Set(organizations.map((org) => org.organization_name))]
     : []
@@ -207,12 +209,13 @@ const BoardingPass = () => {
   ]
 
   const fetchUserOrganizations = async () => {
+    const currentUserEmail = getCookie('loggedInUserEmail')
     try {
       setIsLoading(true)
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
         {
-          email: 'michellemwangim@gmail.com',
+          email: currentUserEmail,
         },
         {
           headers: {
@@ -221,8 +224,12 @@ const BoardingPass = () => {
         },
       )
 
-      console.log(response.data.message.result)
-      setOrganizations(response.data.message.result)
+      if (response.data.message.status) {
+        console.log(response.data.message.error)
+      } else {
+        console.log(response.data.message)
+        setOrganizations(response.data.message.result)
+      }
     } catch (error) {
       console.error('Failed to fetch organizations:', error)
       const errorMessage = extractUserError(error)
@@ -337,16 +344,21 @@ const BoardingPass = () => {
 
         {/* APPROVAL PENDING */}
         <div className="mb-2">
-          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">PENDING</h2>
+          <h2 className="text-lg mb-1 ml-4 text-[#176BB1]">PENDING</h2>
           <div className="overflow-x-auto">
             <div className="flex space-x-4 px-4 py-0" style={{ minWidth: 'max-content' }}>
               {pendingCards.length === 0 ? (
-                <div className="w-full text-center py-4  rounded-lg shadow-inner">
-                  <CIcon icon={cilInfo} size="xl" className="text-gray-400 mb-3" />
-                  <p className="text-xl font-semibold text-gray-600">No Pending Boarding Passes</p>
-                  <p className="text-md text-gray-500 mt-2">
-                    All boarding passes are currently processed.
-                  </p>
+                <div className="w-full text-center py-0  rounded-lg shadow-inner">
+                  <CCardBody
+                    className="text-center py-4 flex flex-col justify-center items-center cursor-pointer"
+                    onClick={handleRequestNewAuth}
+                  >
+                    <CIcon icon={cilLibraryAdd} height={40} color="white" className="mb-3" />
+                    <p className="text-xl font-semibold text-gray-600">Request New Auth</p>
+                    <p className="text-md text-gray-500 mt-1">
+                      Click here to make a new Authorization request
+                    </p>
+                  </CCardBody>
                 </div>
               ) : (
                 pendingCards.map((card, index) => (
@@ -470,14 +482,14 @@ const BoardingPass = () => {
 
         {/* APPROVED */}
         <div>
-          <h2 className="text-2xl mb-1 ml-4 text-[#176BB1]">COMPLETED</h2>
+          <h2 className="text-lg mb-1 ml-4 text-[#176BB1]">COMPLETED</h2>
 
           {approvedCards.length === 0 ? (
             <div className="w-full text-center py-4 rounded-lg shadow-inner">
               <CIcon icon={cilInfo} size="xl" className="text-gray-400 mb-3" />
               <p className="text-xl font-semibold text-gray-600">No Boarding Passes</p>
               <p className="text-md text-gray-500 mt-2">
-                No boarding passes have been created yet..
+                No boarding passes have been completed yet.
               </p>
             </div>
           ) : (
@@ -599,8 +611,6 @@ const BoardingPass = () => {
     )
   }
 
-  console.log(selectedOrg)
-
   return (
     <CCard className="mb-4 ">
       <CCardHeader>
@@ -618,7 +628,7 @@ const BoardingPass = () => {
             />
             <p className="text-md font-semibold">Loading Data...</p>
           </div>
-        ) : organizations.length === 0 ? (
+        ) : organizations?.length === 0 ? (
           <div className="m-auto w-full text-center">
             <p>Sorry, you have not onboarded any organizations.</p>
             <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
@@ -627,20 +637,11 @@ const BoardingPass = () => {
           </div>
         ) : !selectedOrg ? (
           <>
-            <p className="mx-4 text-lg text-gray-500">
+            <p className="mx-4 text-lg text-gray-500 text-center mb-4">
               Select an Organization to view its Boarding Passes
             </p>
             <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
-              <CCard className="bg-blue-100 dark:bg-blue-800 h-52">
-                <CCardBody
-                  className="text-center p-4 flex flex-col justify-center items-center cursor-pointer"
-                  onClick={handleRequestNewAuth}
-                >
-                  <CIcon icon={cilLibraryAdd} height={100} color="white" className="mb-2" />
-                  <h5 className="text-xl font-bold">Request New Auth</h5>
-                </CCardBody>
-              </CCard>
-              {organizations.map((org, index) => (
+              {organizations?.map((org, index) => (
                 <div key={index} className="h-52">
                   <OrganizationCard
                     organization={org}
@@ -694,7 +695,7 @@ const BoardingPass = () => {
                 </div>
                 <div>
                   <p>
-                    <strong>Airline:</strong> {selectedCard.package}
+                    <strong>Gateway:</strong> {selectedCard.package}
                   </p>
                   <p>
                     <strong>Products:</strong>
@@ -770,6 +771,7 @@ const BoardingPass = () => {
         </CModalHeader>
         <CModalBody className=" ">
           <RequestCredentialsForm
+            organizations={uniqueOrganizations}
             cardsData={cardsData}
             onSubmit={handleSubmitCredentials}
             setShowRequestForm={setShowRequestForm}

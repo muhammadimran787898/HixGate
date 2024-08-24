@@ -88,6 +88,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             type="submit"
             color="primary"
             disabled={!isValid || isLoading}
+            style={{ backgroundColor: '#176BB1', border: '0px' }}
           >
             {isLoading ? (
               <>

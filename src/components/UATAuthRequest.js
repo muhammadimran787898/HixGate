@@ -46,7 +46,12 @@ const UATAuthRequest = ({ currentStep, setCurrentStep }) => {
           </p>
         </CAlert>
       </div>
-      <CButton type="submit" color="primary" className="w-full py-2">
+      <CButton
+        type="submit"
+        color="primary"
+        className="w-full py-2"
+        style={{ backgroundColor: '#176BB1', border: '0px' }}
+      >
         Submit Application
       </CButton>
     </CForm>

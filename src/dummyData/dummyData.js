@@ -57,7 +57,6 @@ const cardsData = [
   // Add more card data as needed
 ]
 
-
 const industries = [
   {
     name: 'Public Healthcare Facility',
@@ -111,57 +110,25 @@ const facilityData = {
 const appsData = [
   {
     id: 1,
-    title: 'Slack Web API',
+    title: 'Tiberbu HMIS',
     views: 1270,
     stars: 65,
     description:
-      'Interact with the Slack platform using its HTTP RPC-based Web API for seamless integration.',
+      'Designed for healthcare facilities to efficiently manage patient records, appointments, and reporting.',
     category: 'Communication',
     bgColor: '#ffffff',
     logoUrl: 'https://a.slack-edge.com/80588/marketing/img/icons/icon_slack_hash_colored.png',
   },
   {
     id: 2,
-    title: 'GitHub REST API',
+    title: 'KenyaEMR',
     views: 2450,
     stars: 132,
     description:
-      'Access GitHub resources and perform various operations on repositories, issues, and more.',
+      'Streamlines patient data management, enabling healthcare providers to securely access, and share patient information.',
     category: 'Developer Tools',
     bgColor: '#24292e',
     logoUrl: 'https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png',
-  },
-  {
-    id: 3,
-    title: 'Stripe Payments API',
-    views: 1890,
-    stars: 98,
-    description: 'Integrate secure payment processing into your applications with ease.',
-    category: 'Finance',
-    bgColor: '#6772e5',
-    logoUrl: 'https://stripe.com/img/v3/home/twitter.png',
-  },
-  {
-    id: 4,
-    title: 'Twilio SMS API',
-    views: 1560,
-    stars: 76,
-    description: 'Send and receive SMS messages programmatically through your applications.',
-    category: 'Communication',
-    bgColor: '#F22F46',
-    logoUrl: 'https://www.twilio.com/assets/icons/twilio-icon-512x512-dca8c6a1919f40a3.png',
-  },
-  {
-    id: 5,
-    title: 'OpenWeatherMap API',
-    views: 2100,
-    stars: 88,
-    description:
-      'Access current weather data, forecasts, and historical data for any location worldwide.',
-    category: 'Website',
-    bgColor: '#EB6E4B',
-    logoUrl:
-      'https://openweathermap.org/themes/openweathermap/assets/vendor/owm/img/icons/logo_60x60.png',
   },
 ]
 

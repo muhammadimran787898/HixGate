@@ -17,6 +17,7 @@ import { extractUserError, extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
+import { getCookie } from './Cookies'
 
 const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [facilityDataResponse] = useAtom(facilityDataAtom)
@@ -49,34 +50,38 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   )
 
   const onSubmit = async (data) => {
-    console.log('Submitted data:', facilityData)
+    setIsLoading(true)
+
+    console.log('Form data:', facilityData)
     let contact_phone = data.contact_telephone
     let telephone_no = facilityData.telephone_no
 
     if (contact_phone.startsWith('0') || telephone_no.startsWith('0')) {
       contact_phone = `+254${contact_phone.slice(1)}`
+      telephone_no = `+254${telephone_no.slice(1)}`
     }
-    console.log(contact_phone)
+
+    const facility_user = getCookie('loggedInUserEmail')
+    console.log(facility_user)
     const updatedFacilityData = {
       ...facilityData,
       contact_name: data.contact_name,
       contact_id_number: data.contact_id_number,
       contact_person_email: data.contact_person_email,
       contact_telephone: contact_phone,
+      telephone_no: telephone_no,
+      user: getCookie('loggedInUserEmail'),
     }
+
     console.log(updatedFacilityData)
-    setIsLoading(true)
 
     try {
       const response = await axios.post(
-        // const url = `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
-        // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
         updatedFacilityData,
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
           },
         },
       )
@@ -202,7 +207,12 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
 
       <div className="flex flex-col w-full justify-end mt-4">
         {newEntityError && <CAlert color="danger">{newEntityError}</CAlert>}
-        <CButton className="w-full" type="submit" color="primary" disabled={isLoading}>
+        <CButton
+          className="w-full"
+          type="submit"
+          disabled={isLoading}
+          style={{ backgroundColor: '#176BB1', border: '0px', color: 'white' }}
+        >
           {isLoading ? (
             <>
               <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
