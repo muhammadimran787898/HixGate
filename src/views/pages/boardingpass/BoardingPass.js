@@ -617,7 +617,7 @@ const BoardingPass = () => {
         <strong>Boarding Passes</strong>
       </CCardHeader>
       {/* {selectedOrg && <BoardingPassesList />} */}
-      <CCardBody className="dark:text-white">
+      <CCardBody className="">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-64">
             <CSpinner
