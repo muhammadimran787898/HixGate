@@ -18,11 +18,11 @@ const steps = [
 ]
 
 const OrganizationRegistrationStepper = () => {
-  const [currentStep, setCurrentStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(0)
   const [otp_record, setOTPRecord] = useState('')
 
   return (
-    <div className="w-full mx-auto mt-2">
+    <div className="w-2/3 mx-auto mt-2">
       <Stepper
         activeStep={currentStep}
         connectorStyleConfig={{

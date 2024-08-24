@@ -454,7 +454,7 @@ const LandingPage = () => {
     </footer>
   )
   return (
-    <div style={bgStyle} className="font-serif bg-white" data-coreui-theme="light">
+    <div style={bgStyle} className="bg-white" data-coreui-theme="light">
       <Header />
 
       <div

@@ -17,10 +17,14 @@ import { eraseCookie, getCookie } from '../Cookies'
 const AppHeaderDropdown = () => {
   const { logout } = useFrappeAuth()
   const navigate = useNavigate()
-  const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))
+  const currentUserDisplayName = decodeURIComponent(getCookie('loggedInUsername'))
+  // const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))
+
   const logoutHandler = () => {
     logout()
     eraseCookie('username')
+    eraseCookie('loggedInUsername')
+    eraseCookie('loggedInUserEmail')
     navigate('/login')
   }
 
@@ -45,7 +49,7 @@ const AppHeaderDropdown = () => {
       </CDropdownToggle>
       <CDropdownMenu className="pt-0" placement="bottom-end">
         <CDropdownHeader className="bg-body-secondary fw-semibold mb-">
-          {currentUserDisplayName}
+          {currentUserDisplayName.toUpperCase()}
         </CDropdownHeader>
         {/* <CDropdownItem href="#">
           <CIcon icon={cilBell} className="me-2" />

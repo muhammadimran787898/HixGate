@@ -8,4 +8,14 @@ const currentUserDetailsAtom = atom({
   user_image: '',
 })
 
-export { currentUserDetailsAtom, currentStepAtom, facilityCodeAtom, facilityDataAtom }
+const loggedInUsername = atom('')
+const loggedInUseremail = atom('')
+
+export {
+  currentUserDetailsAtom,
+  loggedInUsername,
+  loggedInUseremail,
+  currentStepAtom,
+  facilityCodeAtom,
+  facilityDataAtom,
+}

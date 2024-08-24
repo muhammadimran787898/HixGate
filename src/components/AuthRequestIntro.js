@@ -25,7 +25,12 @@ const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
         </p>
 
         <div className="text-center">
-          <CButton color="primary w-full mt-4" className="px-4 py-2" onClick={handleProceed}>
+          <CButton
+            color="primary w-full mt-4"
+            className="px-4 py-2"
+            onClick={handleProceed}
+            style={{ backgroundColor: '#176BB1', border: '0px' }}
+          >
             Proceed
           </CButton>
         </div>

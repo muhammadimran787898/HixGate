@@ -196,9 +196,9 @@ const Apps = () => {
       }}
     >
       <Header />
-      <div className="text-center my-12">
-        <h1 className="">HIXGATE APPS</h1>
-        <p className="text-lg mt-2">
+      <div className="text-center my-6">
+        {/* <h1 className="text-gray-600">AFYALINK APPS</h1> */}
+        <p className="text-xl mt-2 text-gray-500">
           Unlock limitless possibilities and forge connections to a vast universe of APIs.
         </p>
       </div>

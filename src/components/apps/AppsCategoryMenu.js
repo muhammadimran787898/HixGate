@@ -20,7 +20,7 @@ const AppsCategoryMenu = ({ onCategorySelect }) => {
   }
 
   return (
-    <div className="h-screen p-2 overflow-hidden flex flex-col bg-white rounded-lg">
+    <div className="h-screen  p-2 overflow-hidden flex flex-col bg-white rounded-lg">
       <div className="mb-4">
         <input
           type="text"
@@ -35,7 +35,7 @@ const AppsCategoryMenu = ({ onCategorySelect }) => {
           <div
             key={category}
             className={`p-2 rounded-md cursor-pointer transition-colors duration-200 ${
-              activeCategory === category ? 'bg-purple-500 text-white' : 'hover:bg-purple-100'
+              activeCategory === category ? 'bg-[#176BB0] text-white' : 'hover:bg-purple-100'
             }`}
             onClick={() => handleCategoryClick(category)}
           >
