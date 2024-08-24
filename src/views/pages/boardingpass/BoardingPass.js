@@ -213,7 +213,7 @@ const BoardingPass = () => {
     try {
       setIsLoading(true)
       const response = await axios.post(
-        `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
         {
           email: currentUserEmail,
         },
