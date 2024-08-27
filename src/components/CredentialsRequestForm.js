@@ -79,7 +79,7 @@ const RequestCredentialsForm = ({
         <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="organization">
-              Organization<span className="text-red-600 text-md">*</span>
+              Facility<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
               name="organization"
@@ -132,7 +132,9 @@ const RequestCredentialsForm = ({
               render={({ field }) => (
                 <CFormSelect id="package" {...field} disabled={false}>
                   <option value="">Select a gateway</option>
-                  <option value="Kenya Digital Superhighway">Kenya Digital Superhighway</option>
+                  <option value="Kenya Digital Superhighway">
+                    Kenya Digital Health Superhighway
+                  </option>
                   <option value="Fintech Gateway">Fintech Gateway</option>
                   {/* <option value="Kenya Airways">Kenya Airways</option> */}
                 </CFormSelect>
@@ -147,7 +149,6 @@ const RequestCredentialsForm = ({
             <Controller
               name="authorization_type"
               control={control}
-              defaultValue="U"
               rules={{ required: 'Authorization type is required' }}
               render={({ field }) => (
                 <CFormSelect
@@ -156,6 +157,7 @@ const RequestCredentialsForm = ({
                   value={field.value}
                   // disabled={true}
                 >
+                  <option value="">Select an authorization type</option>
                   <option value="U">UAT</option>
                   <option value="P">Prod</option>
                 </CFormSelect>
@@ -166,53 +168,55 @@ const RequestCredentialsForm = ({
             )}
           </div>
         </div>
-        <div className="mb-4">
-          <CFormLabel htmlFor="system_url">
-            Base URL<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <CInputGroup>
-            <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-            <Controller
-              name="base_url"
-              control={control}
-              // defaultValue="hrs.com"
-              rules={{
-                required: 'Base URL is required',
-                pattern: {
-                  value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                  message: 'Enter a valid URL',
-                },
-              }}
-              render={({ field }) => (
-                <CFormInput id="system_url" {...field} placeholder="example.com" />
-              )}
-            />
-          </CInputGroup>
-          {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
-        </div>
-        <div className="mb-4">
-          <CFormLabel htmlFor="system_url">
-            Calback URL<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <CInputGroup>
-            <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-            <Controller
-              name="callback_url"
-              control={control}
-              // defaultValue="hrs.com"
-              rules={{
-                required: 'Callback URL is required',
-                pattern: {
-                  value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                  message: 'Enter a valid URL',
-                },
-              }}
-              render={({ field }) => (
-                <CFormInput id="system_url" {...field} placeholder="example.com" />
-              )}
-            />
-          </CInputGroup>
-          {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_url">
+              Base URL<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <CInputGroup>
+              <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+              <Controller
+                name="base_url"
+                control={control}
+                // defaultValue="hrs.com"
+                rules={{
+                  required: 'Base URL is required',
+                  pattern: {
+                    value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: 'Enter a valid URL',
+                  },
+                }}
+                render={({ field }) => (
+                  <CFormInput id="system_url" {...field} placeholder="example.com" />
+                )}
+              />
+            </CInputGroup>
+            {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
+          </div>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_url">
+              Calback URL<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <CInputGroup>
+              <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+              <Controller
+                name="callback_url"
+                control={control}
+                // defaultValue="hrs.com"
+                rules={{
+                  required: 'Callback URL is required',
+                  pattern: {
+                    value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                    message: 'Enter a valid URL',
+                  },
+                }}
+                render={({ field }) => (
+                  <CFormInput id="system_url" {...field} placeholder="example.com" />
+                )}
+              />
+            </CInputGroup>
+            {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
+          </div>
         </div>
         <div className="mb-4">
           <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
@@ -238,7 +242,7 @@ const RequestCredentialsForm = ({
 
         <div className="mb-4">
           <CFormLabel htmlFor="public_key">
-            Public Key<span className="text-red-600 text-md">*</span>
+            Public Certificate<span className="text-red-600 text-md">*</span>
           </CFormLabel>
           <Controller
             name="public_key"

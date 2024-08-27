@@ -22,34 +22,34 @@ const _nav = [
   },
   {
     component: CNavItem,
-    name: 'Control Tower',
+    name: 'Dashboard',
     to: '/control-tower',
     icon: <CIcon icon={cilChart} customClassName="nav-icon" style={iconStyles} />,
   },
 
   {
     component: CNavItem,
-    name: 'Check-In',
+    name: 'Facilities',
     to: '/boarding-pass-applications',
     icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
-    name: 'Boarding Passes',
+    name: 'Credentials',
     to: '/boarding-pass',
     icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
-    name: 'Docs',
-    to: '/docs',
-    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
+    name: 'Certified Systems',
+    to: '/hangar',
+    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
-    name: 'Hangar',
-    to: '/hangar',
-    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
+    name: 'Documentation',
+    to: '/docs',
+    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
 
   // --------- USER MANAGEMENT ---------------

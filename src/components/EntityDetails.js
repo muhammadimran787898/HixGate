@@ -56,8 +56,11 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     let contact_phone = data.contact_telephone
     let telephone_no = facilityData.telephone_no
 
-    if (contact_phone.startsWith('0') || telephone_no.startsWith('0')) {
+    if (contact_phone.startsWith('0')) {
       contact_phone = `+254${contact_phone.slice(1)}`
+    }
+
+    if (telephone_no.startsWith('0')) {
       telephone_no = `+254${telephone_no.slice(1)}`
     }
 
@@ -167,6 +170,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         </div>
       </div>
       <div className="w-full p-2">
+        <h5>Facility Contact Details</h5>
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
             <CFormLabel htmlFor="contact_name">Contact Name</CFormLabel>

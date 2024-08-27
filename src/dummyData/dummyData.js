@@ -107,6 +107,26 @@ const facilityData = {
   sub_county: 'KILELELSHWA',
 }
 
+const testOrganizations = [
+  {
+    organization_name: 'Thika General Hospital',
+    master_facility_code_number: '12345',
+    industry: 'Public Healthcare Facility',
+    name: 'Sunny Valley General Hospital',
+  },
+  {
+    organization_name: 'Michelle Hospital',
+    master_facility_code_number: '10101010',
+    industry: 'Private Healthcare Facility',
+    name: 'Green Hills Medical Center',
+  },
+  {
+    organization_name: 'Karen Center',
+    master_facility_code_number: '24680',
+    industry: 'Community Healthcare',
+    name: 'Riverside Community Clinic',
+  },
+]
 const appsData = [
   {
     id: 1,

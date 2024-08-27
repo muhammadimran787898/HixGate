@@ -49,6 +49,7 @@ const maskData = (data) => {
         'physical_address',
         'gender',
         'email',
+        'facility_registration_number',
       ].includes(key)
     ) {
       maskedData[key] = data[key]

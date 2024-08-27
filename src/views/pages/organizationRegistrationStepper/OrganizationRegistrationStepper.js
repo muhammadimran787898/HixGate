@@ -22,7 +22,7 @@ const OrganizationRegistrationStepper = () => {
   const [otp_record, setOTPRecord] = useState('')
 
   return (
-    <div className="w-2/3 mx-auto mt-2">
+    <div className="w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
       <Stepper
         activeStep={currentStep}
         connectorStyleConfig={{
@@ -71,7 +71,7 @@ const OrganizationRegistrationStepper = () => {
         {currentStep === 4 && (
           <Confirmation currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
-        {currentStep === 5 && <RequestCredentialsForm />}
+        {/* {currentStep === 5 && <RequestCredentialsForm />} */}
       </div>
     </div>
   )

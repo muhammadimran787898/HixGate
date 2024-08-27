@@ -20,7 +20,6 @@ import {
   CDropdownMenu,
   CDropdownItem,
 } from '@coreui/react'
-import hixgateLogo from '../../src/assets/images/HIXGateLogo.jpeg'
 import whiteLights from '../../src/assets/images/whitebg.png'
 import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
@@ -69,7 +68,7 @@ const Footer = () => (
         {/* Logo and tagline */}
         <CCol xs={12} md={3} className="mb-4 mb-md-0 items-center text-center">
           <CNavbarBrand href="/" className="d-flex align-items-center mb-2 text-center m-auto">
-            <img src={afyaLinkLogoBlue} alt="Hixgate Logo" width="50%" className="m-auto" />
+            <img src={afyaLinkLogoBlue} alt="Afyalink Logo" width="50%" className="m-auto" />
           </CNavbarBrand>
           <p className="small">All-in-one Collaborative API Development Platform</p>
           <div className="flex justify-center social-icons d-flex gap-3 mb-3 m-auto">
@@ -169,7 +168,7 @@ const Footer = () => (
       {/* Copyright */}
       <CRow className="mt-4">
         <CCol xs={12} className="text-center ">
-          <small>&copy; 2024 Hixgate, Inc.</small>
+          <small>&copy; 2024 AfyaLink, Inc.</small>
         </CCol>
       </CRow>
     </CContainer>
