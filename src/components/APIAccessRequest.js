@@ -58,10 +58,10 @@ const APIAccessRequest = () => {
           <CTabs activeItemKey={2}>
             <CTabList variant="underline-border">
               <CTab aria-controls="uat-tab-pane" itemKey={1}>
-                Flight Simulation (UAT)
+                UAT
               </CTab>
               <CTab aria-controls="production-tab-pane" itemKey={2}>
-                Flight (Production)
+                Production
               </CTab>
             </CTabList>
             <CTabContent>

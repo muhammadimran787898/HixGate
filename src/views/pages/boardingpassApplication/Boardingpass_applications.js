@@ -39,14 +39,14 @@ const Boardingpass_applications = () => {
                 itemKey={1}
                 // style={{ color: itemKey === 1 ? '#176BB1' : 'black' }}
               >
-                Flight Simulation (UAT)
+                UAT
               </CTab>
               <CTab
                 aria-controls="production-tab-pane"
                 itemKey={2}
                 // style={{ color: itemKey === 2 ? '#176BB1' : 'black' }}
               >
-                Flight (Production)
+                Production
               </CTab>
             </CTabList>
             <CTabContent>
