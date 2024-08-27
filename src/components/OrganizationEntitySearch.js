@@ -62,10 +62,10 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     <div className="py-3" aria-labelledby="facility-tab-pane">
       <CForm onSubmit={handleSubmit(onSubmit)}>
         <div className="my-2 mt-2 text-left">
-          <CFormLabel className="font-bold">Facility Code</CFormLabel>
+          <CFormLabel className="font-bold">Facility Registration Number</CFormLabel>
           <CFormInput
-            placeholder="Enter the Facility Code"
-            {...register('facilityCode', { required: 'Facility Code is required' })}
+            placeholder="Enter the Facility Registration Number"
+            {...register('facilityCode', { required: 'Registration number is required' })}
           />
           {errors.facilityCode && (
             <p className="text-red-500 text-sm italic">{errors.facilityCode.message}</p>
