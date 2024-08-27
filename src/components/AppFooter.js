@@ -13,7 +13,7 @@ const AppFooter = () => {
       <div className="ms-auto">
         <span className="me-1">Powered by</span>
         <a href="https://coreui.io/react" target="_blank" rel="noopener noreferrer">
-          Digital Health Agency&amp;
+          Digital Health Agency
         </a>
       </div>
     </CFooter>
