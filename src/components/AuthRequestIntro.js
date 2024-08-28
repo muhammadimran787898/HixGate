@@ -11,7 +11,7 @@ const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
   return (
     <CCard>
       <CCardBody className="bg-blue-100 text-center">
-        <h2 className="text-2xl font-bold mb-4 text-center">Request UAT Credentials</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">Onboard a UAT Facility</h2>
 
         <p className="mb-4">
           This process will create an organization. The credentials provided will be used for your{' '}
@@ -21,7 +21,7 @@ const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
 
         <p className="mb-4">
           These credentials will give you access to a sandboxed environment where you can safely
-          test and validate our applications without affecting live data.
+          test and validate our applications.
         </p>
 
         <div className="text-center">

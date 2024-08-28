@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import unDrawRestricted from '../../../assets/undraw/undraw_secure_login_pdn4.svg'
+import { cilLibraryAdd, cilInfo, cilX } from '@coreui/icons'
+
 import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
 import {
   CCol,
@@ -20,41 +22,54 @@ import {
 } from '@coreui/react'
 import UATAuthRequest from '../../../components/UATAuthRequest'
 import UATAuthStepper from '../../../components/UATAuthStepper'
+import CIcon from '@coreui/icons-react'
 
 const Boardingpass_applications = () => {
   const { register, handleSubmit, setValue } = useForm()
   const [isVerified, setIsVerified] = useState(true)
+  const [showInfoAlert, setShowInfoAlert] = useState(true)
 
   return (
     <CCol xs={12}>
+      {showInfoAlert && (
+        <CAlert
+          color="info"
+          variant="outline"
+          className="d-flex align-items-center mb-4 position-relative bg-blue-200 "
+          onClick={() => setShowInfoAlert(false)}
+        >
+          <CIcon icon={cilInfo} className="flex-shrink-0 me-3" width={24} height={24} />
+          <div className="fs-6">
+            This is the first step to accessing the facility's system and obtaining integration
+            credentials. Here, you can onboard a facility using its unique registration number. You
+            can also onboard a test facility to access our sandbox environment.
+          </div>
+        </CAlert>
+      )}
       <CCard className="mb-4">
-        <CCardHeader>
-          <strong> Select Application Type</strong>
+        <CCardHeader className="flex items-center">
+          <strong className="text-lg">Select Facility Type</strong>
+          {!showInfoAlert && (
+            <CIcon
+              icon={cilInfo}
+              className="ms-2 text-xl cursor-pointer text-blue-200" // Adjust size and margin
+              onClick={() => setShowInfoAlert(true)}
+            />
+          )}
         </CCardHeader>
+
         <CCardBody>
           <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
-              <CTab
-                aria-controls="uat-tab-pane"
-                itemKey={1}
-                // style={{ color: itemKey === 1 ? '#176BB1' : 'black' }}
-              >
-                UAT
-              </CTab>
-              <CTab
-                aria-controls="production-tab-pane"
-                itemKey={2}
-                // style={{ color: itemKey === 2 ? '#176BB1' : 'black' }}
-              >
+              <CTab aria-controls="production-tab-pane" itemKey={1}>
                 Production
+              </CTab>
+              <CTab aria-controls="uat-tab-pane" itemKey={2}>
+                UAT
               </CTab>
             </CTabList>
             <CTabContent>
-              <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={1}>
-                {/* ------------------------------ */}
-                <UATAuthStepper />
-              </CTabPanel>
-              <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={2}>
+              <CTabPanel className="py-3" aria-labelledby="production-tab-pane" itemKey={1}>
                 {/* ------------------------------ */}
                 {isVerified ? (
                   <div className="w-full mx-2 m-auto">
@@ -71,6 +86,10 @@ const Boardingpass_applications = () => {
                     />
                   </div>
                 )}
+              </CTabPanel>
+              <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={2}>
+                {/* ------------------------------ */}
+                <UATAuthStepper />
               </CTabPanel>
             </CTabContent>
           </CTabs>

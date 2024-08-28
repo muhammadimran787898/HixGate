@@ -197,7 +197,25 @@ const applicationOptions = [
   },
 ]
 
+const dataImportOptions = [
+  {
+    label: 'Standard',
+    options: [
+      { value: 'XML', label: 'XML' },
+      { value: 'JSON', label: 'JSON' },
+      { value: 'Both JSON and XML', label: 'Both JSON and XML' },
+    ],
+  },
+  {
+    label: 'Advanced',
+    options: [{ value: 'JSON', label: 'JSON' }],
+  },
+]
+
 const defaultAppOptions = applicationOptions[0].options
+const defaultDataImportOptions = dataImportOptions[1].options
+
+
 
 export {
   applicationOptions,
@@ -207,4 +225,6 @@ export {
   industries,
   facilityData,
   appsData,
+  dataImportOptions,
+  defaultDataImportOptions,
 }

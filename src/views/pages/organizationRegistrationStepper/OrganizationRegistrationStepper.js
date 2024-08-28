@@ -14,7 +14,7 @@ const steps = [
   { id: 3, name: 'Verification' },
   { id: 4, name: 'Facility Details' },
   { id: 5, name: 'Confirmation' },
-  { id: 6, name: 'Authentication Request' },
+  // { id: 6, name: 'Authentication Request' },
 ]
 
 const OrganizationRegistrationStepper = () => {

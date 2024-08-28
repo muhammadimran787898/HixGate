@@ -24,6 +24,8 @@ import {
   cilMoon,
   cilSun,
 } from '@coreui/icons'
+import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
+import { getCookie } from './Cookies'
 
 import { AppBreadcrumb } from './index'
 import { AppHeaderDropdown } from './header/index'
@@ -106,8 +108,11 @@ const AppHeader = () => {
           <AppHeaderDropdown />
         </CHeaderNav>
       </CContainer>
-      <CContainer className="px-4" fluid>
-        <AppBreadcrumb />
+      <CContainer className="flex items-center justify-between h-full px-4 border-none" fluid>
+        <AppBreadcrumb className="border border-none" />
+        {/* <h3 className="text-xl font-semibold mt-1 text-[#176BB1] text-right">
+          Welcome, {capitalizeFirstLetter(getCookie('loggedInUserEmail').split('@')[0])}
+        </h3>  */}
       </CContainer>
     </CHeader>
   )
