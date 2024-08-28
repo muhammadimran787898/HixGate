@@ -8,6 +8,7 @@ import {
   cilContact,
   cilShieldAlt,
   cilChart,
+  cilCheck,
 } from '@coreui/icons'
 import { CNavItem, CNavTitle } from '@coreui/react'
 
@@ -26,7 +27,6 @@ const _nav = [
     to: '/control-tower',
     icon: <CIcon icon={cilChart} customClassName="nav-icon" style={iconStyles} />,
   },
-
   {
     component: CNavItem,
     name: 'Facilities',
@@ -42,6 +42,13 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Certified Systems',
+    to: '/certified-systems',
+    icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
+  },
+
+  {
+    component: CNavItem,
+    name: 'Apps',
     to: '/hangar',
     icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
   },

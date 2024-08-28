@@ -15,7 +15,7 @@ import {
   CFormCheck,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
-import { cardsData } from '../dummyData/dummyData'
+import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 
 const RequestCredentialsForm = ({
@@ -240,48 +240,60 @@ const RequestCredentialsForm = ({
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
 
-        <div className="mb-4">
-          <CFormLabel htmlFor="public_key">
-            Public Certificate<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="public_key"
-            control={control}
-            // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
-            rules={{ required: 'Public key is required' }}
-            render={({ field }) => (
-              <CFormTextarea id="public_key" {...field} rows="5" placeholder="Enter public key" />
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="public_key">
+              Public Certificate<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="public_key"
+              control={control}
+              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+              rules={{ required: 'Public key is required' }}
+              render={({ field }) => (
+                <CFormTextarea
+                  id="public_key"
+                  {...field}
+                  rows="8"
+                  placeholder="Enter public certificate"
+                />
+              )}
+            />
+            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+          </div>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="private_key">
+              Private Key<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="private_key"
+              control={control}
+              // defaultValue="kasjd903i09wjd9oqjwd"
+              rules={{ required: 'Private key is required' }}
+              render={({ field }) => (
+                <CFormTextarea
+                  id="private_key"
+                  {...field}
+                  type="password"
+                  rows="8"
+                  placeholder="Enter private key"
+                />
+              )}
+            />
+            {errors.private_key && (
+              <span className="text-red-500">{errors.private_key.message}</span>
             )}
-          />
-          {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
-        </div>
-
-        <div className="mb-4">
-          <CFormLabel htmlFor="private_key">
-            Private Key<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="private_key"
-            control={control}
-            // defaultValue="kasjd903i09wjd9oqjwd"
-            rules={{ required: 'Private key is required' }}
-            render={({ field }) => (
-              <CFormTextarea
-                id="private_key"
-                {...field}
-                type="password"
-                rows="5"
-                placeholder="Enter private key"
-              />
-            )}
-          />
-          {errors.private_key && <span className="text-red-500">{errors.private_key.message}</span>}
+          </div>
         </div>
 
         <CFormLabel htmlFor="authorization_type">
           Products<span className="text-red-600 text-md">*</span>
         </CFormLabel>
-        <Multiselect control={control} />
+        <Multiselect
+          options={applicationOptions}
+          control={control}
+          defaultSelectValue={defaultAppOptions}
+        />
       </div>
 
       <CButton
@@ -290,7 +302,7 @@ const RequestCredentialsForm = ({
         className="w-full py-2"
         style={{ backgroundColor: '#176BB1' }}
       >
-        Generate Credentials
+        Submit Authorization Request
       </CButton>
     </CForm>
   )

@@ -3,7 +3,7 @@ import Select from 'react-select'
 import { Controller } from 'react-hook-form'
 import { applicationOptions, defaultAppOptions } from '../dummyData/dummyData'
 
-const Multiselect = ({ control }) => {
+const Multiselect = ({ control, options, defaultSelectValue }) => {
   const isAdvancedOption = (option) => {
     return applicationOptions[1].options.some((advOption) => advOption.value === option.value)
   }
@@ -47,11 +47,11 @@ const Multiselect = ({ control }) => {
     <Controller
       name="applications"
       control={control}
-      defaultValue={defaultAppOptions}
+      defaultValue={defaultSelectValue}
       render={({ field }) => (
         <Select
           isMulti
-          options={applicationOptions}
+          options={options}
           value={field.value || []}
           onChange={(selected) => field.onChange(selected || [])}
           styles={customStyles}

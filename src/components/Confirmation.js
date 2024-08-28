@@ -26,15 +26,10 @@ const Confirmation = ({ setCurrentStep, currentStep }) => {
             />
             <h2 className="mb-4">Facility Onboarding Successfully Completed!</h2>
             <p className="mb-5">
-              If you would like to obtain UAT / Production Authentication, click continue.
-              Otherwise, click exit to return to the boarding passes.
+              You will now be redirected to the credentials page where you can make authorization
+              requests for your faciliy's systems.
             </p>
             <CRow className="justify-content-center">
-              <CCol xs={12} sm={6} md={4} className="mb-3">
-                <CButton color="primary" size="md" className="px-4 w-100" onClick={handleContinue}>
-                  Continue
-                </CButton>
-              </CCol>
               <CCol xs={12} sm={6} md={4} className="mb-3">
                 <CButton color="secondary" size="md" className="px-4 w-100" onClick={handleExit}>
                   Exit

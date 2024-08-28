@@ -28,6 +28,7 @@ import {
   CModalHeader,
   CButton,
   CSpinner,
+  CAlert,
 } from '@coreui/react'
 import { toastNotification } from '../../../utils/ToastNotifications'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
@@ -37,6 +38,7 @@ import { useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { getCookie } from '@src/components/Cookies'
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
+import AuthRequestStepper from '@src/components/AuthRequestStepper'
 
 const BoardingPass = () => {
   const [showCredentials, setShowCredentials] = useState({})
@@ -49,7 +51,9 @@ const BoardingPass = () => {
   const [organizations, setOrganizations] = useState([])
   const [selectedOrg, setSelectedOrg] = useState(null)
   const [showRequestForm, setShowRequestForm] = useState(false)
+  const [showPrerequisitesChecklist, setShowPrerequisitesChecklist] = useState(false)
   const boardingPasses = useAtomValue(boardingPassesAtom)
+  const [showInfoAlert, setShowInfoAlert] = useState(true)
 
   const uniqueOrganizations = Array.isArray(organizations)
     ? [...new Set(organizations.map((org) => org.organization_name))]
@@ -75,12 +79,18 @@ const BoardingPass = () => {
       setFilteredCards([])
     }
   }, [accessTypeFilter, organizationFilter, passIdFilter, boardingPasses])
+
   const handleRequestNewAuth = () => {
     setShowRequestForm(true)
+    // setShowPrerequisitesChecklist(true)
   }
 
   const handleCloseRequestForm = () => {
     setShowRequestForm(false)
+  }
+
+  const handleClosePrerequisitesForm = () => {
+    setShowPrerequisitesChecklist(false)
   }
 
   const handleSubmitCredentials = async (data) => {
@@ -290,7 +300,7 @@ const BoardingPass = () => {
     return (
       <>
         {/* FILTERS */}
-        <div className="m-4 grid grid-cols-1 md:grid-cols-3 gap-4 ">
+        <div className="mx-4 grid grid-cols-1 md:grid-cols-3 gap-4 ">
           <CFormSelect
             value={accessTypeFilter}
             onChange={(e) => setAccessTypeFilter(e.target.value)}
@@ -323,11 +333,11 @@ const BoardingPass = () => {
 
         {/* APPROVAL PENDING */}
         <div className="mb-2">
-          <h2 className="text-lg mb-1 ml-4 text-[#176BB1]">PENDING</h2>
+          <h2 className="text-lg my-1 ml-4 text-[#176BB1]">PENDING</h2>
           <div className="overflow-x-auto">
-            <div className="flex space-x-4 px-4 py-0" style={{ minWidth: 'max-content' }}>
+            <div className="flex space-x-4 px-4 py-0">
               {pendingCards.length === 0 ? (
-                <div className="w-full text-center py-0  rounded-lg shadow-inner">
+                <div className="text-center py-0 rounded-lg shadow-inner">
                   <CCardBody
                     className="text-center py-4 flex flex-col justify-center items-center cursor-pointer"
                     onClick={handleRequestNewAuth}
@@ -355,7 +365,7 @@ const BoardingPass = () => {
                   </div>
 
                   {pendingCards.map((card, index) => (
-                    <CCard key={index} className="my-3 border rounded-lg">
+                    <CCard key={index} className="w-60 my-3 border rounded-lg">
                       <div className="bg-white py-2 px-3 text-center text-sm font-semibold flex items-center justify-center">
                         <div
                           className={`
@@ -614,190 +624,235 @@ ${getStatusStyle(card.workflow_state)}
   }
 
   return (
-    <CCard className="mb-4 ">
-      {/* <PrerequisitesChecklist /> */}
-      <CCardHeader>
-        <strong>Boarding Passes</strong>
-      </CCardHeader>
-      {/* {selectedOrg && <BoardingPassesList />} */}
-      <CCardBody className="">
-        {isLoading ? (
-          <div className="flex flex-col items-center justify-center h-64">
-            <CSpinner
-              size="sm"
-              variant="grow"
-              className="mb-3"
-              style={{ width: '1.5rem', height: '1.5rem' }}
+    <>
+      {showInfoAlert && (
+        <CAlert
+          color="info"
+          variant="outline"
+          className="d-flex align-items-center mb-4 position-relative bg-blue-200 b-l-4 border-blue-400"
+          onClick={() => setShowInfoAlert(false)}
+        >
+          <CIcon icon={cilInfo} className="flex-shrink-0 me-3" width={24} height={24} />
+          <div className="fs-6">
+            Here, you can request authorization credentials to access specific products within the
+            Health Information Exchange (HIE) and integrate your systems with it.
+          </div>
+        </CAlert>
+      )}
+      <CCard className="mb-4 ">
+        <CCardHeader className="flex items-center">
+          <strong className="text-lg">Organization Passes</strong>
+          {!showInfoAlert && (
+            <CIcon
+              icon={cilInfo}
+              className="ms-2 text-xl cursor-pointer text-blue-200" // Adjust size and margin
+              onClick={() => setShowInfoAlert(true)}
             />
-            <p className="text-md font-semibold">Loading Data...</p>
-          </div>
-        ) : organizations?.length === 0 ? (
-          <div className="m-auto w-full text-center">
-            <p>Sorry, you have not onboarded any organizations.</p>
-            <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
-              Click here to onboard
-            </CButton>
-          </div>
-        ) : !selectedOrg ? (
-          <>
-            <p className="mx-4 mb-3 text-lg text-gray-500 text-center mb-0">
-              Select a facility to view its Boarding Passes
-            </p>
-            <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
-              <div
-                className=" text-center rounded-lg shadow-inner flex flex-col items-center align-center "
-                onClick={() => navigate('/boarding-pass-applications')}
-              >
-                <CCardBody
-                  className="text-center py-1 flex flex-col justify-center items-center cursor-pointer"
-                  onClick={handleRequestNewAuth}
+          )}
+        </CCardHeader>
+        {/* {selectedOrg && <BoardingPassesList />} */}
+        <CCardBody className="">
+          {isLoading ? (
+            <div className="flex flex-col items-center justify-center h-64">
+              <CSpinner
+                size="sm"
+                variant="grow"
+                className="mb-3"
+                style={{ width: '1.5rem', height: '1.5rem' }}
+              />
+              <p className="text-md font-semibold">Loading Data...</p>
+            </div>
+          ) : organizations?.length === 0 ? (
+            <div className="m-auto w-full text-center">
+              <p>Sorry, you have not onboarded any organizations.</p>
+              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
+                Click here to onboard
+              </CButton>
+            </div>
+          ) : !selectedOrg ? (
+            <>
+              <p className="mx-4 mb-3 text-lg text-gray-500 text-center mb-0">
+                Select a facility to view its Authentication Credentials
+              </p>
+              <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
+                <div
+                  className=" text-center rounded-lg shadow-inner flex flex-col items-center align-center "
+                  onClick={() => navigate('/boarding-pass-applications')}
                 >
-                  <CIcon icon={cilLibraryAdd} height={60} color="white" className="mb-1" />
-                  <p className="text-xl font-semibold text-gray-600">Add a Facility</p>
-                  {/* <p className="text-md text-gray-500 mt-0">
+                  <CCardBody
+                    className="text-center py-1 flex flex-col justify-center items-center cursor-pointer"
+                    onClick={handleRequestNewAuth}
+                  >
+                    <CIcon icon={cilLibraryAdd} height={60} color="white" className="mb-1" />
+                    <p className="text-xl font-semibold text-gray-600">Add a Facility</p>
+                    {/* <p className="text-md text-gray-500 mt-0">
                     Click here to onboard a new organization
                   </p> */}
-                </CCardBody>
+                  </CCardBody>
+                </div>
+                {organizations?.map((org, index) => (
+                  <div key={index} className="h-52">
+                    <OrganizationCard
+                      organization={org}
+                      onSelect={() => selectedOrganizationHandler(org)}
+                    />
+                  </div>
+                ))}
               </div>
-              {organizations?.map((org, index) => (
-                <div key={index} className="h-52">
-                  <OrganizationCard
-                    organization={org}
-                    onSelect={() => selectedOrganizationHandler(org)}
-                  />
+            </>
+          ) : (
+            <BoardingPassesList />
+          )}
+        </CCardBody>
+
+        {/* Existing Card Details Modal */}
+        <CModal
+          visible={selectedCard !== null}
+          onClose={handleCloseModal}
+          size="lg"
+          alignment="center"
+          //
+        >
+          <CModalHeader
+            closeButton
+            className={`${getCardBackgroundColor(selectedCard?.authorization_type)} text-white text-lg font-semibold`}
+            style={{ color: 'white' }}
+          >
+            {selectedCard?.organization} Details
+          </CModalHeader>
+          <CModalBody
+            className={`${getCardBackgroundColor(selectedCard?.authorization_type)} dark:text-white`}
+          >
+            {selectedCard &&
+              (selectedCard.docstatus !== 1 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p>
+                      <strong>Entity Name:</strong> {selectedCard.organization}
+                    </p>
+                    <p>
+                      <strong>Authorized Application:</strong> {selectedCard.system_name}
+                    </p>
+                    <p>
+                      <strong>Authorization Type:</strong>{' '}
+                      {selectedCard.authorization_type === 'U'
+                        ? 'UAT'
+                        : selectedCard.authorization_type === 'P'
+                          ? 'PROD'
+                          : selectedCard.authorization_type}
+                    </p>
+                  </div>
+                  <div>
+                    <p>
+                      <strong>Gateway:</strong> {selectedCard.package}
+                    </p>
+                    <p>
+                      <strong>Products:</strong>
+                      {selectedCard.products.map((product, index) => (
+                        <span
+                          key={index}
+                          className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"
+                        >
+                          {product}
+                        </span>
+                      ))}
+                    </p>
+                    <p>
+                      <strong>Date Created:</strong> {selectedCard.creation}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                // <p className="mt-2 text-md text-gray-100">
+                //   {`Your request is currently under review with a status of ${selectedCard.workflow_state}. You will be notified via SMS once it is
+                //   approved. Afterwhich you will obtain credentials that you can use to obtain a token for to authorize your requests.`}
+                // </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p>
+                      <strong>Entity Name:</strong> {selectedCard.organization}
+                    </p>
+                    <p>
+                      <strong>Authorized Application:</strong> {selectedCard.system_name}
+                    </p>
+                    <p>
+                      <strong>Authorization Type:</strong>{' '}
+                      {selectedCard.authorization_type === 'U'
+                        ? 'UAT'
+                        : selectedCard.authorization_type === 'P'
+                          ? 'PROD'
+                          : selectedCard.authorization_type}
+                    </p>
+                  </div>
+                  <div>
+                    <p>
+                      <strong>Airline:</strong> {selectedCard.package}
+                    </p>
+                    <p>
+                      <strong>Products:</strong>
+                      {selectedCard.products.map((product, index) => (
+                        <span
+                          key={index}
+                          className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"
+                        >
+                          {product}
+                        </span>
+                      ))}
+                    </p>
+                    <p>
+                      <strong>Date Created:</strong> {selectedCard.creation}
+                    </p>
+                  </div>
                 </div>
               ))}
-            </div>
-          </>
-        ) : (
-          <BoardingPassesList />
-        )}
-      </CCardBody>
+          </CModalBody>
+        </CModal>
 
-      {/* Existing Card Details Modal */}
-      <CModal
-        visible={selectedCard !== null}
-        onClose={handleCloseModal}
-        size="lg"
-        alignment="center"
-        //
-      >
-        <CModalHeader
-          closeButton
-          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} text-white text-lg font-semibold`}
-          style={{ color: 'white' }}
+        {/* New Request Credentials Modal */}
+        <CModal
+          visible={showRequestForm}
+          onClose={handleCloseRequestForm}
+          size="xl"
+          alignment="center"
         >
-          {selectedCard?.organization} Details
-        </CModalHeader>
-        <CModalBody
-          className={`${getCardBackgroundColor(selectedCard?.authorization_type)} dark:text-white`}
-        >
-          {selectedCard &&
-            (selectedCard.docstatus !== 1 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <p>
-                    <strong>Entity Name:</strong> {selectedCard.organization}
-                  </p>
-                  <p>
-                    <strong>Authorized Application:</strong> {selectedCard.system_name}
-                  </p>
-                  <p>
-                    <strong>Authorization Type:</strong>{' '}
-                    {selectedCard.authorization_type === 'U'
-                      ? 'UAT'
-                      : selectedCard.authorization_type === 'P'
-                        ? 'PROD'
-                        : selectedCard.authorization_type}
-                  </p>
-                </div>
-                <div>
-                  <p>
-                    <strong>Gateway:</strong> {selectedCard.package}
-                  </p>
-                  <p>
-                    <strong>Products:</strong>
-                    {selectedCard.products.map((product, index) => (
-                      <span
-                        key={index}
-                        className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"
-                      >
-                        {product}
-                      </span>
-                    ))}
-                  </p>
-                  <p>
-                    <strong>Date Created:</strong> {selectedCard.creation}
-                  </p>
-                </div>
-              </div>
-            ) : (
-              // <p className="mt-2 text-md text-gray-100">
-              //   {`Your request is currently under review with a status of ${selectedCard.workflow_state}. You will be notified via SMS once it is
-              //   approved. Afterwhich you will obtain credentials that you can use to obtain a token for to authorize your requests.`}
-              // </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <p>
-                    <strong>Entity Name:</strong> {selectedCard.organization}
-                  </p>
-                  <p>
-                    <strong>Authorized Application:</strong> {selectedCard.system_name}
-                  </p>
-                  <p>
-                    <strong>Authorization Type:</strong>{' '}
-                    {selectedCard.authorization_type === 'U'
-                      ? 'UAT'
-                      : selectedCard.authorization_type === 'P'
-                        ? 'PROD'
-                        : selectedCard.authorization_type}
-                  </p>
-                </div>
-                <div>
-                  <p>
-                    <strong>Airline:</strong> {selectedCard.package}
-                  </p>
-                  <p>
-                    <strong>Products:</strong>
-                    {selectedCard.products.map((product, index) => (
-                      <span
-                        key={index}
-                        className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"
-                      >
-                        {product}
-                      </span>
-                    ))}
-                  </p>
-                  <p>
-                    <strong>Date Created:</strong> {selectedCard.creation}
-                  </p>
-                </div>
-              </div>
-            ))}
-        </CModalBody>
-      </CModal>
+          <CModalHeader closeButton className="font-bold">
+            Request New Credentials
+          </CModalHeader>
+          <CModalBody className=" ">
+            <RequestCredentialsForm
+              organizations={uniqueOrganizations}
+              cardsData={cardsData}
+              onSubmit={handleSubmitCredentials}
+              setShowRequestForm={handleCloseRequestForm}
+              showRequestForm={showRequestForm}
+            />
+          </CModalBody>
+        </CModal>
 
-      {/* New Request Credentials Modal */}
-      <CModal
-        visible={showRequestForm}
-        onClose={handleCloseRequestForm}
-        size="xl"
-        alignment="center"
-      >
-        <CModalHeader closeButton className="font-bold">
-          Request New Credentials
-        </CModalHeader>
-        <CModalBody className=" ">
-          <RequestCredentialsForm
-            organizations={uniqueOrganizations}
-            cardsData={cardsData}
-            onSubmit={handleSubmitCredentials}
-            setShowRequestForm={setShowRequestForm}
-            showRequestForm={showRequestForm}
-          />
-        </CModalBody>
-      </CModal>
-    </CCard>
+        {/* Prerequisites Checklist Modal */}
+        <CModal
+          visible={showPrerequisitesChecklist}
+          onClose={handleClosePrerequisitesForm}
+          size="xl"
+          alignment="center"
+        >
+          <CModalHeader closeButton className="font-bold text-xl">
+            System Integration Prerequisites Checklist
+          </CModalHeader>
+          <CModalBody className=" ">
+            {/* <PrerequisitesChecklist handleNextModal={handleNextModal} /> */}
+            {/* <AuthRequestStepper handleNextModal={handleNextModal} /> */}
+            <RequestCredentialsForm
+              organizations={uniqueOrganizations}
+              cardsData={cardsData}
+              onSubmit={handleSubmitCredentials}
+              setShowRequestForm={setShowRequestForm}
+              showRequestForm={showRequestForm}
+            />
+          </CModalBody>
+        </CModal>
+      </CCard>
+    </>
   )
 }
 
