@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   CContainer,
   CRow,
@@ -31,26 +32,16 @@ import {
   CCardImage,
 } from '@coreui/react'
 import Stepper from 'react-stepper-horizontal'
-import {
-  cilCheckCircle,
-  cilBuilding,
-  cilLockLocked,
-  cilSettings,
-  cilApps,
-  cilArrowRight,
-  cilArrowCircleRight,
-  cilArrowCircleLeft,
-  cilSearch,
-} from '@coreui/icons'
+import { cilCheckCircle, cilSearch } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import '@coreui/coreui/dist/css/coreui.min.css'
 import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 import lights from '../../../../src/assets/images/whitebg.png'
-import codebg from '../../../../src/assets/images/codebg.jpg'
 
 const LandingPage = () => {
   const [activeStep, setActiveStep] = useState(0)
+  const navigate = useNavigate()
 
   const features = [
     {
@@ -256,11 +247,13 @@ const LandingPage = () => {
         </CInputGroup>
         <div className="text-gray-800">
           <h1 className="text-4xl mb-4 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
-          <p className="text-2xl text-[#2474ad]  ">
+          <p className="text-2xl text-[#2474ad] mb-4 ">
             Streamline Healthcare Access with Our Integrated API Solutions
           </p>
           <CButton
             type="button"
+            className="text-md"
+            onClick={() => navigate('/login')}
             size="lg"
             style={{
               color: 'white',
@@ -269,7 +262,7 @@ const LandingPage = () => {
               backgroundColor: '#56A040',
             }}
           >
-            Start Building &gt;&gt;
+            Start Building
           </CButton>
         </div>
       </div>

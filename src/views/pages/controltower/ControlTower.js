@@ -91,7 +91,7 @@ const Dashboard = () => {
 
       {/* Get Started Section */}
       <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <CCardHeader className="bg-[#176BB1] text-[#176BB1]">
+        <CCardHeader className="bg-[#176BB1] text-white">
           <h2 className="text-xl font-semibold">Get Started</h2>
         </CCardHeader>
         <CCardBody className="p-6">
