@@ -256,7 +256,7 @@ const LandingPage = () => {
         </CInputGroup>
         <div className="text-gray-800">
           <h1 className="text-4xl mb-4 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
-          <p className="text-2xl text-[#2474ad]  ">
+          <p className="text-2xl text-[#2474ad] mb-4 ">
             Streamline Healthcare Access with Our Integrated API Solutions
           </p>
           <CButton
@@ -269,7 +269,7 @@ const LandingPage = () => {
               backgroundColor: '#56A040',
             }}
           >
-            Start Building &gt;&gt;
+            Start Building
           </CButton>
         </div>
       </div>
