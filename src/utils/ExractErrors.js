@@ -4,6 +4,16 @@ const extractUserError = (error) => {
   if (error.response && error.response.data) {
     const errorData = error.response.data
 
+    // Check for DuplicateEntryError in exc_type
+    if (errorData.exc_type && errorData.exc_type.includes('DuplicateEntryError')) {
+      return 'This facility already exists.'
+    }
+
+    // Check for MandatoryError in exc_type
+    if (errorData.exc_type && errorData.exc_type.includes('MandatoryError')) {
+      return 'Some required information is missing. Please provide it to proceed.'
+    }
+
     if (errorData._server_messages) {
       try {
         const serverMessages = JSON.parse(errorData._server_messages)
@@ -35,6 +45,11 @@ const extractResponseError = (error) => {
     // Check for DuplicateEntryError in exc_type
     if (errorData.exc_type && errorData.exc_type.includes('DuplicateEntryError')) {
       return 'This record already exists.'
+    }
+
+    // Check for MandatoryError in exc_type
+    if (errorData.exc_type && errorData.exc_type.includes('MandatoryError')) {
+      return 'Some required information is missing. Please provide it to proceed.'
     }
 
     if (errorData._server_messages) {

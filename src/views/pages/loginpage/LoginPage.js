@@ -91,7 +91,7 @@ const LoginPage = () => {
             <CCardHeader className="text-center mb-4 ">
               {/* SVG Illustration */}
               <div className="mb-4">
-                <img src={UndrawLogin} alt="Login illustration" className="w-full h-auto" />
+                <img src={UndrawLogin} alt="Login illustration" className="w-2/3 h-auto m-auto" />
               </div>
               <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
             </CCardHeader>

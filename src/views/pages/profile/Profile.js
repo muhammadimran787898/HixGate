@@ -29,12 +29,12 @@ const ProfilePage = () => {
       const response = await fetch('/api/user/profile')
       // const data = await response.json()
       const data = {
-        first_name: 'Michelle',
-        middle_name: 'Muthoni',
-        last_name: 'Mwangi',
-        email: 'Michelle',
-        mobile_no: '+254700562291',
-        gender: 'female',
+        first_name: '',
+        middle_name: '',
+        last_name: '',
+        email: '',
+        mobile_no: '',
+        gender: '',
         creation: '2024-07-23 15:12:06.470435',
       }
       setUserData(data)

@@ -6,6 +6,8 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityCodeAtom } from './atoms/Atoms'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
 
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
@@ -29,7 +31,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
-        // `${import.meta.env.VITE_UAT_PROXY_BASE_URL}/healthpro/fetch-facility-send-otp`,
 
         { facility_code: data.facilityCode },
         {
@@ -46,10 +47,13 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
         setCurrentStep(currentStep + 1)
-      } else {
-        throw new Error('Unexpected response from server')
+      }
+      if (response.data.message && response.data.message.status === 'error') {
+        toastNotification(response.data.message.description, 'success')
+        setApiError(response.data.message.description)
       }
     } catch (error) {
+      console.log(error)
       const errorMessage = extractUserError(error)
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')
@@ -68,13 +72,9 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             {...register('facilityCode', { required: 'Registration number is required' })}
           />
           {errors.facilityCode && (
-            <p className="text-red-500 text-sm italic">{errors.facilityCode.message}</p>
+            <p className="text-red-500 text-sm mt-1 italic">{errors.facilityCode.message}</p>
           )}
-          {apiError && (
-            <CAlert color="danger" className="mt-4">
-              {apiError}
-            </CAlert>
-          )}
+
           <CAlert color="info" className="mt-4">
             <p>
               If successful, a One Time Pin (OTP) verification message will be sent to the facility
@@ -82,6 +82,17 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             </p>
           </CAlert>
         </div>
+        {apiError ? (
+          <div
+            className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+            role="alert"
+          >
+            <div className="flex items-center">
+              <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+              <span className="block sm:inline">{apiError}</span>
+            </div>
+          </div>
+        ) : null}
         <div className="flex justify-end mt-4">
           <CButton
             className="w-full"
