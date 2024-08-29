@@ -8,6 +8,8 @@ import { extractUserError } from '../utils/ExractErrors'
 import axios from 'axios'
 import { useAtom } from 'jotai'
 import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
 
 const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }) => {
   const [facilityCode] = useAtom(facilityCodeAtom)
@@ -188,16 +190,22 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
               ))}
             </CInputGroup>
           </div>
-          {errors.otp && (
-            <CCallout className="bg-red-400 p-1 text-center text-sm border-0">
-              {errors.otp.message}
-            </CCallout>
-          )}
+          {errors.otp ? (
+            <div
+              className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-2"
+              role="alert"
+            >
+              <div className="flex items-center">
+                <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                <span className="block sm:inline">{errors.otp.message}</span>
+              </div>
+            </div>
+          ) : null}
           <div className="flex justify-end mt-4 text-white">
             <CButton
               className="w-full"
               type="submit"
-              style={{ backgroundColor: '#176BB1', border: '0px' }}
+              style={{ backgroundColor: '#176BB1', border: '0px', color: 'white' }}
             >
               Verify OTP
             </CButton>
