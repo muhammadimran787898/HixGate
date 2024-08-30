@@ -641,7 +641,7 @@ ${getStatusStyle(card.workflow_state)}
           <div className="text-white">
             <button
               className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
-              onClick={handleRequestNewAuth}
+              onClick={() => navigate('/boarding-pass-applications')}
             >
               Onboard Facility
             </button>
