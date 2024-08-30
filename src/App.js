@@ -72,6 +72,8 @@ const App = () => {
     )
   }
 
+  console.log()
+
   const tawkto_property_id = import.meta.env.VITE_TAWK_TO_PROPERTY_ID
   const tawkto_widget_id = import.meta.env.VITE_TAWK_TO_WIDGET_ID
 
@@ -86,29 +88,29 @@ const App = () => {
           }
         >
           <UserProvider>
-            {/* <DataFetcher> */}
-            <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
-            <ToastContainer
-              position="top-right"
-              autoClose={3000}
-              hideProgressBar={false}
-              newestOnTop={true}
-              closeOnClick
-              rtl={false}
-              draggable
-              pauseOnHover
-              theme="colored"
-            />
-            <Routes>
-              <Route path="/404" name="Page 404" element={<Page404 />} />
-              <Route path="/apps" name="apps" element={<Apps />} />
-              <Route path="/" name="home" element={<LandingPage />} />
-              <Route path="/500" name="Page 500" element={<Page500 />} />
-              <Route path="/login" name="Login Page" element={<LoginPage />} />
-              <Route path="/register" name="Signup Page" element={<Signup />} />
-              <Route path="*" name="Home" element={<DefaultLayout />} />
-            </Routes>
-            {/* </DataFetcher> */}
+            <DataFetcher>
+              <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
+              <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                hideProgressBar={false}
+                newestOnTop={true}
+                closeOnClick
+                rtl={false}
+                draggable
+                pauseOnHover
+                theme="colored"
+              />
+              <Routes>
+                <Route path="/404" name="Page 404" element={<Page404 />} />
+                <Route path="/apps" name="apps" element={<Apps />} />
+                <Route path="/" name="home" element={<LandingPage />} />
+                <Route path="/500" name="Page 500" element={<Page500 />} />
+                <Route path="/login" name="Login Page" element={<LoginPage />} />
+                <Route path="/register" name="Signup Page" element={<Signup />} />
+                <Route path="*" name="Home" element={<DefaultLayout />} />
+              </Routes>
+            </DataFetcher>
           </UserProvider>
         </Suspense>
       </BrowserRouter>

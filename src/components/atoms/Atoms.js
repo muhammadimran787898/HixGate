@@ -7,6 +7,7 @@ const currentUserDetailsAtom = atom({
   user_id: '',
   user_image: '',
 })
+const globalOrganizationsAtom = atom([])
 
 const loggedInUsername = atom('')
 const loggedInUseremail = atom('')
@@ -18,4 +19,5 @@ export {
   currentStepAtom,
   facilityCodeAtom,
   facilityDataAtom,
+  globalOrganizationsAtom,
 }

@@ -23,11 +23,15 @@ import {
 import UATAuthRequest from '../../../components/UATAuthRequest'
 import UATAuthStepper from '../../../components/UATAuthStepper'
 import CIcon from '@coreui/icons-react'
+import { globalOrganizationsAtom } from '@src/components/atoms/Atoms'
+import { useAtom } from 'jotai'
 
 const Boardingpass_applications = () => {
   const { register, handleSubmit, setValue } = useForm()
   const [isVerified, setIsVerified] = useState(true)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
+  const [currorga] = useAtom(globalOrganizationsAtom)
+  console.log(currorga)
 
   return (
     <CCol xs={12}>
