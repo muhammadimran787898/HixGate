@@ -52,6 +52,11 @@ const extractResponseError = (error) => {
       return 'Some required information is missing. Please provide it to proceed.'
     }
 
+    // Check for MandatoryError in exc_type
+    if (errorData.exc_type && errorData.exc_type.includes('ValidationError')) {
+      return 'Some required information or incorrect. Please provide it to proceed.'
+    }
+
     if (errorData._server_messages) {
       try {
         const serverMessages = JSON.parse(errorData._server_messages)

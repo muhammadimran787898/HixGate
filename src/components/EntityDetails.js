@@ -89,8 +89,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         },
       )
       console.log('API Response:', response)
-      // toastNotification('Facility Added successfully', 'success')
-      setCurrentStep(currentStep + 1)
     } catch (error) {
       console.error('Failed to submit faility details:', error)
       let extractederror = extractResponseError(error)

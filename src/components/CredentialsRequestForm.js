@@ -18,12 +18,7 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 
-const RequestCredentialsForm = ({
-  currentStep,
-  setCurrentStep,
-  setShowRequestForm,
-  organizations,
-}) => {
+const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
   const [isLoadind, setIsLoading] = useState(false)
   const {
     control,
@@ -102,6 +97,25 @@ const RequestCredentialsForm = ({
             )}
           </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="package">
+              System<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="system_name"
+              control={control}
+              rules={{ required: 'System is required' }}
+              render={({ field }) => (
+                <CFormSelect id="system_name" {...field} disabled={false}>
+                  <option value="">Select a system</option>
+                  <option value="Tiberbu MIS">Tiberbu HMIS</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.system_name && (
+              <span className="text-red-500">{errors.system_name.message}</span>
+            )}
+          </div>
+          {/* <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
               System name<span className="text-red-600 text-md">*</span>
             </CFormLabel>
@@ -117,7 +131,7 @@ const RequestCredentialsForm = ({
             {errors.system_name && (
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
-          </div>
+          </div> */}
         </div>
         <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">

@@ -11,6 +11,8 @@ import {
   CFormSelect,
   CButton,
   CFormLabel,
+  CInputGroup,
+  CFormInput,
 } from '@coreui/react'
 import Multiselect from './Multiselect'
 import { FaExclamationTriangle } from 'react-icons/fa'
@@ -18,12 +20,12 @@ import { dataImportOptions, defaultDataImportOptions } from '@src/dummyData/dumm
 import { toastNotification } from '@src/utils/ToastNotifications'
 
 const PrerequisitesChecklist = ({
-  handleNextModal,
-  currentStep,
-  setCurrentStep,
   handleClosePrerequisitesForm,
+  setSystemCertifiedData,
+  systemCertifiedData,
+  setCertifiedSystems,
+  certifiedSystems,
 }) => {
-  // const { register, handleSubmit, control } = useForm()
   const [supportsFHIR, setSupportsFHIR] = useState(false)
 
   const {
@@ -44,21 +46,27 @@ const PrerequisitesChecklist = ({
   ]
 
   const onSubmit = (data) => {
-    console.log(data)
+    const isCertified = false
+    // const isCertified = data.isHipaaCompliant && data.usesMFA && data.usesHttps
+
+    const newSystem = {
+      ...data,
+      isCertified,
+    }
+    setSystemCertifiedData(newSystem)
+    setCertifiedSystems((prevSystems) => [...prevSystems, newSystem])
+    console.log(newSystem)
   }
 
+  console.log(systemCertifiedData)
+  console.log(certifiedSystems)
+
   const submitCertificationRequest = () => {
-    // setCurrentStep(currentStep + 1)
-    // handleNextModal()
     toastNotification('Certification request submitted successfully!', 'success')
     handleClosePrerequisitesForm()
   }
   return (
     <CCard className="mb-4">
-      {/* <CCardHeader>
-        <h5>Prerequisites Checklist</h5>
-      </CCardHeader> */}
-
       <CCardBody>
         <div className="bg-blue-100 border-l-4 border-[#176BB1] text-[#176BB1] p-4 mb-4 flex items-center">
           <FaExclamationTriangle className="text-xl mr-2" />
@@ -69,6 +77,29 @@ const PrerequisitesChecklist = ({
           </p>
         </div>
         <CForm onSubmit={handleSubmit(onSubmit)} className="text-gray-700">
+          <CRow className="mb-4">
+            <CCol md={4}>
+              <CFormLabel htmlFor="system_name" className="col-form-label font-semibold">
+                System Name
+              </CFormLabel>
+              <CFormInput type="text" id="system_name" {...register('systemName')} />
+            </CCol>
+            <CCol md={4}>
+              <CFormLabel htmlFor="vendor_name" className="col-form-label font-semibold">
+                Vendor Name
+              </CFormLabel>
+              <CFormInput type="text" id="vendor_name" {...register('vendorName')} />
+            </CCol>
+            <CCol md={4}>
+              <CFormLabel htmlFor="system_version" className="col-form-label font-semibold">
+                System Version
+              </CFormLabel>
+              <CFormInput type="text" id="system_version" {...register('systemVersion')} />
+            </CCol>
+          </CRow>
+
+          {/* <h5 className="mb-3">Specifications</h5> */}
+
           <CRow>
             <CCol md={6}>
               <h6>System Basics</h6>
@@ -84,18 +115,27 @@ const PrerequisitesChecklist = ({
                 {...register('isMobileEnabled')}
               />
               <CFormCheck
+                id="isDesktopApp"
+                label="Is the system a desktop application?"
+                {...register('isDesktopApp')}
+              />
+              <CFormCheck
+                id="isMonolithic"
+                label="Is the system built on a monolithic architecture?"
+                {...register('isMonolithic')}
+              />
+              <CFormCheck
                 id="supportsFHIR"
                 label="Does the system support FHIR standards?"
                 {...register('supportsFHIR')}
-                onChange={(e) => setSupportsFHIR(e.target.checked)} // Update state based on checkbox value
+                onChange={(e) => setSupportsFHIR(e.target.checked)}
               />
-
               {supportsFHIR && (
                 <CFormSelect
                   aria-label="FHIR version"
-                  label="Supported FHIR version"
+                  // label="Supported FHIR version"
                   options={[
-                    'Select FHIR version',
+                    'Select Supported FHIR version',
                     { label: 'FHIR R4', value: 'R4' },
                     { label: 'FHIR R5', value: 'R5' },
                   ]}
@@ -103,25 +143,27 @@ const PrerequisitesChecklist = ({
                 />
               )}
             </CCol>
+
             <CCol md={6}>
-              <h6>Security</h6>
+              <h6>Deployment and Architecture</h6>
               <CFormCheck
-                id="usesMFA"
-                label="Does the system use Multi-Factor Authentication (MFA)?"
-                {...register('usesMFA')}
+                id="isContainerDeployable"
+                label="Is the system deployable as containers (e.g., Docker) and/or supports microservices architecture?"
+                {...register('isContainerDeployable')}
               />
               <CFormCheck
-                id="usesHttps"
-                label="Does the system use HTTPS for all communications?"
-                {...register('usesHttps')}
+                id="supportsHelmCharts"
+                label="Does the system support deployment via Helm charts (for Kubernetes orchestration)?"
+                {...register('supportsHelmCharts')}
               />
               <CFormCheck
-                id="supportsRBAC"
-                label="Does the system support Role-Based Access Control (RBAC)?"
-                {...register('supportsRBAC')}
+                id="supportsOpenShift"
+                label="Is the system compatible with Oracle OpenShift deployment?"
+                {...register('supportsOpenShift')}
               />
             </CCol>
           </CRow>
+
           <CRow className="mt-4">
             <CCol md={6}>
               <h6>Compliance & Standards</h6>
@@ -153,19 +195,14 @@ const PrerequisitesChecklist = ({
                 label="Is the system scalable to handle increased load?"
                 {...register('isScalable')}
               />
-              {/* <CFormSelect
-                aria-label="Uptime guarantee"
-                label="System uptime guarantee"
-                options={[
-                  'Select uptime guarantee',
-                  { label: '99.9%', value: '99.9' },
-                  { label: '99.99%', value: '99.99' },
-                  { label: '99.999%', value: '99.999' },
-                ]}
-                {...register('uptimeGuarantee')}
-              /> */}
+              <CFormCheck
+                id="isContainerDeployable"
+                label="Is the system deployable as a container (e.g., Docker)?"
+                {...register('isContainerDeployable')}
+              />
             </CCol>
           </CRow>
+
           <CRow className="mt-4">
             <CCol md={6}>
               <h6>Data Management</h6>
@@ -179,8 +216,7 @@ const PrerequisitesChecklist = ({
                 label="Does the system have a mechanism for handling patient consent?"
                 {...register('hasPatientConsent')}
               />
-
-              <CFormLabel htmlFor="authorization_type">
+              <CFormLabel htmlFor="data_formats">
                 Supported data formats for import/export
                 <span className="text-red-600 text-md">*</span>
               </CFormLabel>
@@ -191,6 +227,27 @@ const PrerequisitesChecklist = ({
                 defaultSelectValue={defaultDataImportOptions}
               />
             </CCol>
+            <CCol md={6}>
+              <h6>Security</h6>
+              <CFormCheck
+                id="usesMFA"
+                label="Does the system use Multi-Factor Authentication (MFA)?"
+                {...register('usesMFA')}
+              />
+              <CFormCheck
+                id="usesHttps"
+                label="Does the system use HTTPS for all communications?"
+                {...register('usesHttps')}
+              />
+              <CFormCheck
+                id="supportsRBAC"
+                label="Does the system support Role-Based Access Control (RBAC)?"
+                {...register('supportsRBAC')}
+              />
+            </CCol>
+          </CRow>
+
+          <CRow className="mt-4">
             <CCol md={6}>
               <h6>Additional Information</h6>
               <CFormCheck
@@ -203,7 +260,7 @@ const PrerequisitesChecklist = ({
                 label="Does the system have audit logging capabilities?"
                 {...register('hasAuditLogging')}
               />
-              <CFormLabel htmlFor="authorization_type">
+              <CFormLabel htmlFor="auth_protocols">
                 Supported authentication protocols
                 <span className="text-red-600 text-md">*</span>
               </CFormLabel>
@@ -215,6 +272,7 @@ const PrerequisitesChecklist = ({
               />
             </CCol>
           </CRow>
+
           <CRow className="mt-4">
             <CCol>
               <CButton

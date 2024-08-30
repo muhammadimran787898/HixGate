@@ -142,7 +142,7 @@ const LandingPage = () => {
           <div className="rounded-circle bg-light p-3 mb-3">
             <img src={`/${step.icon}`} alt={step.title} className="w-12 h-12" />
           </div>
-          <CCardTitle className="h5 mb-3 text-blue-500">
+          <CCardTitle className="h5 mb-3 text-white">
             {index + 1}. {step.title}
           </CCardTitle>
           <CCardText className="text-white">{step.description}</CCardText>
