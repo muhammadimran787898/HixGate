@@ -28,6 +28,8 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     setIsLoading(true)
     setApiError(null)
     // fetch-facility-send-otp
+    // axios.defaults.withCredentials = true
+
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
@@ -36,7 +38,8 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         {
           headers: {
             // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+            Authorization: 'token 9b808e147ecdc08:8f4d1aa8e1a403d',
           },
         },
       )
