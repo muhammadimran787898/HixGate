@@ -51,7 +51,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
       setShowRequestForm(false)
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
-      const errorMessage = extractResponseError(error)
+      const errorMessage = extractUserError(error)
       toastNotification(errorMessage, 'error')
     } finally {
       setIsLoading(false)
@@ -254,50 +254,25 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
 
-        <div className="flex flex-wrap -mx-2">
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="public_key">
-              Public Certificate<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="public_key"
-              control={control}
-              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
-              rules={{ required: 'Public key is required' }}
-              render={({ field }) => (
-                <CFormTextarea
-                  id="public_key"
-                  {...field}
-                  rows="8"
-                  placeholder="Enter public certificate"
-                />
-              )}
-            />
-            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
-          </div>
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="private_key">
-              Private Key<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="private_key"
-              control={control}
-              // defaultValue="kasjd903i09wjd9oqjwd"
-              rules={{ required: 'Private key is required' }}
-              render={({ field }) => (
-                <CFormTextarea
-                  id="private_key"
-                  {...field}
-                  type="password"
-                  rows="8"
-                  placeholder="Enter private key"
-                />
-              )}
-            />
-            {errors.private_key && (
-              <span className="text-red-500">{errors.private_key.message}</span>
+        <div className="w-full md:w-1-2 px-2 mb-4">
+          <CFormLabel htmlFor="public_key">
+            Public Certificate<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <Controller
+            name="public_key"
+            control={control}
+            // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+            rules={{ required: 'Public key is required' }}
+            render={({ field }) => (
+              <CFormTextarea
+                id="public_key"
+                {...field}
+                rows="8"
+                placeholder="Enter public certificate"
+              />
             )}
-          </div>
+          />
+          {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
         </div>
 
         <CFormLabel htmlFor="authorization_type">

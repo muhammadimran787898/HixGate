@@ -6,7 +6,7 @@ const extractUserError = (error) => {
 
     // Check for DuplicateEntryError in exc_type
     if (errorData.exc_type && errorData.exc_type.includes('DuplicateEntryError')) {
-      return 'This facility already exists.'
+      return 'This record already exists.'
     }
 
     // Check for MandatoryError in exc_type

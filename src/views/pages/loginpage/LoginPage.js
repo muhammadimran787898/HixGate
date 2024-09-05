@@ -34,9 +34,9 @@ const LoginPage = () => {
   const setLoggedInUserEmail = useSetAtom(loggedInUseremail)
   const { isValidating, login } = useFrappeAuth()
   const [isLoading, setIsLoading] = useState(false)
+
   const loginHandler = (data) => {
     setIsLoading(true)
-
     login({ username: data.username, password: data.password })
       .then((res) => {
         console.log(res)
