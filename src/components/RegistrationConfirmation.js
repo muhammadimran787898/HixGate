@@ -46,11 +46,44 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     })
   }, [setValue])
 
+  const enforcePasswordPolicy = (password) => {
+    const minLength = 8
+    const hasUpperCase = /[A-Z]/.test(password)
+    const hasLowerCase = /[a-z]/.test(password)
+    const hasNumbers = /\d/.test(password)
+    const hasSpecialChar = /[!@#$%^&*]/.test(password)
+
+    if (password.length < minLength) {
+      return 'Password must be at least 8 characters long.'
+    }
+    if (!hasUpperCase) {
+      return 'Password must include at least one uppercase letter.'
+    }
+    if (!hasLowerCase) {
+      return 'Password must include at least one lowercase letter.'
+    }
+    if (!hasNumbers) {
+      return 'Password must include at least one number.'
+    }
+    if (!hasSpecialChar) {
+      return 'Password must include at least one special character (!, @, #, $, %, ^, &, or *).'
+    }
+
+    return null
+  }
+
   const signupHandler = async (data) => {
     console.log('Signup Data: ', data)
 
     if (data.password !== data.confirmPassword) {
       setSignupError('Passwords do not match. Please try again!')
+      return
+    }
+
+    const passwordError = enforcePasswordPolicy(data.password)
+    console.log(passwordError)
+    if (passwordError) {
+      setSignupError(passwordError)
       return
     }
 

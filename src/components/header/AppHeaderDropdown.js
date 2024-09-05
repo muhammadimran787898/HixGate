@@ -25,6 +25,7 @@ const AppHeaderDropdown = () => {
     eraseCookie('username')
     eraseCookie('loggedInUsername')
     eraseCookie('loggedInUserEmail')
+    eraseCookie('proxyToken')
     navigate('/login')
   }
 
