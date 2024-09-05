@@ -1,5 +1,5 @@
 import '../'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { toastNotification } from '../utils/ToastNotifications'
@@ -10,6 +10,9 @@ import { extractUserError } from '../utils/ExractErrors'
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
+import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -34,6 +37,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     formState: { errors },
   } = useForm()
   const navigate = useNavigate()
+  const [signupMessage, setSignupMessage] = useState('')
 
   // ------------------------- USING FRAPPE AUTH -------------------------
   const { isLoading } = useFrappeAuth()
@@ -46,43 +50,19 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     })
   }, [setValue])
 
-  const enforcePasswordPolicy = (password) => {
-    const minLength = 8
-    const hasUpperCase = /[A-Z]/.test(password)
-    const hasLowerCase = /[a-z]/.test(password)
-    const hasNumbers = /\d/.test(password)
-    const hasSpecialChar = /[!@#$%^&*]/.test(password)
-
-    if (password.length < minLength) {
-      return 'Password must be at least 8 characters long.'
-    }
-    if (!hasUpperCase) {
-      return 'Password must include at least one uppercase letter.'
-    }
-    if (!hasLowerCase) {
-      return 'Password must include at least one lowercase letter.'
-    }
-    if (!hasNumbers) {
-      return 'Password must include at least one number.'
-    }
-    if (!hasSpecialChar) {
-      return 'Password must include at least one special character (!, @, #, $, %, ^, &, or *).'
-    }
-
-    return null
-  }
-
   const signupHandler = async (data) => {
     console.log('Signup Data: ', data)
 
     if (data.password !== data.confirmPassword) {
-      setSignupError('Passwords do not match. Please try again!')
+      setSignupError('Passwords do not match. Please try again.')
       return
     }
 
     const passwordError = enforcePasswordPolicy(data.password)
     console.log(passwordError)
     if (passwordError) {
+      const suggestedPassword = generateStrongPassword()
+      setSignupMessage(suggestedPassword)
       setSignupError(passwordError)
       return
     }
@@ -91,6 +71,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       ...userDataFromCR,
       password: data.password,
       email: data.email,
+      phoneNumber: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
       // 36855548
     }
@@ -99,7 +80,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     try {
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
-        // `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.register_user`,
         'POST',
         newUserData,
       )
@@ -116,11 +96,11 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-4 max-w-2xl p-1 shadow-lg rounded-lg">
-      <CCardHeader className="text-center mb-1 bg-gray-100">
+    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
+      <CCardHeader className="text-center bg-gray-100">
         {/* SVG */}
-        <div className="mb-4 ">
-          <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-40" />
+        <div className="mb-1 ">
+          <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
         </div>
         <h2 className="text-2xl font-bold">Verify Your Details and Create Your Account</h2>
         <p className="text-gray-600 ">
@@ -128,7 +108,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
         </p>
       </CCardHeader>
       <CCardBody>
-        <div className="py-2">
+        <div className="">
           <p className="text-left dark:bg-gray-400  p-2 rounded-lg font-bold">
             CLIENT REGISTRY ID: {userDataFromCR.cr_id}
           </p>
@@ -191,7 +171,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
                 placeholder=""
                 className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('phoneNumber', { required: true })}
-                readOnly
               />
               {errors.phoneNumber && (
                 <p className="text-red-500 text-sm">Phone Number is required</p>
@@ -234,15 +213,27 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
               )}
             </div>
           </div>
-          {signupError && (
-            <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-              {signupError}
+          {signupMessage && (
+            <CCallout className="bg-green-100 border-0  text-green-700 p-1 text-sm px-3">
+              Suggested strong password: {''}
+              <strong>{signupMessage}</strong>
             </CCallout>
           )}
+          {signupError && (
+            <div
+              className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-2"
+              role="alert"
+            >
+              <div className="flex items-center">
+                <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                <span className="block sm:inline text-sm">{signupError}</span>
+              </div>
+            </div>
+          )}
 
-          <CCallout className="bg-blue-200 w-full p-2 py-2 text-center text-sm border-0">
-            Please confirm your email address. Your account validation will be done through this
-            email.
+          <CCallout className="bg-blue-300 w-full p-2 py-2 text-center text-sm border-0">
+            Please confirm your email address and mobile number. Your account validation will be
+            done through your submitted email.
           </CCallout>
 
           <button
