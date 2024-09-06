@@ -17,7 +17,9 @@ import {
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
 import { setCookie } from '@src/components/Cookies'
-
+import { extractLoginError, extractResponseError, extractUserError } from '@src/utils/ExractErrors'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
 const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
   const {
@@ -39,14 +41,13 @@ const LoginPage = () => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then((res) => {
-        console.log(res)
-        setCookie('loggedInUsername', data.username.split('@')[0])
-        setCookie('loggedInUserEmail', data.username)
+        setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
+        setCookie('loggedInUserEmail', data.username, 15 / 60)
         navigate('/control-tower')
       })
       .catch((err) => {
-        setLoginError(err)
-        console.log(err)
+        const extractederror = extractLoginError(err)
+        setCustomError(extractederror)
       })
       .finally(() => {
         setIsLoading(false)
@@ -122,14 +123,24 @@ const LoginPage = () => {
                   {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
                 </div>
                 <div>
-                  {customError && <p className="text-red-500 text-sm w-full">{customError}</p>}
+                  {customError && (
+                    <div
+                      className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+                      role="alert"
+                    >
+                      <div className="flex items-center">
+                        <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                        <span className="block sm:inline">{customError}</span>
+                      </div>
+                    </div>
+                  )}
                   {loginError && (
                     <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                       {loginError.message}
                     </CCallout>
                   )}
 
-                  <button className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+                  <button className="flex items-center justify-between w-full px-6 py-3 mt-2 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
                     {isLoading ? (
                       <>
                         <CSpinner

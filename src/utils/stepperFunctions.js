@@ -10,12 +10,12 @@ const handleSendOtp = async () => {
       'POST',
       data,
     )
-    console.log('Response:', response)
+    // console.log('Response:', response)
     toastNotification('OTP Sent successfully', 'success')
     setOTPRecord(response.message.otp_record)
     setOtpSent(true)
   } catch (error) {
-    console.error('Error fetching data:', error)
+    // console.error('Error fetching data:', error)
     const errorMessage = extractUserError(error)
     // setSignupError(errorMessage)
   }
@@ -34,31 +34,31 @@ const handleVerifyOtp = async () => {
       'POST',
       otpVerificationData,
     )
-    console.log('OTP Verify Response:', response)
+    // console.log('OTP Verify Response:', response)
     if (response.message.status == 'Valid') {
       toastNotification('OTP Verification Successful', 'success')
       handleNext()
     }
   } catch (error) {
-    console.error('Failed to verify OTP:', error)
+    // console.error('Failed to verify OTP:', error)
     const errorMessage = extractUserError(error)
     // setSignupError(errorMessage)
   }
 }
 const organizationSearchHandler = () => {
-  console.log('organization Search Function')
+  // console.log('organization Search Function')
 }
 
 const otpVerificationHandler = () => {
-  console.log('OTP Verification Function')
+  // console.log('OTP Verification Function')
 }
 
 const entityDetailsHandler = () => {
-  console.log('Entity Details Function')
+  // console.log('Entity Details Function')
 }
 
 const confirmationHandler = () => {
-  console.log('Confirmation Function')
+  // console.log('Confirmation Function')
 }
 
 export {

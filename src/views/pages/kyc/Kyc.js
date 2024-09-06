@@ -46,15 +46,15 @@ const Kyc = () => {
 
   useEffect(() => {
     if (data) {
-      console.log('Data received using Frappe-React-SDK:', data)
+      // console.log('Data received using Frappe-React-SDK:', data)
     }
     if (error) {
-      console.error('Error:', error)
+      // console.error('Error:', error)
     }
   }, [data, error])
 
   if (isLoading) {
-    console.log('Loading...')
+    // console.log('Loading...')
   }
 
   // ----------------- FORM HANDLING --------------
@@ -82,12 +82,12 @@ const Kyc = () => {
     }))
   }
   const handleNextTab = () => {
-    console.log(`Switching to tab: ${activeTab + 1}`)
+    // console.log(`Switching to tab: ${activeTab + 1}`)
     setActiveTab((prevActiveTab) => prevActiveTab + 1) // Functional update pattern
   }
 
   const handlePrevTab = () => {
-    console.log(`Switching to tab: ${activeTab - 1}`)
+    // console.log(`Switching to tab: ${activeTab - 1}`)
     setActiveTab((prevActiveTab) => Math.max(prevActiveTab - 1, 1)) // Prevent going below tab 1
   }
 
@@ -104,15 +104,15 @@ const Kyc = () => {
     }
   }
   const [activeGrp, setAcitveGrp] = useState(1)
-  console.log(activeGrp)
+  // console.log(activeGrp)
 
   const handleFetchOrganizationDetails = () => {
     setAcitveGrp(3)
-    console.log('Fetch data')
+    // console.log('Fetch data')
   }
 
   const handleSystemApplicationDetails = () => {
-    console.log('details')
+    // console.log('details')
   }
 
   return (

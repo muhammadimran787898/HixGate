@@ -16,22 +16,22 @@ const { data, error, isLoading } = useFrappeGetDocList('HIE Client', {
 
 useEffect(() => {
   if (data) {
-    console.log('Data received using Frappe-React-SDK:', data)
+    // console.log('Data received using Frappe-React-SDK:', data)
   }
   if (error) {
-    console.error('Error:', error)
+    // console.error('Error:', error)
   }
 }, [data, error])
 
 if (isLoading) {
-  console.log('Loading...')
+  // console.log('Loading...')
 }
 
 // ------------------ POST REQUEST ----------------------
 const { createDoc, loading, postError, isCompleted, reset } = useFrappeCreateDoc()
 
 const submitContactDetails = (data) => {
-  console.log(data)
+  // console.log(data)
 
   try {
     const formattedData = {
@@ -40,12 +40,12 @@ const submitContactDetails = (data) => {
       contact_telephone: `+${data.contact_telephone.slice(0, 3)}-${data.contact_telephone.slice(3)}`,
     }
     const result = createDoc('HIE Client', formattedData)
-    console.log(result)
+    // console.log(result)
     handleNext()
   } catch (e) {
     console.error('Error creating document:', postError)
   } finally {
-    console.log('finally')
+    // console.log('finally')
   }
 }
 

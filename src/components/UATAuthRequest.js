@@ -12,7 +12,7 @@ const UATAuthRequest = ({ currentStep, setCurrentStep }) => {
   } = useForm()
 
   const handleUATApplication = (data) => {
-    console.log(data)
+    // console.log(data)
     reset()
     setCurrentStep(currentStep + 1)
   }

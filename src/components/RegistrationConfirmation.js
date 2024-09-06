@@ -51,7 +51,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }, [setValue])
 
   const signupHandler = async (data) => {
-    console.log('Signup Data: ', data)
+    // console.log('Signup Data: ', data)
 
     if (data.password !== data.confirmPassword) {
       setSignupError('Passwords do not match. Please try again.')
@@ -59,7 +59,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     }
 
     const passwordError = enforcePasswordPolicy(data.password)
-    console.log(passwordError)
+    // console.log(passwordError)
     if (passwordError) {
       const suggestedPassword = generateStrongPassword()
       setSignupMessage(suggestedPassword)
@@ -71,12 +71,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       ...userDataFromCR,
       password: data.password,
       email: data.email,
-      phoneNumber: data.phoneNumber,
+      phone: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
       // 36855548
     }
 
-    console.log(newUserData)
+    // console.log(newUserData)
     try {
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
@@ -270,71 +270,3 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 }
 
 export default RegistrationConfirmation
-
-// {
-//   "resourceType": "Patient",
-//   "id": "CR1715346951912-1",
-//   "meta": {
-//       "versionId": "1",
-//       "creationTime": "2024-07-17 19:48:28.585221",
-//       "lastUpdated": "2024-08-03 22:36:18.021449",
-//       "source": "http://cr.paperless.co.ke"
-//   },
-//   "originSystem": {
-//       "system": "TIBERBU-CLIENT-PORTAL",
-//       "record_id": ""
-//   },
-//   "title": "",
-//   "first_name": "MICHELLE",
-//   "middle_name": "",
-//   "last_name": "MUTHONI",
-//   "gender": "Female",
-//   "date_of_birth": "1995-02-05",
-//   "place_of_birth": "NAIROBI",
-//   "person_with_disability": 0,
-//   "citizenship": "KENYAN",
-//   "kra_pin": "",
-//   "preferred_primary_care_network": "",
-//   "employment_type": "",
-//   "civil_status": "",
-//   "identification_type": "National ID",
-//   "identification_number": "31709830",
-//   "other_identifications": [],
-//   "dependants": [],
-//   "is_alive": 1,
-//   "deceased_datetime": "",
-//   "phone": "+254700562291",
-//   "biometrics_verified": 0,
-//   "biometrics_score": 0,
-//   "email": "michellemwangim@gmail.com",
-//   "country": "",
-//   "county": "",
-//   "sub_county": "",
-//   "ward": "",
-//   "village_estate": "",
-//   "building_house_no": "",
-//   "latitude": "",
-//   "longitude": "",
-//   "province_state_country": "",
-//   "zip_code": "",
-//   "identification_residence": "",
-//   "employer_name": "",
-//   "employer_pin": "",
-//   "disability_category": "",
-//   "disability_subcategory": "",
-//   "disability_cause": "",
-//   "in_lawful_custody": "",
-//   "admission_remand_number": "",
-//   "document_uploads": [],
-//   "photo": "",
-//   "alternative_contacts": [],
-//   "gross_income": 0,
-//   "gross_income_currency": "",
-//   "uploaded_photo": "",
-//   "postal_address": "",
-//   "estimated_contribution": 0,
-//   "city": "",
-//   "id_serial": "",
-//   "is_agent": 0,
-//   "agent_id": ""
-// }

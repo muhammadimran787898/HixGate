@@ -57,7 +57,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         },
       )
 
-      console.log('OTP Verify Response:', response)
+      // console.log('OTP Verify Response:', response)
 
       if (response.data.message && response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
@@ -89,7 +89,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     fetcher,
   )
 
-  console.log(facilityDetails)
+  // console.log(facilityDetails)
   useEffect(() => {
     if (facilityDetails && facilityDetails.message) {
       setFacilityData(facilityDetails)

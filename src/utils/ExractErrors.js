@@ -85,4 +85,21 @@ const extractResponseError = (error) => {
   return errorMessage
 }
 
-export { extractUserError, extractResponseError }
+const extractLoginError = (error) => {
+  let userError = ''
+  if (error.exception && error.exception.includes('Your account has been locked')) {
+    const durationMatch = error.exception.match(/will resume after (\d+) seconds/)
+    const duration = durationMatch ? durationMatch[1] : '60'
+
+    userError =
+      'Your account has been temporarily locked due to multiple failed login attempts. Please contact your administrator.'
+    return userError
+  }
+
+  if (error.message.includes('Invalid login credentials')) {
+    userError = `Invalid login credentials`
+    return userError
+  }
+}
+
+export { extractUserError, extractResponseError, extractLoginError }

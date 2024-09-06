@@ -51,7 +51,7 @@ const UserProvider = ({ children }) => {
     const updateUserDetails = () => {
       const getValidFullName = () => {
         const fullNameCookie = getCookie('full_name')
-        console.log(fullNameCookie)
+        // console.log(fullNameCookie)
         if (!fullNameCookie) return ''
 
         const fullNames = fullNameCookie.split(',').map((name) => decodeURIComponent(name.trim()))
@@ -60,7 +60,7 @@ const UserProvider = ({ children }) => {
       }
 
       const fullName = getValidFullName()
-      console.log('Full Name:', fullName)
+      // console.log('Full Name:', fullName)
 
       setCurrentUserDetails({
         full_name: atom(fullName),

@@ -14,7 +14,7 @@ const AppsCategoryMenu = ({ onCategorySelect }) => {
   }, [searchTerm])
 
   const handleCategoryClick = (category) => {
-    console.log(category)
+    // console.log(category)
     setActiveCategory(category)
     onCategorySelect(category)
   }

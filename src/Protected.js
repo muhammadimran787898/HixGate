@@ -9,8 +9,6 @@ const Protected = ({ children }) => {
   const userId = getCookie('user_id')
   const loggedInUserEmail = getCookie('loggedInUserEmail')
 
-  console.log(loggedInUserEmail)
-
   if (
     (sessionID && sessionID === 'Guest') ||
     (userId && userId === 'Guest') ||
