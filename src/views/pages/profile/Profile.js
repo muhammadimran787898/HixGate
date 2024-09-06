@@ -59,7 +59,7 @@ const ProfilePage = () => {
 
   const onSubmit = (data) => {
     // Handle form submission
-    console.log(data)
+    // console.log(data)
   }
 
   return (

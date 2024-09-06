@@ -65,8 +65,6 @@ const App = () => {
       function (error) {
         if (error) {
           console.log('Error setting Tawk.to attributes:', error)
-        } else {
-          console.log('Tawk.to attributes set successfully')
         }
       },
     )

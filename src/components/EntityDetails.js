@@ -25,7 +25,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const maskedFacilityData = maskData(facilityData)
   const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
-  console.log(maskedFacilityData)
+  // console.log(maskedFacilityData)
   const {
     register,
     handleSubmit,
@@ -52,7 +52,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const onSubmit = async (data) => {
     setIsLoading(true)
 
-    console.log('Form data:', facilityData)
+    // console.log('Form data:', facilityData)
     let contact_phone = data.contact_telephone
     let telephone_no = facilityData.telephone_no
 
@@ -65,7 +65,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     }
 
     const facility_user = getCookie('loggedInUserEmail')
-    console.log(facility_user)
+    // console.log(facility_user)
     const updatedFacilityData = {
       ...facilityData,
       contact_name: data.contact_name,
@@ -76,7 +76,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       user: getCookie('loggedInUserEmail'),
     }
 
-    console.log(updatedFacilityData)
+    // console.log(updatedFacilityData)
 
     try {
       const response = await axios.post(
@@ -88,7 +88,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           },
         },
       )
-      console.log('API Response:', response)
+      // console.log('API Response:', response)
     } catch (error) {
       console.error('Failed to submit faility details:', error)
       let extractederror = extractResponseError(error)

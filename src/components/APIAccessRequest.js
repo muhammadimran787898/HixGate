@@ -41,13 +41,8 @@ const APIAccessRequest = () => {
     setValue('application_type', option)
   }
 
-  const handleUATApplication = () => {
-    console.log('UAT Application')
-  }
+  const handleUATApplication = () => {}
 
-  const handleProductionApplication = () => {
-    console.log('Production Application')
-  }
   return (
     <CCol xs={12}>
       <CCard className="mb-4">

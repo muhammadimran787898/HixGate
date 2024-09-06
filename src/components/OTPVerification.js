@@ -84,7 +84,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
         'POST',
         data,
       )
-      console.log('Response:', response)
+      // console.log('Response:', response)
       toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
@@ -110,7 +110,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
         'POST',
         otpVerificationData,
       )
-      console.log('OTP Verify Response:', response)
+      // console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         onNext()

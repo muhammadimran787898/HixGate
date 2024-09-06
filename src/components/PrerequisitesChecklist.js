@@ -55,11 +55,11 @@ const PrerequisitesChecklist = ({
     }
     setSystemCertifiedData(newSystem)
     setCertifiedSystems((prevSystems) => [...prevSystems, newSystem])
-    console.log(newSystem)
+    // console.log(newSystem)
   }
 
-  console.log(systemCertifiedData)
-  console.log(certifiedSystems)
+  // console.log(systemCertifiedData)
+  // console.log(certifiedSystems)
 
   const submitCertificationRequest = () => {
     toastNotification('Certification request submitted successfully!', 'success')

@@ -7,6 +7,8 @@ import { isLoggedInAtom, loggedInUserAtom } from '../../../atoms'
 import { atom } from 'jotai'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
 
 const LoginForm = () => {
   const [loginError, setLoginError] = useState('')
@@ -35,12 +37,12 @@ const LoginForm = () => {
   const loginHandler = () => {
     login({ username: data.username, password: data.password })
       .then((res) => {
-        console.log(res)
+        // console.log(res)
         navigate('/dashboard')
       })
       .catch((err) => {
         setLoginError(err)
-        console.log(err)
+        // console.log(err)
       })
 
     setisLoggedInAtom(true)
@@ -100,7 +102,17 @@ const LoginForm = () => {
                 />
                 {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
               </div>
-              {customError && <p className="text-red-500 text-sm w-full">{customError}</p>}
+              {customError && (
+                <div
+                  className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+                  role="alert"
+                >
+                  <div className="flex items-center">
+                    <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                    <span className="block sm:inline">{customError}</span>
+                  </div>
+                </div>
+              )}
               {loginError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {loginError.message}

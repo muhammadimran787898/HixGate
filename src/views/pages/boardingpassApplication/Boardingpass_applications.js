@@ -31,7 +31,7 @@ const Boardingpass_applications = () => {
   const [isVerified, setIsVerified] = useState(true)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [currorga] = useAtom(globalOrganizationsAtom)
-  console.log(currorga)
+  // console.log(currorga)
 
   return (
     <CCol xs={12}>

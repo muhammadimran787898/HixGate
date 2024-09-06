@@ -42,7 +42,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
           },
         },
       )
-      console.log(response.data.message.slice(-1)[0])
+      // console.log(response.data.message.slice(-1)[0])
       const newBoardingPass = response.data.message.slice(-1)[0]
       toastNotification(
         `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
@@ -63,7 +63,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
       ...data,
       applications: data.applications.map((app) => app.value),
     }
-    console.log(formattedData)
+    // console.log(formattedData)
 
     createBoardingPass(formattedData)
   }

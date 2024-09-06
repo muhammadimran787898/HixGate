@@ -109,7 +109,7 @@ const BoardingPass = () => {
         ),
       )
 
-      console.log('API Response:', response)
+      // console.log('API Response:', response)
 
       if (response.status === 200) {
         toastNotification('New credentials generated successfully!', 'success')
@@ -188,7 +188,7 @@ const BoardingPass = () => {
       )
 
       setBoardingPasses(response.data.message)
-      console.log(response)
+      // console.log(response)
       // toastNotification('Boarding passes fetched successfully', 'success')
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
@@ -217,9 +217,9 @@ const BoardingPass = () => {
       )
 
       if (response.data.message.status) {
-        console.log(response.data.message.error)
+        // console.log(response.data.message.error)
       } else {
-        console.log(response.data.message)
+        // console.log(response.data.message)
         setOrganizations(response.data.message.result)
       }
     } catch (error) {

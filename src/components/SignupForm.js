@@ -22,7 +22,7 @@ const SignupForm = () => {
   const { isLoading } = useFrappeAuth()
 
   const signupHandler = () => {
-    console.log('Signup Data: ', data)
+    // console.log('Signup Data: ', data)
     if (data.password !== data.confirmPassword) {
       setCustomError('Passwords do not match. Please try again!')
       return

@@ -51,7 +51,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }, [setValue])
 
   const signupHandler = async (data) => {
-    console.log('Signup Data: ', data)
+    // console.log('Signup Data: ', data)
 
     if (data.password !== data.confirmPassword) {
       setSignupError('Passwords do not match. Please try again.')
@@ -59,7 +59,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     }
 
     const passwordError = enforcePasswordPolicy(data.password)
-    console.log(passwordError)
+    // console.log(passwordError)
     if (passwordError) {
       const suggestedPassword = generateStrongPassword()
       setSignupMessage(suggestedPassword)
@@ -71,12 +71,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       ...userDataFromCR,
       password: data.password,
       email: data.email,
-      phoneNumber: data.phoneNumber,
+      phone: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
       // 36855548
     }
 
-    console.log(newUserData)
+    // console.log(newUserData)
     try {
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
@@ -270,6 +270,19 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 }
 
 export default RegistrationConfirmation
+
+// {
+//   "cr_id": "CR1715346951912-1",
+//   "first_name": "MICHELLE",
+//   "middle_name": "MWANGI",
+//   "last_name": "MUTHONI",
+//   "gender": "Female",
+//   "email": "gathagefelix@gmail.com",
+//   "phoneNumber": "+254700*****1",
+//   "citizenship": "KENYAN",
+//   "password": "%^*ml3IbB1IP",
+//   "cr_number": "CR1715346951912-1"
+// }
 
 // {
 //   "resourceType": "Patient",

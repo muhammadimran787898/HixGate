@@ -64,7 +64,7 @@ const CertifiedSystems = () => {
   }
 
   const handleViewMore = () => {
-    console.log('View more clicked')
+    // console.log('View more clicked')
   }
 
   return (

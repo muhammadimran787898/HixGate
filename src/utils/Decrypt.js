@@ -99,7 +99,7 @@ xcZteCCTifG9IrnzfP3hY3o=
 
 try {
   const decryptedText = decryptRSA(encryptedBase64, privateKeyPEM)
-  console.log('Decrypted text:', decryptedText)
+  // console.log('Decrypted text:', decryptedText)
 } catch (error) {
-  console.error('Decryption failed:', error)
+  // console.error('Decryption failed:', error)
 }
