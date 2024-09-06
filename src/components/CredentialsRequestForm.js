@@ -254,6 +254,44 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
 
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1-2 px-2 mb-4">
+            <CFormLabel htmlFor="public_key">
+              Public Key<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="public_key"
+              control={control}
+              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+              rules={{ required: 'Public key is required' }}
+              render={({ field }) => (
+                <CFormTextarea id="public_key" {...field} rows="8" placeholder="Enter public key" />
+              )}
+            />
+            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+          </div>
+          <div className="w-full md:w-1-2 px-2 mb-4">
+            <CFormLabel htmlFor="public_key">
+              Signed Certificate<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="signed_certificate"
+              control={control}
+              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+              rules={{ required: 'Signed Certificate is required' }}
+              render={({ field }) => (
+                <CFormTextarea
+                  id="signed_certificate"
+                  {...field}
+                  rows="8"
+                  placeholder="Enter Signed Certificate"
+                />
+              )}
+            />
+            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+          </div>
+        </div>
+
         <div className="w-full md:w-1-2 px-2 mb-4">
           <CFormLabel htmlFor="public_key">
             Public Certificate<span className="text-red-600 text-md">*</span>
