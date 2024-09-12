@@ -17,6 +17,7 @@ import {
 import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
+import { getCookie } from './Cookies'
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
   const [isLoadind, setIsLoading] = useState(false)
@@ -39,6 +40,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
           },
         },
       )
@@ -62,8 +64,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
     const formattedData = {
       ...data,
       applications: data.applications.map((app) => app.value),
+      hie_developer: getCookie('loggedInUserEmail'),
     }
-    // console.log(formattedData)
+    console.log(formattedData)
 
     createBoardingPass(formattedData)
   }
@@ -79,7 +82,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             <Controller
               name="organization"
               control={control}
-              defaultValue="Michelle Hospital"
+              defaultValue="Nairobi Hospital"
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
@@ -107,7 +110,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               render={({ field }) => (
                 <CFormSelect id="system_name" {...field} disabled={false}>
                   <option value="">Select a system</option>
-                  <option value="Tiberbu MIS">Tiberbu HMIS</option>
+                  <option value="Tiberbu HMIS">Tiberbu HMIS</option>
                 </CFormSelect>
               )}
             />
@@ -254,25 +257,42 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
           {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
         </div>
 
-        <div className="w-full md:w-1-2 px-2 mb-4">
-          <CFormLabel htmlFor="public_key">
-            Public Certificate<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="public_key"
-            control={control}
-            // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
-            rules={{ required: 'Public key is required' }}
-            render={({ field }) => (
-              <CFormTextarea
-                id="public_key"
-                {...field}
-                rows="8"
-                placeholder="Enter public certificate"
-              />
-            )}
-          />
-          {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="public_key">
+              Public Key<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="public_key"
+              control={control}
+              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+              rules={{ required: 'Public key is required' }}
+              render={({ field }) => (
+                <CFormTextarea id="public_key" {...field} rows="8" placeholder="Enter public key" />
+              )}
+            />
+            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+          </div>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="public_key">
+              Signed Certificate<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="signed_certificate"
+              control={control}
+              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
+              rules={{ required: 'Signed Certificate is required' }}
+              render={({ field }) => (
+                <CFormTextarea
+                  id="signed_certificate"
+                  {...field}
+                  rows="8"
+                  placeholder="Enter Signed Certificate"
+                />
+              )}
+            />
+            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+          </div>
         </div>
 
         <CFormLabel htmlFor="authorization_type">

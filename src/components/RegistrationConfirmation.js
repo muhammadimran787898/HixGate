@@ -14,6 +14,10 @@ import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/Enforc
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 
+const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
+const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
+const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
     method,
@@ -21,8 +25,8 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      // Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+      Authorization: `Basic ${encodedCredentials}`,
     },
   })
   return response.data
@@ -73,17 +77,17 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       email: data.email,
       phone: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
-      // 36855548
     }
 
-    // console.log(newUserData)
+    console.log(newUserData)
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
         'POST',
         newUserData,
       )
-      console.log('Success Response:', response)
+      // console.log('Success Response:', response)
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')

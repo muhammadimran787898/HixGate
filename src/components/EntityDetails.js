@@ -65,7 +65,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     }
 
     const facility_user = getCookie('loggedInUserEmail')
-    // console.log(facility_user)
     const updatedFacilityData = {
       ...facilityData,
       contact_name: data.contact_name,
@@ -88,7 +87,10 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           },
         },
       )
-      // console.log('API Response:', response)
+      console.log('API Response:', response)
+      if (response.status === 200) {
+        setCurrentStep(currentStep + 1)
+      }
     } catch (error) {
       console.error('Failed to submit faility details:', error)
       let extractederror = extractResponseError(error)
@@ -98,6 +100,52 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       setIsLoading(false)
     }
   }
+
+  //   {
+  //     "data": {
+  //         "message": 0,
+  //         "_server_messages": "[\"{\\\"message\\\": \\\"User permissions will not be added since current user is Administrator\\\", \\\"title\\\": \\\"Message\\\"}\"]"
+  //     },
+  //     "status": 200,
+  //     "statusText": "OK",
+  //     "headers": {
+  //         "content-length": "170",
+  //         "content-type": "application/json"
+  //     },
+  //     "config": {
+  //         "transitional": {
+  //             "silentJSONParsing": true,
+  //             "forcedJSONParsing": true,
+  //             "clarifyTimeoutError": false
+  //         },
+  //         "adapter": [
+  //             "xhr",
+  //             "http",
+  //             "fetch"
+  //         ],
+  //         "transformRequest": [
+  //             null
+  //         ],
+  //         "transformResponse": [
+  //             null
+  //         ],
+  //         "timeout": 0,
+  //         "xsrfCookieName": "XSRF-TOKEN",
+  //         "xsrfHeaderName": "X-XSRF-TOKEN",
+  //         "maxContentLength": -1,
+  //         "maxBodyLength": -1,
+  //         "env": {},
+  //         "headers": {
+  //             "Accept": "application/json, text/plain, */*",
+  //             "Content-Type": "application/json",
+  //             "Authorization": "token b4712fd484fa532:4399e28be688705"
+  //         },
+  //         "method": "post",
+  //         "url": "http://localhost:3001/api/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_client",
+  //         "data": "{\"name\":\"Olive Tree Hospital\",\"facility_name\":\"Olive Tree Hospital\",\"industry\":\"Private Healthcare Facility\",\"parent_location\":null,\"is_group\":0,\"root_parent\":\"\",\"facility_code\":\"13134\",\"facility_registration_number\":\"13134\",\"facility_owner\":\"Private Practice - Private Institution Academic\",\"facility_owner_id_number\":\"OIU8R9U398\",\"kra_pin\":\"IWJEIWHNF\",\"finsprint_wallet_id\":null,\"telephone_no\":\"+254700562291\",\"official_email\":\"mich@mail.com\",\"physical_address\":\"nai\",\"county\":\"Nairobi\",\"sub_county\":\"Langata\",\"contact_name\":\"Michelle Mwangi\",\"contact_id_number\":\"098765\",\"contact_person_email\":\"michellemwangim@gmail.com\",\"contact_telephone\":\"+254700562291\"}"
+  //     },
+  //     "request": {}
+  // }
 
   return (
     <form

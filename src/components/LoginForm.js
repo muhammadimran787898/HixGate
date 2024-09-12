@@ -22,10 +22,8 @@ const LoginForm = () => {
   const [customError, setCustomError] = useState('')
   const navigate = useNavigate()
 
-  // isLoggedIn will always be up to date with what is in 'isLoggedInAtom'
   const isLoggedIn = useAtomValue(isLoggedInAtom)
 
-  // the usesetAtom is a function that will allow updating the value of the Atom
   const setLoggedInUser = useSetAtom(loggedInUserAtom)
   const setisLoggedInAtom = useSetAtom(isLoggedInAtom)
 
@@ -37,12 +35,10 @@ const LoginForm = () => {
   const loginHandler = () => {
     login({ username: data.username, password: data.password })
       .then((res) => {
-        // console.log(res)
         navigate('/dashboard')
       })
       .catch((err) => {
         setLoginError(err)
-        // console.log(err)
       })
 
     setisLoggedInAtom(true)

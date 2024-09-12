@@ -90,7 +90,7 @@ const Footer = () => (
         {/* Navigation columns */}
         <CCol xs={12} md={9}>
           <CRow>
-            <CCol xs={6} md={3}>
+            {/* <CCol xs={6} md={3}>
               <h6 className="mb-3">Download</h6>
               <CNavbarNav className="flex-column">
                 <CNavItem>
@@ -103,8 +103,8 @@ const Footer = () => (
                   <CNavLink href="#">AfyaLink CLI</CNavLink>
                 </CNavItem>
               </CNavbarNav>
-            </CCol>
-            <CCol xs={6} md={3}>
+            </CCol> */}
+            {/* <CCol xs={6} md={3}>
               <h6 className="mb-3">Resources</h6>
               <CNavbarNav className="flex-column">
                 <CNavItem>
@@ -120,8 +120,8 @@ const Footer = () => (
                   <CNavLink href="#">Switch from Postman</CNavLink>
                 </CNavItem>
               </CNavbarNav>
-            </CCol>
-            <CCol xs={6} md={3}>
+            </CCol> */}
+            {/* <CCol xs={6} md={3}>
               <h6 className="mb-3">Products</h6>
               <CNavbarNav className="flex-column">
                 <CNavItem>
@@ -143,7 +143,7 @@ const Footer = () => (
                   <CNavLink href="#">Service status</CNavLink>
                 </CNavItem>
               </CNavbarNav>
-            </CCol>
+            </CCol> */}
             <CCol xs={6} md={3}>
               <h6 className="mb-3">Features</h6>
               <CNavbarNav className="flex-column">

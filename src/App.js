@@ -47,7 +47,7 @@ const App = () => {
   }
 
   const frappeConfig = {
-    url: `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle`,
+    url: `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct`,
     tokenParams: {
       // useToken: true,
       token: userToken(),

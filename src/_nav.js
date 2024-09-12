@@ -39,12 +39,12 @@ const _nav = [
     to: '/boarding-pass',
     icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" style={iconStyles} />,
   },
-  {
-    component: CNavItem,
-    name: 'Certified Systems',
-    to: '/certified-systems',
-    icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
-  },
+  // {
+  //   component: CNavItem,
+  //   name: 'Certified Systems',
+  //   to: '/certified-systems',
+  //   icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
+  // },
 
   {
     component: CNavItem,
@@ -59,24 +59,24 @@ const _nav = [
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
 
-  // --------- USER MANAGEMENT ---------------
-  {
-    component: CNavTitle,
-    name: 'User Management',
-  },
-  {
-    component: CNavItem,
-    name: 'Profile',
-    to: '/profile',
-    icon: <CIcon icon={cilContact} customClassName="nav-icon" style={iconStyles} />,
-  },
+  // // --------- USER MANAGEMENT ---------------
+  // {
+  //   component: CNavTitle,
+  //   name: 'User Management',
+  // },
+  // {
+  //   component: CNavItem,
+  //   name: 'Profile',
+  //   to: '/profile',
+  //   icon: <CIcon icon={cilContact} customClassName="nav-icon" style={iconStyles} />,
+  // },
 
-  {
-    component: CNavItem,
-    name: 'Settings',
-    to: '/settings',
-    icon: <CIcon icon={cilSettings} customClassName="nav-icon" style={iconStyles} />,
-  },
+  // {
+  //   component: CNavItem,
+  //   name: 'Settings',
+  //   to: '/settings',
+  //   icon: <CIcon icon={cilSettings} customClassName="nav-icon" style={iconStyles} />,
+  // },
 ]
 
 export default _nav
