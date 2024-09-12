@@ -38,10 +38,10 @@ const Unauthorized = ({ navigate }) => {
             className=" mx-auto w-full max-h-40"
           />
         </div>
-        <CAlert color="danger" className="my-3">
-          Sorry, you are not authorized to access this page, please login to gain access.
+        <CAlert color="danger" className="my-3 w-1/3 text-center m-auto">
+          Oops! You are logged out. Please login to gain access.
         </CAlert>
-        <CButton color="primary" className="w-1/4" onClick={routeToLogin}>
+        <CButton color="primary" className="w-1/3" onClick={routeToLogin}>
           Back To Login
         </CButton>
       </CCardBody>

@@ -19,7 +19,7 @@ const SignupForm = () => {
     identification_number: '31709830',
     birth_date: '1995-02-05',
   })
-  const [step, setStep] = useState(3)
+  const [step, setStep] = useState(0)
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
