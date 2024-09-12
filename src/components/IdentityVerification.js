@@ -131,9 +131,11 @@ const IdentityVerification = ({
   const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg">
-        <CCardHeader className="text-center mb-4">
-          <h2 className="text-2xl font-bold">Register to create an AfyaLink account</h2>
+      <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
+        <CCardHeader className="text-center mb-1">
+          <h2 className="text-2xl mt-2 text-gray-600 font-bold">
+            Register to create an AfyaLink account
+          </h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>
@@ -149,7 +151,7 @@ const IdentityVerification = ({
               <CRow>
                 <CCol>
                   <div
-                    className={`p-2 rounded-md ${
+                    className={`p-2 text-gray-700 rounded-md ${
                       selectedOption === 'National ID'
                         ? 'bg-blue-100 border-blue-500'
                         : 'bg-white border-gray-300'
@@ -169,7 +171,7 @@ const IdentityVerification = ({
                 </CCol>
                 <CCol>
                   <div
-                    className={`p-2 rounded-md m-auto ${
+                    className={`p-2 text-gray-700 rounded-md m-auto ${
                       selectedOption === 'Organization'
                         ? 'bg-blue-100 border-blue-500'
                         : 'bg-white border-gray-300'
@@ -196,6 +198,7 @@ const IdentityVerification = ({
               <CFormInput
                 placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
                 {...register('identification_number', { required: true })}
+                className="bg-white"
               />
               {idVerificationError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">

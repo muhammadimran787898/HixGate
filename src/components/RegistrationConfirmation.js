@@ -14,9 +14,9 @@ import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/Enforc
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 
-const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -82,7 +82,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     console.log(newUserData)
     try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
         'POST',
         newUserData,
@@ -241,12 +241,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           </CCallout>
 
           <button
-            className="flex items-center justify-between w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
+            className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
             disabled={isLoading}
             type="submit"
           >
             <span>Sign Up</span>
-            <svg
+            {/* <svg
               xmlns="http://www.w3.org/2000/svg"
               className="w-5 h-5 rtl:-scale-x-100"
               viewBox="0 0 20 20"
@@ -257,7 +257,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
                 d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
                 clipRule="evenodd"
               />
-            </svg>
+            </svg> */}
           </button>
         </CForm>
       </CCardBody>

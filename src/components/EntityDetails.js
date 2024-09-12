@@ -19,6 +19,10 @@ import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
 import { getCookie } from './Cookies'
 
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
+
 const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
@@ -44,10 +48,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     setSelectedIndustry(selectedValue)
     setValue('industry', selectedValue)
   }
-
-  const encodedCredentials = btoa(
-    `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-  )
 
   const onSubmit = async (data) => {
     setIsLoading(true)
@@ -79,11 +79,13 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-register-client`,
         updatedFacilityData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
           },
         },
       )
@@ -100,7 +102,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       setIsLoading(false)
     }
   }
-
 
   return (
     <form
@@ -171,7 +172,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         </div>
       </div>
       <div className="w-full p-2">
-        <h5>Facility Contact Details</h5>
+        <h5 className="text-lg">Facility Contact Details</h5>
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
             <CFormLabel htmlFor="contact_name">Contact Name</CFormLabel>

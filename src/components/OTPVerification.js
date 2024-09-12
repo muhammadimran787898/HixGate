@@ -183,7 +183,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p>Click below to send OTP to your registered mobile number.</p>
+              <p className="mb-2">Click below to send OTP to your registered mobile number.</p>
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (

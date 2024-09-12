@@ -128,7 +128,7 @@ const Docs = () => {
                 'Register your organization in the developer portal.',
                 "Create a single test boarding pass for use across your organization's systems.",
                 'Test boarding pass credentials are activated upon successful creation.',
-                'Use the test boarding pass credentials to generate a Keycloak access token for the UAT platform.',
+                'Use the test boarding pass credentials to generate an access token for the UAT platform.',
                 'Use the generated access token to authenticate requests to the UAT environment for different Hix Gate Products.',
                 'Note: The access token can only authenticate requests to the UAT environment.',
               ])}
@@ -165,9 +165,9 @@ const Docs = () => {
             <CTabPane role="tabpanel" aria-labelledby="tokens-tab" visible={activeKey === 3}>
               <h2 className="mt-4">Obtain Tokens</h2>
               {renderSteps([
-                'Make a validated API request to Keycloak to create a user under the realm associated with your IL client.',
-                'Ensure your request is authenticated using the key associated with your client defined on Keycloak realms.',
-                'Use the generated credentials (username and password) for the created Keycloak user to make token generation requests.',
+                'Make a validated API request to create a user under the gateway associated with your IL client.',
+                'Ensure your request is authenticated using the key associated with your client.',
+                'Use the generated credentials to make token generation requests.',
                 'Use the generated token to make successful requests to the product associated with your boarding pass.',
               ])}
               <CRow className="mt-4">
@@ -191,7 +191,7 @@ const Docs = () => {
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 className="mt-3"
-                onClick={() => navigate('/boarding-pass-applications')}
+                onClick={() => navigate('/boarding-pass')}
               >
                 Generate Token
               </CButton>

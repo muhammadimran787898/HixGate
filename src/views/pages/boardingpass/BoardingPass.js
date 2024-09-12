@@ -40,9 +40,9 @@ import { getCookie } from '@src/components/Cookies'
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
 import AuthRequestStepper from '@src/components/AuthRequestStepper'
 
-const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const BoardingPass = () => {
   const [showCredentials, setShowCredentials] = useState({})
@@ -183,16 +183,19 @@ const BoardingPass = () => {
       const encodedOrganization = encodeURIComponent(organizationName)
 
       const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
+
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
           },
         },
       )
 
       setBoardingPasses(response.data.message)
-      // console.log(response)
+      console.log(response)
       // toastNotification('Boarding passes fetched successfully', 'success')
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
@@ -683,7 +686,7 @@ ${getStatusStyle(card.workflow_state)}
             </div>
           ) : organizations?.length === 0 ? (
             <div className="m-auto w-full text-center">
-              <p>Sorry, you have not onboarded any organizations.</p>
+              <p className="mb-2">Sorry, you have not onboarded any organizations.</p>
               <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
                 Click here to onboard
               </CButton>

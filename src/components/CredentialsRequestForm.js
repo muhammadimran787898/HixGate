@@ -18,6 +18,9 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from './Cookies'
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
   const [isLoadind, setIsLoading] = useState(false)
@@ -35,12 +38,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
     try {
       setIsLoading(true)
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
+
         newBoardingPassData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
           },
         },
       )
@@ -66,7 +71,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
     }
-    console.log(formattedData)
+    // console.log(formattedData)
 
     createBoardingPass(formattedData)
   }
