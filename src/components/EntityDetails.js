@@ -65,7 +65,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     }
 
     const facility_user = getCookie('loggedInUserEmail')
-    // console.log(facility_user)
     const updatedFacilityData = {
       ...facilityData,
       contact_name: data.contact_name,
@@ -73,7 +72,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       contact_person_email: data.contact_person_email,
       contact_telephone: contact_phone,
       telephone_no: telephone_no,
-      user: getCookie('loggedInUserEmail'),
     }
 
     // console.log(updatedFacilityData)

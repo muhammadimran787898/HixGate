@@ -21,8 +21,8 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      // Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
+      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+      Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
     },
   })
   return response.data
@@ -73,10 +73,9 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       email: data.email,
       phone: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
-      // 36855548
     }
 
-    // console.log(newUserData)
+    console.log(newUserData)
     try {
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/api/method/hie_castle.hie_castle.api.user.register_user`,

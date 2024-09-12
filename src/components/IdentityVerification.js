@@ -73,16 +73,21 @@ const IdentityVerification = ({
 
   const handleProceedForCitizen = async (formData) => {
     setIsLoading(true)
-    const payload = {
+    const payloadCR = {
       identification_type: formData.identification_type,
       identification_number: formData.identification_number,
     }
-    const formattedPayload = JSON.stringify(payload)
+    // const payloadNRB = {
+    //   type: formData.identification_type,
+    //   id_number: formData.identification_number,
+    // }
+    const formattedPayload = JSON.stringify(payloadCR)
     const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
+    // const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/nrb-ecitizen-api/nrb-ecitizen-api?id_number=${payloadNRB.id_number}&type=citizen`
 
     try {
       const response = await fetcher(url, 'GET')
-      // console.log('Fetched data:', response)
+      console.log('Fetched data:', response)
       if (response.message.total == 0) {
         setSignupError('Sorry, this user does not exist.')
         setStep(4)
@@ -103,6 +108,9 @@ const IdentityVerification = ({
         email: fullData.email,
         phoneNumber: fullData.phone,
         citizenship: fullData.citizenship,
+        identification_type: fullData.identification_type,
+        identification_number: fullData.identification_number,
+        birth_date: fullData.birth_date,
       }
       setUserDataFromCR(retrievedData)
       // toastNotification('Successfully retrieved data', 'success')
@@ -125,7 +133,7 @@ const IdentityVerification = ({
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl shadow-lg rounded-lg">
         <CCardHeader className="text-center mb-4">
-          <h2 className="text-2xl font-bold">Register to create an account with Castle</h2>
+          <h2 className="text-2xl font-bold">Register to create an AfyaLink account</h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>

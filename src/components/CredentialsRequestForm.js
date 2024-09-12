@@ -17,6 +17,7 @@ import {
 import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
+import { getCookie } from './Cookies'
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
   const [isLoadind, setIsLoading] = useState(false)
@@ -38,7 +39,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
         newBoardingPassData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
           },
         },
       )
@@ -62,8 +64,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
     const formattedData = {
       ...data,
       applications: data.applications.map((app) => app.value),
+      hie_developer: getCookie('loggedInUserEmail'),
     }
-    // console.log(formattedData)
+    console.log(formattedData)
 
     createBoardingPass(formattedData)
   }
@@ -79,7 +82,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             <Controller
               name="organization"
               control={control}
-              defaultValue="Michelle Hospital"
+              defaultValue="Nairobi Hospital"
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
@@ -107,7 +110,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               render={({ field }) => (
                 <CFormSelect id="system_name" {...field} disabled={false}>
                   <option value="">Select a system</option>
-                  <option value="Tiberbu MIS">Tiberbu HMIS</option>
+                  <option value="Tiberbu HMIS">Tiberbu HMIS</option>
                 </CFormSelect>
               )}
             />

@@ -15,6 +15,9 @@ const SignupForm = () => {
     email: 'britishsam@mail.com',
     phoneNumber: '+254700562291',
     gender: 'Female',
+    identification_type: 'National ID',
+    identification_number: '31709830',
+    birth_date: '1995-02-05',
   })
   const [step, setStep] = useState(0)
 
