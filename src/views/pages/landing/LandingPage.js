@@ -29,6 +29,7 @@ import {
   CDropdownMenu,
   CDropdownItem,
   CLink,
+  CNav,
   CCardImage,
 } from '@coreui/react'
 import Stepper from 'react-stepper-horizontal'
@@ -146,9 +147,9 @@ const LandingPage = () => {
             {index + 1}. {step.title}
           </CCardTitle>
           <CCardText className="text-white">{step.description}</CCardText>
-          <CLink variant="outline" className="mt-auto text-blue-300 border-white">
+          {/* <CLink variant="outline" className="mt-auto text-blue-300 border-white">
             Learn More
-          </CLink>
+          </CLink> */}
         </CCardBody>
       </div>
     </CCard>
@@ -333,113 +334,19 @@ const LandingPage = () => {
   )
 
   const Footer = () => (
-    <footer className="footer bg-light text-dark py-4">
-      <CContainer fluid>
-        <CRow>
-          {/* Logo and tagline */}
-          <CCol xs={12} md={3} className="mb-4 mb-md-0 items-center text-center">
-            <CNavbarBrand href="/" className="d-flex align-items-center mb-2 text-center m-auto">
-              <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="50%" className="m-auto" />
+    <footer className="bg-light text-dark py-5">
+      <CContainer>
+        <CRow className="justify-content-center text-center">
+          <CCol xs={12} md={4} className="mb-0">
+            <CNavbarBrand href="/" className="d-inline-block mb-0">
+              <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="200" className="img-fluid" />
             </CNavbarBrand>
-            <p className="small">All-in-one Collaborative API Development Platform</p>
-            <div className="flex justify-center social-icons d-flex gap-3 mb-3 m-auto">
-              <CIcon icon={cilCheckCircle} size="xl" />
-              <CIcon icon={cilCheckCircle} size="xl" />
-              <CIcon icon={cilCheckCircle} size="xl" />
-              <CIcon icon={cilCheckCircle} size="xl" />
-              <CIcon icon={cilCheckCircle} size="xl" />
-            </div>
-            <CDropdown>
-              <CDropdownToggle color="dark">English</CDropdownToggle>
-              <CDropdownMenu>
-                <CDropdownItem href="#">English</CDropdownItem>
-                {/* Add more language options as needed */}
-              </CDropdownMenu>
-            </CDropdown>
-          </CCol>
-
-          {/* Navigation columns */}
-          <CCol xs={12} md={9}>
-            <CRow>
-              <CCol xs={6} md={3}>
-                <h6 className="mb-3">Download</h6>
-                <CNavbarNav className="flex-column">
-                  <CNavItem>
-                    <CNavLink href="#">Download AfyaLink</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">AfyaLink Web</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">AfyaLink CLI</CNavLink>
-                  </CNavItem>
-                </CNavbarNav>
-              </CCol>
-              <CCol xs={6} md={3}>
-                <h6 className="mb-3">Resources</h6>
-                <CNavbarNav className="flex-column">
-                  <CNavItem>
-                    <CNavLink href="#">Blog</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Help Docs</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Articles</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Switch from Postman</CNavLink>
-                  </CNavItem>
-                </CNavbarNav>
-              </CCol>
-              <CCol xs={6} md={3}>
-                <h6 className="mb-3">Products</h6>
-                <CNavbarNav className="flex-column">
-                  <CNavItem>
-                    <CNavLink href="#">Changelog</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Pricing</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">About us</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Contact us</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Feedback</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">Service status</CNavLink>
-                  </CNavItem>
-                </CNavbarNav>
-              </CCol>
-              <CCol xs={6} md={3}>
-                <h6 className="mb-3">Features</h6>
-                <CNavbarNav className="flex-column">
-                  <CNavItem>
-                    <CNavLink href="#">API request</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">API documentation</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">API mocking</CNavLink>
-                  </CNavItem>
-                  <CNavItem>
-                    <CNavLink href="#">API testing</CNavLink>
-                  </CNavItem>
-                </CNavbarNav>
-              </CCol>
-            </CRow>
+            <p className="text-lg">All-in-one Collaborative API Development Platform</p>
           </CCol>
         </CRow>
-
-        {/* Copyright */}
-        <CRow className="mt-4">
-          <CCol xs={12} className="text-center ">
-            <small>&copy; 2024 AfyaLink, Inc.</small>
+        <CRow className="mt-1">
+          <CCol className="text-center">
+            <small>&copy; {new Date().getFullYear()} AfyaLink, Inc. All rights reserved.</small>
           </CCol>
         </CRow>
       </CContainer>

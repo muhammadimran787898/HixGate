@@ -39,8 +39,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
         newBoardingPassData,
         {
           headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token 7b52f0656538d0d:30754083cb9139c`,
           },
         },
       )

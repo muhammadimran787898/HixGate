@@ -87,7 +87,7 @@ const IdentityVerification = ({
 
     try {
       const response = await fetcher(url, 'GET')
-      console.log('Fetched data:', response)
+      // console.log('Fetched data:', response)
       if (response.message.total == 0) {
         setSignupError('Sorry, this user does not exist.')
         setStep(4)
