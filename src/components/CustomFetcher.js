@@ -1,8 +1,8 @@
 // fetcher.js
 import axios from 'axios'
-const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const CustomFetcher = async (url, token, data) => {
   const response = await fetch(url, {
