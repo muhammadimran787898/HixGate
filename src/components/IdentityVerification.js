@@ -189,14 +189,14 @@ const IdentityVerification = ({
                 </CCol> */}
               </CRow>
             </div>
-            <div className="my-2 text-left">
+            <div className="my-2 text-left text-gray-700">
               <CFormLabel>
                 {selectedOption === 'National ID' ? 'ID Number' : 'Organization ID'}
               </CFormLabel>
               <CFormInput
                 placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
                 {...register('identification_number', { required: true })}
-                className="bg-white"
+                className="bg-white text-gray-500"
               />
               {idVerificationError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
