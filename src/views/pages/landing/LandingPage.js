@@ -32,7 +32,6 @@ import {
   CNav,
   CCardImage,
 } from '@coreui/react'
-import styles from './Header.module.css'
 import Stepper from 'react-stepper-horizontal'
 import { cilCheckCircle, cilSearch } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
