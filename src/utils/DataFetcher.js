@@ -1,69 +1,103 @@
-// DataFetcher.js
-import React, { useEffect, useState } from 'react'
-import { useSetAtom } from 'jotai'
+import React, { useEffect } from 'react'
 import axios from 'axios'
-import { boardingPassesAtom, isLoadingAtom } from '@src/atoms'
-import { toastNotification } from './ToastNotifications'
-import { extractUserError } from './ExractErrors'
-import { useFrappeGetDocList } from 'frappe-react-sdk'
+import { useGlobalData } from '@src/GlobalDataContext'
+import { getCookie } from '@src/components/Cookies'
+
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const DataFetcher = ({ children }) => {
-  const setBoardingPasses = useSetAtom(boardingPassesAtom)
-  const setIsLoading = useSetAtom(isLoadingAtom)
-  const [organization, setOrganization] = useState('Nairobi Hospital')
+  const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
+    useGlobalData()
 
-  const encodedOrganization = encodeURIComponent(organization)
+  const currentUserEmail = getCookie('loggedInUserEmail')
 
-  const fetchBoardingPasses = async () => {
-    try {
+  useEffect(() => {
+    const fetchData = async () => {
       setIsLoading(true)
+      if (currentUserEmail) {
+        await fetchUserOrganizations()
+      }
+      setIsLoading(false)
+    }
+    fetchData()
+  }, [currentUserEmail])
 
-      const response = await axios.get(
-        `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+  const fetchUserOrganizations = async () => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        { email: currentUserEmail },
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_HIECASTLE_ADMIN_API_SECRET}`,
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
           },
         },
       )
 
-      setBoardingPasses(response.data.message)
-      // toastNotification('Boarding Passes retrieved successfully', 'success')
+      const organizations = response.data.message.result
+
+      setUserOrganizations(organizations)
+      await fetchAllBoardingPasses(organizations)
     } catch (error) {
-      console.error('Failed to fetch boarding passes:', error)
-      const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
-    } finally {
-      setIsLoading(false)
+      console.error('Failed to fetch organizations:', error)
+      // Handle error (e.g., show toast notification)
     }
   }
 
-  // Using useFrappeGetDocList hook directly in the component
-  // const { data, error, isValidating, mutate } = useFrappeGetDocList('Boarding Pass', {
-  //   fields: ['*'],
-  // })
+  const fetchAllBoardingPasses = async (organizations) => {
+    const allBoardingPasses = []
+    for (const org of organizations) {
+      try {
+        const passes = await fetchBoardingPassesByOrganization(org.organization_name)
+        if (passes) {
+          const orgBoardingPasses = passes.map((pass) => ({
+            ...pass,
+            organization: org.organization_name,
+          }))
+          allBoardingPasses.push(...orgBoardingPasses)
+        }
+      } catch (error) {
+        console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
+      }
+    }
+    setUserBoardingPasses(allBoardingPasses)
+    updateBoardingPassCounts(allBoardingPasses)
+  }
 
-  // useEffect(() => {
-  //   if (data) {
-  //     setBoardingPasses(data)
-  //     setIsLoading(false)
-  //     toastNotification('Boarding Passes retrieved successfully', 'success')
-  //   }
-  //   if (error) {
-  //     setIsLoading(false)
-  //     const errorMessage = extractUserError(error)
-  //     toastNotification(errorMessage, 'error')
-  //   }
-  // }, [data, error])
+  const fetchBoardingPassesByOrganization = async (organizationName) => {
+    try {
+      const encodedOrganization = encodeURIComponent(organizationName)
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
+        {
+          headers: {
+            Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+      return response.data.message
+    } catch (error) {
+      console.error('Failed to fetch boarding passes:', error)
+      return null
+    }
+  }
 
-  // useEffect(() => {
-  //   setIsLoading(isValidating)
-  // }, [isValidating])
-
-  // You can keep this if you want to use the axios method as wel
-  useEffect(() => {
-    fetchBoardingPasses()
-  }, [organization])
+  const updateBoardingPassCounts = (boardingPasses) => {
+    const counts = boardingPasses.reduce(
+      (acc, pass) => {
+        if (pass.workflow_state === 'Draft') {
+          acc.pending++
+        } else {
+          acc.complete++
+        }
+        return acc
+      },
+      { pending: 0, complete: 0 },
+    )
+    setBoardingPassCounts(counts)
+  }
 
   return children
 }

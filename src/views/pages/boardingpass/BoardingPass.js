@@ -14,7 +14,8 @@ import {
 import { RxEyeOpen } from 'react-icons/rx'
 import { GoEyeClosed } from 'react-icons/go'
 import axios from 'axios'
-import { useSetAtom } from 'jotai'
+import { useSetAtom, useAtom } from 'jotai'
+
 import { useFrappeGetDocList } from 'frappe-react-sdk'
 import { extractUserError } from '@src/utils/ExractErrors'
 import {
@@ -37,6 +38,8 @@ import { boardingPassesAtom, isLoadingAtom } from '@src/atoms'
 import { useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { getCookie } from '@src/components/Cookies'
+import { globalUserBoardingPassesAtom, globalOrganizationsAtom } from '@src/components/atoms/Atoms'
+
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
 import AuthRequestStepper from '@src/components/AuthRequestStepper'
 import {
@@ -60,38 +63,44 @@ const BoardingPass = () => {
   const [accessTypeFilter, setAccessTypeFilter] = useState('')
   const [organizationFilter, setOrganizationFilter] = useState('')
   const [passIdFilter, setPassIdFilter] = useState('')
-  const [organizations, setOrganizations] = useState([])
   const [selectedOrg, setSelectedOrg] = useState(null)
   const [showRequestForm, setShowRequestForm] = useState(false)
   const [showPrerequisitesChecklist, setShowPrerequisitesChecklist] = useState(false)
-  const boardingPasses = useAtomValue(boardingPassesAtom)
+  // const boardingPasses = useAtomValue(boardingPassesAtom)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
+  const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
+  const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
 
-  const uniqueOrganizations = Array.isArray(organizations)
-    ? [...new Set(organizations.map((org) => org.organization_name))]
+  console.log(userBoardingPasses)
+
+  const uniqueOrganizations = Array.isArray(userOrganizations)
+    ? [...new Set(userOrganizations.map((org) => org.organization_name))]
     : []
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
-    setFilteredCards(boardingPasses)
-  }, [boardingPasses])
+    setFilteredCards(userBoardingPasses)
+  }, [userBoardingPasses])
 
   useEffect(() => {
-    if (Array.isArray(boardingPasses)) {
-      const filtered = boardingPasses.filter(
+    setIsLoading(true)
+    if (Array.isArray(userBoardingPasses)) {
+      const filtered = userBoardingPasses.filter(
         (pass) =>
           (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
           (organizationFilter === '' ||
             pass.organization.toLowerCase().includes(organizationFilter.toLowerCase())) &&
-          (passIdFilter === '' || pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())),
+          (passIdFilter === '' ||
+            pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())) &&
+          (!selectedOrg || pass.organization === selectedOrg.organization_name),
       )
       setFilteredCards(filtered)
     } else {
       setFilteredCards([])
     }
-  }, [accessTypeFilter, organizationFilter, passIdFilter, boardingPasses])
-
+    setIsLoading(false)
+  }, [accessTypeFilter, organizationFilter, passIdFilter, selectedOrg, userBoardingPasses])
   const handleRequestNewAuth = () => {
     setShowRequestForm(true)
     // setShowPrerequisitesChecklist(true)
@@ -214,43 +223,10 @@ const BoardingPass = () => {
     }
   }
 
-  const fetchUserOrganizations = async () => {
-    // axios.defaults.withCredentials = true
-    const currentUserEmail = getCookie('loggedInUserEmail')
-    try {
-      setIsLoading(true)
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
-        {
-          email: currentUserEmail,
-        },
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-          },
-        },
-      )
-
-      if (response.data.message.status) {
-        // console.log(response.data.message.error)
-      } else {
-        // console.log(response.data.message)
-        setOrganizations(response.data.message.result)
-      }
-    } catch (error) {
-      console.error('Failed to fetch organizations:', error)
-      const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
   const selectedOrganizationHandler = (org) => {
+    console.log(org)
     setSelectedOrg(org)
-    fetchBoardingPassesByOrganization(org.organization_name)
+    // fetchBoardingPassesByOrganization(org.organization_name)
   }
 
   const OrganizationCard = ({ organization, onSelect }) => {
@@ -287,7 +263,7 @@ const BoardingPass = () => {
           </CTableRow>
         </CTableHead>
         <CTableBody>
-          {organizations?.map((org, index) => (
+          {userOrganizations?.map((org, index) => (
             <CTableRow
               key={index}
               onClick={() => onSelectOrganization(org)}
@@ -309,9 +285,9 @@ const BoardingPass = () => {
     )
   }
 
-  useEffect(() => {
-    fetchUserOrganizations()
-  }, [showRequestForm])
+  // useEffect(() => {
+  //   fetchUserOrganizations()
+  // }, [showRequestForm])
 
   const getStatusStyle = (status) => {
     switch (status?.toLowerCase()) {
@@ -725,7 +701,7 @@ ${getStatusStyle(card.workflow_state)}
               />
               <p className="text-md font-semibold">Loading Data...</p>
             </div>
-          ) : organizations?.length === 0 ? (
+          ) : userOrganizations?.length === 0 ? (
             <div className="m-auto w-full text-center">
               <p className="mb-2">Sorry, you have not onboarded any organizations.</p>
               <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
@@ -748,7 +724,7 @@ ${getStatusStyle(card.workflow_state)}
                     </CTableRow>
                   </CTableHead>
                   <CTableBody>
-                    {organizations?.map((org, index) => (
+                    {userOrganizations?.map((org, index) => (
                       <CTableRow
                         key={index}
                         onClick={() => selectedOrganizationHandler(org)}

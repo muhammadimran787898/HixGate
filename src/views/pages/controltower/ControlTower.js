@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { CCard, CCardBody, CCardHeader, CCol, CRow, CButton } from '@coreui/react'
+import axios from 'axios'
+
 // import { CiBuildingSkyscraper, CiShield, CiCircleCheck, CiRocket } from 'react-icons/ci'
 import {
   cilDescription,
@@ -19,17 +21,43 @@ import BuildingBlue from '@src/assets/images/Featured icon.svg'
 import BuildingGreen from '@src/assets/images/Featured icon (1).svg'
 import Pending from '@src/assets/images/Featured icon (2).svg'
 import Authorization from '@src/assets/images/Featured icon (3).svg'
+import { globalOrganizationsAtom, globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
 
 import { getCookie } from '@src/components/Cookies'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
+import { useAtom } from 'jotai'
+
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const Dashboard = () => {
-  // Dummy data (replace with actual data from your backend)
+  const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
+  const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
+  const currentUserEmail = getCookie('loggedInUserEmail')
+  const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
+
+  const updateBoardingPassCounts = (userBoardingPasses) => {
+    const counts = userBoardingPasses.reduce(
+      (acc, pass) => {
+        if (pass.workflow_state === 'Draft') {
+          acc.pending++
+        } else {
+          acc.complete++
+        }
+        return acc
+      },
+      { pending: 0, complete: 0 },
+    )
+
+    setBoardingPassCounts(counts)
+  }
+
   const stats = {
     organizations: 0,
     certifiedSystems: 0,
     pendingRequests: 0,
-    authorizedRequests: 0,
+    completeRequests: 0,
   }
 
   const iconStyles = {
@@ -37,16 +65,98 @@ const Dashboard = () => {
     color: '#ffffff',
   }
 
-  // system and developer certification
-  // dropdown system
-  // verification exercise - systems registered in castle backend and approved
-  // myHMIS in not listed here
-  // remember to register yourself as a system owner (compliance vetting for system)
-  // MTRH -
-  // form should be editable
-  // change to not required
-  // purpose of DHA also to include the developer portal
-  // documentation
+  useEffect(() => {
+    fetchUserOrganizations()
+  }, [currentUserEmail])
+
+  const fetchUserOrganizations = async () => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
+        {
+          email: currentUserEmail,
+        },
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+
+      // console.log(response.data.message.result)
+      setUserOrganizations(response.data.message.result)
+
+      if (response.data.message.status) {
+        console.log(response.data.message.error)
+      } else {
+        // console.log(response.data.message)
+        // setOrganizations(response.data.message.result)
+      }
+    } catch (error) {
+      console.error('Failed to fetch organizations:', error)
+      // const errorMessage = extractUserError(error)
+      toastNotification(errorMessage, 'error')
+    } finally {
+      // setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    const fetchAllBoardingPasses = async () => {
+      if (userOrganizations.length > 0) {
+        const allBoardingPasses = []
+
+        for (const org of userOrganizations) {
+          try {
+            const result = await fetchBoardingPassesByOrganization(org.organization_name)
+
+            if (result) {
+              const orgBoardingPasses = result.map((pass) => ({
+                ...pass,
+                organization: org.organization_name,
+              }))
+              allBoardingPasses.push(...orgBoardingPasses)
+            } else {
+              console.warn(`No valid data for ${org.organization_name}`)
+            }
+          } catch (error) {
+            console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
+          }
+        }
+
+        // console.log('All boarding passes:', allBoardingPasses)
+        setUserBoardingPasses(allBoardingPasses)
+        updateBoardingPassCounts(allBoardingPasses)
+      }
+    }
+
+    fetchAllBoardingPasses()
+  }, [userOrganizations])
+
+  const fetchBoardingPassesByOrganization = async (organizationName) => {
+    try {
+      const encodedOrganization = encodeURIComponent(organizationName)
+
+      const response = await axios.get(
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
+
+        {
+          headers: {
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+      return response.data.message
+    } catch (error) {
+      console.error('Failed to fetch boarding passes:', error)
+    } finally {
+    }
+  }
+
   return (
     <div className="px-4 max-h-screen">
       {/* Analytics Section */}
@@ -54,7 +164,8 @@ const Dashboard = () => {
         {[
           {
             title: 'Onboarded Organizations',
-            value: stats.organizations,
+            value: userOrganizations?.length,
+            // value: 0,
             icon: BuildingBlue,
             color: 'bg-[#176BB1]',
           },
@@ -66,13 +177,13 @@ const Dashboard = () => {
           },
           {
             title: 'Pending Requests',
-            value: stats.pendingRequests,
+            value: boardingPassCounts.pending,
             icon: Pending,
             color: 'bg-yellow-500',
           },
           {
             title: 'Authorized Requests',
-            value: stats.authorizedRequests,
+            value: boardingPassCounts.complete,
             icon: Authorization,
             color: 'bg-purple-500',
           },
