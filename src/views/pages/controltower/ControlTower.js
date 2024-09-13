@@ -11,18 +11,25 @@ import {
   cilChart,
   cilCheck,
   cilClock,
+  cilBuilding,
+  cilArrowTop,
 } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
+import BuildingBlue from '@src/assets/images/Featured icon.svg'
+import BuildingGreen from '@src/assets/images/Featured icon (1).svg'
+import Pending from '@src/assets/images/Featured icon (2).svg'
+import Authorization from '@src/assets/images/Featured icon (3).svg'
+
 import { getCookie } from '@src/components/Cookies'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 
 const Dashboard = () => {
   // Dummy data (replace with actual data from your backend)
   const stats = {
-    organizations: 150,
-    certifiedSystems: 1230,
-    pendingRequests: 45,
-    authorizedRequests: 890,
+    organizations: 0,
+    certifiedSystems: 0,
+    pendingRequests: 0,
+    authorizedRequests: 0,
   }
 
   const iconStyles = {
@@ -48,40 +55,47 @@ const Dashboard = () => {
           {
             title: 'Onboarded Organizations',
             value: stats.organizations,
-            icon: cilChart,
+            icon: BuildingBlue,
             color: 'bg-[#176BB1]',
           },
           {
             title: 'Certified Systems',
             value: stats.certifiedSystems,
-            icon: cilCheck,
+            icon: BuildingGreen,
             color: 'bg-green-500',
           },
           {
             title: 'Pending Requests',
             value: stats.pendingRequests,
-            icon: cilClock,
+            icon: Pending,
             color: 'bg-yellow-500',
           },
           {
             title: 'Authorized Requests',
             value: stats.authorizedRequests,
-            icon: cilShieldAlt,
+            icon: Authorization,
             color: 'bg-purple-500',
           },
         ].map((item, index) => (
           <CCol sm={6} lg={3} key={index}>
-            <CCard className="mb-4 overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CCardBody className="p-0 d-flex align-items-center">
-                <div
-                  className={`${item.color} p-4 d-flex align-items-center justify-content-center`}
-                  style={{ width: '90px', height: '90px' }}
-                >
-                  <CIcon icon={item.icon} customClassName="nav-icon text-white" size="xl" />
-                </div>
-                <div className="ml-4 flex-grow">
-                  <div className="text-3xl font-bold mb-1">{item.value}</div>
-                  <div className="text-sm text-gray-600 font-medium">{item.title}</div>
+            <CCard className="h-80 shadow-sm mb-1">
+              <CCardBody className="d-flex flex-column">
+                <CRow className="align-items-center mb-1">
+                  <CCol xs="auto">
+                    <div className="bg-light-blue rounded-circle p-1 d-flex align-items-center justify-content-center">
+                      <img src={item.icon} alt="BuildingBlue" />
+                    </div>
+                  </CCol>
+                  <CCol>
+                    <h4 className="mb-0 text-xl">{item.title}</h4>
+                  </CCol>
+                </CRow>
+                <h4 className="text-md display-4 fw-bold mb-3">{item.value}</h4>
+                <div className="mt-auto">
+                  <span className="text-success fw-bold">
+                    <CIcon icon={cilArrowTop} size="sm" /> 0%
+                  </span>
+                  <span className="text-muted ms-2">vs last month</span>
                 </div>
               </CCardBody>
             </CCard>

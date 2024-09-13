@@ -29,6 +29,7 @@ import {
   cilArrowRight,
   cilBadge,
   cilWarning,
+  cilBook,
 } from '@coreui/icons'
 
 const Docs = () => {
@@ -44,6 +45,7 @@ const Docs = () => {
     cilBadge,
     cilWarning,
     cilCheckCircle,
+    cilBook,
   ]
 
   const [isHovered, setIsHovered] = useState(false)
@@ -85,8 +87,8 @@ const Docs = () => {
   )
 
   return (
-    <CContainer className="mt-4">
-      <h1 className="mb-4 text-[#176BB1]">Developer Portal Guide</h1>
+    <CContainer className="mt-1">
+      <h1 className="mb-2 text-[#176BB1]">Developer Portal Guide</h1>
       <CCard>
         <CCardBody>
           <CNav variant="tabs" role="tablist">
@@ -118,6 +120,16 @@ const Docs = () => {
               >
                 <CIcon icon={cilLockLocked} className="me-2" />
                 Obtain Tokens
+              </CNavLink>
+            </CNavItem>
+            <CNavItem>
+              <CNavLink
+                active={activeKey === 4}
+                onClick={() => setActiveKey(4)}
+                style={{ color: activeKey === 4 ? '#176BB1' : 'black' }}
+              >
+                <CIcon icon={cilBook} className="me-2" />
+                API Docs
               </CNavLink>
             </CNavItem>
           </CNav>
@@ -195,6 +207,34 @@ const Docs = () => {
               >
                 Generate Token
               </CButton>
+            </CTabPane>
+            <CTabPane role="tabpanel" aria-labelledby="tokens-tab" visible={activeKey === 4}>
+              {/* <h2 className="mt-4">API Docs</h2> */}
+              <CRow className="mt-4">
+                <CCol>
+                  <CCard>
+                    <CCardBody>
+                      <CCardTitle>API Documentation</CCardTitle>
+                      <div
+                        style={{
+                          width: '100%',
+                          height: '600px',
+                          border: 'none',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <iframe
+                          src="https://app.apidog.com/"
+                          width="100%"
+                          height="100%"
+                          style={{ border: 'none' }}
+                          title="API Documentation"
+                        ></iframe>
+                      </div>
+                    </CCardBody>
+                  </CCard>
+                </CCol>
+              </CRow>
             </CTabPane>
           </CTabContent>
         </CCardBody>

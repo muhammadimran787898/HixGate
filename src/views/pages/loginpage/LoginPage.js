@@ -1,10 +1,11 @@
 import '../../../Customcss.css'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { loggedInUseremail, loggedInUsername } from '@src/components/atoms/Atoms'
+import { getCookie } from '@src/components/Cookies'
 import {
   CCard,
   CCallout,
@@ -32,10 +33,15 @@ const LoginPage = () => {
   const navigate = useNavigate()
 
   // ------------------------- USING FRAPPE AUTH -------------------------
-  const setLoggedInUsername = useSetAtom(loggedInUsername)
-  const setLoggedInUserEmail = useSetAtom(loggedInUseremail)
   const { isValidating, login } = useFrappeAuth()
   const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    const loggedInUser = getCookie('loggedInUsername')
+    if (loggedInUser) {
+      navigate('/control-tower')
+    }
+  }, [navigate])
 
   const loginHandler = (data) => {
     setIsLoading(true)

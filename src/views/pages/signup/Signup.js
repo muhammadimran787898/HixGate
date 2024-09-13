@@ -5,6 +5,8 @@ import RegistrationInfo from '../../../components/RegistrationInfo'
 import OTPVerification from '../../../components/OTPVerification'
 import RegistrationConfirmation from '../../../components/RegistrationConfirmation'
 import RedirectToAfyangu from '../../../components/RedirectToAfyangu'
+import { getCookie } from '@src/components/Cookies'
+import { useNavigate } from 'react-router-dom'
 
 const SignupForm = () => {
   const [signupError, setSignupError] = useState('')
@@ -20,6 +22,14 @@ const SignupForm = () => {
     birth_date: '1995-02-05',
   })
   const [step, setStep] = useState(0)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const loggedInUser = getCookie('loggedInUsername')
+    if (loggedInUser) {
+      navigate('/control-tower')
+    }
+  }, [navigate])
 
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
