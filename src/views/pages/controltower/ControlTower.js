@@ -189,7 +189,7 @@ const Dashboard = () => {
           },
         ].map((item, index) => (
           <CCol sm={6} lg={3} key={index}>
-            <CCard className="h-80 shadow-sm mb-1">
+            <CCard className="h-auto shadow-sm mb-1">
               <CCardBody className="d-flex flex-column">
                 <CRow className="align-items-center mb-1">
                   <CCol xs="auto">
@@ -202,7 +202,7 @@ const Dashboard = () => {
                   </CCol>
                 </CRow>
                 <h4 className="text-md display-4 fw-bold mb-3">{item.value}</h4>
-                <div className="mt-auto">
+                <div className="">
                   <span className="text-success fw-bold">
                     <CIcon icon={cilArrowTop} size="sm" /> 0%
                   </span>
