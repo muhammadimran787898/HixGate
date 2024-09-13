@@ -70,7 +70,7 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
 
-  // console.log(userBoardingPasses)
+  console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
     ? [...new Set(userOrganizations.map((org) => org.organization_name))]
@@ -87,6 +87,7 @@ const BoardingPass = () => {
   useEffect(() => {
     setIsLoading(true)
     if (Array.isArray(userBoardingPasses)) {
+      console.log(accessTypeFilter);
       const filtered = userBoardingPasses.filter(
         (pass) =>
           (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
@@ -334,6 +335,7 @@ const BoardingPass = () => {
             onChange={(e) => {
               setIsLoading(true)
               setAccessTypeFilter(e.target.value)
+              console.log(e.target.value)
             }}
             options={[
               { label: 'All Classes', value: '' },
