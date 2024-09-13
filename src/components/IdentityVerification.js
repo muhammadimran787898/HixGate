@@ -133,9 +133,7 @@ const IdentityVerification = ({
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
         <CCardHeader className="text-center mb-1">
-          <h2 className="text-2xl mt-2 text-gray-600 font-bold">
-            Register to create an AfyaLink account
-          </h2>
+          <h2 className="text-2xl mt-2 text-gray-600 font-bold">Create an AfyaLink account</h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>
@@ -169,7 +167,7 @@ const IdentityVerification = ({
                     />
                   </div>
                 </CCol>
-                <CCol>
+                {/* <CCol>
                   <div
                     className={`p-2 text-gray-700 rounded-md m-auto ${
                       selectedOption === 'Organization'
@@ -188,7 +186,7 @@ const IdentityVerification = ({
                       {...register('identification_type')}
                     />
                   </div>
-                </CCol>
+                </CCol> */}
               </CRow>
             </div>
             <div className="my-2 text-left">

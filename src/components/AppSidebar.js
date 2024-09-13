@@ -17,6 +17,7 @@ import { logo } from 'src/assets/brand/logo'
 import { sygnet } from 'src/assets/brand/sygnet'
 import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
+import { useNavigate } from 'react-router-dom'
 // sidebar nav config
 import navigation from '../_nav'
 
@@ -24,6 +25,7 @@ const AppSidebar = () => {
   const dispatch = useDispatch()
   const unfoldable = useSelector((state) => state.sidebarUnfoldable)
   const sidebarShow = useSelector((state) => state.sidebarShow)
+  const navigate = useNavigate()
 
   return (
     <CSidebar
@@ -38,7 +40,7 @@ const AppSidebar = () => {
     >
       <CSidebarHeader className="border-bottom">
         <CSidebarBrand to="/">
-          <div>
+          <div onClick={() => navigate('/control-tower')}>
             <img src={afyaLinkLogoBlue} alt="HIX Gate Logo" />
           </div>
         </CSidebarBrand>

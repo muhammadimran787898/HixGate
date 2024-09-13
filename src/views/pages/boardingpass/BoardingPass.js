@@ -39,6 +39,14 @@ import { decryptRSA } from '@src/utils/Decrypt'
 import { getCookie } from '@src/components/Cookies'
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
 import AuthRequestStepper from '@src/components/AuthRequestStepper'
+import {
+  CTable,
+  CTableHead,
+  CTableRow,
+  CTableHeaderCell,
+  CTableBody,
+  CTableDataCell,
+} from '@coreui/react'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -265,6 +273,39 @@ const BoardingPass = () => {
           </p>
         </div>
       </div>
+    )
+  }
+
+  const OrganizationsRows = ({ organizations, onSelectOrganization }) => {
+    return (
+      <CTable hover responsive className="shadow-sm">
+        <CTableHead>
+          <CTableRow className="bg-light">
+            <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
+            <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
+            <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
+          </CTableRow>
+        </CTableHead>
+        <CTableBody>
+          {organizations?.map((org, index) => (
+            <CTableRow
+              key={index}
+              onClick={() => onSelectOrganization(org)}
+              className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
+            >
+              <CTableDataCell>
+                <span className="font-bold text-[#176BB1]">{org.organization_name}</span>
+              </CTableDataCell>
+              <CTableDataCell>{org.industry}</CTableDataCell>
+              <CTableDataCell>
+                <span className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm">
+                  {org.master_facility_code_number}
+                </span>
+              </CTableDataCell>
+            </CTableRow>
+          ))}
+        </CTableBody>
+      </CTable>
     )
   }
 
@@ -693,31 +734,47 @@ ${getStatusStyle(card.workflow_state)}
             </div>
           ) : !selectedOrg ? (
             <>
-              <p className="mx-4 mb-3 text-lg text-gray-500 text-center mb-0">
+              {/* <p className="mx-4 mb-3 text-lg text-gray-500 text-center mb-0">
                 Select a facility to view its Authentication Credentials
-              </p>
-              <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4">
-                {/* <div
-                  className=" text-center rounded-lg shadow-inner flex flex-col items-center align-center "
-                  onClick={() => navigate('/boarding-pass-applications')}
-                >
-                  <CCardBody
-                    className="text-center py-1 flex flex-col justify-center items-center cursor-pointer"
-                    onClick={handleRequestNewAuth}
-                  >
-                    <CIcon icon={cilLibraryAdd} height={60} color="white" className="mb-1" />
-                    <p className="text-xl font-semibold text-gray-600">Add a Facility</p>
-                
-                  </CCardBody>
-                </div> */}
-                {organizations?.map((org, index) => (
-                  <div key={index} className="h-52">
-                    <OrganizationCard
-                      organization={org}
-                      onSelect={() => selectedOrganizationHandler(org)}
-                    />
-                  </div>
-                ))}
+              </p> */}
+              <div className="w-full m-auto">
+                <CTable hover responsive className="shadow-sm">
+                  <CTableHead>
+                    <CTableRow className="bg-light">
+                      <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
+                      <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
+                      <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
+                      <CTableHeaderCell scope="col">Details</CTableHeaderCell>
+                    </CTableRow>
+                  </CTableHead>
+                  <CTableBody>
+                    {organizations?.map((org, index) => (
+                      <CTableRow
+                        key={index}
+                        onClick={() => selectedOrganizationHandler(org)}
+                        className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
+                      >
+                        <CTableDataCell>
+                          <span className="text-[#176BB1]">{org.organization_name}</span>
+                        </CTableDataCell>
+                        <CTableDataCell>
+                          <span className=" px-2 py-1 rounded-md text-sm">
+                            {org.master_facility_code_number}
+                          </span>
+                        </CTableDataCell>
+                        <CTableDataCell>
+                          <span className="text-center">{org.industry}</span>
+                        </CTableDataCell>
+
+                        <CTableDataCell>
+                          <span className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm">
+                            View
+                          </span>
+                        </CTableDataCell>
+                      </CTableRow>
+                    ))}
+                  </CTableBody>
+                </CTable>
               </div>
             </>
           ) : (
