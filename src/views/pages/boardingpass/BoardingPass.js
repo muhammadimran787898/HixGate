@@ -66,21 +66,22 @@ const BoardingPass = () => {
   const [selectedOrg, setSelectedOrg] = useState(null)
   const [showRequestForm, setShowRequestForm] = useState(false)
   const [showPrerequisitesChecklist, setShowPrerequisitesChecklist] = useState(false)
-  // const boardingPasses = useAtomValue(boardingPassesAtom)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
 
-  console.log(userBoardingPasses)
+  // console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
     ? [...new Set(userOrganizations.map((org) => org.organization_name))]
     : []
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const navigate = useNavigate()
 
   useEffect(() => {
+    setIsLoading(true)
     setFilteredCards(userBoardingPasses)
+    setIsLoading(false)
   }, [userBoardingPasses])
 
   useEffect(() => {
@@ -189,14 +190,14 @@ const BoardingPass = () => {
     return 'bg-white dark:bg-gray-700'
   }
 
-  const setBoardingPasses = useSetAtom(boardingPassesAtom)
   const [organization, setOrganization] = useState('Michelle Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
 
   const fetchBoardingPassesByOrganization = async (organizationName) => {
+    setIsLoading(true)
+
     try {
-      setIsLoading(true)
       const encodedOrganization = encodeURIComponent(organizationName)
 
       const response = await axios.get(
@@ -211,7 +212,8 @@ const BoardingPass = () => {
         },
       )
 
-      setBoardingPasses(response.data.message)
+      // setUserBoardingPasses(response.data.message)
+      setFilteredCards(response.data.message)
       console.log(response)
       // toastNotification('Boarding passes fetched successfully', 'success')
     } catch (error) {
@@ -224,7 +226,6 @@ const BoardingPass = () => {
   }
 
   const selectedOrganizationHandler = (org) => {
-    console.log(org)
     setSelectedOrg(org)
     // fetchBoardingPassesByOrganization(org.organization_name)
   }
@@ -330,7 +331,10 @@ const BoardingPass = () => {
         <div className="mx-0 grid grid-cols-1 md:grid-cols-3 gap-4 ">
           <CFormSelect
             value={accessTypeFilter}
-            onChange={(e) => setAccessTypeFilter(e.target.value)}
+            onChange={(e) => {
+              setIsLoading(true)
+              setAccessTypeFilter(e.target.value)
+            }}
             options={[
               { label: 'All Classes', value: '' },
               { label: 'UAT', value: 'U' },
@@ -341,6 +345,7 @@ const BoardingPass = () => {
             value={organizationFilter}
             onChange={(e) => {
               setOrganizationFilter(e.target.value)
+              console.log(e.target.value)
               if (e.target.value) {
                 fetchBoardingPassesByOrganization(e.target.value)
               }
@@ -511,7 +516,11 @@ ${getStatusStyle(card.workflow_state)}
 
         {/* APPROVED */}
         <div>
-          {approvedCards.length === 0 ? null : ( // </div> //   </p> //     No boarding passes have been completed yet. //   <p className="text-md text-gray-500 mt-2"> //   <p className="text-xl font-semibold text-gray-600">No Boarding Passes</p> //   <CIcon icon={cilInfo} size="xl" className="text-gray-400 mb-3" /> // <div className="w-full text-center py-4 rounded-lg shadow-inner">
+          {isLoading ? (
+            <div className="w-full flex justify-center items-center py-4">
+              <CSpinner color="primary" />
+            </div>
+          ) : approvedCards.length === 0 ? null : (
             <>
               <h2 className="text-lg mb-1 ml-2 text-[#176BB1]">COMPLETED</h2>
               <div className="mx-1 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -727,7 +736,10 @@ ${getStatusStyle(card.workflow_state)}
                     {userOrganizations?.map((org, index) => (
                       <CTableRow
                         key={index}
-                        onClick={() => selectedOrganizationHandler(org)}
+                        onClick={() => {
+                          setIsLoading(true)
+                          selectedOrganizationHandler(org)
+                        }}
                         className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
                       >
                         <CTableDataCell>
