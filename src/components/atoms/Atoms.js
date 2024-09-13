@@ -8,6 +8,8 @@ const currentUserDetailsAtom = atom({
   user_image: '',
 })
 const globalOrganizationsAtom = atom([])
+const globalUserBoardingPassesAtom = atom([])
+const isDataLoadedAtom = atom(false)
 
 const loggedInUsername = atom('')
 const loggedInUseremail = atom('')
@@ -21,5 +23,7 @@ export {
   facilityCodeAtom,
   facilityDataAtom,
   globalOrganizationsAtom,
+  globalUserBoardingPassesAtom,
   isLoggedIn,
+  isDataLoadedAtom,
 }
