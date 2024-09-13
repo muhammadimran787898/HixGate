@@ -11,6 +11,7 @@ const globalOrganizationsAtom = atom([])
 
 const loggedInUsername = atom('')
 const loggedInUseremail = atom('')
+const isLoggedIn = atom(false)
 
 export {
   currentUserDetailsAtom,
@@ -20,4 +21,5 @@ export {
   facilityCodeAtom,
   facilityDataAtom,
   globalOrganizationsAtom,
+  isLoggedIn,
 }

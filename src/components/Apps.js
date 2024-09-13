@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { appsData } from '@src/dummyData/dummyData'
 import AppCard from './apps/AppCard'
 import AppsCategoryMenu from './apps/AppsCategoryMenu'
@@ -25,41 +25,7 @@ import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 import { cilCheckCircle, cilGlobeAlt, cilArrowCircleRight, cilArrowCircleLeft } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
-
-const Header = () => (
-  <CHeader>
-    <CContainer className="d-flex justify-content-between align-items-center bg-transparent">
-      <CHeaderBrand href="/" className="me-0">
-        <CImage src={afyaLinkLogoWhite} width={200} />
-      </CHeaderBrand>
-
-      <CHeaderNav className="mx-auto">
-        <CNavItem>
-          <CNavLink href="/" style={{ color: '#096BB0' }}>
-            HOME
-          </CNavLink>
-        </CNavItem>
-        <CNavItem>
-          <CNavLink href="/apps" style={{ color: '#096BB0' }}>
-            APPS
-          </CNavLink>
-        </CNavItem>
-      </CHeaderNav>
-      <CHeaderNav>
-        <CNavItem className="border-1 border-[#096BB0] rounded-2xl w-36 mr-4">
-          <CNavLink href="/register" className="text-[#096BB0] text-center font-bold">
-            SIGN UP
-          </CNavLink>
-        </CNavItem>
-        <CNavItem className="bg-[#096BB0] rounded-2xl w-36 ">
-          <CNavLink href="/login" className="text-white text-center font-bold">
-            LOGIN
-          </CNavLink>
-        </CNavItem>
-      </CHeaderNav>
-    </CContainer>
-  </CHeader>
-)
+import LandingPageHeader from './LandingPageHeader/LandingPageHeader'
 
 const Footer = () => (
   <footer className="footer bg-light text-dark py-4">
@@ -194,7 +160,7 @@ const Apps = () => {
         backgroundRepeat: false,
       }}
     >
-      <Header />
+      <LandingPageHeader />
       <div className="text-center my-6">
         {/* <h1 className="text-gray-600">AFYALINK APPS</h1> */}
         <p className="text-xl mt-2 text-gray-500">

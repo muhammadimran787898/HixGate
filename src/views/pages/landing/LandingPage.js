@@ -32,16 +32,17 @@ import {
   CNav,
   CCardImage,
 } from '@coreui/react'
+import styles from './Header.module.css'
 import Stepper from 'react-stepper-horizontal'
 import { cilCheckCircle, cilSearch } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import '@coreui/coreui/dist/css/coreui.min.css'
-import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 import lights from '../../../../src/assets/images/whitebg.png'
-
+import LandingPageHeader from '@src/components/LandingPageHeader/LandingPageHeader'
 const LandingPage = () => {
   const [activeStep, setActiveStep] = useState(0)
+
   const navigate = useNavigate()
 
   const features = [
@@ -179,41 +180,6 @@ const LandingPage = () => {
         </CCol>
       </CRow>
     </CContainer>
-  )
-
-  const Header = () => (
-    <CHeader>
-      <CContainer className="d-flex justify-content-between align-items-center bg-transparent">
-        <CHeaderBrand href="/" className="me-0">
-          <CImage src={afyaLinkLogoWhite} width={200} />
-        </CHeaderBrand>
-
-        <CHeaderNav className="mx-auto">
-          <CNavItem>
-            <CNavLink href="/" style={{ color: '#096BB0' }}>
-              HOME
-            </CNavLink>
-          </CNavItem>
-          <CNavItem>
-            <CNavLink href="/apps" style={{ color: '#096BB0' }}>
-              APPS
-            </CNavLink>
-          </CNavItem>
-        </CHeaderNav>
-        <CHeaderNav>
-          <CNavItem className="border-1 border-[#096BB0] rounded-2xl w-36 mr-4">
-            <CNavLink href="/register" className="text-[#096BB0] text-center font-bold">
-              SIGN UP
-            </CNavLink>
-          </CNavItem>
-          <CNavItem className="bg-[#096BB0] rounded-2xl w-36 ">
-            <CNavLink href="/login" className="text-white text-center font-bold">
-              LOGIN
-            </CNavLink>
-          </CNavItem>
-        </CHeaderNav>
-      </CContainer>
-    </CHeader>
   )
 
   const [viewSearch, setViewSearch] = useState(false)
@@ -354,7 +320,7 @@ const LandingPage = () => {
   )
   return (
     <div style={bgStyle} className="bg-white" data-coreui-theme="light">
-      <Header />
+      <LandingPageHeader />
 
       <div
         className="m-auto w-full  flex flex-col align-middle justify-center items-center"
