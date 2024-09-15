@@ -116,8 +116,8 @@ const SignupForm = () => {
                 <span className="text-blue-400">AfyaLink</span> PORTAL
               </p>
               <p className="text-lg m-4 text-white">
-                Empowering Healthcare Innovation! <br /> We are committed to fostering the future of
-                healthcare technology by providing seamless access to national health registries.
+                Accelerate Connectivity of your health facility to the digital superhighway with
+                Developer-First HIE APIs
               </p>
             </div>
           </div>
