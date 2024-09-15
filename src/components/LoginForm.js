@@ -62,8 +62,8 @@ const LoginForm = () => {
               <span className="text-blue-800">AfyaLink</span> Developer's Portal
             </p>
             <p className="text-lg m-4">
-              Empowering Healthcare Innovation! <br /> We are committed to fostering the future of
-              healthcare technology by providing seamless access to national health registries.
+              Accelerate Connectivity of your health facility to the digital superhighway with
+              Developer-First HIE APIs
             </p>
           </div>
           <div className="lg:w-1/2 w-full lg:py-8 lg:px-8 py-4 px-2 m-4">

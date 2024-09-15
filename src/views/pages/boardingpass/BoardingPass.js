@@ -70,10 +70,10 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
 
-  console.log(userBoardingPasses)
+  // console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
-    ? [...new Set(userOrganizations.map((org) => org.organization_name))]
+    ? [...new Set(userOrganizations?.map((org) => org.organization_name))]
     : []
   const [isLoading, setIsLoading] = useState(true)
   const navigate = useNavigate()
@@ -87,8 +87,8 @@ const BoardingPass = () => {
   useEffect(() => {
     setIsLoading(true)
     if (Array.isArray(userBoardingPasses)) {
-      console.log(accessTypeFilter);
-      const filtered = userBoardingPasses.filter(
+      console.log(accessTypeFilter)
+      const filtered = userBoardingPasses?.filter(
         (pass) =>
           (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
           (organizationFilter === '' ||
@@ -212,9 +212,11 @@ const BoardingPass = () => {
           },
         },
       )
-
+      if (response.data.message.status === 'error') {
+      } else {
+        setFilteredCards(response.data.message)
+      }
       // setUserBoardingPasses(response.data.message)
-      setFilteredCards(response.data.message)
       console.log(response)
       // toastNotification('Boarding passes fetched successfully', 'success')
     } catch (error) {
@@ -317,12 +319,13 @@ const BoardingPass = () => {
     }
   }
 
+  // console.log(filteredCards)
   const pendingCards = filteredCards
-    .filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+    ?.filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
     .reverse()
 
   const approvedCards = filteredCards
-    .filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+    ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
     .reverse()
 
   const BoardingPassesList = () => {
@@ -347,14 +350,14 @@ const BoardingPass = () => {
             value={organizationFilter}
             onChange={(e) => {
               setOrganizationFilter(e.target.value)
-              console.log(e.target.value)
+              // console.log(e.target.value)
               if (e.target.value) {
                 fetchBoardingPassesByOrganization(e.target.value)
               }
             }}
             options={[
               { label: 'Select a Facility', value: '' },
-              ...uniqueOrganizations.map((entity) => ({ label: entity, value: entity })),
+              ...uniqueOrganizations?.map((entity) => ({ label: entity, value: entity })),
             ]}
           />
           <CFormInput
@@ -381,14 +384,14 @@ const BoardingPass = () => {
                       <CIcon icon={cilLibraryAdd} height={40} color="white" className="mb-3" />
                       <p className="text-xl font-semibold text-gray-600">Request New Auth</p>
                       <p className="text-md text-gray-500 mt-1">
-                        Click here to make a new Authorization request
+                        No credentials created yet. Make a new authorization request.
                       </p>
                     </CCardBody>
                   </div>
                 </>
               ) : (
                 <>
-                  {pendingCards.map((card, index) => (
+                  {pendingCards?.map((card, index) => (
                     <CCard key={index} className="w-60 my-3 border rounded-lg">
                       <div className="bg-white py-2 px-3 text-center text-sm font-semibold flex items-center justify-center">
                         <div
@@ -526,7 +529,7 @@ ${getStatusStyle(card.workflow_state)}
             <>
               <h2 className="text-lg mb-1 ml-2 text-[#176BB1]">COMPLETED</h2>
               <div className="mx-1 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {approvedCards.map((card, index) => (
+                {approvedCards?.map((card, index) => (
                   <CCard key={index} className="my-1 border rounded-xl">
                     <div
                       className={`py-1 text-center text-sm font-semibold ${getStatusColorClasses(
@@ -815,7 +818,7 @@ ${getStatusStyle(card.workflow_state)}
                     </p>
                     <p>
                       <strong>Products:</strong>
-                      {selectedCard.products.map((product, index) => (
+                      {selectedCard?.products?.map((product, index) => (
                         <span
                           key={index}
                           className="bg-gray-200 dark:bg-gray-600 p-1 m-1 rounded-lg text-sm"

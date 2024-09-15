@@ -214,7 +214,8 @@ const LandingPage = () => {
         <div className="text-gray-800">
           <h1 className="text-4xl mb-4 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
           <p className="text-2xl text-[#2474ad] mb-4 ">
-            Streamline Healthcare Access with Our Integrated API Solutions
+            Accelerate Connectivity of your health facility to the digital superhighway with
+            Developer-First HIE APIs
           </p>
           <CButton
             type="button"

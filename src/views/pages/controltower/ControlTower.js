@@ -113,7 +113,7 @@ const Dashboard = () => {
             const result = await fetchBoardingPassesByOrganization(org.organization_name)
 
             if (result) {
-              const orgBoardingPasses = result.map((pass) => ({
+              const orgBoardingPasses = result?.map((pass) => ({
                 ...pass,
                 organization: org.organization_name,
               }))

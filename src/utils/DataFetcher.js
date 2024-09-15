@@ -52,7 +52,7 @@ const DataFetcher = ({ children }) => {
       try {
         const passes = await fetchBoardingPassesByOrganization(org.organization_name)
         if (passes) {
-          const orgBoardingPasses = passes.map((pass) => ({
+          const orgBoardingPasses = passes?.map((pass) => ({
             ...pass,
             organization: org.organization_name,
           }))
