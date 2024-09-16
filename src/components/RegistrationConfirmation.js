@@ -104,13 +104,13 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen align-top">
+    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen align-top p-3">
       <CCardHeader className="text-center bg-gray-100">
         {/* SVG */}
         <div className="mb-1 ">
           <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
         </div>
-        <h2 className="text-2xl font-bold">Verify Your Details and Create Your Account</h2>
+        <h2 className="text-2xl font-bold text-gray-600">Verify Your Details and Create Your Account</h2>
         <p className="text-gray-600 ">
           Confirm that the information below is correct and submit to sign up.
         </p>

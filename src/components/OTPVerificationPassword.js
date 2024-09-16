@@ -129,7 +129,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl p-6 shadow-lg rounded-lg" color="light">
-        <CCardHeader className="bg-gray-100 dark:bg-gray-900 text-center mb-4">
+        <CCardHeader className="bg-gray-100  text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">
             The One-Time Password (OTP) will be sent to your registered phone number for
