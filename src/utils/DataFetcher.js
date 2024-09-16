@@ -12,8 +12,10 @@ const DataFetcher = ({ children }) => {
     useGlobalData()
 
   const currentUserEmail = getCookie('loggedInUserEmail')
+  console.log(currentUserEmail)
 
   useEffect(() => {
+    console.log('fetching data')
     const fetchData = async () => {
       setIsLoading(true)
       if (currentUserEmail) {
@@ -22,24 +24,37 @@ const DataFetcher = ({ children }) => {
       setIsLoading(false)
     }
     fetchData()
-  }, [currentUserEmail])
+  }, [
+    currentUserEmail,
+    setIsLoading,
+    setUserOrganizations,
+    setUserBoardingPasses,
+    setBoardingPassCounts,
+  ])
 
   const fetchUserOrganizations = async () => {
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
         { email: currentUserEmail },
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `Basic ${encodedCredentials}`,
           },
         },
       )
 
-      const organizations = response.data.message.result
+      console.log(response)
+      console.log('Fetch successful')
+      const organizations = response.data.message.result || []
+      console.log(organizations)
 
       setUserOrganizations(organizations)
-      await fetchAllBoardingPasses(organizations)
+      if (organizations.length > 0) {
+        await fetchAllBoardingPasses(organizations)
+      }
     } catch (error) {
       console.error('Failed to fetch organizations:', error)
       // Handle error (e.g., show toast notification)
@@ -77,6 +92,7 @@ const DataFetcher = ({ children }) => {
           },
         },
       )
+      console.log(response.data.message)
       return response.data.message
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)

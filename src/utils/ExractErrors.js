@@ -102,4 +102,36 @@ const extractLoginError = (error) => {
   }
 }
 
-export { extractUserError, extractResponseError, extractLoginError }
+function extractDuplicateError(errorObject) {
+  // Check if the status code is 417 (Expectation Failed)
+  if (errorObject.status === 417) {
+    try {
+      // Parse the data string to get the request body
+      const requestBody = JSON.parse(errorObject.config.data)
+
+      // Define the fields to check for duplicates
+      const fieldsToCheck = ['email', 'phoneNumber', 'identification_number']
+
+      // Check each field for potential duplicates
+      for (const field of fieldsToCheck) {
+        if (requestBody[field]) {
+          return {
+            isDuplicate: true,
+            field: field,
+            value: requestBody[field],
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error parsing request data:', error)
+    }
+  }
+
+  // If no duplicate is found or status is not 417
+  return {
+    isDuplicate: false,
+    message: 'No duplicate error found or error is not related to duplicates.',
+  }
+}
+
+export { extractUserError, extractResponseError, extractLoginError, extractDuplicateError }

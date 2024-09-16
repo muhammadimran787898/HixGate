@@ -71,10 +71,13 @@ const OrganizationRegistrationStepper = () => {
         {currentStep === 4 && (
           <Confirmation currentStep={currentStep} setCurrentStep={setCurrentStep} />
         )}
-        {/* {currentStep === 5 && <RequestCredentialsForm />} */}
       </div>
     </div>
   )
 }
 
 export default OrganizationRegistrationStepper
+
+{
+  /* {currentStep === 5 && <RequestCredentialsForm />} */
+}
