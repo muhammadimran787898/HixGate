@@ -1,5 +1,6 @@
 import React from 'react'
 import Protected from './Protected'
+import AfyaLinkSupport from './components/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -67,6 +68,7 @@ const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
+const Support = React.lazy(() => import('./views/pages/support/Support'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -126,6 +128,7 @@ const routes = [
   { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
+  { path: '/support', name: 'Support', element: Support },
 ]
 
 export default routes

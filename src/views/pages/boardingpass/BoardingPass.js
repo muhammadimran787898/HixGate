@@ -86,7 +86,7 @@ const BoardingPass = () => {
 
   useEffect(() => {
     if (userBoardingPasses.length > 0) {
-      setIsLoading(true)
+      // setIsLoading(true)
       if (Array.isArray(userBoardingPasses)) {
         console.log(accessTypeFilter)
         const filtered = userBoardingPasses?.filter(
@@ -102,9 +102,10 @@ const BoardingPass = () => {
       } else {
         setFilteredCards([])
       }
-      setIsLoading(false)
+      // setIsLoading(false)
     } else {
     }
+    // setIsLoading(false)
   }, [accessTypeFilter, organizationFilter, passIdFilter, selectedOrg, userBoardingPasses])
   const handleRequestNewAuth = () => {
     setShowRequestForm(true)
@@ -215,7 +216,9 @@ const BoardingPass = () => {
           },
         },
       )
-      if (response.data.message.status === 'error') {
+
+      console.log(response)
+      if (response.data.message.status && response.data.message.status === 'error') {
       } else {
         setFilteredCards(response.data.message)
       }
@@ -747,6 +750,7 @@ ${getStatusStyle(card.workflow_state)}
                         onClick={() => {
                           setIsLoading(true)
                           selectedOrganizationHandler(org)
+                          setIsLoading(false)
                         }}
                         className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
                       >

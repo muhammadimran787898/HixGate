@@ -37,6 +37,8 @@ const Dashboard = () => {
   const currentUserEmail = getCookie('loggedInUserEmail')
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
 
+  console.log(boardingPassCounts)
+
   const updateBoardingPassCounts = (userBoardingPasses) => {
     const counts = userBoardingPasses.reduce(
       (acc, pass) => {

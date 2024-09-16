@@ -42,7 +42,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         {
           headers: {
             Authorization: `Basic ${encodedCredentials}`,
-            'Accept-Encoding': '*',
+            // 'accept-encoding': '*',
             // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
           },
         },

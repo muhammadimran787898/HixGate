@@ -11,6 +11,9 @@ import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }) => {
   const [facilityCode] = useAtom(facilityCodeAtom)
   const [, setFacilityData] = useAtom(facilityDataAtom)
@@ -22,7 +25,9 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     axios
       .get(url, {
         headers: {
-          Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+          Authorization: `Basic ${encodedCredentials}`,
+
+          // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
         },
       })
       .then((res) => res.data)
@@ -35,7 +40,8 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 
   const { data: facilityDetails, error: facilityError } = useSWR(
     isVerified
-      ? `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
+      ? // ? `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
       : null,
     fetcher,
   )
@@ -58,7 +64,6 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     setError('Facility Data', { type: 'manual', message: errorMessage })
   }
 
-
   const handleOtpInputChange = (index, value) => {
     if (value && index < otpDigits.length - 1) {
       inputRefs.current[index + 1].focus()
@@ -77,11 +82,13 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-validate-otp`,
         otpVerificationData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
           },
         },
       )

@@ -163,7 +163,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               render={({ field }) => (
                 <CFormSelect id="package" {...field}>
                   <option value="">Select a gateway</option>
-                  <option value="Kenya Digital Superhighway">
+                  <option value="Kenya Digital Health Superhighway">
                     Kenya Digital Health Superhighway
                   </option>
                   <option value="Fintech Gateway">Fintech Gateway</option>
