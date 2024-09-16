@@ -104,7 +104,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
+    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen align-top">
       <CCardHeader className="text-center bg-gray-100">
         {/* SVG */}
         <div className="mb-1 ">

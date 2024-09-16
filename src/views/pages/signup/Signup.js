@@ -122,7 +122,7 @@ const SignupForm = () => {
             </div>
           </div>
           {/* ------------------- CASTLE REGISTRATION PROCESS -------------------*/}
-          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6">
+          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto">
             {renderStep()}
           </div>
         </div>
