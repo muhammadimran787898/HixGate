@@ -18,6 +18,8 @@ const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 
+
+
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
     method,
@@ -92,6 +94,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       reset()
       navigate('/login')
     } catch (error) {
+      const duplicateError = extractUserError(error)
+      console.log(duplicateError)
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
       console.error('Error response:', error)

@@ -45,6 +45,7 @@ const App = () => {
 
   const userToken = () => {
     return `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
+    // return `token 6df486f5b4150c8:e378d428732b22f`
   }
 
   const frappeConfig = {

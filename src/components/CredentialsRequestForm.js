@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import Multiselect from './Multiselect'
+import { InfoIcon } from 'lucide-react'
 import axios from 'axios'
 import { extractResponseError, extractUserError } from '@src/utils/ExractErrors'
 import {
@@ -24,9 +25,12 @@ const encodedCredentials = btoa(
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
   const [isLoadind, setIsLoading] = useState(false)
+  const [isSystemInstalled, setIsSystemInstalled] = useState(null)
   const {
     control,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -64,8 +68,26 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
       setIsLoading(false)
     }
   }
+  const watchSystemInstalled = watch('system_installed')
+
+  useEffect(() => {
+    if (watchSystemInstalled === 'false') {
+      setValue('base_url', 'example.com')
+      setValue('callback_url', 'example.com')
+      setValue('validate_url', 'example.com')
+      setValue('public_key', 'PUBLIC KEY')
+      setValue('private_key', 'PUBLIC CERTIFICATE')
+    }
+  }, [watchSystemInstalled, setValue])
 
   const handleSystemApplicationDetails = async (data) => {
+    // if (isSystemInstalled === false) {
+    //   // console.log('User will be contacted for system deployment')
+    //   // Add logic to handle the case when the system is not installed
+    // } else {
+    //   console.log('Form submitted:', data)
+    //   // Add logic to handle the form submission when the system is installed
+    // }
     const formattedData = {
       ...data,
       applications: data.applications.map((app) => app.value),
@@ -80,6 +102,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
     <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
       <div className="my-2 mt-2 text-left">
         <div className="flex flex-wrap -mx-2">
+          {/* Organization field */}
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="organization">
               Facility<span className="text-red-600 text-md">*</span>
@@ -87,7 +110,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             <Controller
               name="organization"
               control={control}
-              defaultValue="Nairobi Hospital"
+              defaultValue=""
               rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
@@ -104,8 +127,10 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               <span className="text-red-500">{errors.organization.message}</span>
             )}
           </div>
+
+          {/* System field */}
           <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="package">
+            <CFormLabel htmlFor="system_name">
               System<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
@@ -113,9 +138,10 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               control={control}
               rules={{ required: 'System is required' }}
               render={({ field }) => (
-                <CFormSelect id="system_name" {...field} disabled={false}>
+                <CFormSelect id="system_name" {...field}>
                   <option value="">Select a system</option>
                   <option value="Tiberbu HMIS">Tiberbu HMIS</option>
+                  {/* Add more system options here */}
                 </CFormSelect>
               )}
             />
@@ -123,24 +149,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
-          {/* <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_name">
-              System name<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="system_name"
-              control={control}
-              // defaultValue="HRSsssssssssssssssss"
-              rules={{ required: 'System name is required' }}
-              render={({ field }) => (
-                <CFormInput id="system_name" {...field} placeholder="Enter system name" />
-              )}
-            />
-            {errors.system_name && (
-              <span className="text-red-500">{errors.system_name.message}</span>
-            )}
-          </div> */}
         </div>
+
         <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
@@ -149,166 +159,204 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             <Controller
               name="package"
               control={control}
-              // defaultValue="Mango Flavor"
               rules={{ required: 'Gateway is required' }}
               render={({ field }) => (
-                <CFormSelect id="package" {...field} disabled={false}>
+                <CFormSelect id="package" {...field}>
                   <option value="">Select a gateway</option>
-                  <option value="Kenya Digital Superhighway">
+                  <option value="Kenya Digital Health Superhighway">
                     Kenya Digital Health Superhighway
                   </option>
                   <option value="Fintech Gateway">Fintech Gateway</option>
-                  {/* <option value="Kenya Airways">Kenya Airways</option> */}
                 </CFormSelect>
               )}
             />
             {errors.package && <span className="text-red-500">{errors.package.message}</span>}
           </div>
+
+          {/* System Installation Check */}
           <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="authorization_type">
-              Authorization Type<span className="text-red-600 text-md">*</span>
+            <CFormLabel htmlFor="system_installed">
+              Do you have this system installed?
+              <span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
-              name="authorization_type"
+              name="system_installed"
               control={control}
-              rules={{ required: 'Authorization type is required' }}
+              rules={{ required: 'This information is required' }}
               render={({ field }) => (
                 <CFormSelect
-                  id="authorization_type"
+                  id="system_installed"
                   {...field}
-                  value={field.value}
-                  // disabled={true}
+                  onChange={(e) => {
+                    field.onChange(e)
+                    setIsSystemInstalled(e.target.value === 'true')
+                  }}
                 >
-                  <option value="">Select an authorization type</option>
-                  <option value="U">UAT</option>
-                  <option value="P">Prod</option>
+                  <option value="">Select an option</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
                 </CFormSelect>
               )}
             />
-            {errors.authorization_type && (
-              <span className="text-red-500">{errors.authorization_type.message}</span>
+            {errors.system_installed && (
+              <span className="text-red-500">{errors.system_installed.message}</span>
             )}
           </div>
         </div>
-        <div className="flex flex-wrap -mx-2">
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_url">
-              Base URL<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <CInputGroup>
-              <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-              <Controller
-                name="base_url"
-                control={control}
-                // defaultValue="hrs.com"
-                rules={{
-                  required: 'Base URL is required',
-                  pattern: {
-                    value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: 'Enter a valid URL',
-                  },
-                }}
-                render={({ field }) => (
-                  <CFormInput id="system_url" {...field} placeholder="example.com" />
-                )}
-              />
-            </CInputGroup>
-            {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
-          </div>
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_url">
-              Calback URL<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <CInputGroup>
-              <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-              <Controller
-                name="callback_url"
-                control={control}
-                // defaultValue="hrs.com"
-                rules={{
-                  required: 'Callback URL is required',
-                  pattern: {
-                    value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: 'Enter a valid URL',
-                  },
-                }}
-                render={({ field }) => (
-                  <CFormInput id="system_url" {...field} placeholder="example.com" />
-                )}
-              />
-            </CInputGroup>
-            {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
-          </div>
-        </div>
-        <div className="mb-4">
-          <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
-          <CInputGroup>
-            <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-            <Controller
-              name="validate_url"
-              control={control}
-              rules={{
-                required: false,
-                pattern: {
-                  value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                  message: 'Enter a valid URL',
-                },
-              }}
-              render={({ field }) => (
-                <CFormInput id="system_url" {...field} placeholder="example.com" />
-              )}
-            />
-          </CInputGroup>
-          {errors.system_url && <span className="text-red-500">{errors.system_url.message}</span>}
-        </div>
 
-        <div className="flex flex-wrap -mx-2">
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="public_key">
-              Public Key<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="public_key"
-              control={control}
-              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
-              rules={{ required: 'Public key is required' }}
-              render={({ field }) => (
-                <CFormTextarea id="public_key" {...field} rows="8" placeholder="Enter public key" />
-              )}
-            />
-            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
-          </div>
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="public_key">
-              Signed Certificate<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="signed_certificate"
-              control={control}
-              // defaultValue="kasjd903wjhe9823jdi09wjd9oqjwd"
-              rules={{ required: 'Signed Certificate is required' }}
-              render={({ field }) => (
-                <CFormTextarea
-                  id="signed_certificate"
-                  {...field}
-                  rows="8"
-                  placeholder="Enter Signed Certificate"
+        {isSystemInstalled === true && (
+          <>
+            <div className="flex flex-wrap -mx-2">
+              {/* Base URL field */}
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="base_url">
+                  Base URL<span className="text-red-600 text-md">*</span>
+                </CFormLabel>
+                <CInputGroup>
+                  <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                  <Controller
+                    name="base_url"
+                    control={control}
+                    rules={{
+                      required: 'Base URL is required',
+                      pattern: {
+                        value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                        message: 'Enter a valid URL',
+                      },
+                    }}
+                    render={({ field }) => (
+                      <CFormInput id="base_url" {...field} placeholder="example.com" />
+                    )}
+                  />
+                </CInputGroup>
+                {errors.base_url && <span className="text-red-500">{errors.base_url.message}</span>}
+              </div>
+
+              {/* Callback URL field */}
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="callback_url">
+                  Callback URL<span className="text-red-600 text-md">*</span>
+                </CFormLabel>
+                <CInputGroup>
+                  <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                  <Controller
+                    name="callback_url"
+                    control={control}
+                    rules={{
+                      required: 'Callback URL is required',
+                      pattern: {
+                        value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                        message: 'Enter a valid URL',
+                      },
+                    }}
+                    render={({ field }) => (
+                      <CFormInput id="callback_url" {...field} placeholder="example.com" />
+                    )}
+                  />
+                </CInputGroup>
+                {errors.callback_url && (
+                  <span className="text-red-500">{errors.callback_url.message}</span>
+                )}
+              </div>
+            </div>
+            <div className="mb-4">
+              <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
+              <CInputGroup>
+                <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                <Controller
+                  name="validate_url"
+                  control={control}
+                  rules={{
+                    required: false,
+                    pattern: {
+                      value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                      message: 'Enter a valid URL',
+                    },
+                  }}
+                  render={({ field }) => (
+                    <CFormInput id="system_url" {...field} placeholder="example.com" />
+                  )}
                 />
+              </CInputGroup>
+              {errors.system_url && (
+                <span className="text-red-500">{errors.system_url.message}</span>
               )}
-            />
-            {errors.public_key && <span className="text-red-500">{errors.public_key.message}</span>}
+            </div>
+
+            <div className="flex flex-wrap -mx-2">
+              {/* Public Key field */}
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="public_key">
+                  Public Key<span className="text-red-600 text-md">*</span>
+                </CFormLabel>
+                <Controller
+                  name="public_key"
+                  control={control}
+                  rules={{ required: 'Public key is required' }}
+                  render={({ field }) => (
+                    <CFormTextarea
+                      id="public_key"
+                      {...field}
+                      rows="8"
+                      placeholder="Enter public key"
+                    />
+                  )}
+                />
+                {errors.public_key && (
+                  <span className="text-red-500">{errors.public_key.message}</span>
+                )}
+              </div>
+
+              {/* Signed Certificate field */}
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="signed_certificate">
+                  Signed Certificate<span className="text-red-600 text-md">*</span>
+                </CFormLabel>
+                <Controller
+                  name="private_key"
+                  control={control}
+                  rules={{ required: 'Signed Certificate is required' }}
+                  render={({ field }) => (
+                    <CFormTextarea
+                      id="private_key"
+                      {...field}
+                      rows="8"
+                      placeholder="Enter Signed Certificate"
+                    />
+                  )}
+                />
+                {errors.private_key && (
+                  <span className="text-red-500">{errors.signed_certificate.message}</span>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* Products field */}
+        <div className="w-full px-2 mb-4">
+          <CFormLabel htmlFor="products">
+            Products<span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <Multiselect
+            options={applicationOptions}
+            control={control}
+            defaultSelectValue={defaultAppOptions}
+          />
+        </div>
+      </div>
+
+      {isSystemInstalled === false && (
+        <div className="my-3 p-1 bg-blue-50 border border-blue-200 rounded-md shadow-sm">
+          <div className="flex items-center space-x-3">
+            <InfoIcon className="w-6 h-6 text-blue-500" />
+            <p className="text-[#176BB1] mt-2">
+              You will be contacted to facilitate deployment of the selected HMIS system in order to
+              obtain credentials.
+            </p>
           </div>
         </div>
-
-        <CFormLabel htmlFor="authorization_type">
-          Products<span className="text-red-600 text-md">*</span>
-        </CFormLabel>
-        <Multiselect
-          options={applicationOptions}
-          control={control}
-          defaultSelectValue={defaultAppOptions}
-        />
-      </div>
+      )}
 
       <CButton
         type="submit"
@@ -316,10 +364,16 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
         className="w-full py-2"
         style={{ backgroundColor: '#176BB1' }}
       >
-        Submit Authorization Request
+        {isSystemInstalled === false ? 'Request System Deployment' : 'Submit Authorization Request'}
       </CButton>
     </CForm>
   )
 }
 
 export default RequestCredentialsForm
+
+// frappehelpdesk
+// install locally
+// create doctype called HDticket
+// get all documents linked to this user
+// hd ticket
