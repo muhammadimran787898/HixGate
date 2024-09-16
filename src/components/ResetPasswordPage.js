@@ -80,6 +80,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     }
 
     console.log(newUserData)
+    reset()
     /* try {
       const response = await fetcher(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,

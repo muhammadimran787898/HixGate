@@ -193,11 +193,18 @@ const IdentityVerification = ({
               <CFormLabel>
                 {selectedOption === 'National ID' ? 'ID Number' : 'Organization ID'}
               </CFormLabel>
+             
               <CFormInput
-                placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
-                {...register('identification_number', { required: true })}
-                className="bg-white text-gray-500"
-              />
+                  type="text"
+                  {...register('identification_number', { required: true })}
+                  placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
+                  className="w-full p-2  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  style={{
+                    backgroundColor: 'white',
+                    color: '#1f2937', 
+                    borderColor: '#3b82f6',
+                  }}
+                />
               {idVerificationError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {idVerificationError.message}

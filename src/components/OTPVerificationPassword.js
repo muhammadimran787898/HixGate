@@ -127,9 +127,9 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
   }
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <CCard className="w-full max-w-xl p-6 shadow-lg rounded-lg">
-        <CCardHeader className="text-center mb-4">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
+      <CCard className="w-full max-w-xl p-6 shadow-lg rounded-lg" color="light">
+        <CCardHeader className="bg-gray-100 dark:bg-gray-900 text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">
             The One-Time Password (OTP) will be sent to your registered phone number for
@@ -137,7 +137,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
           </p>
         </CCardHeader>
         <CCardBody>
-          <div className="flex items-center justify-evenly border border-blue-300 p-4 rounded-lg mb-6">
+          <div className="flex items-center justify-evenly border-1 border-blue-500 p-4 rounded-lg mb-6">
             <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
               <CIcon
                 icon={cilScreenSmartphone}
@@ -157,17 +157,22 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
           {/* OTP Input */}
           {otpSent ? (
             <form onSubmit={handleSubmit(handleVerifyOtp)}>
-              <p>Please enter the OTP sent to your mobile number.</p>
+              <p className="text-gray-600">Please enter the OTP sent to your mobile number.</p>
               <div className="flex justify-center mb-4">
                 <CInputGroup className="otp-input-group">
                   {otpDigits.map((digit, index) => (
                     <CFormInput
                       key={index}
-                      className="otp-input m-2 text-center border-2"
                       maxLength="1"
                       value={digit}
                       onChange={(e) => handleOtpInputChange(index, e.target.value)}
                       ref={(el) => (inputRefs.current[index] = el)}
+                      className="w-full p-2 mx-1 text-center  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      style={{
+                        backgroundColor: 'white',
+                        color: '#1f2937', 
+                        borderColor: '#3b82f6',
+                      }}
                     />
                   ))}
                 </CInputGroup>
@@ -183,7 +188,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p className="mb-2">Click below to send OTP to your registered mobile number.</p>
+              <p className="mb-2 text-gray-600">Click below to send OTP to your registered mobile number.</p>
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (
