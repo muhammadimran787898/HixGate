@@ -19,6 +19,7 @@ const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 // Pages
 const LoginPage = React.lazy(() => import('./views/pages/loginpage/LoginPage'))
 const Signup = React.lazy(() => import('./views/pages/signup/Signup'))
+const ForgotPassword = React.lazy(() => import('./views/pages/forgotPassword/ForgotPassword'))
 const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
@@ -108,6 +109,7 @@ const App = () => {
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
                   <Route path="/register" name="Signup Page" element={<Signup />} />
+                  <Route path="/forgot-password" name="Forgot Password Page" element={<ForgotPassword />} />
                   <Route path="*" name="Home" element={<DefaultLayout />} />
                 </Routes>
                 {/* </DataFetcher> */}

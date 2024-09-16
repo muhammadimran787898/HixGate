@@ -16,9 +16,9 @@ const RedirectToAfyangu = () => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg">
+      <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
         <CCardHeader>
-          <h3>Account Not Found</h3>
+          <h3 className='text-gray-600'>Account Not Found</h3>
         </CCardHeader>
         <CCardBody>
           <div>
