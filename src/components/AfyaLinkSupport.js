@@ -271,7 +271,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
 
   return (
     <CCard>
-      <CCardBody className="bg-blue-100 p-6">
+      <CCardBody className="bg-blue-50 p-6">
         <h2 className="text-2xl font-bold mb-4 text-center">HMIS Integration: UAT Credentials</h2>
 
         {existingTicket ? (
@@ -279,7 +279,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
         ) : (
           <>
             {/* <ProcessOverview /> */}
-            <p className="mb-6 text-gray-700 bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+            <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
               Please fill out the form below to request UAT credentials. These credentials will give
               you access to a sandboxed environment where you can safely test and validate your
               applications.
@@ -325,7 +325,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
                 <CButton
                   type="submit"
                   color="primary"
-                  className="w-1/2 mt-4 px-4 py-2"
+                  className="w-full mt-4 px-4 py-2"
                   style={{ backgroundColor: '#176BB1', border: '0px' }}
                   disabled={createLoading}
                 >
@@ -338,7 +338,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
 
         <p className="mt-6 text-sm text-gray-600">
           If you need assistance, please contact{' '}
-          <a href="mailto:support@tiberbu.com" className="text-blue-600 hover:underline">
+          <a href="mailto:support@dha.com" className="text-blue-600 hover:underline">
             support@tiberbu.com
           </a>
           .

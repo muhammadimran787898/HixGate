@@ -73,6 +73,7 @@ const DataFetcher = ({ children }) => {
           }))
           allBoardingPasses.push(...orgBoardingPasses)
         }
+        console.log(allBoardingPasses)
       } catch (error) {
         console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
       }

@@ -110,7 +110,7 @@ const IdentityVerification = ({
         citizenship: fullData.citizenship,
         identification_type: fullData.identification_type,
         identification_number: fullData.identification_number,
-        birth_date: fullData.birth_date,
+        birth_date: '1990-01-01',
       }
       setUserDataFromCR(retrievedData)
       // toastNotification('Successfully retrieved data', 'success')

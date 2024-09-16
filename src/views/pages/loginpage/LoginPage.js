@@ -43,6 +43,8 @@ const LoginPage = () => {
     }
   }, [navigate])
 
+  
+
   const loginHandler = (data) => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
