@@ -58,6 +58,12 @@ const _nav = [
     to: '/docs',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
+  {
+    component: CNavItem,
+    name: 'Support',
+    to: '/support',
+    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
+  },
 
   // // --------- USER MANAGEMENT ---------------
   // {

@@ -20,11 +20,14 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
   const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState(null)
 
-  const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
-  const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-  const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+  const encodedCredentials = btoa(
+    `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+  )
 
+  // const encodedCredentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
   const onSubmit = async (data) => {
+    console.log(`encoded creds: ${encodedCredentials}`)
+
     setIsLoading(true)
     setApiError(null)
     // fetch-facility-send-otp
@@ -32,19 +35,21 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
 
         { facility_code: data.facilityCode },
         {
           headers: {
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+            Authorization: `Basic ${encodedCredentials}`,
+            'Accept-Encoding': '*',
+            // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
           },
         },
       )
-
+      console.log(response)
       if (response.data.message && response.data.message.otp_record) {
-        // console.log(response)
+        console.log(response)
         setOTPRecord(response.data.message.otp_record)
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')

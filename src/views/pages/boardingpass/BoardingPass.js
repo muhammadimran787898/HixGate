@@ -85,23 +85,26 @@ const BoardingPass = () => {
   }, [userBoardingPasses])
 
   useEffect(() => {
-    setIsLoading(true)
-    if (Array.isArray(userBoardingPasses)) {
-      console.log(accessTypeFilter)
-      const filtered = userBoardingPasses?.filter(
-        (pass) =>
-          (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
-          (organizationFilter === '' ||
-            pass.organization.toLowerCase().includes(organizationFilter.toLowerCase())) &&
-          (passIdFilter === '' ||
-            pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())) &&
-          (!selectedOrg || pass.organization === selectedOrg.organization_name),
-      )
-      setFilteredCards(filtered)
+    if (userBoardingPasses.length > 0) {
+      setIsLoading(true)
+      if (Array.isArray(userBoardingPasses)) {
+        console.log(accessTypeFilter)
+        const filtered = userBoardingPasses?.filter(
+          (pass) =>
+            (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
+            (organizationFilter === '' ||
+              pass.organization.toLowerCase().includes(organizationFilter.toLowerCase())) &&
+            (passIdFilter === '' ||
+              pass.pass_id.toLowerCase().includes(passIdFilter.toLowerCase())) &&
+            (!selectedOrg || pass.organization === selectedOrg.organization_name),
+        )
+        setFilteredCards(filtered)
+      } else {
+        setFilteredCards([])
+      }
+      setIsLoading(false)
     } else {
-      setFilteredCards([])
     }
-    setIsLoading(false)
   }, [accessTypeFilter, organizationFilter, passIdFilter, selectedOrg, userBoardingPasses])
   const handleRequestNewAuth = () => {
     setShowRequestForm(true)

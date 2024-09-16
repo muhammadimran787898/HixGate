@@ -65,97 +65,97 @@ const Dashboard = () => {
     color: '#ffffff',
   }
 
-  useEffect(() => {
-    fetchUserOrganizations()
-  }, [currentUserEmail])
+  // useEffect(() => {
+  //   fetchUserOrganizations()
+  // }, [currentUserEmail])
 
-  const fetchUserOrganizations = async () => {
-    try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
-        {
-          email: currentUserEmail,
-        },
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-          },
-        },
-      )
+  // const fetchUserOrganizations = async () => {
+  //   try {
+  //     const response = await axios.post(
+  //       `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+  //       // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
+  //       {
+  //         email: currentUserEmail,
+  //       },
+  //       {
+  //         headers: {
+  //           Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+  //           // Authorization: `Basic ${encodedCredentials}`,
+  //         },
+  //       },
+  //     )
 
-      // console.log(response.data.message.result)
-      setUserOrganizations(response.data.message.result)
+  //     // console.log(response.data.message.result)
+  //     setUserOrganizations(response.data.message.result)
 
-      if (response.data.message.status) {
-        console.log(response.data.message.error)
-      } else {
-        // console.log(response.data.message)
-        // setOrganizations(response.data.message.result)
-      }
-    } catch (error) {
-      console.error('Failed to fetch organizations:', error)
-      // const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
-    } finally {
-      // setIsLoading(false)
-    }
-  }
+  //     if (response.data.message.status) {
+  //       console.log(response.data.message.error)
+  //     } else {
+  //       // console.log(response.data.message)
+  //       // setOrganizations(response.data.message.result)
+  //     }
+  //   } catch (error) {
+  //     console.error('Failed to fetch organizations:', error)
+  //     // const errorMessage = extractUserError(error)
+  //     toastNotification(errorMessage, 'error')
+  //   } finally {
+  //     // setIsLoading(false)
+  //   }
+  // }
 
-  useEffect(() => {
-    const fetchAllBoardingPasses = async () => {
-      if (userOrganizations.length > 0) {
-        const allBoardingPasses = []
+  // useEffect(() => {
+  //   const fetchAllBoardingPasses = async () => {
+  //     if (userOrganizations & (userOrganizations.length > 0)) {
+  //       const allBoardingPasses = []
 
-        for (const org of userOrganizations) {
-          try {
-            const result = await fetchBoardingPassesByOrganization(org.organization_name)
+  //       for (const org of userOrganizations) {
+  //         try {
+  //           const result = await fetchBoardingPassesByOrganization(org.organization_name)
 
-            if (result) {
-              const orgBoardingPasses = result?.map((pass) => ({
-                ...pass,
-                organization: org.organization_name,
-              }))
-              allBoardingPasses.push(...orgBoardingPasses)
-            } else {
-              console.warn(`No valid data for ${org.organization_name}`)
-            }
-          } catch (error) {
-            console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
-          }
-        }
+  //           if (result) {
+  //             const orgBoardingPasses = result?.map((pass) => ({
+  //               ...pass,
+  //               organization: org.organization_name,
+  //             }))
+  //             allBoardingPasses.push(...orgBoardingPasses)
+  //           } else {
+  //             console.warn(`No valid data for ${org.organization_name}`)
+  //           }
+  //         } catch (error) {
+  //           console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
+  //         }
+  //       }
 
-        // console.log('All boarding passes:', allBoardingPasses)
-        setUserBoardingPasses(allBoardingPasses)
-        updateBoardingPassCounts(allBoardingPasses)
-      }
-    }
+  //       // console.log('All boarding passes:', allBoardingPasses)
+  //       setUserBoardingPasses(allBoardingPasses)
+  //       updateBoardingPassCounts(allBoardingPasses)
+  //     }
+  //   }
 
-    fetchAllBoardingPasses()
-  }, [userOrganizations])
+  //   fetchAllBoardingPasses()
+  // }, [userOrganizations])
 
-  const fetchBoardingPassesByOrganization = async (organizationName) => {
-    try {
-      const encodedOrganization = encodeURIComponent(organizationName)
+  // const fetchBoardingPassesByOrganization = async (organizationName) => {
+  //   try {
+  //     const encodedOrganization = encodeURIComponent(organizationName)
 
-      const response = await axios.get(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
+  //     const response = await axios.get(
+  //       // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facility_boarding_passes?organization=${encodedOrganization}`,
+  //       `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
 
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `Basic ${encodedCredentials}`,
-          },
-        },
-      )
-      return response.data.message
-    } catch (error) {
-      console.error('Failed to fetch boarding passes:', error)
-    } finally {
-    }
-  }
+  //       {
+  //         headers: {
+  //           // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+  //           Authorization: `Basic ${encodedCredentials}`,
+  //         },
+  //       },
+  //     )
+  //     return response.data.message
+  //   } catch (error) {
+  //     console.error('Failed to fetch boarding passes:', error)
+  //   } finally {
+  //   }
+  // }
 
   return (
     <div className="px-4 max-h-screen">
