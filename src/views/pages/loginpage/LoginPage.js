@@ -63,7 +63,8 @@ const LoginPage = () => {
   }
 
   const handleForgotPassword = () => {
-    console.log('Forgot Password clicked')
+    console.log('clicked')
+    navigate('/forgot-password')
   }
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
