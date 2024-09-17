@@ -1,4 +1,3 @@
-import '../'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -10,13 +9,9 @@ import { extractUserError } from '../utils/ExractErrors'
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
-import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
-
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -25,8 +20,7 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      Authorization: `Basic ${encodedCredentials}`,
+      Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
     },
   })
   return response.data
@@ -43,7 +37,6 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   const navigate = useNavigate()
   const [signupMessage, setSignupMessage] = useState('')
 
-  // ------------------------- USING FRAPPE AUTH -------------------------
   const { isLoading } = useFrappeAuth()
 
   const maskedUserData = maskData(userDataFromCR)
@@ -52,18 +45,15 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     Object.keys(maskedUserData).forEach((key) => {
       setValue(key, maskedUserData[key])
     })
-  }, [setValue])
+  }, [setValue, maskedUserData])
 
-  const resetHandler = async (data) => {
-    // console.log('Signup Data: ', data)
-
+  const onSubmit = async (data) => {
     if (data.password !== data.confirmPassword) {
       setForgotPasswordError('Passwords do not match. Please try again.')
       return
     }
 
     const passwordError = enforcePasswordPolicy(data.password)
-    // console.log(passwordError)
     if (passwordError) {
       const suggestedPassword = generateStrongPassword()
       setSignupMessage(suggestedPassword)
@@ -72,24 +62,19 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     }
 
     const newUserData = {
-      // ...userDataFromCR,
-      // password: data.password,
-      email: data.email,
-      // phone: data.phoneNumber,
-      // cr_number: userDataFromCR.cr_id,
+      password: data.password,
+      email: userDataFromCR.email, // Use the email from userDataFromCR
     }
 
-    console.log(newUserData)
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct//api/method/frappe.core.doctype.user.user.reset_password`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
         'POST',
         newUserData,
       )
       // console.log('Success Response:', response)
-      // toastNotification('Registration Successful. Proceed to login', 'success')
-      // navigate('/login')
+      toastNotification('Password Reset Successful. Proceed to login', 'success')
+      navigate('/login')
     } catch (error) {
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
@@ -100,23 +85,19 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
+    <CCard className="w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
       <CCardHeader className="text-center bg-gray-100">
-        {/* SVG */}
-        <div className="mb-1 ">
+        <div className="mb-1">
           <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
         </div>
         <h2 className="text-2xl font-bold">Update your password</h2>
-        <p className="text-gray-600 ">Kindly provide your new password</p>
+        <p className="text-gray-600">Kindly provide your new password</p>
       </CCardHeader>
       <CCardBody>
-        <CForm
-          onSubmit={handleSubmit(resetHandler)}
-          className="grid grid-cols-1 gap-2 mt-2 text-left"
-        >
+        <CForm onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-2 mt-2 text-left">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-2">
             <div>
-              <label className="block mb-2 text-md text-gray-600 ">Password</label>
+              <label className="block mb-2 text-md text-gray-600">Password</label>
               <input
                 type="password"
                 placeholder="Enter your password"
@@ -126,7 +107,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
               {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
             </div>
             <div>
-              <label className="block mb-2 text-md text-gray-600 ">Confirm Password</label>
+              <label className="block mb-2 text-md text-gray-600">Confirm Password</label>
               <input
                 type="password"
                 placeholder="Confirm your password"
@@ -139,9 +120,8 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
             </div>
           </div>
           {signupMessage && (
-            <CCallout className="bg-green-100 border-0  text-green-700 p-1 text-sm px-3">
-              Suggested strong password: {''}
-              <strong>{signupMessage}</strong>
+            <CCallout className="bg-green-100 border-0 text-green-700 p-1 text-sm px-3">
+              Suggested strong password: <strong>{signupMessage}</strong>
             </CCallout>
           )}
           {forgotPasswordError && (
@@ -161,18 +141,6 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
             type="submit"
           >
             <span>Reset Password</span>
-            {/* <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-5 h-5 rtl:-scale-x-100"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                clipRule="evenodd"
-              />
-            </svg> */}
           </button>
         </CForm>
       </CCardBody>
