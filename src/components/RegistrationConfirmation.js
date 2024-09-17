@@ -73,6 +73,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       return
     }
 
+    
+
     const newUserData = {
       ...userDataFromCR,
       password: data.password,
@@ -104,7 +106,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   }
 
   return (
-    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen align-top p-3">
+  <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3">
+    <div className="w-full max-w-xl p-2 shadow-lg rounded-lg p-3">
       <CCardHeader className="text-center bg-gray-100">
         {/* SVG */}
         <div className="mb-1 ">
@@ -115,7 +118,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           Confirm that the information below is correct and submit to sign up.
         </p>
       </CCardHeader>
-      <CCardBody>
+      <CCardBody className="text-center bg-gray-100">
         <div className="">
           <p className="text-left dark:bg-gray-400  p-2 rounded-lg font-bold">
             CLIENT REGISTRY ID: {userDataFromCR.cr_id}
@@ -265,7 +268,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           </button>
         </CForm>
       </CCardBody>
-      <CCardFooter className="text-center mt-4">
+      <CCardFooter className="text-center bg-gray-100 pt-4">
         <p className="text-gray-600">
           Already have an account?{' '}
           <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
@@ -273,7 +276,9 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
           </span>
         </p>
       </CCardFooter>
-    </CCard>
+    
+    </div>
+    </div>
   )
 }
 
