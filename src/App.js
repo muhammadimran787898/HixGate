@@ -90,7 +90,7 @@ const App = () => {
             >
               <UserProvider>
                 {/* <DataFetcher> */}
-                <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} />
+                {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
                 <ToastContainer
                   position="top-right"
                   autoClose={3000}
@@ -109,7 +109,11 @@ const App = () => {
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
                   <Route path="/register" name="Signup Page" element={<Signup />} />
-                  <Route path="/forgot-password" name="Forgot Password Page" element={<ForgotPassword />} />
+                  <Route
+                    path="/forgot-password"
+                    name="Forgot Password Page"
+                    element={<ForgotPassword />}
+                  />
                   <Route path="*" name="Home" element={<DefaultLayout />} />
                 </Routes>
                 {/* </DataFetcher> */}

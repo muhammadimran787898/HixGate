@@ -21,7 +21,7 @@ const SignupForm = () => {
     identification_number: '31709830',
     birth_date: '1995-02-05',
   })
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(3)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -122,7 +122,10 @@ const SignupForm = () => {
             </div>
           </div>
           {/* ------------------- CASTLE REGISTRATION PROCESS -------------------*/}
-          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto">
+          <div
+            id="registrationProcess"
+            className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
+          >
             {renderStep()}
           </div>
         </div>

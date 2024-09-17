@@ -7,7 +7,8 @@ import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
-import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
+
+import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
@@ -17,8 +18,6 @@ import { cilWarning } from '@coreui/icons'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
-
-
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -35,6 +34,7 @@ const fetcher = async (url, method = 'POST', body) => {
 }
 
 const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError }) => {
+  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -46,7 +46,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   const [signupMessage, setSignupMessage] = useState('')
 
   // ------------------------- USING FRAPPE AUTH -------------------------
-  const { isLoading } = useFrappeAuth()
 
   const maskedUserData = maskData(userDataFromCR)
 
@@ -83,6 +82,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 
     console.log(newUserData)
     try {
+      setIsLoading(true)
       const response = await fetcher(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
@@ -100,6 +100,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       setSignupError(errorMessage)
       console.error('Error response:', error)
     } finally {
+      setIsLoading(false)
     }
   }
 
@@ -244,24 +245,33 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
             done through your submitted email.
           </CCallout>
 
-          <button
-            className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-            disabled={isLoading}
-            type="submit"
-          >
-            <span>Sign Up</span>
-            {/* <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-5 h-5 rtl:-scale-x-100"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                clipRule="evenodd"
-              />
-            </svg> */}
+          <button className="flex items-center justify-center w-full px-6 py-3 mt-2 text-lg tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+            {isLoading ? (
+              <>
+                <CSpinner
+                  size="sm"
+                  variant="grow"
+                  style={{ width: '1.5rem', height: '1.5rem', margin: 'auto' }}
+                />
+              </>
+            ) : (
+              <>
+                <span>Sign Up</span>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-5 h-5 rtl:-scale-x-100"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </>
+            )}
           </button>
         </CForm>
       </CCardBody>

@@ -26,8 +26,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
   // const encodedCredentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
   const onSubmit = async (data) => {
-    console.log(`encoded creds: ${encodedCredentials}`)
-
     setIsLoading(true)
     setApiError(null)
     // fetch-facility-send-otp
@@ -49,7 +47,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
       )
       console.log(response)
       if (response.data.message && response.data.message.otp_record) {
-        console.log(response)
+        // console.log(response)
         setOTPRecord(response.data.message.otp_record)
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
@@ -84,8 +82,10 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
           <CAlert color="info" className="mt-4">
             <p>
+              This is the unique Registration Number or Master Facility List (MFL) code for the
+              facility you are onboarding. <br />
               If successful, a One Time Pin (OTP) verification message will be sent to the facility
-              admin. Kindly contact them to receive the OTP.
+              administrator. Kindly contact them to receive the OTP.
             </p>
           </CAlert>
         </div>

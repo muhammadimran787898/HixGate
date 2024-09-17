@@ -40,7 +40,8 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
     formState: { errors },
   } = useForm()
   const { createDoc, loading: createLoading, error: createError } = useFrappeCreateDoc()
-
+  const userEmail = getCookie('loggedInUserEmail')
+  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
   const {
     data: tickets,
     loading: fetchLoading,
@@ -60,12 +61,9 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
       'resolution_by',
       'agreement_status',
     ],
-    filters: { raised_by: 'michellemwangim@gmail.com' },
+    filters: { raised_by: userEmail },
     limit: 1, // Most recent ticket
   })
-
-  const userEmail = getCookie('loggedInUserEmail')
-  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
 
   useEffect(() => {
     if (tickets && tickets.length > 0) {
@@ -84,26 +82,35 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
   //   )
   // }
 
-  // if (fetchError) {
-  //   return (
-  //     <CCard>
-  //       <CCardBody className="text-center p-6">
-  //         <CAlert color="danger">Error loading ticket information. Please try again later.</CAlert>
-  //       </CCardBody>
-  //     </CCard>
-  //   )
-  // }
+  if (createError) {
+    console.log(fetchError)
+  }
 
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleString()
   }
 
   const onSubmit = async (data) => {
+    console.log('Frappe configuration:', {
+      url: frappe.url,
+      isLoggedIn: frappe.isLoggedIn,
+      currentUser: frappe.currentUser,
+      auth: {
+        // Only log the token type and a few characters for security
+        token: frappe.auth.token ? `${frappe.auth.token.slice(0, 5)}...` : 'Not available',
+        tokenType: frappe.auth.tokenType,
+        expires: frappe.auth.expires,
+      },
+      defaultHeaders: frappe.defaultHeaders,
+      socketServer: frappe.socketServer,
+      isReady: frappe.isReady,
+      isFetching: frappe.isFetching,
+    })
     try {
       const response = await createDoc('HD Ticket', {
         subject: data.subject,
         description: data.description,
-        raised_by: 'michellemwangim@gmail.com',
+        raised_by: userEmail,
         ticket_type: 'HIE UAT CREDENTIALS',
       })
 
@@ -272,13 +279,13 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
   return (
     <CCard>
       <CCardBody className="bg-blue-50 p-6">
-        <h2 className="text-2xl font-bold mb-4 text-center">HMIS Integration: UAT Credentials</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">HMIS Integration Support</h2>
 
         {existingTicket ? (
           renderTicketDetails()
         ) : (
           <>
-            {/* <ProcessOverview /> */}
+            <ProcessOverview />
             <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
               Please fill out the form below to request UAT credentials. These credentials will give
               you access to a sandboxed environment where you can safely test and validate your
@@ -295,24 +302,24 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
               <CFormInput
                 type="text"
                 id="subject"
-                value={`UAT credentials request for ${userName}`}
+                // value={`UAT credentials request for ${userName}`}
                 label="Subject"
                 {...register('subject', { required: 'Subject is required' })}
                 invalid={!!errors.subject}
                 feedback={errors.subject?.message}
-                readOnly
+                // readOnly
               />
               <CFormTextarea
                 id="description"
                 label="Description"
-                value={`UAT credentials request for ${userName}`}
+                // value={`UAT credentials request for ${userName}`}
                 rows="4"
                 {...register('description', { required: 'Description is required' })}
                 invalid={!!errors.description}
                 feedback={errors.description?.message}
-                readOnly
+                // readOnly
               />
-              <CFormInput
+              {/* <CFormInput
                 type="text"
                 id="Phone Number"
                 label="Phone Number"
@@ -320,7 +327,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
                 {...register('phone_number', { required: 'Phone number is required' })}
                 invalid={!!errors.phone_number}
                 feedback={errors.phone_number?.message}
-              />
+              /> */}
               <div className="text-center">
                 <CButton
                   type="submit"
@@ -336,10 +343,10 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
           </>
         )}
 
-        <p className="mt-6 text-sm text-gray-600">
+        <p className="mt-6 text-sm text-center text-gray-600">
           If you need assistance, please contact{' '}
-          <a href="mailto:support@dha.com" className="text-blue-600 hover:underline">
-            support@tiberbu.com
+          <a href="mailto:support@dha.go.ke" className="text-blue-600 hover:underline">
+            support@dha.go.ke
           </a>
           .
         </p>

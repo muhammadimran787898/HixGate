@@ -72,32 +72,31 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     }
 
     const newUserData = {
-      ...userDataFromCR,
-      password: data.password,
+      // ...userDataFromCR,
+      // password: data.password,
       email: data.email,
-      phone: data.phoneNumber,
-      cr_number: userDataFromCR.cr_id,
+      // phone: data.phoneNumber,
+      // cr_number: userDataFromCR.cr_id,
     }
 
     console.log(newUserData)
-    reset()
-    /* try {
+    try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct//api/method/frappe.core.doctype.user.user.reset_password`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
         'POST',
         newUserData,
       )
       // console.log('Success Response:', response)
-      toastNotification('Registration Successful. Proceed to login', 'success')
-      reset()
-      navigate('/login')
+      // toastNotification('Registration Successful. Proceed to login', 'success')
+      // navigate('/login')
     } catch (error) {
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
       console.error('Error response:', error)
     } finally {
-    } */
+      reset()
+    }
   }
 
   return (

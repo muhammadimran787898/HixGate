@@ -48,33 +48,38 @@ const _nav = [
 
   {
     component: CNavItem,
-    name: 'Apps',
-    to: '/hangar',
-    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
-  },
-  {
-    component: CNavItem,
     name: 'Documentation',
     to: '/docs',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,
+    name: 'Apps',
+    to: '/hangar',
+    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
+  },
+  {
+    component: CNavTitle,
+    name: 'User Management',
+  },
+
+  {
+    component: CNavItem,
     name: 'Support',
     to: '/support',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
-
-  // // --------- USER MANAGEMENT ---------------
-  // {
-  //   component: CNavTitle,
-  //   name: 'User Management',
-  // },
   // {
   //   component: CNavItem,
   //   name: 'Profile',
   //   to: '/profile',
   //   icon: <CIcon icon={cilContact} customClassName="nav-icon" style={iconStyles} />,
+  // },
+
+  // // --------- USER MANAGEMENT ---------------
+  // {
+  //   component: CNavTitle,
+  //   name: 'User Management',
   // },
 
   // {

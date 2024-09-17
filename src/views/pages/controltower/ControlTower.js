@@ -1,5 +1,18 @@
 import React, { useEffect, useState } from 'react'
-import { CCard, CCardBody, CCardHeader, CCol, CRow, CButton } from '@coreui/react'
+import {
+  CCard,
+  CCardHeader,
+  CCardBody,
+  CButton,
+  CModal,
+  CModalHeader,
+  CModalBody,
+  CModalFooter,
+  CRow,
+  CCol,
+} from '@coreui/react'
+import { Rocket, Key, Code, Server, Zap, Copy } from 'lucide-react'
+
 import axios from 'axios'
 
 // import { CiBuildingSkyscraper, CiShield, CiCircleCheck, CiRocket } from 'react-icons/ci'
@@ -26,6 +39,7 @@ import { globalOrganizationsAtom, globalUserBoardingPassesAtom } from '@src/comp
 import { getCookie } from '@src/components/Cookies'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import { useAtom } from 'jotai'
+import QuickStartGuide from '@src/components/QuickStartGuide'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -36,8 +50,14 @@ const Dashboard = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const currentUserEmail = getCookie('loggedInUserEmail')
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
+  const [showCredentials, setShowCredentials] = useState(false)
 
-  console.log(boardingPassCounts)
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text)
+    // You might want to show a toast notification here
+  }
+
+  console.log(userBoardingPasses[0])
 
   const updateBoardingPassCounts = (userBoardingPasses) => {
     const counts = userBoardingPasses.reduce(
@@ -216,14 +236,23 @@ const Dashboard = () => {
         ))}
       </CRow>
 
-      {/* Get Started Section */}
-      <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+      <QuickStartGuide />
+    </div>
+  )
+}
+
+export default Dashboard
+
+{
+  /* Get Started Section */
+}
+{
+  /* <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
         <CCardHeader className="bg-[#176BB1] text-white">
           <h2 className="text-xl font-semibold">Get Started</h2>
         </CCardHeader>
         <CCardBody className="p-6">
           <div className="flex items-center mb-4">
-            {/* <CiRocket className="text-[#176BB1] mr-3" size={30} /> */}
             <h3 className="text-lg font-semibold">Quick Start Guide</h3>
           </div>
           <p className="mb-4">
@@ -245,9 +274,5 @@ const Dashboard = () => {
             Get Started
           </CButton>
         </CCardBody>
-      </CCard>
-    </div>
-  )
+      </CCard> */
 }
-
-export default Dashboard
