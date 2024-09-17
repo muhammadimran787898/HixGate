@@ -38,7 +38,11 @@ import { boardingPassesAtom, isLoadingAtom } from '@src/atoms'
 import { useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { getCookie } from '@src/components/Cookies'
-import { globalUserBoardingPassesAtom, globalOrganizationsAtom } from '@src/components/atoms/Atoms'
+import {
+  globalUserBoardingPassesAtom,
+  globalOrganizationsAtom,
+  selectedOrganizationAtom,
+} from '@src/components/atoms/Atoms'
 
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
 import AuthRequestStepper from '@src/components/AuthRequestStepper'
@@ -50,6 +54,8 @@ import {
   CTableBody,
   CTableDataCell,
 } from '@coreui/react'
+import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
+import BoardingPassDetailView from '@src/components/BoardingPassList/BoardingPassDetailView'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -64,6 +70,7 @@ const BoardingPass = () => {
   const [organizationFilter, setOrganizationFilter] = useState('')
   const [passIdFilter, setPassIdFilter] = useState('')
   const [selectedOrg, setSelectedOrg] = useState(null)
+  const [selectedOrganization, setSelectedOrganization] = useAtom(selectedOrganizationAtom)
   const [showRequestForm, setShowRequestForm] = useState(false)
   const [showPrerequisitesChecklist, setShowPrerequisitesChecklist] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
@@ -236,64 +243,11 @@ const BoardingPass = () => {
 
   const selectedOrganizationHandler = (org) => {
     setSelectedOrg(org)
+    setSelectedOrganization(org)
     // fetchBoardingPassesByOrganization(org.organization_name)
   }
 
-  const OrganizationCard = ({ organization, onSelect }) => {
-    return (
-      <div
-        className="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:scale-105 transform cursor-pointer"
-        onClick={() => onSelect(organization)}
-      >
-        <div>
-          <h2 className="text-xl font-bold text-[#176BB1] mb-2 truncate">
-            {organization.organization_name}
-          </h2>
-          <p className="text-gray-700 mb-0">
-            <span className="font-medium">Industry:</span> {organization.industry}
-          </p>
-        </div>
-        <div className="mt-0 bg-[#176BB1] rounded-md text-center">
-          <p className="text-white font-semibold text-sm py-2">
-            Facility Code: {organization.master_facility_code_number}
-          </p>
-        </div>
-      </div>
-    )
-  }
 
-  const OrganizationsRows = ({ organizations, onSelectOrganization }) => {
-    return (
-      <CTable hover responsive className="shadow-sm">
-        <CTableHead>
-          <CTableRow className="bg-light">
-            <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
-            <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
-            <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
-          </CTableRow>
-        </CTableHead>
-        <CTableBody>
-          {userOrganizations?.map((org, index) => (
-            <CTableRow
-              key={index}
-              onClick={() => onSelectOrganization(org)}
-              className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
-            >
-              <CTableDataCell>
-                <span className="font-bold text-[#176BB1]">{org.organization_name}</span>
-              </CTableDataCell>
-              <CTableDataCell>{org.industry}</CTableDataCell>
-              <CTableDataCell>
-                <span className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm">
-                  {org.master_facility_code_number}
-                </span>
-              </CTableDataCell>
-            </CTableRow>
-          ))}
-        </CTableBody>
-      </CTable>
-    )
-  }
 
   // useEffect(() => {
   //   fetchUserOrganizations()
@@ -676,7 +630,7 @@ ${getStatusStyle(card.workflow_state)}
       <CCard className="mb-4 ">
         <CCardHeader className="flex items-center justify-between">
           <div className="flex items-center">
-            <strong className="text-lg">Organizations & Credentials</strong>
+            <strong className="text-lg"> Credentials</strong>
             {!showInfoAlert && (
               <CIcon
                 icon={cilInfo}
@@ -693,14 +647,13 @@ ${getStatusStyle(card.workflow_state)}
               >
                 Back
               </button>
-            ) : (
-              <button
-                className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
-                onClick={() => navigate('/boarding-pass-applications')}
-              >
-                Onboard Facility
-              </button>
-            )}
+            ) : // <button
+            //   className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+            //   onClick={() => navigate('/boarding-pass-applications')}
+            // >
+            //   Onboard Facility
+            // </button>
+            null}
 
             <button
               className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
@@ -710,6 +663,8 @@ ${getStatusStyle(card.workflow_state)}
             </button>
           </div>
         </CCardHeader>
+        {/* <BoardingPassDetailView pass={selectedBoardingPass} /> */}
+
         <CCardBody className="">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-64">
@@ -721,61 +676,21 @@ ${getStatusStyle(card.workflow_state)}
               />
               <p className="text-md font-semibold">Loading Data...</p>
             </div>
-          ) : userOrganizations?.length === 0 ? (
+          ) : userBoardingPasses?.length === 0 ? (
             <div className="m-auto w-full text-center">
-              <p className="mb-2">Sorry, you have not onboarded any organizations.</p>
-              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
-                Click here to onboard
+              <p className="mb-2">You do not have any credentials. Click here to make a request.</p>
+              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass')}>
+                New Credentials
               </CButton>
             </div>
           ) : !selectedOrg ? (
             <>
-              {/* <p className="mx-4 mb-3 text-lg text-gray-500 text-center mb-0">
-                Select a facility to view its Authentication Credentials
-              </p> */}
-              <div className="w-full m-auto">
-                <CTable hover responsive className="shadow-sm">
-                  <CTableHead>
-                    <CTableRow className="bg-light">
-                      <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
-                      <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
-                      <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
-                      <CTableHeaderCell scope="col">Details</CTableHeaderCell>
-                    </CTableRow>
-                  </CTableHead>
-                  <CTableBody>
-                    {userOrganizations?.map((org, index) => (
-                      <CTableRow
-                        key={index}
-                        onClick={() => {
-                          setIsLoading(true)
-                          selectedOrganizationHandler(org)
-                          setIsLoading(false)
-                        }}
-                        className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
-                      >
-                        <CTableDataCell>
-                          <span className="text-[#176BB1]">{org.organization_name}</span>
-                        </CTableDataCell>
-                        <CTableDataCell>
-                          <span className=" px-2 py-1 rounded-md text-sm">
-                            {org.master_facility_code_number}
-                          </span>
-                        </CTableDataCell>
-                        <CTableDataCell>
-                          <span className="text-center">{org.industry}</span>
-                        </CTableDataCell>
-
-                        <CTableDataCell>
-                          <span className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm">
-                            View
-                          </span>
-                        </CTableDataCell>
-                      </CTableRow>
-                    ))}
-                  </CTableBody>
-                </CTable>
-              </div>
+              <BoardingPassListView
+                boardingPasses={userBoardingPasses}
+                onSelectPass={(pass) => {
+                  // Handle selecting a pass, e.g., show details, update state, etc.
+                }}
+              />
             </>
           ) : (
             <BoardingPassesList />

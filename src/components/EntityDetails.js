@@ -18,6 +18,7 @@ import { useAtom } from 'jotai'
 import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
 import { getCookie } from './Cookies'
+import { reloadOrganizationsAtom } from './atoms/Atoms'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -27,6 +28,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
+  const [selectedOrganization, setSelectedOrganization] = useAtom(reloadOrganizationsAtom)
+
   const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
   // console.log(maskedFacilityData)
@@ -89,9 +92,11 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           },
         },
       )
+
       console.log('API Response:', response)
       if (response.status === 200) {
         setCurrentStep(currentStep + 1)
+        setSelectedOrganization(true)
       }
     } catch (error) {
       console.error('Failed to submit faility details:', error)

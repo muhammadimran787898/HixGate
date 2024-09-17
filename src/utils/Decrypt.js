@@ -3,48 +3,49 @@
 // We'll use the subtle crypto API available in modern browsers
 const subtle = window.crypto.subtle
 
-export async function decryptRSA(encryptedBase64) {
-  try {
-    // Convert the base64 encoded string to an ArrayBuffer
-    const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
+// export async function decryptRSA(encryptedBase64) {
+//   try {
+//     // Convert the base64 encoded string to an ArrayBuffer
+//     const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
 
-    // Fetch the private key from an environment variable
-    const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
-    if (!privateKeyPEM) {
-      throw new Error('Private key not found in environment variables')
-    }
+//     // Fetch the private key from an environment variable
+//     const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
+//     if (!privateKeyPEM) {
+//       throw new Error('Private key not found in environment variables')
+//     }
 
-    // Convert PEM to ArrayBuffer
-    const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
+//     // Convert PEM to ArrayBuffer
+//     const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
 
-    // Import the private key
-    const privateKey = await subtle.importKey(
-      'pkcs8',
-      privateKeyDER,
-      {
-        name: 'RSA-OAEP',
-        hash: 'SHA-256',
-      },
-      false,
-      ['decrypt'],
-    )
+//     // Import the private key
+//     const privateKey = await subtle.importKey(
+//       'pkcs8',
+//       privateKeyDER,
+//       {
+//         name: 'RSA-OAEP',
+//         hash: 'SHA-256',
+//       },
+//       false,
+//       ['decrypt'],
+//     )
 
-    // Decrypt the message
-    const decryptedBuffer = await subtle.decrypt(
-      {
-        name: 'RSA-OAEP',
-      },
-      privateKey,
-      encryptedBuffer,
-    )
+//     // Decrypt the message
+//     const decryptedBuffer = await subtle.decrypt(
+//       {
+//         name: 'RSA-OAEP',
+//       },
+//       privateKey,
+//       encryptedBuffer,
+//     )
 
-    // Convert the decrypted ArrayBuffer to a string
-    return new TextDecoder().decode(decryptedBuffer)
-  } catch (error) {
-    console.error('Decryption error:', error)
-    return null
-  }
-}
+//     // Convert the decrypted ArrayBuffer to a string
+//     return new TextDecoder().decode(decryptedBuffer)
+//   } catch (error) {
+//     console.error('Decryption error:', error)
+//     return null
+//   }
+// }
+
 
 // Helper function to convert base64 to ArrayBuffer
 function base64ToArrayBuffer(base64) {
@@ -65,41 +66,90 @@ function pemToArrayBuffer(pem) {
   return base64ToArrayBuffer(b64)
 }
 
+export async function decryptRSA(encryptedBase64) {
+  try {
+    console.log('Starting decryption process')
+    console.log('Encrypted base64:', encryptedBase64)
+
+    const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
+    console.log('Encrypted buffer:', encryptedBuffer)
+
+    const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
+    if (!privateKeyPEM) {
+      throw new Error('Private key not found in environment variables')
+    }
+    console.log('Private key PEM found')
+
+    const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
+    console.log('Private key converted to DER')
+
+    const privateKey = await subtle.importKey(
+      'pkcs8',
+      privateKeyDER,
+      {
+        name: 'RSA-OAEP',
+        hash: 'SHA-256',
+      },
+      false,
+      ['decrypt'],
+    )
+    console.log('Private key imported successfully')
+
+    const decryptedBuffer = await subtle.decrypt(
+      {
+        name: 'RSA-OAEP',
+      },
+      privateKey,
+      encryptedBuffer,
+    )
+    console.log('Decryption operation completed')
+
+    const decryptedText = new TextDecoder().decode(decryptedBuffer)
+    console.log('Decrypted text:', decryptedText)
+
+    return decryptedText
+  } catch (error) {
+    console.error('Decryption error:', error)
+    console.error('Error details:', error.message)
+    console.error('Error stack:', error.stack)
+    return null
+  }
+}
 // Example usage:
 const encryptedBase64 =
-  'plNpiRSDwEAwEXQiz/MEgrjJoOnKkOnwwDJuaKAFocZP3nWzQkF34x47BUBn/UjlFfOp3GDElN3Z/QkEGFbOHdUnf7iiXTt3ml1zcuoILIytmZZtD36RTpfZXA9Jda5TDIMWSoVp8reVJsx8WEyOg1PzJAlsXbyimjWdiVW9KgCzfUZPrMJX7h3RKLZqI8KTPtEgdLYT4kaB9ZTnR5PofyNlqPfTX5kP9z/Ss/Mbh+STZDAwesVnDmvs/3WXXW/LHPyaE0jRnf0lPI+mGMx8DF5HdiS4IB9KRk3hXgg9cKXKh97hXepXJAT7RvSJB+/vdrpops6vxHjbOOwS71SwuQ=='
+  'BmwGwNO9zX/ZRPxfSQFIbhsPddss9z7wAACmNyPTTlyEJn8RYHO0A+CPUSF4i8ntzuB04d/d+F999rKQPAPZlUzKO3Nd7/AiUXtfnRPn1O8f0iX/c9S7WoNYTM+rs1gwGknKGeXp3BYItGWb9cz9ZIhp6LoL7Uqe51G+IugRkZw2nQ7ZtBGd48cBCoqNxBxruZgMbAmSkmodvCgVXYN9+5PRwnf+1/gjmr2If0Y7v1zyNC2hNoTl/qLGEJHRvG/P3oSDNV2OtDe4afqU9GXA3o5BJcPROjnZdmoDalMnJ1rTCtKKipCETmQOdpYEwOvf1c/ersjnwIR90AKmR6Z4eQ=='
 const privateKeyPEM = `-----BEGIN PRIVATE KEY-----
-MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDUsly/UpwvwE/X
-NjUOqBILbz1Qb3B0vSTxuxkuzX8bHyu+aRI0dDkhlfychuLv45jc/tQKsoVw299R
-c/ErWpYhYRG8ZwbhHKZTySsVT0reA+XFtVpt1cZn+5c87x0ETFPxYez630gdzZWR
-uBSAvwPBk6ZYl2z/hfOW34IeaEOgnf8VbQuMhX0IwU/bSns+Wot1zNT4bXQrpYDl
-mCpWTw8qZI0IiSvLq7KdSYymHAIuqjo670onQ1vZCV55IZJJVXQljZIKyWQ1cdZA
-d1Ft1/YjYWsa1IJJFoXXIAj574H/H4oXylD7oF+/0QLJMMkELdBwFlw4ilCB8hyC
-kTCHUBnzAgMBAAECggEAIBezf9i2oUvaoCXZNpdsdZY4wai25p5dcy3gXFv8WDrJ
-TmcrLIf20NcBMRr3JewI9htrIhwSn1dFqFQeqQR3j5zGYM+IzbGVdSHu4r2+laYv
-5rd46Aav86OWC8cmcS4VImA8shO7nWeWMFD+ovhvWCdvm4FpnFp5SSP7TZw8zACU
-Y7qMcx1LKa1ZSG6OAsjBVBMxh8PvctDqoFyaE5nYmWjbLyGyniSleDyRaasD+yLZ
-X8/nhQ/MF9i8I5UuIkieZmgLNBJ8LTSaKiRV6mr+UVQCEzsLyoMRVI0dOQL8p88Z
-8r7rEO0Opl/Od2tkVY/Yj0Mnptpx8IReqVzMmVPEKQKBgQD20ZLur0DHNRpKR280
-aGUBQhG+IoMxcOsOCcdsJ3nR1K3ZXVd3vleJ3v1gxGVwJOd+OuIzqfOR5fVTnhnF
-CWTC9+nh1SdAv7PZ2wrKM2zXQx0RmJx+18nTdDH17R6AYYc7jf6TjFp+FvULuQTO
-AC4Dkg6PcbAEU3ZmrzY84wDP2wKBgQDcm9liHL24OOPFQ0uVS6ewks5s4Kw2hDKF
-kabEGy97dgLMku01W2pAkF6+HuCBmEuK7+Bemm2fHO6HtVddbLVF2y979pOfGWcr
-8oRiFZgb50mORsnKu2I24ataLQeJVEjZC+psQ8ou+lT8Wf85tMnHylLadW4t0K49
-g9bbGJrlyQKBgQDnJOdkjk2tAYcobvOu8eE9p2E0Xd/dKnGHCRNwrxt/rZxOBwNG
-CcSzQliqCeMxfe4pof17ArsvNFtmvpZFl4F8sW2f593F3oIREPhu2nAgvCJ5+yD8
-DRxe4d9z/2dkNXHPDTCPf46zrM4590CPp01wXJU0MvTzaDJnAclahgCZpwKBgGqF
-woCyehVjOvA8X1m2j0EekhhWoDEuwipmuwzER7goso9PfsSd4H9OdsD8rdFF1WxA
-CaoEjVwgHzleIdJVtG4HuTT1SjCvlnbNAolN/gWzN3xAyB1hP7paW2AOkC4KiaZs
-L4SZcx4d+D1lw2x81FXpZvpfa5Upx4iiiXN/vQOpAoGAI8mJevZyjftTzjV/uWgY
-HPiMLdNNXTNDNZ/ysA+YqCuMxQyjelLpEkdRtIf1xSVT6b2K7s4QJSDijQQrETL9
-t1gpvw9GwP+aojN7IebT6WXmiopANDQSYdfLGw5683XYjgRv/pW2WR31HaNyCxIf
-xcZteCCTifG9IrnzfP3hY3o=
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC/PcIQVHoQhe1G
+uCJ0aBqkMleKJh+hOQeJeXqUFBvBhixwPnqFZ1/kktiLoWYT4Yg4y3y7tLgIbUEO
+9Ech2XhSAhMm4/Ax3r0zvyc0vSzOz5M4YB/2wV+U1VDDpq6JVXfQT+H2+eAyYEdw
+dt+tTyDuEgowhyBMlBReK00ve4VifegdsOhXcduCRlNxjVhORFXRktlIeVs4nYI0
+rUtYKXm7CcWht+OkZwG2g4zHtlygjTkXnViQ0PHVKAfpDG+OvcZKWDIswwwMnNFW
+ds7m+Kt6mrDN/bDCJ2S7NAJUaQmFJUrjG+ptrZNQpUgdTRRJ696kwhu0buvbj6tX
+qTmbDVodAgMBAAECggEACDNDkIQGzeboPeQ5uf3CyAVOl/e62yTBDCXfhIejibX7
++X4nA8m4ehUf4EY17yajEDMNhgD2897iGhw4YUexb0Fz2nLjWEgW8H1DAZxrq5yJ
+UV1cfC4I2q7A7VAcONBSOGZMfVTJRm+2xdLwaWk0s3CmQN7HxZuDOhHSQqB3H493
+5qSc1KMPM21zs6MF1ai7OzGi8CWU7hRGz+qyU9sPIPjSU56QRWX2LnxtrkEBFGho
+7DjurJwoTEbiZYbqH9XpipOWcgW+TqryGhyIok3ykc5Bi3H9ViEL1MPGDf1wLbYf
+f3mbsNDub2w2LViBsYQvUN2qrUnbnZgCwtFq4DNrwwKBgQDfzwVLzfoS8lUZ02qM
+YmdrbcuVdwIWQTSwOXhkt/azJ9TpwDzTDPMqFgbLZXDah6Qg5Nec6F2s3L6egrfr
+4bQDSfiJSLVUvaPbPdxsLgm51AY+Ku0VvfG0zmAKMJJeyWVAzgy9Htx9uWFqBEEQ
+TvUoyHYUE3de/kfmsFymXb3HTwKBgQDav43yRIRS/I//K57nnRpXNn/oe2gzbj4u
+YeNkQpNHsCo4BDLwxYbb+VfcXNG1Kmb6DE/cpZDPBRaOwgWnyeHnCBrwi14rwTdq
+JkVDQ0nPb4MPztGtRU9N85MrbzUa1K74R2V2PRJor3QQfCEhqTMITKcMO7lLLA2h
+cdLZ0Hes0wKBgBtD7TE+9qg4PYXX67MOierchWDADtEHQJP3bGNYxgUtZRLVCJPt
+j/IgnNNKmGUHAUfAmUPUSxU0D0TgR+fEp1l/OXgAE5cvQzcCYkgLk8O/wMLyF8/+
+Q+PzAGA9apeBkYRDlem0SMhIPUXdHtANznAZe8kWVgSMldXUxnS+FtChAoGALUig
+WvniJsfQC3P9RldYf5txqS/650K4LqPnDfdWQ+3tH4GHBh7uBxW8IYs5gnaPsM3h
+rny72I9mFxGFWDHLySb9ZLSFPyuVjCz2A7GnUwDzsc8Pyv3hJ/L3kXNJHA/RVOZ6
+05pa+D7yGQOJXE2Jmfs8TaUDe9NX0wccLikgzS8CgYEAner1UwPApAcs8h5mg5+0
+qfSKVWocjyq/N4PpHL9Rrtv4z+S2X4i9bmOG5sq1Lrq8Fo5w46cOnYgsGK0/zhhf
+toygt4m9bIOpwQOmn/ylz8d3O9vCqR/VaBAV4kBCaBCNVIqCIJbvZlCL3Pkm+4vW
+VSqckgx6QqfnwkkA431OoI8=
 -----END PRIVATE KEY-----`
 
-try {
-  const decryptedText = decryptRSA(encryptedBase64, privateKeyPEM)
-  // console.log('Decrypted text:', decryptedText)
-} catch (error) {
-  // console.error('Decryption failed:', error)
-}
+// try {
+//   const decryptedText = decryptRSA(encryptedBase64, privateKeyPEM)
+//   console.log('Decrypted text:', decryptedText)
+// } catch (error) {
+//   console.error('Decryption failed:', error)
+// }

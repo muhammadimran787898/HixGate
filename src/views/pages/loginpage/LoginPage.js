@@ -21,6 +21,8 @@ import { setCookie } from '@src/components/Cookies'
 import { extractLoginError, extractResponseError, extractUserError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
+import { currentUserEmailAtom } from '@src/components/atoms/Atoms'
+
 const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
   const {
@@ -31,6 +33,7 @@ const LoginPage = () => {
   } = useForm()
   const [customError, setCustomError] = useState('')
   const navigate = useNavigate()
+  const setCurrentUserEmail = useSetAtom(currentUserEmailAtom)
 
   // ------------------------- USING FRAPPE AUTH -------------------------
   const { isValidating, login } = useFrappeAuth()
@@ -43,8 +46,6 @@ const LoginPage = () => {
     }
   }, [navigate])
 
-  
-
   const loginHandler = (data) => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
@@ -52,6 +53,7 @@ const LoginPage = () => {
         setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
         setCookie('loggedInUserEmail', data.username, 15 / 60)
         navigate('/control-tower')
+        setCurrentUserEmail(data.username)
       })
       .catch((err) => {
         const extractederror = extractLoginError(err)
@@ -65,7 +67,8 @@ const LoginPage = () => {
   }
 
   const handleForgotPassword = () => {
-    console.log('Forgot Password clicked')
+    console.log('clicked')
+    navigate('/forgot-password')
   }
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
@@ -106,20 +109,20 @@ const LoginPage = () => {
               <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
             </CCardHeader>
             <CCardBody>
-              <p className="text-gray-700">Enter your username and password to login</p>
+              <p className="text-gray-700">Enter your email and password to login</p>
               <form
                 onSubmit={handleSubmit(loginHandler)}
                 className="grid grid-cols-1 gap-2 mt-8 text-left"
               >
                 <div>
-                  <label className="block mb-2 text-md text-gray-600 ">Username</label>
+                  <label className="block mb-2 text-md text-gray-600 ">Email Address</label>
                   <input
                     type="text"
                     placeholder=""
                     className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                     {...register('username', { required: true })}
                   />
-                  {errors.username && <p className="text-red-500 text-sm">Username is required</p>}
+                  {errors.username && <p className="text-red-500 text-sm">Email is required</p>}
                 </div>
                 <div>
                   <label className="block mb-2 text-md text-gray-600">Password</label>
@@ -148,7 +151,7 @@ const LoginPage = () => {
                     </CCallout>
                   ) : null}
 
-                  <button className="flex items-center justify-between w-full px-6 py-3 mt-2 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+                  <button className="flex items-center justify-center w-full px-6 py-3 mt-2 text-lg tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
                     {isLoading ? (
                       <>
                         <CSpinner
@@ -178,14 +181,8 @@ const LoginPage = () => {
                   </button>
                 </div>
               </form>
-              {/* "Forgot Password?" section */}
-              <p className="mt-4 text-center text-sm text-gray-700">
-                <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
-                  Forgot Password?
-                </a>
-              </p>
             </CCardBody>
-            <CCardFooter className="text-center mt-1">
+            <CCardFooter className="text-center mt-1 text-lg">
               <p className="text-gray-600">
                 Don't have an account?{' '}
                 <span
@@ -196,6 +193,12 @@ const LoginPage = () => {
                 </span>
               </p>
             </CCardFooter>
+            {/* "Forgot Password?" section */}
+            <p className="mt-4 text-center text-sm text-gray-700">
+              <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
+                Forgot Password?
+              </a>
+            </p>
           </CCard>
         </div>
       </div>

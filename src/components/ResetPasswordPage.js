@@ -1,0 +1,191 @@
+import '../'
+import React, { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
+import { toastNotification } from '../utils/ToastNotifications'
+import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import axios from 'axios'
+import maskData from './DataMasking'
+import { extractUserError } from '../utils/ExractErrors'
+import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
+import { useFrappeAuth } from 'frappe-react-sdk'
+import { CCallout } from '@coreui/react'
+import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import CIcon from '@coreui/icons-react'
+import { cilWarning } from '@coreui/icons'
+
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
+
+const fetcher = async (url, method = 'POST', body) => {
+  const response = await axios({
+    method,
+    url,
+    data: body,
+    headers: {
+      'Content-Type': 'application/json',
+      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+      Authorization: `Basic ${encodedCredentials}`,
+    },
+  })
+  return response.data
+}
+
+const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPasswordError }) => {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors },
+  } = useForm()
+  const navigate = useNavigate()
+  const [signupMessage, setSignupMessage] = useState('')
+
+  // ------------------------- USING FRAPPE AUTH -------------------------
+  const { isLoading } = useFrappeAuth()
+
+  const maskedUserData = maskData(userDataFromCR)
+
+  useEffect(() => {
+    Object.keys(maskedUserData).forEach((key) => {
+      setValue(key, maskedUserData[key])
+    })
+  }, [setValue])
+
+  const resetHandler = async (data) => {
+    // console.log('Signup Data: ', data)
+
+    if (data.password !== data.confirmPassword) {
+      setForgotPasswordError('Passwords do not match. Please try again.')
+      return
+    }
+
+    const passwordError = enforcePasswordPolicy(data.password)
+    // console.log(passwordError)
+    if (passwordError) {
+      const suggestedPassword = generateStrongPassword()
+      setSignupMessage(suggestedPassword)
+      setForgotPasswordError(passwordError)
+      return
+    }
+
+    const newUserData = {
+      // ...userDataFromCR,
+      // password: data.password,
+      email: data.email,
+      // phone: data.phoneNumber,
+      // cr_number: userDataFromCR.cr_id,
+    }
+
+    console.log(newUserData)
+    try {
+      const response = await fetcher(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct//api/method/frappe.core.doctype.user.user.reset_password`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
+        'POST',
+        newUserData,
+      )
+      // console.log('Success Response:', response)
+      // toastNotification('Registration Successful. Proceed to login', 'success')
+      // navigate('/login')
+    } catch (error) {
+      const errorMessage = extractUserError(error)
+      setForgotPasswordError(errorMessage)
+      console.error('Error response:', error)
+    } finally {
+      reset()
+    }
+  }
+
+  return (
+    <CCard className=" w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
+      <CCardHeader className="text-center bg-gray-100">
+        {/* SVG */}
+        <div className="mb-1 ">
+          <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
+        </div>
+        <h2 className="text-2xl font-bold">Update your password</h2>
+        <p className="text-gray-600 ">Kindly provide your new password</p>
+      </CCardHeader>
+      <CCardBody>
+        <CForm
+          onSubmit={handleSubmit(resetHandler)}
+          className="grid grid-cols-1 gap-2 mt-2 text-left"
+        >
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-2">
+            <div>
+              <label className="block mb-2 text-md text-gray-600 ">Password</label>
+              <input
+                type="password"
+                placeholder="Enter your password"
+                className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('password', { required: true })}
+              />
+              {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
+            </div>
+            <div>
+              <label className="block mb-2 text-md text-gray-600 ">Confirm Password</label>
+              <input
+                type="password"
+                placeholder="Confirm your password"
+                className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('confirmPassword', { required: true })}
+              />
+              {errors.confirmPassword && (
+                <p className="text-red-500 text-sm">Confirmation Password is required</p>
+              )}
+            </div>
+          </div>
+          {signupMessage && (
+            <CCallout className="bg-green-100 border-0  text-green-700 p-1 text-sm px-3">
+              Suggested strong password: {''}
+              <strong>{signupMessage}</strong>
+            </CCallout>
+          )}
+          {forgotPasswordError && (
+            <div
+              className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-2"
+              role="alert"
+            >
+              <div className="flex items-center">
+                <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                <span className="block sm:inline text-sm">{forgotPasswordError}</span>
+              </div>
+            </div>
+          )}
+          <button
+            className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
+            disabled={isLoading}
+            type="submit"
+          >
+            <span>Reset Password</span>
+            {/* <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-5 h-5 rtl:-scale-x-100"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fillRule="evenodd"
+                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                clipRule="evenodd"
+              />
+            </svg> */}
+          </button>
+        </CForm>
+      </CCardBody>
+      <CCardFooter className="text-center mt-4">
+        <p className="text-gray-600">
+          Already have an account?{' '}
+          <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
+            Sign In
+          </span>
+        </p>
+      </CCardFooter>
+    </CCard>
+  )
+}
+
+export default ResetPasswordPage

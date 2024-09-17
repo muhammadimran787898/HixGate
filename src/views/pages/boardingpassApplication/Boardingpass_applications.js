@@ -1,8 +1,16 @@
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import unDrawRestricted from '../../../assets/undraw/undraw_secure_login_pdn4.svg'
 import { cilLibraryAdd, cilInfo, cilX } from '@coreui/icons'
-
+import {
+  CTable,
+  CTableHead,
+  CTableRow,
+  CTableHeaderCell,
+  CTableBody,
+  CTableDataCell,
+} from '@coreui/react'
 import OrganizationRegistrationStepper from '../organizationRegistrationStepper/OrganizationRegistrationStepper'
 import {
   CCol,
@@ -25,12 +33,24 @@ import UATAuthStepper from '../../../components/UATAuthStepper'
 import CIcon from '@coreui/icons-react'
 import { globalOrganizationsAtom } from '@src/components/atoms/Atoms'
 import { useAtom } from 'jotai'
+import { globalUserBoardingPassesAtom, selectedOrganizationAtom } from '@src/components/atoms/Atoms'
 
 const Boardingpass_applications = () => {
   const { register, handleSubmit, setValue } = useForm()
+
   const [isVerified, setIsVerified] = useState(true)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [currorga] = useAtom(globalOrganizationsAtom)
+  const [selectedOrganization, setSelectedOrganization] = useAtom(selectedOrganizationAtom)
+  const [isLoading, setIsLoading] = useState(true)
+  const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
+  const navigate = useNavigate()
+  const selectedOrganizationHandler = (org) => {
+    // setSelectedOrg(org)
+    setSelectedOrganization(org)
+    // fetchBoardingPassesByOrganization(org.organization_name)
+  }
+
   // console.log(currorga)
 
   return (
@@ -46,13 +66,13 @@ const Boardingpass_applications = () => {
           <div className="fs-6">
             This is the first step to accessing the facility's system and obtaining integration
             credentials. Here, you can onboard a facility using its unique registration number. You
-            can also onboard a test facility to access our sandbox environment.
+            can also view a list of all the facilitioes you have Onboarded.
           </div>
         </CAlert>
       )}
       <CCard className="mb-4">
         <CCardHeader className="flex items-center">
-          <strong className="text-lg">Select Facility Type</strong>
+          <strong className="text-lg">Onboard a Facility</strong>
           {!showInfoAlert && (
             <CIcon
               icon={cilInfo}
@@ -66,10 +86,10 @@ const Boardingpass_applications = () => {
           <CTabs activeItemKey={1}>
             <CTabList variant="underline-border">
               <CTab aria-controls="production-tab-pane" itemKey={1}>
-                Production
+                New Facility
               </CTab>
               <CTab aria-controls="uat-tab-pane" itemKey={2}>
-                UAT
+                Onboarded Facilities
               </CTab>
             </CTabList>
             <CTabContent>
@@ -91,9 +111,59 @@ const Boardingpass_applications = () => {
                   </div>
                 )}
               </CTabPanel>
-              <CTabPanel className="py-3 w-2/3 m-auto" aria-labelledby="uat-tab-pane" itemKey={2}>
-                {/* ------------------------------ */}
-                <UATAuthStepper />
+              <CTabPanel className="py-3 w-full m-auto" aria-labelledby="uat-tab-pane" itemKey={2}>
+                {/* <UATAuthStepper /> */}
+                <div className="w-full m-auto">
+                  <CTable hover responsive className="shadow-sm">
+                    <CTableHead>
+                      <CTableRow className="bg-light">
+                        <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
+                        <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
+                        <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
+                        <CTableHeaderCell scope="col">County</CTableHeaderCell>
+                        <CTableHeaderCell scope="col">Details</CTableHeaderCell>
+                      </CTableRow>
+                    </CTableHead>
+                    <CTableBody>
+                      {userOrganizations?.map((org, index) => (
+                        <CTableRow
+                          key={index}
+                          onClick={() => {
+                            setIsLoading(true)
+                            setSelectedOrganization(org)
+                            selectedOrganizationHandler(org)
+                            setIsLoading(false)
+                          }}
+                          className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
+                        >
+                          <CTableDataCell>
+                            <span className="text-[#176BB1]">{org.organization_name}</span>
+                          </CTableDataCell>
+                          <CTableDataCell>
+                            <span className=" px-2 py-1 rounded-md text-sm">
+                              {org.master_facility_code_number}
+                            </span>
+                          </CTableDataCell>
+                          <CTableDataCell>
+                            <span className="text-center">{org.industry}</span>
+                          </CTableDataCell>
+                          <CTableDataCell>
+                            <span className="text-center">{org.county}</span>
+                          </CTableDataCell>
+
+                          <CTableDataCell>
+                            <span
+                              className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
+                              onClick={() => navigate('/boarding-pass')}
+                            >
+                              Create Credentials
+                            </span>
+                          </CTableDataCell>
+                        </CTableRow>
+                      ))}
+                    </CTableBody>
+                  </CTable>
+                </div>
               </CTabPanel>
             </CTabContent>
           </CTabs>

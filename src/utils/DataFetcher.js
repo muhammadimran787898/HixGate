@@ -1,8 +1,11 @@
 import React, { useEffect } from 'react'
+import { useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
 import axios from 'axios'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { getCookie } from '@src/components/Cookies'
-
+import { selectedOrganizationAtom, reloadOrganizationsAtom } from '@src/components/atoms/Atoms'
+import { currentUserEmailAtom } from '@src/components/atoms/Atoms'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -11,15 +14,19 @@ const DataFetcher = ({ children }) => {
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
     useGlobalData()
 
-  const currentUserEmail = getCookie('loggedInUserEmail')
-  console.log(currentUserEmail)
+  const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
+  const selectedOrganization = useAtomValue(selectedOrganizationAtom)
+  const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
+
+  // console.log(currentUserEmail)
 
   useEffect(() => {
-    console.log('fetching data')
+    // console.log('fetching user organizations')
     const fetchData = async () => {
       setIsLoading(true)
       if (currentUserEmail) {
         await fetchUserOrganizations()
+        await fetchBoardingPassesByUser()
       }
       setIsLoading(false)
     }
@@ -30,7 +37,10 @@ const DataFetcher = ({ children }) => {
     setUserOrganizations,
     setUserBoardingPasses,
     setBoardingPassCounts,
+    selectedOrganization,
+    reloadOrganization,
   ])
+
 
   const fetchUserOrganizations = async () => {
     try {
@@ -46,14 +56,44 @@ const DataFetcher = ({ children }) => {
         },
       )
 
-      console.log(response)
-      console.log('Fetch successful')
+      // console.log(response)
+      // console.log('Fetch successful')
       const organizations = response.data.message.result || []
-      console.log(organizations)
+      // console.log(organizations)
 
       setUserOrganizations(organizations)
       if (organizations.length > 0) {
+        // console.log('fetching user boarding passes')
+
         await fetchAllBoardingPasses(organizations)
+      }
+    } catch (error) {
+      console.error('Failed to fetch organizations:', error)
+      // Handle error (e.g., show toast notification)
+    }
+  }
+  // https://afya-link.kenya-hie.health/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com
+
+  const fetchBoardingPassesByUser = async () => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
+        { email: currentUserEmail },
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+
+      console.log(response.data.message)
+      console.log('Fetch successful')
+
+      if (response.data.message) {
+        setUserBoardingPasses(response.data.message)
+        updateBoardingPassCounts(response.data.message.length)
       }
     } catch (error) {
       console.error('Failed to fetch organizations:', error)
@@ -63,22 +103,26 @@ const DataFetcher = ({ children }) => {
 
   const fetchAllBoardingPasses = async (organizations) => {
     const allBoardingPasses = []
+    // console.log(allBoardingPasses)
     for (const org of organizations) {
       try {
         const passes = await fetchBoardingPassesByOrganization(org.organization_name)
-        if (passes) {
-          const orgBoardingPasses = passes?.map((pass) => ({
-            ...pass,
-            organization: org.organization_name,
-          }))
-          allBoardingPasses.push(...orgBoardingPasses)
+        if (!passes.error) {
+          // console.log(passes)
+          if (passes) {
+            const orgBoardingPasses = passes?.map((pass) => ({
+              ...pass,
+              organization: org.organization_name,
+            }))
+            allBoardingPasses.push(...orgBoardingPasses)
+          }
+          // console.log(allBoardingPasses)
         }
-        console.log(allBoardingPasses)
       } catch (error) {
         console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
       }
     }
-    setUserBoardingPasses(allBoardingPasses)
+    // setUserBoardingPasses(allBoardingPasses)
     updateBoardingPassCounts(allBoardingPasses)
   }
 
@@ -93,7 +137,7 @@ const DataFetcher = ({ children }) => {
           },
         },
       )
-      console.log(response.data.message)
+      // console.log(response)
       return response.data.message
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
