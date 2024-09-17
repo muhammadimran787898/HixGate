@@ -13,6 +13,8 @@ import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 const BoardingPass = ({ boardingPasses }) => {
   const navigate = useNavigate()
 
+  console.log(boardingPasses)
+
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case 'draft':

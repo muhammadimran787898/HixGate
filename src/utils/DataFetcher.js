@@ -26,6 +26,7 @@ const DataFetcher = ({ children }) => {
       setIsLoading(true)
       if (currentUserEmail) {
         await fetchUserOrganizations()
+        await fetchBoardingPassesByUser()
       }
       setIsLoading(false)
     }
@@ -39,6 +40,7 @@ const DataFetcher = ({ children }) => {
     selectedOrganization,
     reloadOrganization,
   ])
+
 
   const fetchUserOrganizations = async () => {
     try {
@@ -70,40 +72,36 @@ const DataFetcher = ({ children }) => {
       // Handle error (e.g., show toast notification)
     }
   }
+  // https://afya-link.kenya-hie.health/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com
+
+  const fetchBoardingPassesByUser = async () => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
+        { email: currentUserEmail },
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+
+      console.log(response.data.message)
+      console.log('Fetch successful')
+
+      if (response.data.message) {
+        setUserBoardingPasses(response.data.message)
+        updateBoardingPassCounts(response.data.message.length)
+      }
+    } catch (error) {
+      console.error('Failed to fetch organizations:', error)
+      // Handle error (e.g., show toast notification)
+    }
+  }
 
   const fetchAllBoardingPasses = async (organizations) => {
-    const sampleBoardingPass = {
-      name: 'DHABP00004',
-      creation: '2024-09-17 03:16:26.900872',
-      modified: '2024-09-17 03:16:26.900872',
-      modified_by: 'api@castle.com',
-      owner: 'api@castle.com',
-      docstatus: 0,
-      idx: 0,
-      organization: 'MOI TEACHING AND REFERRAL HOSPITAL',
-      system_name: 'Tiberbu HMIS',
-      base_url: 'example.com',
-      authorization_type: 'P',
-      validate_url: 'example.com',
-      callback_url: 'example.com',
-      package: 'Kenya Digital Health Superhighway',
-      interoperability_layer: '',
-      public_key: 'PUBLIC KEY',
-      private_key: 'PUBLIC CERTIFICATE',
-      client_id: '',
-      client_secret: '',
-      username: '9B2QTEP6WFV1bpAuVIs',
-      password: '9B2QTEP6WFV1bpAuVIs',
-      amended_from: '',
-      hie_developer: 'fredmainahk@gmail.com',
-      _user_tags: '',
-      _comments: '',
-      _assign: '',
-      _liked_by: '',
-      workflow_state: 'pending',
-      pass_id: 'DHABP00004',
-      products: [],
-    }
     const allBoardingPasses = []
     // console.log(allBoardingPasses)
     for (const org of organizations) {
@@ -124,7 +122,7 @@ const DataFetcher = ({ children }) => {
         console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
       }
     }
-    setUserBoardingPasses(allBoardingPasses)
+    // setUserBoardingPasses(allBoardingPasses)
     updateBoardingPassCounts(allBoardingPasses)
   }
 

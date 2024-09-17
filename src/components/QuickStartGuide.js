@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   CCard,
   CCardHeader,
@@ -64,8 +64,24 @@ const ProcessOverview = () => {
   )
 }
 
-const QuickStartGuide = () => {
+const QuickStartGuide = ({ UATpass }) => {
   const [showCredentials, setShowCredentials] = useState(false)
+  const [passData, setPassData] = useState(UATpass)
+
+  useEffect(() => {
+    if (UATpass) {
+      console.log('UATpass:', UATpass)
+      setPassData(UATpass)
+    }
+  }, [UATpass])
+
+  useEffect(() => {
+    if (passData) {
+      console.log('Pass username:', UATpass.username)
+      console.log('Pass username:', passData.password)
+      // You can safely log other properties here
+    }
+  }, [passData])
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text)
@@ -202,7 +218,7 @@ const QuickStartGuide = () => {
                 <input
                   type="text"
                   className="flex-1 min-w-0 block w-full px-3 py-2 rounded-none rounded-r-md focus:ring-[#176BB1] focus:border-[#176BB1] sm:text-sm border-gray-300"
-                  value="123456"
+                  value={UATpass?.username}
                   readOnly
                 />
                 <button
@@ -220,7 +236,7 @@ const QuickStartGuide = () => {
                 <input
                   type="password"
                   className="flex-1 min-w-0 block w-full px-3 py-2 rounded-md focus:ring-[#176BB1] focus:border-[#176BB1] sm:text-sm border-gray-300"
-                  value="secureTestPass123!"
+                  value={UATpass?.password}
                   readOnly
                 />
                 <button

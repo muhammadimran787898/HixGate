@@ -206,7 +206,13 @@ const BoardingPassDetails = () => {
             </strong>
             <span>
               <strong>Validate URL:</strong> {pass.validate_url}
-              <br />
+            </span>
+          </p>
+          <p className="text-gray-700 flex items-start">
+            <strong className="mr-2 mt-1">
+              <Globe className="mr-2 text-[#176BB1]" size={18} />
+            </strong>
+            <span>
               <strong>Callback URL:</strong> {pass.callback_url}
             </span>
           </p>
@@ -218,7 +224,13 @@ const BoardingPassDetails = () => {
             </strong>
             <span>
               <strong>Public Key:</strong> <span className="break-all">{pass.public_key}</span>
-              <br />
+            </span>
+          </p>
+          <p className="text-gray-700 flex items-start">
+            <strong className="mr-2 mt-1">
+              <Lock className="mr-2 text-[#176BB1]" size={18} />
+            </strong>
+            <span>
               <strong>Private Key:</strong> <span className="break-all">{pass.private_key}</span>
             </span>
           </p>

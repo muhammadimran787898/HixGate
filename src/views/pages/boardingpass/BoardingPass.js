@@ -247,61 +247,7 @@ const BoardingPass = () => {
     // fetchBoardingPassesByOrganization(org.organization_name)
   }
 
-  const OrganizationCard = ({ organization, onSelect }) => {
-    return (
-      <div
-        className="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:scale-105 transform cursor-pointer"
-        onClick={() => onSelect(organization)}
-      >
-        <div>
-          <h2 className="text-xl font-bold text-[#176BB1] mb-2 truncate">
-            {organization.organization_name}
-          </h2>
-          <p className="text-gray-700 mb-0">
-            <span className="font-medium">Industry:</span> {organization.industry}
-          </p>
-        </div>
-        <div className="mt-0 bg-[#176BB1] rounded-md text-center">
-          <p className="text-white font-semibold text-sm py-2">
-            Facility Code: {organization.master_facility_code_number}
-          </p>
-        </div>
-      </div>
-    )
-  }
 
-  const OrganizationsRows = ({ organizations, onSelectOrganization }) => {
-    return (
-      <CTable hover responsive className="shadow-sm">
-        <CTableHead>
-          <CTableRow className="bg-light">
-            <CTableHeaderCell scope="col">Organization Name</CTableHeaderCell>
-            <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
-            <CTableHeaderCell scope="col">Facility Code</CTableHeaderCell>
-          </CTableRow>
-        </CTableHead>
-        <CTableBody>
-          {userOrganizations?.map((org, index) => (
-            <CTableRow
-              key={index}
-              onClick={() => onSelectOrganization(org)}
-              className="cursor-pointer transition-all duration-300 hover:bg-gray-100"
-            >
-              <CTableDataCell>
-                <span className="font-bold text-[#176BB1]">{org.organization_name}</span>
-              </CTableDataCell>
-              <CTableDataCell>{org.industry}</CTableDataCell>
-              <CTableDataCell>
-                <span className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm">
-                  {org.master_facility_code_number}
-                </span>
-              </CTableDataCell>
-            </CTableRow>
-          ))}
-        </CTableBody>
-      </CTable>
-    )
-  }
 
   // useEffect(() => {
   //   fetchUserOrganizations()
@@ -730,11 +676,11 @@ ${getStatusStyle(card.workflow_state)}
               />
               <p className="text-md font-semibold">Loading Data...</p>
             </div>
-          ) : userOrganizations?.length === 0 ? (
+          ) : userBoardingPasses?.length === 0 ? (
             <div className="m-auto w-full text-center">
-              <p className="mb-2">Sorry, you have not onboarded any organizations.</p>
-              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass-applications')}>
-                Click here to onboard
+              <p className="mb-2">You do not have any credentials. Click here to make a request.</p>
+              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass')}>
+                New Credentials
               </CButton>
             </div>
           ) : !selectedOrg ? (
