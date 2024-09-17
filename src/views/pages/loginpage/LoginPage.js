@@ -85,11 +85,11 @@ const LoginPage = () => {
               opacity: 0.95,
             }}
           >
-            <div className="m-auto w-2/3">
+            <div className="m-auto w-1/2">
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
                 <span className="text-blue-400">AFYALINK </span> API GATEWAY
               </p>
-              <p className="text-lg m-4">
+              <p className="text-xl m-4">
                 Accelerate Connectivity of your health facility to the digital superhighway with
                 Developer-First HIE APIs
               </p>
@@ -99,7 +99,7 @@ const LoginPage = () => {
           {/* -------------LOGIN PROCESS ----------------- */}
           <CCard
             style={{ backgroundColor: '#f7fafc' }}
-            className=" px-8 m-4 xl:w-5/12 lg:w:1/3 w-5/6 "
+            className=" px-8 m-4 xl:w-1/2 lg:w:1/3 w-5/6 "
           >
             <CCardHeader className="text-center mb-4 ">
               {/* SVG Illustration */}

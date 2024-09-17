@@ -64,7 +64,7 @@ const Dashboard = () => {
   }, [userBoardingPasses])
 
   const updateBoardingPassCounts = (passes) => {
-    const counts = passes.reduce(
+    const counts = passes?.reduce(
       (acc, pass) => {
         if (pass.workflow_state === 'Draft' || pass.workflow_state === 'Pending') {
           acc.pending++
