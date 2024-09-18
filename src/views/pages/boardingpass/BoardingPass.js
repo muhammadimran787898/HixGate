@@ -76,6 +76,7 @@ const BoardingPass = () => {
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
+  const [systems, setSystems] = useState([])
 
   // console.log(userBoardingPasses)
 
@@ -114,8 +115,12 @@ const BoardingPass = () => {
     }
     // setIsLoading(false)
   }, [accessTypeFilter, organizationFilter, passIdFilter, selectedOrg, userBoardingPasses])
+
   const handleRequestNewAuth = () => {
-    setShowRequestForm(true)
+    fetchSystems().then(() => {
+      setShowRequestForm(true)
+    })
+
     // setShowPrerequisitesChecklist(true)
   }
 
@@ -202,6 +207,29 @@ const BoardingPass = () => {
     return 'bg-white dark:bg-gray-700'
   }
 
+  const fetchSystems = async () => {
+    try {
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+          },
+        },
+      )
+
+      console.log(response.data.message)
+      console.log('Fetch successful')
+
+      if (response.data.message) {
+        setSystems(response.data.message)
+      }
+    } catch (error) {
+      console.error('Failed to fetch systems:', error)
+      // Handle error (e.g., show toast notification)
+    }
+  }
+
   const [organization, setOrganization] = useState('Michelle Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
@@ -246,8 +274,6 @@ const BoardingPass = () => {
     setSelectedOrganization(org)
     // fetchBoardingPassesByOrganization(org.organization_name)
   }
-
-
 
   // useEffect(() => {
   //   fetchUserOrganizations()
@@ -812,6 +838,7 @@ ${getStatusStyle(card.workflow_state)}
           </CModalHeader>
           <CModalBody className=" ">
             <RequestCredentialsForm
+              systems={systems || []}
               organizations={uniqueOrganizations}
               cardsData={cardsData}
               onSubmit={handleSubmitCredentials}

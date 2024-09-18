@@ -3,49 +3,48 @@
 // We'll use the subtle crypto API available in modern browsers
 const subtle = window.crypto.subtle
 
-// export async function decryptRSA(encryptedBase64) {
-//   try {
-//     // Convert the base64 encoded string to an ArrayBuffer
-//     const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
+export async function decryptRSA(encryptedBase64) {
+  try {
+    // Convert the base64 encoded string to an ArrayBuffer
+    const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
 
-//     // Fetch the private key from an environment variable
-//     const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
-//     if (!privateKeyPEM) {
-//       throw new Error('Private key not found in environment variables')
-//     }
+    // Fetch the private key from an environment variable
+    const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
+    if (!privateKeyPEM) {
+      throw new Error('Private key not found in environment variables')
+    }
 
-//     // Convert PEM to ArrayBuffer
-//     const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
+    // Convert PEM to ArrayBuffer
+    const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
 
-//     // Import the private key
-//     const privateKey = await subtle.importKey(
-//       'pkcs8',
-//       privateKeyDER,
-//       {
-//         name: 'RSA-OAEP',
-//         hash: 'SHA-256',
-//       },
-//       false,
-//       ['decrypt'],
-//     )
+    // Import the private key
+    const privateKey = await subtle.importKey(
+      'pkcs8',
+      privateKeyDER,
+      {
+        name: 'RSA-OAEP',
+        hash: 'SHA-1',
+      },
+      false,
+      ['decrypt'],
+    )
 
-//     // Decrypt the message
-//     const decryptedBuffer = await subtle.decrypt(
-//       {
-//         name: 'RSA-OAEP',
-//       },
-//       privateKey,
-//       encryptedBuffer,
-//     )
+    // Decrypt the message
+    const decryptedBuffer = await subtle.decrypt(
+      {
+        name: 'RSA-OAEP',
+      },
+      privateKey,
+      encryptedBuffer,
+    )
 
-//     // Convert the decrypted ArrayBuffer to a string
-//     return new TextDecoder().decode(decryptedBuffer)
-//   } catch (error) {
-//     console.error('Decryption error:', error)
-//     return null
-//   }
-// }
-
+    // Convert the decrypted ArrayBuffer to a string
+    return new TextDecoder().decode(decryptedBuffer)
+  } catch (error) {
+    console.error('Decryption error:', error)
+    return null
+  }
+}
 
 // Helper function to convert base64 to ArrayBuffer
 function base64ToArrayBuffer(base64) {
@@ -66,58 +65,58 @@ function pemToArrayBuffer(pem) {
   return base64ToArrayBuffer(b64)
 }
 
-export async function decryptRSA(encryptedBase64) {
-  try {
-    console.log('Starting decryption process')
-    console.log('Encrypted base64:', encryptedBase64)
+// export async function decryptRSA(encryptedBase64) {
+//   try {
+//     console.log('Starting decryption process')
+//     console.log('Encrypted base64:', encryptedBase64)
 
-    const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
-    console.log('Encrypted buffer:', encryptedBuffer)
+//     const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
+//     console.log('Encrypted buffer:', encryptedBuffer)
 
-    const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
-    if (!privateKeyPEM) {
-      throw new Error('Private key not found in environment variables')
-    }
-    console.log('Private key PEM found')
+//     const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
+//     if (!privateKeyPEM) {
+//       throw new Error('Private key not found in environment variables')
+//     }
+//     console.log('Private key PEM found')
 
-    const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
-    console.log('Private key converted to DER')
+//     const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
+//     console.log('Private key converted to DER')
 
-    const privateKey = await subtle.importKey(
-      'pkcs8',
-      privateKeyDER,
-      {
-        name: 'RSA-OAEP',
-        hash: 'SHA-256',
-      },
-      false,
-      ['decrypt'],
-    )
-    console.log('Private key imported successfully')
+//     const privateKey = await subtle.importKey(
+//       'pkcs8',
+//       privateKeyDER,
+//       {
+//         name: 'RSA-OAEP',
+//         hash: 'SHA-256',
+//       },
+//       false,
+//       ['decrypt'],
+//     )
+//     console.log('Private key imported successfully')
 
-    const decryptedBuffer = await subtle.decrypt(
-      {
-        name: 'RSA-OAEP',
-      },
-      privateKey,
-      encryptedBuffer,
-    )
-    console.log('Decryption operation completed')
+//     const decryptedBuffer = await subtle.decrypt(
+//       {
+//         name: 'RSA-OAEP',
+//       },
+//       privateKey,
+//       encryptedBuffer,
+//     )
+//     console.log('Decryption operation completed')
 
-    const decryptedText = new TextDecoder().decode(decryptedBuffer)
-    console.log('Decrypted text:', decryptedText)
+//     const decryptedText = new TextDecoder().decode(decryptedBuffer)
+//     console.log('Decrypted text:', decryptedText)
 
-    return decryptedText
-  } catch (error) {
-    console.error('Decryption error:', error)
-    console.error('Error details:', error.message)
-    console.error('Error stack:', error.stack)
-    return null
-  }
-}
+//     return decryptedText
+//   } catch (error) {
+//     console.error('Decryption error:', error)
+//     console.error('Error details:', error.message)
+//     console.error('Error stack:', error.stack)
+//     return null
+//   }
+// }
 // Example usage:
 const encryptedBase64 =
-  'BmwGwNO9zX/ZRPxfSQFIbhsPddss9z7wAACmNyPTTlyEJn8RYHO0A+CPUSF4i8ntzuB04d/d+F999rKQPAPZlUzKO3Nd7/AiUXtfnRPn1O8f0iX/c9S7WoNYTM+rs1gwGknKGeXp3BYItGWb9cz9ZIhp6LoL7Uqe51G+IugRkZw2nQ7ZtBGd48cBCoqNxBxruZgMbAmSkmodvCgVXYN9+5PRwnf+1/gjmr2If0Y7v1zyNC2hNoTl/qLGEJHRvG/P3oSDNV2OtDe4afqU9GXA3o5BJcPROjnZdmoDalMnJ1rTCtKKipCETmQOdpYEwOvf1c/ersjnwIR90AKmR6Z4eQ=='
+  'c4SbxH6lqvanz/DRxqSiudtMqH/0KySxrAPGJ1hN+Vy2Gq1fx/xJ6HNp8YfscAO1dWtrCu0gvj2ffuBEcvVPhCpIr+2koFpMQONT4EWcDR1r8iVQClHFyfX96gRSJ6ryQl0K421ErhM71RMOPh9CxPcaNsA8kZ0iNBqIkHrY7YEpWretahLWHlokkj2EVr3qabHRTJktN8AXzWifEh46TQ7Ar41mR81pzNVntvyqZEA3igzj2hIgTxy8nlqS1cOg72AYvACeFmhYYeZ/eY49/sKom7ebxysUCYgazb/GPaqjkRlCgryyKP2JaGsJl4t1stNWCHr+lSTLYXaoQxmFAA=='
 const privateKeyPEM = `-----BEGIN PRIVATE KEY-----
 MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC/PcIQVHoQhe1G
 uCJ0aBqkMleKJh+hOQeJeXqUFBvBhixwPnqFZ1/kktiLoWYT4Yg4y3y7tLgIbUEO

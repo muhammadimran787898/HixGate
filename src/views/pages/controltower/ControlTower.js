@@ -44,7 +44,6 @@ import QuickStartGuide from '@src/components/QuickStartGuide'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
-
 const Dashboard = () => {
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
@@ -54,7 +53,7 @@ const Dashboard = () => {
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text)
-    // You might want to show a toast notification here
+    alert(text)
   }
 
   // console.log(userBoardingPasses)
