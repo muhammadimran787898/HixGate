@@ -305,337 +305,337 @@ const BoardingPass = () => {
     }
   }
 
-  // console.log(filteredCards)
-  const pendingCards = filteredCards
-    ?.filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
-    .reverse()
+  //   // console.log(filteredCards)
+  //   const pendingCards = filteredCards
+  //     ?.filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+  //     .reverse()
 
-  const approvedCards = filteredCards
-    ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
-    .reverse()
+  //   const approvedCards = filteredCards
+  //     ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+  //     .reverse()
 
-  const BoardingPassesList = () => {
-    return (
-      <>
-        {/* FILTERS */}
-        <div className="mx-0 grid grid-cols-1 md:grid-cols-3 gap-4 ">
-          <CFormSelect
-            value={accessTypeFilter}
-            onChange={(e) => {
-              setIsLoading(true)
-              setAccessTypeFilter(e.target.value)
-              console.log(e.target.value)
-            }}
-            options={[
-              { label: 'All Classes', value: '' },
-              { label: 'UAT', value: 'U' },
-              { label: 'PROD', value: 'P' },
-            ]}
-          />
-          <CFormSelect
-            value={organizationFilter}
-            onChange={(e) => {
-              setOrganizationFilter(e.target.value)
-              // console.log(e.target.value)
-              if (e.target.value) {
-                fetchBoardingPassesByOrganization(e.target.value)
-              }
-            }}
-            options={[
-              { label: 'Select a Facility', value: '' },
-              ...uniqueOrganizations?.map((entity) => ({ label: entity, value: entity })),
-            ]}
-          />
-          <CFormInput
-            type="text"
-            placeholder="Filter by Pass ID"
-            value={passIdFilter}
-            onChange={(e) => setPassIdFilter(e.target.value)}
-          />
-        </div>
+  //   const BoardingPassesList = () => {
+  //     return (
+  //       <>
+  //         {/* FILTERS */}
+  //         <div className="mx-0 grid grid-cols-1 md:grid-cols-3 gap-4 ">
+  //           <CFormSelect
+  //             value={accessTypeFilter}
+  //             onChange={(e) => {
+  //               setIsLoading(true)
+  //               setAccessTypeFilter(e.target.value)
+  //               console.log(e.target.value)
+  //             }}
+  //             options={[
+  //               { label: 'All Classes', value: '' },
+  //               { label: 'UAT', value: 'U' },
+  //               { label: 'PROD', value: 'P' },
+  //             ]}
+  //           />
+  //           <CFormSelect
+  //             value={organizationFilter}
+  //             onChange={(e) => {
+  //               setOrganizationFilter(e.target.value)
+  //               // console.log(e.target.value)
+  //               if (e.target.value) {
+  //                 fetchBoardingPassesByOrganization(e.target.value)
+  //               }
+  //             }}
+  //             options={[
+  //               { label: 'Select a Facility', value: '' },
+  //               ...uniqueOrganizations?.map((entity) => ({ label: entity, value: entity })),
+  //             ]}
+  //           />
+  //           <CFormInput
+  //             type="text"
+  //             placeholder="Filter by Pass ID"
+  //             value={passIdFilter}
+  //             onChange={(e) => setPassIdFilter(e.target.value)}
+  //           />
+  //         </div>
 
-        {/* APPROVAL PENDING */}
-        <div className="mb-2">
-          <div className="overflow-x-auto">
-            <h2 className="text-lg mb-1 ml-2 mt-2 text-[#176BB1]">PENDING</h2>
+  //         {/* APPROVAL PENDING */}
+  //         <div className="mb-2">
+  //           <div className="overflow-x-auto">
+  //             <h2 className="text-lg mb-1 ml-2 mt-2 text-[#176BB1]">PENDING</h2>
 
-            <div className="flex space-x-4 px-1 py-0">
-              {pendingCards.length === 0 && approvedCards.length === 0 ? (
-                <>
-                  <div className="w-full text-center py-0 rounded-lg shadow-inner">
-                    <CCardBody
-                      className=" text-center py-4 flex flex-col justify-center items-center cursor-pointer"
-                      onClick={handleRequestNewAuth}
-                    >
-                      <CIcon icon={cilLibraryAdd} height={40} color="white" className="mb-3" />
-                      <p className="text-xl font-semibold text-gray-600">Request New Auth</p>
-                      <p className="text-md text-gray-500 mt-1">
-                        No credentials created yet. Make a new authorization request.
-                      </p>
-                    </CCardBody>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {pendingCards?.map((card, index) => (
-                    <CCard key={index} className="w-60 my-3 border rounded-lg">
-                      <div className="bg-white py-2 px-3 text-center text-sm font-semibold flex items-center justify-center">
-                        <div
-                          className={`
-inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-${getStatusStyle(card.workflow_state)}
-`}
-                        >
-                          <span
-                            className="w-2 h-2 mr-1.5 rounded-full"
-                            style={{ backgroundColor: 'currentColor' }}
-                          ></span>
-                          {card.workflow_state?.toUpperCase()}
-                        </div>
-                      </div>
-                      <CCardBody
-                        className={`text-center p-4 dark:text-white ${getCardBackgroundColor(card.authorization_type)}`}
-                      >
-                        <CIcon
-                          icon={cilFlightTakeoff}
-                          height={30}
-                          className="text-white dark:text-blue-400"
-                        />
-                        <h5 className="text-xl font-bold mb-2 text-white dark:text-blue-400">
-                          {card.organization}
-                        </h5>
-                        <div className="flex justify-around items-center">
-                          <div>
-                            <p className="text-lg text-gray-600 dark:text-white">Pass ID</p>
-                            <p className="text-lg font-semibold text-white">{card.pass_id}</p>
-                          </div>
-                          <CIcon
-                            icon={cilArrowCircleRight}
-                            height={30}
-                            style={{ color: 'white' }}
-                          />
-                          <div>
-                            <p className="text-lg text-gray-600 dark:text-white">Class</p>
-                            <p className="text-lg font-semibold text-white">
-                              {card.authorization_type === 'U'
-                                ? 'UAT'
-                                : card.authorization_type === 'P'
-                                  ? 'PROD'
-                                  : card.authorization_type}
-                            </p>
-                          </div>
-                        </div>
+  //             <div className="flex space-x-4 px-1 py-0">
+  //               {pendingCards.length === 0 && approvedCards.length === 0 ? (
+  //                 <>
+  //                   <div className="w-full text-center py-0 rounded-lg shadow-inner">
+  //                     <CCardBody
+  //                       className=" text-center py-4 flex flex-col justify-center items-center cursor-pointer"
+  //                       onClick={handleRequestNewAuth}
+  //                     >
+  //                       <CIcon icon={cilLibraryAdd} height={40} color="white" className="mb-3" />
+  //                       <p className="text-xl font-semibold text-gray-600">Request New Auth</p>
+  //                       <p className="text-md text-gray-500 mt-1">
+  //                         No credentials created yet. Make a new authorization request.
+  //                       </p>
+  //                     </CCardBody>
+  //                   </div>
+  //                 </>
+  //               ) : (
+  //                 <>
+  //                   {pendingCards?.map((card, index) => (
+  //                     <CCard key={index} className="w-60 my-3 border rounded-lg">
+  //                       <div className="bg-white py-2 px-3 text-center text-sm font-semibold flex items-center justify-center">
+  //                         <div
+  //                           className={`
+  // inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+  // ${getStatusStyle(card.workflow_state)}
+  // `}
+  //                         >
+  //                           <span
+  //                             className="w-2 h-2 mr-1.5 rounded-full"
+  //                             style={{ backgroundColor: 'currentColor' }}
+  //                           ></span>
+  //                           {card.workflow_state?.toUpperCase()}
+  //                         </div>
+  //                       </div>
+  //                       <CCardBody
+  //                         className={`text-center p-4 dark:text-white ${getCardBackgroundColor(card.authorization_type)}`}
+  //                       >
+  //                         <CIcon
+  //                           icon={cilFlightTakeoff}
+  //                           height={30}
+  //                           className="text-white dark:text-blue-400"
+  //                         />
+  //                         <h5 className="text-xl font-bold mb-2 text-white dark:text-blue-400">
+  //                           {card.organization}
+  //                         </h5>
+  //                         <div className="flex justify-around items-center">
+  //                           <div>
+  //                             <p className="text-lg text-gray-600 dark:text-white">Pass ID</p>
+  //                             <p className="text-lg font-semibold text-white">{card.pass_id}</p>
+  //                           </div>
+  //                           <CIcon
+  //                             icon={cilArrowCircleRight}
+  //                             height={30}
+  //                             style={{ color: 'white' }}
+  //                           />
+  //                           <div>
+  //                             <p className="text-lg text-gray-600 dark:text-white">Class</p>
+  //                             <p className="text-lg font-semibold text-white">
+  //                               {card.authorization_type === 'U'
+  //                                 ? 'UAT'
+  //                                 : card.authorization_type === 'P'
+  //                                   ? 'PROD'
+  //                                   : card.authorization_type}
+  //                             </p>
+  //                           </div>
+  //                         </div>
 
-                        {card.docstatus === 1 ? (
-                          <div className="mb-0 text-white">
-                            <p>
-                              <strong>Username:</strong>{' '}
-                              {showCredentials[index]
-                                ? card.username
-                                : card.username?.substring(0, 3) + '...'}
-                              <CopyToClipboard text={card.username}>
-                                <CIcon
-                                  icon={cilCopy}
-                                  height={15}
-                                  className="cursor-pointer ml-2"
-                                  onClick={() =>
-                                    toastNotification(
-                                      'Successfully copied to clipboard!',
-                                      'success',
-                                    )
-                                  }
-                                />
-                              </CopyToClipboard>
-                            </p>
-                            <p>
-                              <strong>Password:</strong>{' '}
-                              {showCredentials[index]
-                                ? decryptedPasswords[index] || 'Decrypting...'
-                                : card.password?.substring(0, 3) + '...'}
-                              {showCredentials[index] && decryptedPasswords[index] && (
-                                <CopyToClipboard text={decryptedPasswords[index]}>
-                                  <CIcon
-                                    icon={cilCopy}
-                                    height={15}
-                                    className="cursor-pointer ml-2"
-                                    onClick={() =>
-                                      toastNotification(
-                                        'Successfully copied to clipboard!',
-                                        'success',
-                                      )
-                                    }
-                                  />
-                                </CopyToClipboard>
-                              )}
-                            </p>
-                          </div>
-                        ) : null}
-                        {card.docstatus === 1 && (
-                          <CButton
-                            color="primary"
-                            className="mt-2 w-full"
-                            onClick={() => handleShowCredentials(index)}
-                          >
-                            {showCredentials[index] ? (
-                              <div className="flex justify-center items-center">
-                                Hide Pass Credentials{' '}
-                                <RxEyeOpen className="text-lg font-bold ml-2" />
-                              </div>
-                            ) : (
-                              <div className="flex justify-center items-center">
-                                Show Pass Credentials{' '}
-                                <GoEyeClosed className="text-lg font-bold ml-2" />
-                              </div>
-                            )}
-                          </CButton>
-                        )}
-                        <CButton
-                          color="dark"
-                          className="mt-2 w-full"
-                          onClick={() => handleViewMore(card)}
-                        >
-                          View Details
-                        </CButton>
-                      </CCardBody>
-                    </CCard>
-                  ))}
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+  //                         {card.docstatus === 1 ? (
+  //                           <div className="mb-0 text-white">
+  //                             <p>
+  //                               <strong>Username:</strong>{' '}
+  //                               {showCredentials[index]
+  //                                 ? card.username
+  //                                 : card.username?.substring(0, 3) + '...'}
+  //                               <CopyToClipboard text={card.username}>
+  //                                 <CIcon
+  //                                   icon={cilCopy}
+  //                                   height={15}
+  //                                   className="cursor-pointer ml-2"
+  //                                   onClick={() =>
+  //                                     toastNotification(
+  //                                       'Successfully copied to clipboard!',
+  //                                       'success',
+  //                                     )
+  //                                   }
+  //                                 />
+  //                               </CopyToClipboard>
+  //                             </p>
+  //                             <p>
+  //                               <strong>Password:</strong>{' '}
+  //                               {showCredentials[index]
+  //                                 ? decryptedPasswords[index] || 'Decrypting...'
+  //                                 : card.password?.substring(0, 3) + '...'}
+  //                               {showCredentials[index] && decryptedPasswords[index] && (
+  //                                 <CopyToClipboard text={decryptedPasswords[index]}>
+  //                                   <CIcon
+  //                                     icon={cilCopy}
+  //                                     height={15}
+  //                                     className="cursor-pointer ml-2"
+  //                                     onClick={() =>
+  //                                       toastNotification(
+  //                                         'Successfully copied to clipboard!',
+  //                                         'success',
+  //                                       )
+  //                                     }
+  //                                   />
+  //                                 </CopyToClipboard>
+  //                               )}
+  //                             </p>
+  //                           </div>
+  //                         ) : null}
+  //                         {card.docstatus === 1 && (
+  //                           <CButton
+  //                             color="primary"
+  //                             className="mt-2 w-full"
+  //                             onClick={() => handleShowCredentials(index)}
+  //                           >
+  //                             {showCredentials[index] ? (
+  //                               <div className="flex justify-center items-center">
+  //                                 Hide Pass Credentials{' '}
+  //                                 <RxEyeOpen className="text-lg font-bold ml-2" />
+  //                               </div>
+  //                             ) : (
+  //                               <div className="flex justify-center items-center">
+  //                                 Show Pass Credentials{' '}
+  //                                 <GoEyeClosed className="text-lg font-bold ml-2" />
+  //                               </div>
+  //                             )}
+  //                           </CButton>
+  //                         )}
+  //                         <CButton
+  //                           color="dark"
+  //                           className="mt-2 w-full"
+  //                           onClick={() => handleViewMore(card)}
+  //                         >
+  //                           View Details
+  //                         </CButton>
+  //                       </CCardBody>
+  //                     </CCard>
+  //                   ))}
+  //                 </>
+  //               )}
+  //             </div>
+  //           </div>
+  //         </div>
 
-        {/* APPROVED */}
-        <div>
-          {isLoading ? (
-            <div className="w-full flex justify-center items-center py-4">
-              <CSpinner color="primary" />
-            </div>
-          ) : approvedCards.length === 0 ? null : (
-            <>
-              <h2 className="text-lg mb-1 ml-2 text-[#176BB1]">COMPLETED</h2>
-              <div className="mx-1 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {approvedCards?.map((card, index) => (
-                  <CCard key={index} className="my-1 border rounded-xl">
-                    <div
-                      className={`py-1 text-center text-sm font-semibold ${getStatusColorClasses(
-                        card.workflow_state,
-                      )}`}
-                    >
-                      STATUS: {card.workflow_state?.toUpperCase()}
-                    </div>
-                    <CCardBody
-                      className={`text-center p-4 dark:text-white ${getCardBackgroundColor(
-                        card.authorization_type,
-                      )}`}
-                    >
-                      <CIcon
-                        icon={cilFlightTakeoff}
-                        height={30}
-                        className="text-white dark:text-blue-400"
-                      />
-                      <h5 className="text-xl font-bold mb-2 text-white dark:text-blue-400">
-                        {card.organization}
-                      </h5>
-                      <div className="flex justify-around items-center my-2">
-                        <div>
-                          <p className="text-md text-gray-600 dark:text-white">Pass ID</p>
-                          <p className="text-lg font-semibold text-white">{card.pass_id}</p>
-                        </div>
-                        <CIcon icon={cilArrowCircleRight} height={30} style={{ color: 'white' }} />
-                        <div>
-                          <p className="text-md text-gray-600 dark:text-white">Class</p>
-                          <p className="text-lg font-semibold text-white">
-                            {card.authorization_type === 'U'
-                              ? 'UAT'
-                              : card.authorization_type === 'P'
-                                ? 'PROD'
-                                : card.authorization_type}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="barcode flex justify-center items-center mb-2">
-                        <img
-                          src="https://www.barcodesinc.com/generator/image.php?code=1234567890&style=196&type=C128B&width=300&height=80&xres=1&font=3"
-                          alt="Barcode"
-                        />
-                      </div>
-                      {card.docstatus === 1 ? (
-                        <div className="mb-0 text-white">
-                          <p>
-                            <strong>Username:</strong>{' '}
-                            {showCredentials[index]
-                              ? card.username
-                              : card.username?.substring(0, 3) + '...'}
-                            <CopyToClipboard text={card.username}>
-                              <CIcon
-                                icon={cilCopy}
-                                height={15}
-                                className="cursor-pointer ml-2"
-                                onClick={() =>
-                                  toastNotification('Successfully copied to clipboard!', 'success')
-                                }
-                              />
-                            </CopyToClipboard>
-                          </p>
-                          <p>
-                            <strong>Password:</strong>{' '}
-                            {showCredentials[index]
-                              ? decryptedPasswords[index] || 'Decrypting...'
-                              : card.password?.substring(0, 3) + '...'}
-                            {showCredentials[index] && decryptedPasswords[index] && (
-                              <CopyToClipboard text={decryptedPasswords[index]}>
-                                <CIcon
-                                  icon={cilCopy}
-                                  height={15}
-                                  className="cursor-pointer ml-2"
-                                  onClick={() =>
-                                    toastNotification(
-                                      'Successfully copied to clipboard!',
-                                      'success',
-                                    )
-                                  }
-                                />
-                              </CopyToClipboard>
-                            )}
-                          </p>
-                        </div>
-                      ) : null}
-                      {card.docstatus === 1 && (
-                        <CButton
-                          color="primary"
-                          className="mt-2 w-full"
-                          onClick={() => handleShowCredentials(index)}
-                        >
-                          {showCredentials[index] ? (
-                            <div className="flex justify-center items-center">
-                              Hide Pass Credentials <RxEyeOpen className="text-lg font-bold ml-2" />
-                            </div>
-                          ) : (
-                            <div className="flex justify-center items-center">
-                              Show Pass Credentials{' '}
-                              <GoEyeClosed className="text-lg font-bold ml-2" />
-                            </div>
-                          )}
-                        </CButton>
-                      )}
-                      <CButton
-                        color="dark"
-                        className="mt-2 w-full"
-                        onClick={() => handleViewMore(card)}
-                      >
-                        View Details
-                      </CButton>
-                    </CCardBody>
-                  </CCard>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      </>
-    )
-  }
+  //         {/* APPROVED */}
+  //         <div>
+  //           {isLoading ? (
+  //             <div className="w-full flex justify-center items-center py-4">
+  //               <CSpinner color="primary" />
+  //             </div>
+  //           ) : approvedCards.length === 0 ? null : (
+  //             <>
+  //               <h2 className="text-lg mb-1 ml-2 text-[#176BB1]">COMPLETED</h2>
+  //               <div className="mx-1 m-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+  //                 {approvedCards?.map((card, index) => (
+  //                   <CCard key={index} className="my-1 border rounded-xl">
+  //                     <div
+  //                       className={`py-1 text-center text-sm font-semibold ${getStatusColorClasses(
+  //                         card.workflow_state,
+  //                       )}`}
+  //                     >
+  //                       STATUS: {card.workflow_state?.toUpperCase()}
+  //                     </div>
+  //                     <CCardBody
+  //                       className={`text-center p-4 dark:text-white ${getCardBackgroundColor(
+  //                         card.authorization_type,
+  //                       )}`}
+  //                     >
+  //                       <CIcon
+  //                         icon={cilFlightTakeoff}
+  //                         height={30}
+  //                         className="text-white dark:text-blue-400"
+  //                       />
+  //                       <h5 className="text-xl font-bold mb-2 text-white dark:text-blue-400">
+  //                         {card.organization}
+  //                       </h5>
+  //                       <div className="flex justify-around items-center my-2">
+  //                         <div>
+  //                           <p className="text-md text-gray-600 dark:text-white">Pass ID</p>
+  //                           <p className="text-lg font-semibold text-white">{card.pass_id}</p>
+  //                         </div>
+  //                         <CIcon icon={cilArrowCircleRight} height={30} style={{ color: 'white' }} />
+  //                         <div>
+  //                           <p className="text-md text-gray-600 dark:text-white">Class</p>
+  //                           <p className="text-lg font-semibold text-white">
+  //                             {card.authorization_type === 'U'
+  //                               ? 'UAT'
+  //                               : card.authorization_type === 'P'
+  //                                 ? 'PROD'
+  //                                 : card.authorization_type}
+  //                           </p>
+  //                         </div>
+  //                       </div>
+  //                       <div className="barcode flex justify-center items-center mb-2">
+  //                         <img
+  //                           src="https://www.barcodesinc.com/generator/image.php?code=1234567890&style=196&type=C128B&width=300&height=80&xres=1&font=3"
+  //                           alt="Barcode"
+  //                         />
+  //                       </div>
+  //                       {card.docstatus === 1 ? (
+  //                         <div className="mb-0 text-white">
+  //                           <p>
+  //                             <strong>Username:</strong>{' '}
+  //                             {showCredentials[index]
+  //                               ? card.username
+  //                               : card.username?.substring(0, 3) + '...'}
+  //                             <CopyToClipboard text={card.username}>
+  //                               <CIcon
+  //                                 icon={cilCopy}
+  //                                 height={15}
+  //                                 className="cursor-pointer ml-2"
+  //                                 onClick={() =>
+  //                                   toastNotification('Successfully copied to clipboard!', 'success')
+  //                                 }
+  //                               />
+  //                             </CopyToClipboard>
+  //                           </p>
+  //                           <p>
+  //                             <strong>Password:</strong>{' '}
+  //                             {showCredentials[index]
+  //                               ? decryptedPasswords[index] || 'Decrypting...'
+  //                               : card.password?.substring(0, 3) + '...'}
+  //                             {showCredentials[index] && decryptedPasswords[index] && (
+  //                               <CopyToClipboard text={decryptedPasswords[index]}>
+  //                                 <CIcon
+  //                                   icon={cilCopy}
+  //                                   height={15}
+  //                                   className="cursor-pointer ml-2"
+  //                                   onClick={() =>
+  //                                     toastNotification(
+  //                                       'Successfully copied to clipboard!',
+  //                                       'success',
+  //                                     )
+  //                                   }
+  //                                 />
+  //                               </CopyToClipboard>
+  //                             )}
+  //                           </p>
+  //                         </div>
+  //                       ) : null}
+  //                       {card.docstatus === 1 && (
+  //                         <CButton
+  //                           color="primary"
+  //                           className="mt-2 w-full"
+  //                           onClick={() => handleShowCredentials(index)}
+  //                         >
+  //                           {showCredentials[index] ? (
+  //                             <div className="flex justify-center items-center">
+  //                               Hide Pass Credentials <RxEyeOpen className="text-lg font-bold ml-2" />
+  //                             </div>
+  //                           ) : (
+  //                             <div className="flex justify-center items-center">
+  //                               Show Pass Credentials{' '}
+  //                               <GoEyeClosed className="text-lg font-bold ml-2" />
+  //                             </div>
+  //                           )}
+  //                         </CButton>
+  //                       )}
+  //                       <CButton
+  //                         color="dark"
+  //                         className="mt-2 w-full"
+  //                         onClick={() => handleViewMore(card)}
+  //                       >
+  //                         View Details
+  //                       </CButton>
+  //                     </CCardBody>
+  //                   </CCard>
+  //                 ))}
+  //               </div>
+  //             </>
+  //           )}
+  //         </div>
+  //       </>
+  //     )
+  //   }
 
   return (
     <>
@@ -702,24 +702,13 @@ ${getStatusStyle(card.workflow_state)}
               />
               <p className="text-md font-semibold">Loading Data...</p>
             </div>
-          ) : userBoardingPasses?.length === 0 ? (
-            <div className="m-auto w-full text-center">
-              <p className="mb-2">You do not have any credentials. Click here to make a request.</p>
-              <CButton style={buttonStyles} onClick={() => navigate('/boarding-pass')}>
-                New Credentials
-              </CButton>
-            </div>
-          ) : !selectedOrg ? (
-            <>
-              <BoardingPassListView
-                boardingPasses={userBoardingPasses}
-                onSelectPass={(pass) => {
-                  // Handle selecting a pass, e.g., show details, update state, etc.
-                }}
-              />
-            </>
           ) : (
-            <BoardingPassesList />
+            <BoardingPassListView
+              boardingPasses={userBoardingPasses}
+              onSelectPass={(pass) => {
+                // Handle selecting a pass, e.g., show details, update state, etc.
+              }}
+            />
           )}
         </CCardBody>
 
