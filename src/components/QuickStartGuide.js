@@ -16,6 +16,8 @@ import {
 } from '@coreui/react'
 import { Rocket, Key, Code, Server, Zap, Copy, FileText, Settings, CheckCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { decryptRSA } from '@src/utils/Decrypt'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 const ProcessOverview = () => {
   const steps = [
@@ -67,6 +69,8 @@ const ProcessOverview = () => {
 const QuickStartGuide = ({ UATpass }) => {
   const [showCredentials, setShowCredentials] = useState(false)
   const [passData, setPassData] = useState(UATpass)
+  const [decrypting, setDecrypting] = useState(false)
+  const [decryptedPassword, setDecryptedPassword] = useState(null)
 
   useEffect(() => {
     if (UATpass) {
@@ -77,17 +81,49 @@ const QuickStartGuide = ({ UATpass }) => {
 
   useEffect(() => {
     if (passData) {
-      console.log('Pass username:', UATpass.username)
-      console.log('Pass username:', passData.password)
-      // You can safely log other properties here
     }
   }, [passData])
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text)
-    // You might want to show a toast notification here
+    toastNotification('Copied to clipboard!', 'success')
   }
 
+  const handleShowCredentials = async () => {
+    console.log('handleShowCredentials')
+    if (UATpass) {
+      setDecrypting(true)
+      console.log(UATpass.password)
+      try {
+        console.log('Attempting to decrypt password for pass:', UATpass.pass_id)
+        console.log('Encrypted password:', UATpass.password) // Log the encrypted password
+
+        const decrypted = await decryptRSA(UATpass.password)
+        console.log(decrypted)
+        console.log('Decryption result:', decrypted) // Log the result of decryption
+
+        if (decrypted) {
+          console.log('Password decrypted successfully')
+          setShowCredentials(true)
+          setDecryptedPassword(decrypted)
+          navigator.clipboard.writeText(decrypted)
+          copyToClipboard(decrypted)
+          console.log('Decrypted password:', decrypted)
+        } else {
+          throw new Error('Decryption returned null or undefined')
+        }
+      } catch (error) {
+        console.error('Failed to decrypt password:', error)
+        console.error('Error details:', error.message)
+        console.error('Error stack:', error.stack)
+        toastNotification('Failed to decrypt password: ' + error.message, 'error')
+        setShowCredentials(false)
+      } finally {
+        setDecrypting(false)
+      }
+    }
+    setShowCredentials(!showCredentials)
+  }
   return (
     <>
       <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
@@ -241,7 +277,8 @@ const QuickStartGuide = ({ UATpass }) => {
                 />
                 <button
                   type="button"
-                  onClick={() => copyToClipboard(UATpass.password)}
+                  // onClick={() => copyToClipboard(UATpass.password)}
+                  onClick={() => handleShowCredentials()}
                   className="ml-2 inline-flex items-center px-2.5 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#176BB1]"
                 >
                   <Copy size={16} />

@@ -17,6 +17,7 @@ const DataFetcher = ({ children }) => {
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
   const selectedOrganization = useAtomValue(selectedOrganizationAtom)
   const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
+  
 
   // console.log(currentUserEmail)
 
