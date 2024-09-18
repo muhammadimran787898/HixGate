@@ -1,4 +1,5 @@
 import { atom } from 'jotai'
+import { getCookie } from '../Cookies'
 const currentStepAtom = atom(0)
 const facilityCodeAtom = atom('')
 const facilityDataAtom = atom(null)
@@ -10,10 +11,12 @@ const currentUserDetailsAtom = atom({
 const globalOrganizationsAtom = atom([])
 const globalUserBoardingPassesAtom = atom([])
 const isDataLoadedAtom = atom(false)
-
+const selectedOrganizationAtom = atom({})
 const loggedInUsername = atom('')
 const loggedInUseremail = atom('')
 const isLoggedIn = atom(false)
+const reloadOrganizationsAtom = atom(false)
+const currentUserEmailAtom = atom(getCookie('loggedInUserEmail'))
 
 export {
   currentUserDetailsAtom,
@@ -26,4 +29,7 @@ export {
   globalUserBoardingPassesAtom,
   isLoggedIn,
   isDataLoadedAtom,
+  selectedOrganizationAtom,
+  reloadOrganizationsAtom,
+  currentUserEmailAtom,
 }

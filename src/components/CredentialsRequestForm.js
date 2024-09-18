@@ -23,7 +23,7 @@ const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 
-const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
+const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
   const [isLoadind, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
   const {
@@ -90,6 +90,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
     // }
     const formattedData = {
       ...data,
+      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
+      authorization_type: 'P',
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
     }
@@ -128,8 +130,34 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             )}
           </div>
 
-          {/* System field */}
+          {/* System Dropdown field */}
           <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_name">
+              System<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="system_name"
+              control={control}
+              defaultValue=""
+              rules={{ required: 'System is required' }}
+              render={({ field }) => (
+                <CFormSelect id="system_name" {...field}>
+                  <option value="">Select a system</option>
+                  {systems?.map((system, index) => (
+                    <option key={index} value={system.system_name}>
+                      {system.system_name}
+                    </option>
+                  ))}
+                </CFormSelect>
+              )}
+            />
+            {errors.system_name && (
+              <span className="text-red-500">{errors.system_name.message}</span>
+            )}
+          </div>
+
+          {/* System field */}
+          {/* <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
               System<span className="text-red-600 text-md">*</span>
             </CFormLabel>
@@ -141,14 +169,13 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
                 <CFormSelect id="system_name" {...field}>
                   <option value="">Select a system</option>
                   <option value="Tiberbu HMIS">Tiberbu HMIS</option>
-                  {/* Add more system options here */}
                 </CFormSelect>
               )}
             />
             {errors.system_name && (
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
-          </div>
+          </div> */}
         </div>
 
         <div className="flex flex-wrap -mx-2">
@@ -334,7 +361,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
         )}
 
         {/* Products field */}
-        <div className="w-full px-2 mb-4">
+        {/* <div className="w-full px-2 mb-4">
           <CFormLabel htmlFor="products">
             Products<span className="text-red-600 text-md">*</span>
           </CFormLabel>
@@ -343,7 +370,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations }) => {
             control={control}
             defaultSelectValue={defaultAppOptions}
           />
-        </div>
+        </div> */}
       </div>
 
       {isSystemInstalled === false && (

@@ -193,7 +193,7 @@ const LandingPage = () => {
       }}
     >
       <div className=" bg-opacity-80 p-8 rounded-lg">
-        <CInputGroup className="mb-6 max-w-md mx-auto">
+        {/* <CInputGroup className="mb-6 max-w-md mx-auto">
           <CInputGroupText
             style={{
               backgroundColor: '#096BB0',
@@ -210,7 +210,7 @@ const LandingPage = () => {
               handleAppsSearch(e)
             }}
           />
-        </CInputGroup>
+        </CInputGroup> */}
         <div className="text-gray-800">
           <h1 className="text-4xl mb-4 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
           <p className="text-2xl text-[#2474ad] mb-4 ">

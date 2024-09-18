@@ -49,7 +49,7 @@ const SignupForm = () => {
             <p className="text-4xl my-8 mx-4 uppercase ">
               <span className="text-blue-800">AfyaLink</span> Portal
             </p>
-            <p className="text-lg m-4">
+            <p className="text-xl m-4">
               Accelerate Connectivity of your health facility to the digital superhighway with
               Developer-First HIE APIs
             </p>
