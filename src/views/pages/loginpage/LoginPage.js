@@ -97,109 +97,116 @@ const LoginPage = () => {
           </div>
 
           {/* -------------LOGIN PROCESS ----------------- */}
+          
+          <div className='bg-gray-100 h-full flex overflow-auto'>
           <CCard
-            style={{ backgroundColor: '#f7fafc' }}
-            className=" px-8 m-4 xl:w-1/2 lg:w:1/3 w-5/6 "
-          >
-            <CCardHeader className="text-center mb-4 ">
-              {/* SVG Illustration */}
-              <div className="mb-4">
-                <img src={UndrawLogin} alt="Login illustration" className="w-2/3 h-auto m-auto" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
-            </CCardHeader>
-            <CCardBody>
-              <p className="text-gray-700">Enter your email and password to login</p>
-              <form
-                onSubmit={handleSubmit(loginHandler)}
-                className="grid grid-cols-1 gap-2 mt-8 text-left"
-              >
-                <div>
-                  <label className="block mb-2 text-md text-gray-600 ">Email Address</label>
-                  <input
-                    type="text"
-                    placeholder=""
-                    className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('username', { required: true })}
-                  />
-                  {errors.username && <p className="text-red-500 text-sm">Email is required</p>}
-                </div>
-                <div>
-                  <label className="block mb-2 text-md text-gray-600">Password</label>
-                  <input
-                    type="password"
-                    placeholder=""
-                    className="block w-full pl-3 p-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('password', { required: true })}
-                  />
-                  {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
-                </div>
-                <div>
-                  {customError ? (
-                    <div
-                      className="w-full bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-r relative my-1"
-                      role="alert"
-                    >
-                      <div className="flex items-center">
-                        <CIcon icon={cilWarning} className="w-5 h-5 mr-2 flex-shrink-0" />
-                        <span className="block sm:inline">{customError}</span>
-                      </div>
-                    </div>
-                  ) : loginError && loginError.message ? (
-                    <CCallout className="bg-red-400 p-1 text-center text-sm border-0 text-white">
-                      {loginError.message}
-                    </CCallout>
-                  ) : null}
-
-                  <button className="flex items-center justify-center w-full px-6 py-3 mt-2 text-lg tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
-                    {isLoading ? (
-                      <>
-                        <CSpinner
-                          size="sm"
-                          variant="grow"
-                          style={{ width: '1.5rem', height: '1.5rem', margin: 'auto' }}
-                        />
-                      </>
-                    ) : (
-                      <>
-                        <span>Login</span>
-
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="w-5 h-5 rtl:-scale-x-100"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            </CCardBody>
-            <CCardFooter className="text-center mt-1 text-lg">
-              <p className="text-gray-600">
-                Don't have an account?{' '}
-                <span
-                  className="text-blue-600 cursor-pointer"
-                  onClick={() => navigate('/register')}
+                  className="bg-gray-100 w-full max-w-xl p-2 "
                 >
-                  Sign up
-                </span>
-              </p>
-            </CCardFooter>
-            {/* "Forgot Password?" section */}
-            <p className="mt-4 text-center text-sm text-gray-700">
-              <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
-                Forgot Password?
-              </a>
-            </p>
-          </CCard>
+                  <CCardHeader className="text-center mb-4 ">
+                    {/* SVG Illustration */}
+                    <div className="mb-4">
+                      <img src={UndrawLogin} alt="Login illustration" className="w-2/3 h-auto m-auto" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
+                  </CCardHeader>
+                  <CCardBody>
+                    <p className="text-gray-700">Enter your email and password to login</p>
+                    <form
+                      onSubmit={handleSubmit(loginHandler)}
+                      className="grid grid-cols-1 gap-2 mt-8 text-left"
+                    >
+                      <div>
+                        <label className="block mb-2 text-md text-gray-600 ">Email Address</label>
+                        <input
+                          type="text"
+                          placeholder=""
+                          className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                          {...register('username', { required: true })}
+                        />
+                        {errors.username && <p className="text-red-500 text-sm">Email is required</p>}
+                      </div>
+                      <div>
+                        <label className="block mb-2 text-md text-gray-600">Password</label>
+                        <input
+                          type="password"
+                          placeholder=""
+                          className="block w-full pl-3 p-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                          {...register('password', { required: true })}
+                        />
+                        {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
+                      </div>
+                      <div>
+                        {customError ? (
+                          <div
+                            className="w-full bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded-r relative my-1"
+                            role="alert"
+                          >
+                            <div className="flex items-center">
+                              <CIcon icon={cilWarning} className="w-5 h-5 mr-2 flex-shrink-0" />
+                              <span className="block sm:inline">{customError}</span>
+                            </div>
+                          </div>
+                        ) : loginError && loginError.message ? (
+                          <CCallout className="bg-red-400 p-1 text-center text-sm border-0 text-white">
+                            {loginError.message}
+                          </CCallout>
+                        ) : null}
+
+                        <button className="flex items-center justify-center w-full px-6 py-3 mt-2 text-lg tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50">
+                          {isLoading ? (
+                            <>
+                              <CSpinner
+                                size="sm"
+                                variant="grow"
+                                style={{ width: '1.5rem', height: '1.5rem', margin: 'auto' }}
+                              />
+                            </>
+                          ) : (
+                            <>
+                              <span>Login</span>
+
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="w-5 h-5 rtl:-scale-x-100"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                              >
+                                <path
+                                  fillRule="evenodd"
+                                  d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                  clipRule="evenodd"
+                                />
+                              </svg>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </form>
+                  </CCardBody>
+                  <CCardFooter className="text-center mt-1 text-lg">
+                    <p className="text-gray-600">
+                      Don't have an account?{' '}
+                      <span
+                        className="text-blue-600 cursor-pointer"
+                        onClick={() => navigate('/register')}
+                      >
+                        Sign up
+                      </span>
+                    </p>
+
+                    {/* "Forgot Password?" section */}
+                  <p className=" mt-2 mb-4 text-center text-sm text-gray-700">
+                    <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
+                      Forgot Password?
+                    </a>
+                  </p>
+                  </CCardFooter>
+                  
+            </CCard>
+          </div>
+            
+             
+            
         </div>
       </div>
     </section>

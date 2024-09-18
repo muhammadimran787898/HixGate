@@ -41,6 +41,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
 
   const maskedUserData = maskData(userDataFromCR)
 
+ 
   useEffect(() => {
     Object.keys(maskedUserData).forEach((key) => {
       setValue(key, maskedUserData[key])
@@ -70,10 +71,11 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
         'POST',
-        encryptedData,
+        newUserData,
       )
       // console.log('Success Response:', response)
       toastNotification('Password Reset Successful. Proceed to login', 'success')
+      reset()
       navigate('/login')
     } catch (error) {
       const errorMessage = extractUserError(error)

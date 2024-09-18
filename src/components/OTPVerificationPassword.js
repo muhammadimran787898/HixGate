@@ -178,7 +178,17 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
                 </CInputGroup>
               </div>
               <CButton type="submit" color="primary" className="w-full py-2">
-                Submit
+              {isLoading ? (
+                  <>
+                    <CSpinner
+                      size="sm"
+                      variant="grow"
+                      style={{ width: '1.5rem', height: '1.5rem' }}
+                    />
+                  </>
+                ) : (
+                  'Submit'
+                )}
               </CButton>
               {forgotPasswordError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
