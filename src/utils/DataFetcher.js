@@ -41,7 +41,6 @@ const DataFetcher = ({ children }) => {
     reloadOrganization,
   ])
 
-
   const fetchUserOrganizations = async () => {
     try {
       const response = await axios.post(
@@ -72,7 +71,6 @@ const DataFetcher = ({ children }) => {
       // Handle error (e.g., show toast notification)
     }
   }
-  // https://afya-link.kenya-hie.health/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com
 
   const fetchBoardingPassesByUser = async () => {
     try {
@@ -89,6 +87,9 @@ const DataFetcher = ({ children }) => {
       )
 
       console.log(response.data.message)
+      if (response.status) {
+      } else {
+      }
       console.log('Fetch successful')
 
       if (response.data.message) {
@@ -146,7 +147,7 @@ const DataFetcher = ({ children }) => {
   }
 
   const updateBoardingPassCounts = (boardingPasses) => {
-    const counts = boardingPasses.reduce(
+    const counts = boardingPasses?.reduce(
       (acc, pass) => {
         if (pass.workflow_state === 'Draft') {
           acc.pending++

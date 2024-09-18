@@ -118,7 +118,19 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           <CFormLabel htmlFor="facilityName">Facility Name</CFormLabel>
           <CFormInput type="text" id="facilityName" {...register('facility_name')} readOnly />
         </div>
+
         <div className="mb-3">
+          <CFormLabel htmlFor="facilityName">Industry</CFormLabel>
+          <CFormInput
+            type="text"
+            // value={industry.name}
+            id="industry"
+            {...register('industry')}
+            readOnly
+          />
+        </div>
+
+        {/* <div className="mb-3">
           <CFormLabel htmlFor="industry">Industry</CFormLabel>
           <Controller
             name="industry"
@@ -143,7 +155,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             )}
           />
           {errors.industry && <CAlert color="danger">{errors.industry.message}</CAlert>}
-        </div>
+        </div> */}
       </div>
       <div className="w-full md:w-1/2 p-2">
         <div className="mb-3">

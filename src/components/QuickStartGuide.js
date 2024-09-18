@@ -223,7 +223,7 @@ const QuickStartGuide = ({ UATpass }) => {
                 />
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('test_user_123456')}
+                  onClick={() => copyToClipboard(UATpass.username)}
                   className="ml-2 inline-flex items-center px-2.5 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#176BB1]"
                 >
                   <Copy size={16} />
@@ -241,7 +241,7 @@ const QuickStartGuide = ({ UATpass }) => {
                 />
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('secureTestPass123!')}
+                  onClick={() => copyToClipboard(UATpass.password)}
                   className="ml-2 inline-flex items-center px-2.5 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#176BB1]"
                 >
                   <Copy size={16} />
