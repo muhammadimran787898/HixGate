@@ -23,7 +23,7 @@ const ForgotPassword = () => {
     identification_number: '',
     birth_date: '',
   })
-  const [step, setStep] = useState(2)
+  const [step, setStep] = useState(0)
   const navigate = useNavigate()
 
   // Reset step when navigating away or forward/back in the browser
