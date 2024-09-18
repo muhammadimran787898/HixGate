@@ -304,21 +304,18 @@ const BoardingPass = () => {
         return 'bg-gray-100 text-gray-600'
     }
   }
-  const pendingCards = [];
-  const approvedCards = [];
+  let pendingCards = []
+  let approvedCards = []
   // console.log(filteredCards)
-  if(filteredCards.length > 0){
-      const pendingCards = filteredCards
-        ?.filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
-        .reverse()
+  if (filteredCards.length > 0) {
+    const pendingCards = filteredCards
+      ?.filter((card) => ['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
 
-        approvedCards = filteredCards
-    ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
-    .reverse()
+    approvedCards = filteredCards
+      ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
+      .reverse()
   }
-  
-
-  
 
   const BoardingPassesList = () => {
     return (
