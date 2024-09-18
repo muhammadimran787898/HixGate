@@ -57,7 +57,8 @@ const BoardingPass = ({ boardingPasses }) => {
           </CTableRow>
         </CTableHead>
         <CTableBody>
-          {boardingPasses?.map((pass, index) => (
+          {boardingPasses.length > 0 ?
+            boardingPasses?.map((pass, index) => (
             <CTableRow
               key={index}
               className={`cursor-pointer transition-all duration-300 hover:bg-gray-200 ${getAuthTypeStyle(pass.authorization_type)}`}
@@ -99,7 +100,7 @@ const BoardingPass = ({ boardingPasses }) => {
                 </span>
               </CTableDataCell>
             </CTableRow>
-          ))}
+          )):null}
         </CTableBody>
       </CTable>
     </div>
