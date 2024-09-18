@@ -147,7 +147,8 @@ const DataFetcher = ({ children }) => {
   }
 
   const updateBoardingPassCounts = (boardingPasses) => {
-    const counts = boardingPasses?.reduce(
+    const passes = Array.isArray(boardingPasses) ? boardingPasses : []
+    const counts = passes?.reduce(
       (acc, pass) => {
         if (pass.workflow_state === 'Draft') {
           acc.pending++
