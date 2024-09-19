@@ -33,7 +33,7 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/base_url/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
+					"raw": "{{baseUrl}}/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -76,7 +76,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/base_url/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
+							"raw": "{{baseUrl}}/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -156,7 +156,7 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/base_url/v3/update-client",
+					"raw": "{{baseUrl}}/v3/update-client",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -198,7 +198,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/base_url/v3/update-client",
+							"raw": "{{baseUrl}}/v3/update-client",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -249,7 +249,7 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/base_url/v1/facility-search?facility_code=<string>",
+					"raw": "{{baseUrl}}/v1/facility-search?facility_code=<string>",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -283,7 +283,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/base_url/v1/facility-search?facility_code=<string>",
+							"raw": "{{baseUrl}}/v1/facility-search?facility_code=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -354,7 +354,7 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/base_url/register-cr-client",
+					"raw": "{{baseUrl}}/register-cr-client",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -395,7 +395,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/base_url/register-cr-client",
+							"raw": "{{baseUrl}}/register-cr-client",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -445,7 +445,7 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/base_url/v4/custom/Practitioner?national-id=<string>",
+					"raw": "{{baseUrl}}/v4/custom/Practitioner?national-id=<string>",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -480,7 +480,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/base_url/v4/custom/Practitioner?national-id=<string>",
+							"raw": "{{baseUrl}}/v4/custom/Practitioner?national-id=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
