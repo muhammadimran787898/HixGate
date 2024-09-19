@@ -36,7 +36,7 @@ import SwaggerUI from "swagger-ui-react"
 import "swagger-ui-react/swagger-ui.css"
 
 const Docs = () => {
-  const [activeKey, setActiveKey] = useState(1)
+  const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
 
   const iconList = [
@@ -90,6 +90,8 @@ const Docs = () => {
   )
 
   const apidocumentationurl = "/swagger.json"
+  const postmanCollection = "/Kenya_Digital_Superhighway_postman_collection.json"
+
 
   return (
     <CContainer className="mt-1 mb-5">
@@ -99,7 +101,7 @@ const Docs = () => {
       <CCard>
         <CCardBody>
           <CNav variant="tabs" role="tablist">
-            <CNavItem>
+            {/*  <CNavItem>
               <CNavLink
                 active={activeKey === 1}
                 onClick={() => setActiveKey(1)}
@@ -128,7 +130,7 @@ const Docs = () => {
                 <CIcon icon={cilLockLocked} className="me-2" />
                 Obtain Tokens
               </CNavLink>
-            </CNavItem>
+            </CNavItem> */}
             <CNavItem>
               <CNavLink
                 active={activeKey === 4}
@@ -141,7 +143,7 @@ const Docs = () => {
             </CNavItem>
           </CNav>
           <CTabContent>
-            <CTabPane role="tabpanel" aria-labelledby="test-tab" visible={activeKey === 1}>
+            {/* <CTabPane role="tabpanel" aria-labelledby="test-tab" visible={activeKey === 1}>
               <h2 className="mt-4">Test Boarding Pass</h2>
               {renderSteps([
                 'Register your organization in the developer portal.',
@@ -214,7 +216,7 @@ const Docs = () => {
               >
                 Generate Token
               </CButton>
-            </CTabPane>
+            </CTabPane> */}
             <CTabPane role="tabpanel" aria-labelledby="tokens-tab" visible={activeKey === 4}>
               {/* <h2 className="mt-4">API Docs</h2> */}
               <CRow className="mt-4">
@@ -225,7 +227,10 @@ const Docs = () => {
                       <CCardTitle>
                         <div className='flex justify-between'>
                           <span> API Documentation</span>
-                          <a href={apidocumentationurl} download className='rounded-full px-4 me-4 py-2 text-white bg-[#176bb1]'>Download Postman</a>
+                          <div>
+                            <a href="boarding-pass-applications" className='rounded-full px-4 me-4 py-2 my-2 text-[#176bb1] border-1 border-[#176bb1] hover:bg-[#0f4570] hover:text-white'>Create Test Boarding Pass</a>
+                            <a href={postmanCollection} download className='rounded-full px-4 me-4 py-2 my-2 text-white bg-[#0f4570] hover:bg-[#01345e]'>Download Postman</a>
+                          </div>
                         </div>
 
                       </CCardTitle>

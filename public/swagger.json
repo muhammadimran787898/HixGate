@@ -19,6 +19,9 @@
             "post": {
                 "summary": "Register a new client",
                 "description": "Endpoint to register a new client by providing identification details.",
+                "tags": [
+                    "CR Client Registration"
+                ],
                 "parameters": [
                     {
                         "name": "body",
@@ -183,7 +186,33 @@
                         "in": "body",
                         "schema": {
                             "type": "object",
-                            "properties": {}
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "description": "Identification number",
+                                    "example": "CRXXXXXXXXXXXXXX"
+                                },
+                                "agent": {
+                                    "type": "string",
+                                    "description": "Agent identifier",
+                                    "example": "AGENT-HERE"
+                                },
+                                "encrypted_pin": {
+                                    "type": "string",
+                                    "description": "Encrypted PIN for verification",
+                                    "example": ""
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Email address",
+                                    "example": "someone@email.com"
+                                },
+                                "phone": {
+                                    "type": "string",
+                                    "description": "Phone number",
+                                    "example": "+2547xxxxxx"
+                                }
+                            }
                         }
                     }
                 ],
