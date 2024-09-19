@@ -34,9 +34,8 @@ const ProcessOverview = () => {
           {steps.map((step, index) => (
             <div key={index} className="flex items-center mb-4 md:mb-0">
               <div
-                className={`flex items-center justify-center w-10 h-10 rounded-full mr-3 ${
-                  step.current ? 'bg-[#176BB1] text-white' : 'bg-gray-200 text-gray-600'
-                }`}
+                className={`flex items-center justify-center w-10 h-10 rounded-full mr-3 ${step.current ? 'bg-[#176BB1] text-white' : 'bg-gray-200 text-gray-600'
+                  }`}
               >
                 {step.icon}
               </div>
@@ -160,33 +159,42 @@ const QuickStartGuide = ({ UATpass }) => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="flex items-start">
                       <Key className="text-blue-500 mr-3 mt-1" size={24} />
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">Access Credentials</h3>
-                        <p>
-                          Use your pre-configured test/UAT credentials to get started immediately.
-                        </p>
-                      </div>
+                      <a href='/boarding-pass'>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-2">Access Credentials</h3>
+                          <p>
+                            Use your pre-configured test/UAT credentials to get started immediately.
+                          </p>
+                        </div>
+                      </a>
                     </div>
                     <div className="flex items-start">
                       <Server className="text-green-500 mr-3 mt-1" size={24} />
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">Explore Sandbox</h3>
-                        <p>Test your integrations in our safe, isolated environment.</p>
-                      </div>
+                      <a href='/docs'>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-2">Explore Sandbox</h3>
+                          <p>Test your integrations in our safe, isolated environment.</p>
+                        </div>
+                      </a>
                     </div>
+
                     <div className="flex items-start">
                       <Code className="text-purple-500 mr-3 mt-1" size={24} />
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">Integrate APIs</h3>
-                        <p>Start building with our comprehensive API documentation and samples.</p>
-                      </div>
+                      <a href='/docs'>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-2">Integrate APIs</h3>
+                          <p>Start building with our comprehensive API documentation and samples.</p>
+                        </div>
+                      </a>
                     </div>
                     <div className="flex items-start">
                       <Rocket className="text-red-500 mr-3 mt-1" size={24} />
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">Go Live</h3>
-                        <p>When you're ready, easily transition to production credentials.</p>
-                      </div>
+                      <a href='/boarding-pass-applications'>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-2">Go Live</h3>
+                          <p>When you're ready, easily transition to production credentials.</p>
+                        </div>
+                      </a>
                     </div>
                   </div>
 

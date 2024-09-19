@@ -1,0 +1,305 @@
+{
+    "info": {
+        "title": "Kenya Digital Superhighway",
+        "description": "",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "sandbox.kenya-hie.health",
+            "description": "HIE server"
+        }
+    ],
+    "host": "sandbox.kenya-hie.health",
+    "tags": [
+        "Client Registry"
+    ],
+    "paths": {
+        "/register-cr-client": {
+            "post": {
+                "summary": "Register a new client",
+                "description": "Endpoint to register a new client by providing identification details.",
+                "tags": [
+                    "CR Client Registration"
+                ],
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "agent": {
+                                    "type": "string",
+                                    "description": "Agent identifier",
+                                    "example": "AGENT-HERE"
+                                },
+                                "encrypted_pin": {
+                                    "type": "string",
+                                    "description": "Encrypted PIN for verification",
+                                    "example": ""
+                                },
+                                "identification_number": {
+                                    "type": "string",
+                                    "description": "Identification number",
+                                    "example": "xxxxxxxxxx"
+                                },
+                                "identification_type": {
+                                    "type": "string",
+                                    "description": "Type of identification document",
+                                    "example": "National ID"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Registration successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "description": "Status of the registration",
+                                            "example": "success"
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Additional information about the registration",
+                                            "example": "Client registered successfully"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "description": "Error message",
+                                            "example": "Invalid identification number"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/facility-search": {
+            "get": {
+                "summary": "Search Organization",
+                "deprecated": false,
+                "description": "",
+                "tags": [
+                    "Facility Search"
+                ],
+                "parameters": [
+                    {
+                        "name": "facility_code",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "type": "string",
+                        "x-example": "xxxxxxxxxx"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "headers": {},
+                        "schema": {
+                            "type": "object",
+                            "properties": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "basic": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ]
+            }
+        },
+        "/v4/custom/Practitioner": {
+            "get": {
+                "summary": "Search Practitioner",
+                "deprecated": false,
+                "description": "",
+                "tags": [
+                    "Search Practitioner"
+                ],
+                "parameters": [
+                    {
+                        "name": "national-id",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "type": "string",
+                        "x-example": "xxxxxxxxx"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "headers": {},
+                        "schema": {
+                            "type": "object",
+                            "properties": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "basic": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ]
+            }
+        },
+        "/v3/update-client": {
+            "post": {
+                "summary": "Update CR Client",
+                "deprecated": false,
+                "description": "",
+                "tags": [
+                    "Update CR Client"
+                ],
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "description": "Identification number",
+                                    "example": "CRXXXXXXXXXXXXXX"
+                                },
+                                "agent": {
+                                    "type": "string",
+                                    "description": "Agent identifier",
+                                    "example": "AGENT-HERE"
+                                },
+                                "encrypted_pin": {
+                                    "type": "string",
+                                    "description": "Encrypted PIN for verification",
+                                    "example": ""
+                                },
+                                "email": {
+                                    "type": "string",
+                                    "description": "Email address",
+                                    "example": "someone@email.com"
+                                },
+                                "phone": {
+                                    "type": "string",
+                                    "description": "Phone number",
+                                    "example": "+2547xxxxxx"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "headers": {},
+                        "schema": {
+                            "type": "object",
+                            "properties": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "basic": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ]
+            }
+        },
+        "/v3/client-registry/fetch-client": {
+            "get": {
+                "summary": "Fetch CR Client",
+                "deprecated": false,
+                "description": "",
+                "tags": [
+                    "Fetch CR Client"
+                ],
+                "parameters": [
+                    {
+                        "name": "identification_type",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "type": "string",
+                        "x-example": "National ID"
+                    },
+                    {
+                        "name": "identification_number",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "type": "string",
+                        "x-example": "XXXXXXXXXX"
+                    },
+                    {
+                        "name": "agent",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "type": "string",
+                        "x-example": "AGENT HERE"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "headers": {},
+                        "schema": {
+                            "type": "object",
+                            "properties": {}
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "basic": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ]
+            }
+        }
+    },
+    "swagger": "2.0",
+    "definitions": {},
+    "securityDefinitions": {
+        "basic": {
+            "type": "basic"
+        }
+    },
+    "x-components": {}
+}

@@ -6,7 +6,7 @@ import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
-import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
+import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
@@ -38,9 +38,11 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   const [signupMessage, setSignupMessage] = useState('')
 
   const { isLoading } = useFrappeAuth()
+  const [buttonLoading,setButtonLoading] = useState(false)
 
   const maskedUserData = maskData(userDataFromCR)
 
+ 
   useEffect(() => {
     Object.keys(maskedUserData).forEach((key) => {
       setValue(key, maskedUserData[key])
@@ -48,8 +50,10 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   }, [setValue, maskedUserData])
 
   const onSubmit = async (data) => {
+    setButtonLoading(true)
     if (data.password !== data.confirmPassword) {
       setForgotPasswordError('Passwords do not match. Please try again.')
+      setButtonLoading(false)
       return
     }
 
@@ -58,6 +62,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
       const suggestedPassword = generateStrongPassword()
       setSignupMessage(suggestedPassword)
       setForgotPasswordError(passwordError)
+      setButtonLoading(false)
       return
     }
 
@@ -74,24 +79,28 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
       )
       // console.log('Success Response:', response)
       toastNotification('Password Reset Successful. Proceed to login', 'success')
+      reset()
+      setButtonLoading(false)
       navigate('/login')
     } catch (error) {
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
+      setButtonLoading(false)
       console.error('Error response:', error)
     } finally {
-      reset()
-    }
+      setButtonLoading(false)
+    } 
   }
 
   return (
-    <CCard className="w-full m-auto bg-white px-1 py-1 max-w-2xl p-1 shadow-lg rounded-lg h-screen">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3 ">
+      <div className="w-full max-w-xl p-2 shadow-lg rounded-lg p-3">
       <CCardHeader className="text-center bg-gray-100">
         <div className="mb-1">
           <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
         </div>
-        <h2 className="text-2xl font-bold">Update your password</h2>
-        <p className="text-gray-600">Kindly provide your new password</p>
+        <h2 className="text-2xl font-bold text-gray-700">Update your password</h2>
+        <p className="text-gray-600 ">Kindly provide your new password</p>
       </CCardHeader>
       <CCardBody>
         <CForm onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-2 mt-2 text-left">
@@ -137,11 +146,21 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
           )}
           <button
             className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-            disabled={isLoading}
+            disabled={buttonLoading}
             type="submit"
           >
-            <span>Reset Password</span>
-          </button>
+            {buttonLoading ? (
+                  <>
+                    <CSpinner
+                      size="sm"
+                      variant="grow"
+                      style={{ width: '1.5rem', height: '1.5rem' }}
+                    />
+                  </>
+                ) : (
+                  'Reset Password'
+                )}
+            </button>
         </CForm>
       </CCardBody>
       <CCardFooter className="text-center mt-4">
@@ -152,7 +171,9 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
           </span>
         </p>
       </CCardFooter>
-    </CCard>
+      </div>
+      </div>
+    
   )
 }
 

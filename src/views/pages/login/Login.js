@@ -68,7 +68,7 @@ const Login = () => {
     reset()
   }
 
-  useEffect(() => {}, [isLoggedIn])
+  useEffect(() => { }, [isLoggedIn])
 
   if (isLoading) return <div>loading...</div>
 

@@ -35,8 +35,8 @@ const AppHeader = () => {
   }, [setColorMode])
 
   return (
-    <CHeader position="sticky" className="mb-4 p-0" ref={headerRef}>
-      <CContainer className="border-bottom px-4" fluid>
+    <CHeader position="sticky" className="mb-4 p-0 " ref={headerRef}>
+      <CContainer className="border-bottom px-4 h-[86px]" fluid>
         <CHeaderToggler
           onClick={() => dispatch({ type: 'set', sidebarShow: !sidebarShow })}
           style={{ marginInlineStart: '-14px' }}

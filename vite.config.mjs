@@ -10,11 +10,7 @@ export default defineConfig(() => {
       outDir: 'build',
     },
     css: {
-      postcss: {
-        plugins: [
-          autoprefixer({}), // add options if needed
-        ],
-      },
+      postcss: './postcss.config.js',
     },
     esbuild: {
       loader: 'jsx',

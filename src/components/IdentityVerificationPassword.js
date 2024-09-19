@@ -131,7 +131,7 @@ const IdentityVerificationPassword = ({
   const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
+      <CCard className="w-full max-w-xl shadow-lg rounded-lg py-4" color="light">
         <CCardHeader className="text-center mb-1">
           <h2 className="text-2xl mt-2 text-gray-600 font-bold">Reset your AfyaLink account Password</h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>

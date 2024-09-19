@@ -23,8 +23,8 @@ const RegistrationInfo = ({ onNext }) => {
     setIsTermsChecked(e.target.checked)
   }
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3 ">
-      <div className="w-full max-w-2xl p-2 shadow-lg rounded-lg">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3">
+      <div className="w-full max-w-xl shadow-lg rounded-lg py-4 px-3">
         <CCardHeader className="text-center mb-4">
           <h2 className="text-2xl font-bold text-gray-700">Register on AfyaLink</h2>
         </CCardHeader>

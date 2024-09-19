@@ -5,7 +5,7 @@ const AppCard = ({ title, views, stars, description, category, page }) => {
 
   return (
     <div
-      className="w-72 p-6  rounded-lg shadow-md transition-all duration-300 ease-in-out bg-gray-100 h-full flex flex-col justify-between"
+      className="w-full p-6  rounded-lg shadow-md transition-all duration-300 ease-in-out bg-gray-100 h-full flex flex-col justify-between"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
