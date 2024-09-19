@@ -32,6 +32,9 @@ import {
   cilBook,
 } from '@coreui/icons'
 
+import SwaggerUI from "swagger-ui-react"
+import "swagger-ui-react/swagger-ui.css"
+
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(1)
   const navigate = useNavigate()
@@ -86,9 +89,13 @@ const Docs = () => {
     </ul>
   )
 
+  const apidocumentationurl = "/swagger.json"
+
   return (
-    <CContainer className="mt-1">
-      <h1 className="mb-2 text-[#176BB1]">Developer Portal Guide</h1>
+    <CContainer className="mt-1 mb-5">
+      <div className='flex items-between mb-5'>
+        <h1 className="mb-2 text-[#176BB1]">Developer Portal Guide</h1>
+      </div>
       <CCard>
         <CCardBody>
           <CNav variant="tabs" role="tablist">
@@ -212,9 +219,16 @@ const Docs = () => {
               {/* <h2 className="mt-4">API Docs</h2> */}
               <CRow className="mt-4">
                 <CCol>
-                  <CCard>
-                    <CCardBody>
-                      <CCardTitle>API Documentation</CCardTitle>
+                  <div>
+                    <div>
+
+                      <CCardTitle>
+                        <div className='flex justify-between'>
+                          <span> API Documentation</span>
+                          <a href={apidocumentationurl} download className='rounded-full px-4 me-4 py-2 text-white bg-[#176bb1]'>Download Postman</a>
+                        </div>
+
+                      </CCardTitle>
                       <div
                         style={{
                           width: '100%',
@@ -223,16 +237,12 @@ const Docs = () => {
                           overflow: 'hidden',
                         }}
                       >
-                        <iframe
-                          src="https://app.apidog.com/"
-                          width="100%"
-                          height="100%"
-                          style={{ border: 'none' }}
-                          title="API Documentation"
-                        ></iframe>
+                        <div className='h-full overflow-auto'>
+                          <SwaggerUI url={apidocumentationurl} />
+                        </div>
                       </div>
-                    </CCardBody>
-                  </CCard>
+                    </div>
+                  </div>
                 </CCol>
               </CRow>
             </CTabPane>

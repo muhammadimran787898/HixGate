@@ -172,6 +172,7 @@ const LandingPage = () => {
         completeColor="#55A040"
         activeTitleColor="#096BB0"
         completeTitleColor="#07591c"
+        lineMarginOffset={0}
       />
       <CRow className="justify-content-center mt-5">
         <CCol xs={12} md={8} lg={8}>
@@ -185,14 +186,15 @@ const LandingPage = () => {
 
   const Hero = () => (
     <div
-      className="flex flex-col items-center bg-white text-center w-full  bg-cover bg-center bg-no-repeat py-20 h-[470px] "
+      className="flex flex-col items-center bg-white text-center w-full relative  bg-cover bg-center bg-no-repeat py-20 h-[470px] "
       data-coreui-theme="light"
       style={{
         backgroundImage: "url('/SpiralLines.svg')",
         backgroundPosition: 'center',
       }}
     >
-      <div className=" bg-opacity-80 p-8 rounded-lg">
+      <div className='white_overlay'></div>
+      <div className=" bg-opacity-50 p-8 rounded-lg">
         {/* <CInputGroup className="mb-6 max-w-md mx-auto">
           <CInputGroupText
             style={{
@@ -211,24 +213,17 @@ const LandingPage = () => {
             }}
           />
         </CInputGroup> */}
-        <div className="text-gray-800">
-          <h1 className="text-4xl mb-4 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
-          <p className="text-2xl text-[#2474ad] mb-4 ">
+        <div className="text-gray-800 text-center">
+          <h1 className="text-4xl mb-10 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
+          <p className="text-xl text-[#2474ad] max-w-[500px] mb-6 ">
             Accelerate Connectivity of your health facility to the digital superhighway with
             Developer-First HIE APIs
           </p>
           <CButton
             type="button"
-            className="text-md"
+            className="text-gray-100 bg-[#096BB0] hover:bg-[#56A040] hover:text-white text-md transition-all duration-300 ease-in-out"
             onClick={() => navigate('/login')}
-            size="lg"
-            style={{
-              color: 'white',
-              marginLeft: '2rem',
-              transition: 'all 0.3s ease',
-              backgroundColor: '#56A040',
-            }}
-          >
+            size="lg" >
             Start Building
           </CButton>
         </div>
@@ -239,15 +234,12 @@ const LandingPage = () => {
   const FeaturedApps = () => (
     <div className="flex rounded-lg py-16 bg-opacity-40 max-w-full w-5/6 m-auto bg-white">
       <div className="w-1/4 items-center m-auto text-center">
-        <p className="text-4xl text-center text-[#096BB0] ">Featured Apps</p>
+        <p className="text-4xl mb-5 text-center text-[#096BB0] ">Featured Apps</p>
         <CButton
           type="button"
           color="info"
           variant="outline"
-          style={{
-            // backgroundColor: '#096BB0',
-            borderColor: '#096BB0',
-          }}
+          className="border-1 border-[#096BB0]"
           href="/apps"
         >
           Browse All
@@ -257,8 +249,10 @@ const LandingPage = () => {
         <CCarousel controls indicators dark>
           {featuredApps.map((feature, index) => (
             <CCarouselItem key={index} className="p-8 text-center">
-              <h1 className="text-3xl  text-[#096BB0] mb-4">{feature.title}</h1>
-              <p className="text-lg text-gray-500 mb-10">{feature.description}</p>
+              <div className='p-10'>
+                <h1 className="text-3xl  text-[#096BB0] mb-4">{feature.title}</h1>
+                <p className="text-lg text-gray-500 mb-10 mx-10 ">{feature.description}</p>
+              </div>
             </CCarouselItem>
           ))}
         </CCarousel>
@@ -268,7 +262,7 @@ const LandingPage = () => {
 
   const KeyFeatures = () => (
     <div
-      className="my-12 py-14 bg-[#234286]"
+      className="my-12 py-14 bg-[#096bb0]"
       style={{
         backgroundImage: "url('/keyFeaturesBg.svg')",
         backgroundPosition: 'right',
@@ -280,11 +274,10 @@ const LandingPage = () => {
         {features.map((feature, index) => (
           <div
             key={index}
-            className={`p-2 mt-7 relative flex flex-col items-center text-center ${
-              index < features.length - 1
-                ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-100/30'
-                : ''
-            }`}
+            className={`p-2 mt-7 relative flex flex-col items-center text-center ${index < features.length - 1
+              ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-100/30'
+              : ''
+              }`}
           >
             <p className="flex items-center justify-center text-2xl text-gray-100">
               <span className="mr-2">
@@ -307,7 +300,7 @@ const LandingPage = () => {
             <CNavbarBrand href="/" className="d-inline-block mb-0">
               <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="200" className="img-fluid" />
             </CNavbarBrand>
-            <p className="text-lg">All-in-one Collaborative API Development Platform</p>
+            <p className="text-lg mt-3">All-in-one Collaborative API Development Platform</p>
           </CCol>
         </CRow>
         <CRow className="mt-1">

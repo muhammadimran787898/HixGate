@@ -150,29 +150,20 @@ const Apps = () => {
       : appsData.filter((app) => app.category === selectedCategory)
 
   return (
-    <div
-      style={{
-        // backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(${whiteLights})`,
-        opacity: 1,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        minHeight: '100vh',
-        backgroundRepeat: false,
-      }}
-    >
+    <div className="bg-white min-h-full relative">
       <LandingPageHeader />
-      <div className="text-center my-6">
+      <div className="w-full text-center my-6 grid ">
         {/* <h1 className="text-gray-600">AFYALINK APPS</h1> */}
-        <p className="text-xl mt-2 text-gray-500">
-          Unlock limitless possibilities and forge connections to a vast universe of APIs.
-        </p>
+        <h2 className="text-xl mt-3 text-gray-900 font-bold">
+          Unlock limitless possibilities and forge connections to a vast universe of <span className="text-[#096bb0]">APIs</span>.
+        </h2>
       </div>
-      <div className="flex w-5/6 m-auto">
-        <div className="w-1/6">
+      <div className="w-full sm:flex relative">
+        <div className="w-full sm:w-1/6 sm:min-w-60 top-0 md:relative md:border-s-1 ">
           <AppsCategoryMenu onCategorySelect={setSelectedCategory} />
         </div>
-        <div className="w-5/6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-2 mx-auto max-w-7xl">
+        <div className="w-full sm:w-5/6">
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2'>
             {filteredApps.map((app) => (
               <AppCard
                 page="my_apps"
@@ -185,7 +176,9 @@ const Apps = () => {
                 bgColor={app.bgColor}
                 className="transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
               />
+
             ))}
+
           </div>
         </div>
       </div>

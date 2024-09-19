@@ -312,8 +312,7 @@ const BoardingPass = () => {
 
   //   const approvedCards = filteredCards
   //     ?.filter((card) => !['pending', 'draft'].includes(card.workflow_state?.toLowerCase()))
-  //     .reverse()
-
+  //     .reverse
   //   const BoardingPassesList = () => {
   //     return (
   //       <>
