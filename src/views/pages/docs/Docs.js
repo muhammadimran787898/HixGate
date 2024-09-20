@@ -32,8 +32,6 @@ import {
   cilBook,
 } from '@coreui/icons'
 
-import SwaggerUI from "swagger-ui-react"
-import "swagger-ui-react/swagger-ui.css"
 
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(1)
@@ -241,7 +239,7 @@ const Docs = () => {
                         }}
                       >
                         <div className='h-full overflow-auto'>
-                          <SwaggerUI url={apidocumentationurl} />
+                          <div>Documentation</div>
                         </div>
                       </div>
                     </div>
