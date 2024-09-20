@@ -32,9 +32,6 @@ import {
   cilBook,
 } from '@coreui/icons'
 
-import SwaggerUI from "swagger-ui-react"
-import "swagger-ui-react/swagger-ui.css"
-
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
