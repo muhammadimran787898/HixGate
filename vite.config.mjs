@@ -8,6 +8,9 @@ export default defineConfig(() => {
     base: '/',
     build: {
       outDir: 'build',
+      commonjsOptions: {
+        include: [/swagger-ui-react/, /node_modules/],
+      },
     },
     css: {
       postcss: './postcss.config.js',
@@ -19,6 +22,7 @@ export default defineConfig(() => {
     },
     optimizeDeps: {
       force: true,
+      include: ['swagger-ui-react'],
       esbuildOptions: {
         loader: {
           '.js': 'jsx',
@@ -35,6 +39,10 @@ export default defineConfig(() => {
         {
           find: 'src/',
           replacement: `${path.resolve(__dirname, 'src')}/`,
+        },
+        {
+          find: 'swagger-ui-react',
+          replacement: path.resolve(__dirname, 'node_modules/swagger-ui-react'),
         },
       ],
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.scss'],
