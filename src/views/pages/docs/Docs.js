@@ -32,6 +32,9 @@ import {
   cilBook,
 } from '@coreui/icons'
 
+import SwaggerUI from 'swagger-ui-react';
+import 'swagger-ui-react/swagger-ui.css';
+
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
@@ -87,7 +90,8 @@ const Docs = () => {
   )
 
   const apidocumentationurl = "/Kenya_Digital_Superhighway_postman_collection.json"
-  const swaggerJson = "/swagger.json"
+
+  const specUrl = "/swagger.json"
 
   return (
     <CContainer className="mt-1 mb-5">
@@ -241,7 +245,7 @@ const Docs = () => {
                         <div className='h-full overflow-auto'>
                           <div>
                             {/* <SwaggerUI url={swaggerJson} /> */}
-                            <div>Coming soon....</div>
+                            <SwaggerUI url={specUrl} />
                           </div>
                         </div>
                       </div>
