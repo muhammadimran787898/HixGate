@@ -243,7 +243,7 @@ const Docs = () => {
                       >
                         <div className='h-full overflow-auto'>
                           <div>
-                            <SwaggerUI url="https://petstore.swagger.io/v2/swagger.json" />
+                            <SwaggerUI url={swaggerJson} />
                           </div>
                         </div>
                       </div>
