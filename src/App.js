@@ -12,6 +12,7 @@ import LandingPage from './views/pages/landing/LandingPage'
 import Apps from './components/Apps'
 import DataFetcher from './utils/DataFetcher'
 import { GlobalDataProvider } from './GlobalDataContext'
+import 'swagger-ui-react/swagger-ui.css'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
