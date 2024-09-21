@@ -87,11 +87,11 @@ const DataFetcher = ({ children }) => {
         },
       )
 
-      console.log(response.data.message)
+      // console.log(response.data.message)
       if (response.status) {
       } else {
       }
-      console.log('Fetch successful')
+      // console.log('Fetch successful')
 
       if (response.data.message) {
         setUserBoardingPasses(response.data.message)

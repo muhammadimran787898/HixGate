@@ -14,16 +14,16 @@ const SignupForm = () => {
     first_name: 'Samantha',
     middle_name: 'Chumantha',
     last_name: 'Klamintha',
-    email: 'britishsam@mail.com',
+    email: 'britishsamanth@mail.com',
     phoneNumber: '+254700562291',
     gender: 'Female',
     identification_type: 'National ID',
-    identification_number: '317098232',
+    identification_number: '987656543',
     birth_date: '1995-02-05',
     system: 'samantha system',
     organization: 'samantha org',
   })
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(3)
   const navigate = useNavigate()
 
   useEffect(() => {

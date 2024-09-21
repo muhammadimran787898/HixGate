@@ -4,36 +4,17 @@ import {
   CContainer,
   CRow,
   CCol,
-  CHeader,
-  CHeaderBrand,
-  CHeaderNav,
-  CNavItem,
-  CNavLink,
   CButton,
-  CInputGroup,
-  CFormInput,
-  CImage,
   CCarousel,
   CCarouselItem,
   CCard,
   CCardBody,
   CCardTitle,
   CCardText,
-  CCarouselCaption,
-  CInputGroupText,
-  CNavbar,
   CNavbarBrand,
-  CNavbarNav,
-  CDropdown,
-  CDropdownToggle,
-  CDropdownMenu,
-  CDropdownItem,
-  CLink,
-  CNav,
-  CCardImage,
 } from '@coreui/react'
 import Stepper from 'react-stepper-horizontal'
-import { cilCheckCircle, cilSearch } from '@coreui/icons'
+import { cilCheckCircle } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import '@coreui/coreui/dist/css/coreui.min.css'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
@@ -193,26 +174,8 @@ const LandingPage = () => {
         backgroundPosition: 'center',
       }}
     >
-      <div className='white_overlay'></div>
+      <div className="white_overlay"></div>
       <div className=" bg-opacity-50 p-8 rounded-lg">
-        {/* <CInputGroup className="mb-6 max-w-md mx-auto">
-          <CInputGroupText
-            style={{
-              backgroundColor: '#096BB0',
-              borderColor: '#096BB0',
-              color: 'white',
-            }}
-          >
-            <CIcon icon={cilSearch} size="sm" />
-          </CInputGroupText>
-          <CFormInput
-            placeholder="Search..."
-            aria-label="Search more"
-            onChange={(e) => {
-              handleAppsSearch(e)
-            }}
-          />
-        </CInputGroup> */}
         <div className="text-gray-800 text-center">
           <h1 className="text-4xl mb-10 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
           <p className="text-xl text-[#2474ad] max-w-[500px] mb-6 ">
@@ -223,7 +186,8 @@ const LandingPage = () => {
             type="button"
             className="text-gray-100 bg-[#096BB0] hover:bg-[#56A040] hover:text-white text-md transition-all duration-300 ease-in-out"
             onClick={() => navigate('/login')}
-            size="lg" >
+            size="lg"
+          >
             Start Building
           </CButton>
         </div>
@@ -249,7 +213,7 @@ const LandingPage = () => {
         <CCarousel controls indicators dark>
           {featuredApps.map((feature, index) => (
             <CCarouselItem key={index} className="p-8 text-center">
-              <div className='p-10'>
+              <div className="p-10">
                 <h1 className="text-3xl  text-[#096BB0] mb-4">{feature.title}</h1>
                 <p className="text-lg text-gray-500 mb-10 mx-10 ">{feature.description}</p>
               </div>
@@ -274,10 +238,11 @@ const LandingPage = () => {
         {features.map((feature, index) => (
           <div
             key={index}
-            className={`p-2 mt-7 relative flex flex-col items-center text-center ${index < features.length - 1
-              ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-100/30'
-              : ''
-              }`}
+            className={`p-2 mt-7 relative flex flex-col items-center text-center ${
+              index < features.length - 1
+                ? 'after:content-[""] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-px after:bg-gray-100/30'
+                : ''
+            }`}
           >
             <p className="flex items-center justify-center text-2xl text-gray-100">
               <span className="mr-2">
