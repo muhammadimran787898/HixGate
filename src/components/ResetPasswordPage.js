@@ -6,7 +6,7 @@ import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
-import { CCard, CCardBody, CCardHeader, CForm, CCardFooter } from '@coreui/react'
+import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
@@ -38,6 +38,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   const [signupMessage, setSignupMessage] = useState('')
 
   const { isLoading } = useFrappeAuth()
+  const [buttonLoading,setButtonLoading] = useState(false)
 
   const maskedUserData = maskData(userDataFromCR)
 
@@ -49,8 +50,10 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   }, [setValue, maskedUserData])
 
   const onSubmit = async (data) => {
+    setButtonLoading(true)
     if (data.password !== data.confirmPassword) {
       setForgotPasswordError('Passwords do not match. Please try again.')
+      setButtonLoading(false)
       return
     }
 
@@ -59,6 +62,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
       const suggestedPassword = generateStrongPassword()
       setSignupMessage(suggestedPassword)
       setForgotPasswordError(passwordError)
+      setButtonLoading(false)
       return
     }
 
@@ -76,12 +80,15 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
       // console.log('Success Response:', response)
       toastNotification('Password Reset Successful. Proceed to login', 'success')
       reset()
+      setButtonLoading(false)
       navigate('/login')
     } catch (error) {
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
+      setButtonLoading(false)
       console.error('Error response:', error)
     } finally {
+      setButtonLoading(false)
     } 
   }
 
@@ -139,11 +146,21 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
           )}
           <button
             className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-            disabled={isLoading}
+            disabled={buttonLoading}
             type="submit"
           >
-            <span>Reset Password</span>
-          </button>
+            {buttonLoading ? (
+                  <>
+                    <CSpinner
+                      size="sm"
+                      variant="grow"
+                      style={{ width: '1.5rem', height: '1.5rem' }}
+                    />
+                  </>
+                ) : (
+                  'Reset Password'
+                )}
+            </button>
         </CForm>
       </CCardBody>
       <CCardFooter className="text-center mt-4">

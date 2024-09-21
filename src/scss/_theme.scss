@@ -11,7 +11,7 @@ body {
   @include transition(padding 0.15s);
 }
 
-.header > .container-fluid,
+.header>.container-fluid,
 .sidebar-header {
   min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
 }
@@ -44,7 +44,7 @@ body {
   }
 }
 
-.header > .container-fluid + .container-fluid {
+.header>.container-fluid+.container-fluid {
   min-height: 3rem;
 }
 
@@ -53,7 +53,7 @@ body {
 }
 
 @if $enable-dark-mode {
-  @include color-mode(dark) {
+  @include color-mode(light) {
     body {
       background-color: var(--cui-dark-bg-subtle);
     }

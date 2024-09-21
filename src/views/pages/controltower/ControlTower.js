@@ -94,63 +94,65 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="px-4 max-h-screen">
+    <div className="mb-5 px-4">
       {/* Analytics Section */}
-      <CRow>
-        {[
-          {
-            title: 'Onboarded Organizations',
-            value: userOrganizations?.length,
-            // value: 0,
-            icon: BuildingBlue,
-            color: 'bg-[#176BB1]',
-          },
-          {
-            title: 'Certified Systems',
-            value: stats.certifiedSystems,
-            icon: BuildingGreen,
-            color: 'bg-green-500',
-          },
-          {
-            title: 'Pending Requests',
-            value: boardingPassCounts.pending,
-            icon: Pending,
-            color: 'bg-yellow-500',
-          },
-          {
-            title: 'Authorized Requests',
-            value: boardingPassCounts.complete,
-            icon: Authorization,
-            color: 'bg-purple-500',
-          },
-        ].map((item, index) => (
-          <CCol sm={6} lg={3} key={index}>
-            <CCard className="h-auto shadow-sm mb-1">
-              <CCardBody className="d-flex flex-column">
-                <CRow className="align-items-center mb-1">
-                  <CCol xs="auto">
-                    <div className="bg-light-blue rounded-circle p-1 d-flex align-items-center justify-content-center">
-                      <img src={item.icon} alt="BuildingBlue" />
-                    </div>
-                  </CCol>
-                  <CCol>
-                    <h4 className="mb-0 text-xl">{item.title}</h4>
-                  </CCol>
-                </CRow>
-                <h4 className="text-md display-4 fw-bold mb-3">{item.value}</h4>
-                <div className="">
-                  <span className="text-success fw-bold">
-                    <CIcon icon={cilArrowTop} size="sm" /> 0%
-                  </span>
-                  <span className="text-muted ms-2">vs last month</span>
-                </div>
-              </CCardBody>
-            </CCard>
-          </CCol>
-        ))}
-      </CRow>
+      <div>
+        <CRow>
+          {[
+            {
+              title: 'Onboarded Organizations',
+              value: userOrganizations?.length,
+              // value: 0,
+              icon: BuildingBlue,
+              color: 'bg-[#176BB1]',
+            },
+            {
+              title: 'Certified Systems',
+              value: stats.certifiedSystems,
+              icon: BuildingGreen,
+              color: 'bg-green-500',
+            },
+            {
+              title: 'Pending Requests',
+              value: boardingPassCounts.pending,
+              icon: Pending,
+              color: 'bg-yellow-500',
+            },
+            {
+              title: 'Authorized Requests',
+              value: boardingPassCounts.complete,
+              icon: Authorization,
+              color: 'bg-purple-500',
+            },
+          ].map((item, index) => (
+            <CCol sm={6} lg={3} key={index}>
+              <CCard className="h-auto shadow-sm mb-1">
+                <CCardBody className="d-flex flex-column">
+                  <CRow className="align-items-center mb-1">
+                    <CCol xs="auto">
+                      <div className="bg-light-blue rounded-circle p-1 d-flex align-items-center justify-content-center">
+                        <img src={item.icon} alt="BuildingBlue" />
+                      </div>
+                    </CCol>
+                    <CCol>
+                      <h4 className="mb-0 text-xl">{item.title}</h4>
+                    </CCol>
+                  </CRow>
+                  <h4 className="text-md display-4 fw-bold mb-3">{item.value}</h4>
+                  <div className="">
+                    <span className="text-success fw-bold">
+                      <CIcon icon={cilArrowTop} size="sm" /> 0%
+                    </span>
+                    <span className="text-muted ms-2">vs last month</span>
+                  </div>
+                </CCardBody>
+              </CCard>
+            </CCol>
+          ))}
+        </CRow>
 
-      <QuickStartGuide UATpass={userBoardingPasses[0]} />
+        <QuickStartGuide UATpass={userBoardingPasses[0]} />
+      </div>
     </div>
   )
 }
