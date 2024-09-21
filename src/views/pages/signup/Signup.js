@@ -18,8 +18,10 @@ const SignupForm = () => {
     phoneNumber: '+254700562291',
     gender: 'Female',
     identification_type: 'National ID',
-    identification_number: '31709830',
+    identification_number: '317098232',
     birth_date: '1995-02-05',
+    system: 'samantha system',
+    organization: 'samantha org',
   })
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
