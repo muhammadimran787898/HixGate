@@ -23,7 +23,7 @@ const SignupForm = () => {
     system: 'samantha system',
     organization: 'samantha org',
   })
-  const [step, setStep] = useState(3)
+  const [step, setStep] = useState(0)
   const navigate = useNavigate()
 
   useEffect(() => {
