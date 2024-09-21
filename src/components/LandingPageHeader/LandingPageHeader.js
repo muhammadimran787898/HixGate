@@ -103,6 +103,11 @@ const LandingPageHeader = () => {
               APPS
             </CNavLink>
           </CNavItem>
+          {/* <CNavItem>
+            <CNavLink href="/support" className={styles.dashboardLink} style={otherLinkStyle}>
+              SUPPORT
+            </CNavLink>
+          </CNavItem> */}
         </CHeaderNav>
 
         {isUserLoggedIn ? (
