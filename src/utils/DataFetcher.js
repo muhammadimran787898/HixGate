@@ -76,7 +76,7 @@ const DataFetcher = ({ children }) => {
   const fetchBoardingPassesByUser = async () => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=@gmail.com`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com`,
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
         { email: currentUserEmail },
         {
