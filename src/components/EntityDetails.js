@@ -75,6 +75,10 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       contact_person_email: data.contact_person_email,
       contact_telephone: contact_phone,
       telephone_no: telephone_no,
+      physical_address: data.physical_address,
+      county: data.county,
+      sub_county: data.sub_county,
+      industry: data.industry,
       user: getCookie('loggedInUserEmail'),
     }
 
@@ -126,7 +130,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             // value={industry.name}
             id="industry"
             {...register('industry')}
-            readOnly
+            // readOnly
           />
         </div>
 
@@ -176,16 +180,16 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
             <CFormLabel htmlFor="county">County</CFormLabel>
-            <CFormInput type="text" id="county" {...register('county')} readOnly />
+            <CFormInput type="text" id="county" {...register('county')} />
           </div>
           <div className="w-full md:w-1/2 px-2">
             <CFormLabel htmlFor="subCounty">Sub County</CFormLabel>
-            <CFormInput type="text" id="subCounty" {...register('sub_county')} readOnly />
+            <CFormInput type="text" id="subCounty" {...register('sub_county')} />
           </div>
         </div>
         <div className="mb-3">
           <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
-          <CFormTextarea id="physicalAddress" {...register('physical_address')} readOnly rows={2} />
+          <CFormTextarea id="physicalAddress" {...register('physical_address')} rows={2} />
         </div>
       </div>
       <div className="w-full p-2">

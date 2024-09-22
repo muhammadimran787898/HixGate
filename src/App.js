@@ -13,6 +13,8 @@ import Apps from './components/Apps'
 import DataFetcher from './utils/DataFetcher'
 import { GlobalDataProvider } from './GlobalDataContext'
 import 'swagger-ui-react/swagger-ui.css'
+import AfyaLinkSupport from './components/AfyaLinkSupport'
+import AfyaLinkSupportExternal from './components/AfyaLinkSupportExternal'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -52,23 +54,7 @@ const App = () => {
     },
   }
 
-  const handlePassCurrentUserDetails = () => {
-    window.Tawk_API.setAttributes(
-      {
-        name: 'user.name',
-        email: 'user.email',
-      },
-      function (error) {
-        if (error) {
-          console.log('Error setting Tawk.to attributes:', error)
-        }
-      },
-    )
-  }
-
-  const tawkto_property_id = import.meta.env.VITE_TAWK_TO_PROPERTY_ID
-  const tawkto_widget_id = import.meta.env.VITE_TAWK_TO_WIDGET_ID
-
+  console.log('Using token:', userToken())
   return (
     <FrappeProvider {...frappeConfig}>
       <GlobalDataProvider>
@@ -82,7 +68,6 @@ const App = () => {
               }
             >
               <UserProvider>
-                {/* <DataFetcher> */}
                 {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
                 <ToastContainer
                   position="top-right"
@@ -101,6 +86,11 @@ const App = () => {
                   <Route path="/" name="home" element={<LandingPage />} />
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
+                  <Route
+                    path="/afyalink-support"
+                    name="Login Page"
+                    element={<AfyaLinkSupportExternal />}
+                  />
                   <Route path="/register" name="Signup Page" element={<Signup />} />
                   <Route
                     path="/forgot-password"
@@ -109,7 +99,6 @@ const App = () => {
                   />
                   <Route path="*" name="Home" element={<DefaultLayout />} />
                 </Routes>
-                {/* </DataFetcher> */}
               </UserProvider>
             </Suspense>
           </BrowserRouter>

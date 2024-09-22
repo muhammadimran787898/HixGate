@@ -98,14 +98,16 @@ const LoginPage = () => {
 
           {/* -------------LOGIN PROCESS ----------------- */}
 
-          <div className='bg-gray-100 h-full flex overflow-auto'>
-            <div
-              className="bg-gray-100 w-full max-w-xl p-2 "
-            >
-              <div className='m-3'>
+          <div className="bg-gray-100 h-full align-middle items-center flex overflow-auto">
+            <div className="bg-gray-100 w-full max-w-xl p-2 ">
+              <div className="m-3">
                 <div className="text-center mb-4 ">
                   <div className="mb-4">
-                    <img src={UndrawLogin} alt="Login illustration" className="w-2/3 h-auto m-auto" />
+                    <img
+                      src={UndrawLogin}
+                      alt="Login illustration"
+                      className="w-2/3 h-auto m-auto"
+                    />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
                 </div>
@@ -133,7 +135,9 @@ const LoginPage = () => {
                         className="block w-full pl-3 p-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                         {...register('password', { required: true })}
                       />
-                      {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
+                      {errors.password && (
+                        <p className="text-red-500 text-sm">Password is required</p>
+                      )}
                     </div>
                     <div>
                       {customError ? (
@@ -202,12 +206,8 @@ const LoginPage = () => {
                   </a>
                 </p>
               </CCardFooter>
-
             </div>
           </div>
-
-
-
         </div>
       </div>
     </section>

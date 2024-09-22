@@ -103,6 +103,15 @@ const LandingPageHeader = () => {
               APPS
             </CNavLink>
           </CNavItem>
+          <CNavItem>
+            <CNavLink
+              href="/afyalink-support"
+              className={styles.dashboardLink}
+              style={otherLinkStyle}
+            >
+              SUPPORT
+            </CNavLink>
+          </CNavItem>
         </CHeaderNav>
 
         {isUserLoggedIn ? (

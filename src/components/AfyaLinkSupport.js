@@ -91,21 +91,6 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
   }
 
   const onSubmit = async (data) => {
-    console.log('Frappe configuration:', {
-      url: frappe.url,
-      isLoggedIn: frappe.isLoggedIn,
-      currentUser: frappe.currentUser,
-      auth: {
-        // Only log the token type and a few characters for security
-        token: frappe.auth.token ? `${frappe.auth.token.slice(0, 5)}...` : 'Not available',
-        tokenType: frappe.auth.tokenType,
-        expires: frappe.auth.expires,
-      },
-      defaultHeaders: frappe.defaultHeaders,
-      socketServer: frappe.socketServer,
-      isReady: frappe.isReady,
-      isFetching: frappe.isFetching,
-    })
     try {
       const response = await createDoc('HD Ticket', {
         subject: data.subject,
@@ -279,17 +264,16 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
   return (
     <CCard>
       <CCardBody className="bg-blue-50 p-6">
-        <h2 className="text-2xl font-bold mb-4 text-center">HMIS Integration Support</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">AFYALINK Developer Portal Support</h2>
 
         {existingTicket ? (
           renderTicketDetails()
         ) : (
           <>
-            <ProcessOverview />
+            {/* <ProcessOverview /> */}
             <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
-              Please fill out the form below to request UAT credentials. These credentials will give
-              you access to a sandboxed environment where you can safely test and validate your
-              applications.
+              Please fill out the form below to create a support ticket and we will get back to you
+              as soon as possible.
             </p>
 
             {submitStatus && (
@@ -299,6 +283,15 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
             )}
 
             <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <CFormInput
+                type="email"
+                id="email_address"
+                label="Email Address"
+                placeholder="your-email@mail.com"
+                {...register('email_address', { required: 'Email Address is required' })}
+                invalid={!!errors.email_address}
+                feedback={errors.email_address?.message}
+              />
               <CFormInput
                 type="text"
                 id="subject"
@@ -319,15 +312,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
                 feedback={errors.description?.message}
                 // readOnly
               />
-              {/* <CFormInput
-                type="text"
-                id="Phone Number"
-                label="Phone Number"
-                placeholder="0712..."
-                {...register('phone_number', { required: 'Phone number is required' })}
-                invalid={!!errors.phone_number}
-                feedback={errors.phone_number?.message}
-              /> */}
+
               <div className="text-center">
                 <CButton
                   type="submit"
