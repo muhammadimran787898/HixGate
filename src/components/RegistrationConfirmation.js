@@ -83,10 +83,13 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       email: data.email,
       phone: data.phoneNumber,
       cr_number: userDataFromCR.cr_id,
+      organization: data.organization,
+      systems: data.systems,
     }
 
     console.log(newUserData)
     try {
+      // console.log('trying')
       setIsLoading(true)
       const response = await fetcher(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
@@ -98,6 +101,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')
+      // console.log('end of trying')
     } catch (error) {
       const duplicateError = extractUserError(error)
       console.log(duplicateError)
@@ -240,9 +244,9 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
                 type="text"
                 placeholder="System(s) to integrate"
                 className="block w-full px-3 py-2 text-sm text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg focus:border-blue-400 focus:outline-none focus:ring focus:ring-blue-400 focus:ring-opacity-40"
-                {...register('system', { required: true })}
+                {...register('systems', { required: true })}
               />
-              {errors.system && (
+              {errors.systems && (
                 <p className="text-red-500 text-xs mt-1">System name is required</p>
               )}
             </div>

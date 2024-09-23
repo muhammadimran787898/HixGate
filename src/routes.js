@@ -1,6 +1,6 @@
 import React from 'react'
 import Protected from './Protected'
-import AfyaLinkSupport from './components/AfyaLinkSupport'
+import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))

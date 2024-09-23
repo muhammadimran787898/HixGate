@@ -39,8 +39,13 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordError, forgotPasswordError }) => {
-  const phone = userDataFromCR.phoneNumber
+const OTPVerificationPassword = ({
+  onNext,
+  userDataFromCR,
+  setForgotPasswordError,
+  forgotPasswordError,
+}) => {
+  const phone = userDataFromCR.phone
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
   const inputRefs = useRef([])
@@ -71,12 +76,16 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
     setOtpDigits(newOtpDigits)
   }
 
+  console.log(userDataFromCR)
   const handleSendOtp = async () => {
     setIsLoading(true)
+
     const data = {
-      phone: userDataFromCR.phoneNumber,
+      phone: userDataFromCR.phone,
       // phone: '+254700562291',
     }
+
+    console.log(data)
 
     try {
       const response = await fetcher(
@@ -170,7 +179,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
                       className="w-full p-2 mx-1 text-center  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       style={{
                         backgroundColor: 'white',
-                        color: '#1f2937', 
+                        color: '#1f2937',
                         borderColor: '#3b82f6',
                       }}
                     />
@@ -178,7 +187,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
                 </CInputGroup>
               </div>
               <CButton type="submit" color="primary" className="w-full py-2">
-              {isLoading ? (
+                {isLoading ? (
                   <>
                     <CSpinner
                       size="sm"
@@ -198,7 +207,9 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p className="mb-2 text-gray-600">Click below to send OTP to your registered mobile number.</p>
+              <p className="mb-2 text-gray-600">
+                Click below to send OTP to your registered mobile number.
+              </p>
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (

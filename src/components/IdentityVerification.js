@@ -19,7 +19,7 @@ import {
   CSpinner,
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
-import { cilCheckCircle } from '@coreui/icons'
+import { cilCheckCircle, cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
@@ -61,6 +61,7 @@ const IdentityVerification = ({
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
+  const [proceedToLogin, setProceedToLogin] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
   const [url, setUrl] = useState(null)
@@ -81,46 +82,63 @@ const IdentityVerification = ({
     //   type: formData.identification_type,
     //   id_number: formData.identification_number,
     // }
-    const formattedPayload = JSON.stringify(payloadCR)
-    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
-    // const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/nrb-ecitizen-api/nrb-ecitizen-api?id_number=${payloadNRB.id_number}&type=citizen`
 
     try {
+      const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=${formData.identification_number}`
       const response = await fetcher(url, 'GET')
-      // console.log('Fetched data:', response)
-      if (response.message.total == 0) {
-        setSignupError('Sorry, this user does not exist.')
-        setStep(4)
-      }
-      const fullData = response.message.result[0]
 
-      if (fullData.phone == '') {
-        setShowhowUpdateDetailsRedirect(true)
-        return
+      if (response.message.status === 'success') {
+        setSignupError('An account with this ID already exists. Please proceed to log in.')
+        setProceedToLogin(true)
+        setIsLoading(false)
       }
+      if (response.message.status === 'error') {
+        try {
+          const formattedPayload = JSON.stringify(payloadCR)
+          const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
+          // const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/nrb-ecitizen-api/nrb-ecitizen-api?id_number=${payloadNRB.id_number}&type=citizen`
+          const response = await fetcher(url, 'GET')
+          // console.log('Fetched data:', response)
+          if (response.message.total == 0) {
+            setSignupError('Sorry, this user does not exist.')
+            setStep(4)
+          }
+          const fullData = response.message.result[0]
 
-      const retrievedData = {
-        cr_id: fullData.id,
-        first_name: fullData.first_name,
-        middle_name: fullData.middle_name,
-        last_name: fullData.last_name,
-        gender: fullData.gender,
-        email: fullData.email,
-        phoneNumber: fullData.phone,
-        citizenship: fullData.citizenship,
-        identification_type: fullData.identification_type,
-        identification_number: fullData.identification_number,
-        birth_date: '1990-01-01',
+          if (fullData.phone == '') {
+            setShowhowUpdateDetailsRedirect(true)
+            return
+          }
+
+          const retrievedData = {
+            cr_id: fullData.id,
+            first_name: fullData.first_name,
+            middle_name: fullData.middle_name,
+            last_name: fullData.last_name,
+            gender: fullData.gender,
+            email: fullData.email,
+            phoneNumber: fullData.phone,
+            citizenship: fullData.citizenship,
+            identification_type: fullData.identification_type,
+            identification_number: fullData.identification_number,
+            birth_date: '1990-01-01',
+          }
+          setUserDataFromCR(retrievedData)
+          // toastNotification('Successfully retrieved data', 'success')
+          setIsLoading(false)
+          onNext()
+        } catch (error) {
+          console.error('Error fetching data:', error)
+          const errorMessage = extractUserError(error)
+          setSignupError(errorMessage)
+          setIsLoading(false)
+        }
       }
-      setUserDataFromCR(retrievedData)
-      // toastNotification('Successfully retrieved data', 'success')
-      setIsLoading(false)
-      onNext()
-    } catch (error) {
+    } catch {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
-      setIsLoading(false)
+    } finally {
     }
   }
 
@@ -193,18 +211,18 @@ const IdentityVerification = ({
               <CFormLabel>
                 {selectedOption === 'National ID' ? 'ID Number' : 'Organization ID'}
               </CFormLabel>
-             
+
               <CFormInput
-                  type="text"
-                  {...register('identification_number', { required: true })}
-                  placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
-                  className="w-full p-2  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  style={{
-                    backgroundColor: 'white',
-                    color: '#1f2937', 
-                    borderColor: '#3b82f6',
-                  }}
-                />
+                type="text"
+                {...register('identification_number', { required: true })}
+                placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
+                className="w-full p-2  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style={{
+                  backgroundColor: 'white',
+                  color: '#1f2937',
+                  borderColor: '#3b82f6',
+                }}
+              />
               {idVerificationError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {idVerificationError.message}
@@ -228,24 +246,43 @@ const IdentityVerification = ({
               </>
             )}
             {signupError && (
-              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                {signupError}
-              </CCallout>
+              <div
+                className="w-full bg-orange-100 border-l-4 border-orange-500 text-orange-700 mt-3 px-4 py-3 rounded-r relative my-1"
+                role="alert"
+              >
+                <div className="flex items-center">
+                  <CIcon icon={cilWarning} className="w-5 h-5 mr-2 flex-shrink-0" />
+                  <span className="block sm:inline">{signupError}</span>
+                </div>
+              </div>
             )}
             {!showUpdateDetailsRedirect && (
-              <CButton type="submit" color="primary" className="w-full py-2 mt-4">
-                {isLoading ? (
-                  <>
-                    <CSpinner
-                      size="sm"
-                      variant="grow"
-                      style={{ width: '1.5rem', height: '1.5rem' }}
-                    />
-                  </>
+              <div>
+                {proceedToLogin ? (
+                  <CButton
+                    type="button"
+                    onClick={() => navigate('/login')}
+                    color="primary"
+                    className="w-full py-2 mt-4"
+                  >
+                    Proceed to Login
+                  </CButton>
                 ) : (
-                  'Proceed'
+                  <CButton type="submit" color="primary" className="w-full py-2 mt-4">
+                    {isLoading ? (
+                      <>
+                        <CSpinner
+                          size="sm"
+                          variant="grow"
+                          style={{ width: '1.5rem', height: '1.5rem' }}
+                        />
+                      </>
+                    ) : (
+                      'Proceed'
+                    )}
+                  </CButton>
                 )}
-              </CButton>
+              </div>
             )}
           </CForm>
         </CCardBody>

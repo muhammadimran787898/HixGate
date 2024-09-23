@@ -1,0 +1,240 @@
+import React, { useState } from 'react'
+import {
+  CCard,
+  CCardBody,
+  CButton,
+  CForm,
+  CFormInput,
+  CFormTextarea,
+  CAlert,
+  CSpinner,
+  CFormSelect,
+} from '@coreui/react'
+import { MessageCircle, MessageSquare } from 'lucide-react'
+import { useForm } from 'react-hook-form'
+import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
+import { getCookie } from '../Cookies'
+import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
+import LandingPageHeader from '../LandingPageHeader/LandingPageHeader'
+import ForumTicketCard from './ForumTicketCard'
+import unDrawNoData from '@src/assets/undraw/undraw_no_data_re_kwbl.svg'
+
+const AfyaLinkForum = () => {
+  const [submitStatus, setSubmitStatus] = useState(null)
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm()
+  const { createDoc, loading: createLoading, error: createError } = useFrappeCreateDoc()
+  const userEmail = getCookie('loggedInUserEmail')
+  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
+  const {
+    data: tickets,
+    loading: fetchLoading,
+    error: fetchError,
+    mutate,
+  } = useFrappeGetDocList('HD Ticket', {
+    fields: ['*'],
+    limit: 10,
+  })
+
+  const onSubmit = async (data) => {
+    try {
+      const response = await createDoc('HD Ticket', {
+        subject: data.subject,
+        description: data.description,
+        raised_by: userEmail,
+        ticket_type: 'HIE UAT CREDENTIALS',
+      })
+
+      console.log('Ticket created:', response)
+      setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
+      mutate()
+      reset()
+    } catch (err) {
+      console.error('Error creating ticket:', err)
+      setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
+    }
+  }
+
+  return (
+    <div className="">
+      <LandingPageHeader />
+      <div className="py-8 text-center">
+        <h1 className="text-3xl font-bold text-gray-800 mb-3 flex items-center justify-center">
+          {/* <BookOpen className="mr-3" size={36} /> */}
+          Developer Central
+        </h1>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          Your one-stop resource for support on API issues, solutions, and integration insights.
+        </p>
+      </div>
+      <div className="flex flex-col md:flex-row gap-6 w-5/6 m-auto justify-center my-3 ">
+        <div className="w-full md:w-1/2">
+          <CCard>
+            <CCardBody className="bg-gray-50 p-6">
+              <h2 className="text-2xl font-bold mb-4 text-center flex items-center justify-center">
+                <MessageCircle className="mr-2" />
+                Start a Discussion
+              </h2>
+              <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
+                Raise an issue, ask questions, or discuss topics related to our APIs and services.
+              </p>
+
+              {submitStatus && (
+                <CAlert color={submitStatus.type} className="mb-4">
+                  {submitStatus.message}
+                </CAlert>
+              )}
+
+              <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                {/* <CFormInput
+                  type="email"
+                  id="email"
+                  label="Email Address"
+                  placeholder="developer@mail.com"
+                  {...register('raised_by', { required: 'Email is required' })}
+                  invalid={!!errors.email}
+                  feedback={errors.email?.message}
+                /> */}
+                <CFormInput
+                  type="text"
+                  id="subject"
+                  label="Topic"
+                  placeholder="Enter the subject of discussion"
+                  {...register('subject', { required: 'Topic is required' })}
+                  invalid={!!errors.subject}
+                  feedback={errors.subject?.message}
+                />
+                <CFormSelect
+                  id="category"
+                  label="Category"
+                  {...register('category', { required: 'Category is required' })}
+                  invalid={!!errors.category}
+                  feedback={errors.category?.message}
+                >
+                  <option value="">Select a category</option>
+                  <option value="API_USAGE">API Usage</option>
+                  <option value="INTEGRATION">Integration</option>
+                  <option value="TROUBLESHOOTING">Troubleshooting</option>
+                  <option value="FEATURE_REQUEST">Feature Request</option>
+                  <option value="GENERAL">General Discussion</option>
+                </CFormSelect>
+                <CFormTextarea
+                  id="description"
+                  label="Content"
+                  rows="6"
+                  placeholder="Provide details, context, or your question here..."
+                  {...register('description', { required: 'Content is required' })}
+                  invalid={!!errors.description}
+                  feedback={errors.description?.message}
+                />
+
+                <div className="text-center">
+                  <CButton
+                    type="submit"
+                    color="primary"
+                    className="w-full mt-4 px-4 py-2"
+                    style={{ backgroundColor: '#176BB1', border: '0px' }}
+                    disabled={createLoading}
+                  >
+                    {createLoading ? 'Posting...' : 'Post Discussion'}
+                  </CButton>
+                </div>
+              </CForm>
+            </CCardBody>
+          </CCard>
+        </div>
+
+        <div className="w-full md:w-1/2">
+          <CCard className="h-full">
+            <CCardBody
+              className="bg-gray-50 p-6 flex flex-col"
+              style={{ maxHeight: 'calc(100vh - 100px)' }}
+            >
+              {/* <h2 className="text-2xl font-bold mb-4 text-center">Recent Discussions</h2> */}
+              {fetchLoading ? (
+                <div className="text-center">
+                  <CSpinner color="primary" />
+                  <p className="mt-2">Loading discussions...</p>
+                </div>
+              ) : fetchError ? (
+                <CAlert color="danger">Error fetching discussions. Please try again.</CAlert>
+              ) : (
+                <div className="space-y-4 overflow-y-auto flex-grow">
+                  {tickets && tickets.length > 0 ? (
+                    tickets
+                      .reverse()
+                      .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
+                  ) : (
+                    <div className="text-center text-gray-500 flex flex-col items-center justify-center h-full">
+                      <img
+                        src={unDrawNoData}
+                        alt="No data illustration"
+                        className=" mx-auto w-full max-h-40"
+                      />
+                      <p className="text-xl font-semibold">No discussions found</p>
+                      <p className="mt-2">Be the first to start a discussion!</p>
+                      <MessageSquare className="mt-4 text-gray-400" size={48} />
+                    </div>
+                  )}
+                </div>
+              )}
+            </CCardBody>
+          </CCard>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default AfyaLinkForum
+
+// const tickets1 = [
+//   {
+//     name: 22,
+//     owner: 'britishsamanth@mail.com',
+//     creation: '2024-09-22 15:15:00.668797',
+//     modified: '2024-09-22 16:25:53.918035',
+//     modified_by: 'Administrator',
+//     docstatus: 0,
+//     idx: 0,
+//     subject: '02 Request for new HMIS UAT credentials',
+//     raised_by: 'britishsamanth@mail.com',
+//     status: 'Open',
+//     priority: 'Medium',
+//     ticket_type: 'HIE UAT CREDENTIALS',
+//     agent_group: null,
+//     ticket_split_from: null,
+//     description: '02 Request for new HMIS UAT credentials',
+//     template: null,
+//     sla: 'Default',
+//     response_by: '2024-09-24 15:15:00.747752',
+//     agreement_status: 'First Response Due',
+//     resolution_by: '2024-09-26 15:15:00.747752',
+//     service_level_agreement_creation: '2024-09-22 15:15:00.747752',
+//     on_hold_since: null,
+//     total_hold_time: null,
+//     first_response_time: null,
+//     first_responded_on: null,
+//     avg_response_time: null,
+//     resolution_details: '<div class="ql-editor read-mode"><p>This is a test resolution</p></div>',
+//     opening_date: '2024-09-22',
+//     opening_time: '15:15:0.668006',
+//     resolution_date: null,
+//     resolution_time: null,
+//     user_resolution_time: null,
+//     contact: null,
+//     customer: null,
+//     email_account: null,
+//     via_customer_portal: 0,
+//     attachment: null,
+//     content_type: null,
+//     feedback_rating: 0,
+//     feedback_text: null,
+//     feedback: null,
+//     feedback_extra: null,
+//   },
+// ]
