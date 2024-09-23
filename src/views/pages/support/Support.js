@@ -1,4 +1,4 @@
-import AfyaLinkSupport from '@src/components/AfyaLinkSupport'
+import AfyaLinkSupport from '@src/components/AfyaLinkSupport/AfyaLinkSupport'
 import React from 'react'
 
 const Support = () => {

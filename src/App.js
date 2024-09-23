@@ -13,8 +13,9 @@ import Apps from './components/Apps'
 import DataFetcher from './utils/DataFetcher'
 import { GlobalDataProvider } from './GlobalDataContext'
 import 'swagger-ui-react/swagger-ui.css'
-import AfyaLinkSupport from './components/AfyaLinkSupport'
-import AfyaLinkSupportExternal from './components/AfyaLinkSupportExternal'
+import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
+import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
+import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -54,7 +55,6 @@ const App = () => {
     },
   }
 
-  console.log('Using token:', userToken())
   return (
     <FrappeProvider {...frappeConfig}>
       <GlobalDataProvider>
@@ -86,6 +86,7 @@ const App = () => {
                   <Route path="/" name="home" element={<LandingPage />} />
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
+                  {/* <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} /> */}
                   <Route
                     path="/afyalink-support"
                     name="Login Page"

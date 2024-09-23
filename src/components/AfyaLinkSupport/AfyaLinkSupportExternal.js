@@ -1,7 +1,7 @@
 import React from 'react'
 import { CCard, CCardBody, CButton, CContainer, CRow, CCol } from '@coreui/react'
 import { Mail } from 'lucide-react'
-import LandingPageHeader from './LandingPageHeader/LandingPageHeader'
+import LandingPageHeader from '../LandingPageHeader/LandingPageHeader'
 
 const AfyaLinkSupportExternal = () => {
   const supportEmail = 'support@dha.go.ke'

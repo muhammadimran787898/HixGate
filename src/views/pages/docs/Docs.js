@@ -88,13 +88,13 @@ const Docs = () => {
     </ul>
   )
 
-  const apidocumentationurl = "/Kenya_Digital_Superhighway_postman_collection.json"
+  const apidocumentationurl = '/Kenya_Digital_Superhighway_postman_collection.json'
 
   const specUrl = import.meta.env.VITE_API_SPEC_URL
 
   return (
     <CContainer className="mt-1 mb-5">
-      <div className='flex items-between mb-5'>
+      <div className="flex items-between mb-5">
         <h1 className="mb-2 text-[#176BB1]">Developer Portal Guide</h1>
       </div>
       <CCard>
@@ -222,16 +222,25 @@ const Docs = () => {
                 <CCol>
                   <div>
                     <div>
-
                       <CCardTitle>
-                        <div className='flex justify-between'>
+                        <div className="flex justify-between">
                           <span> API Documentation</span>
                           <span>
-                            <a href="boarding-pass-applications" className='rounded-full px-4 me-4 py-2 my-2 text-[#176bb1] border-1 border-[#176bb1] hover:bg-[#0f4570] hover:text-white'>Create Test Boarding Pass</a>
-                            <a href={apidocumentationurl} download className='rounded-full px-4 me-4 py-2 text-white bg-[#176bb1]'>Download Postman Collection</a>
+                            <a
+                              href="boarding-pass-applications"
+                              className="rounded-full px-4 me-4 py-2 my-2 text-[#176bb1] border-1 border-[#176bb1] hover:bg-[#0f4570] hover:text-white"
+                            >
+                              Create Test Boarding Pass
+                            </a>
+                            <a
+                              href={apidocumentationurl}
+                              download
+                              className="rounded-full px-4 me-4 py-2 text-white bg-[#176bb1]"
+                            >
+                              Download Postman Collection
+                            </a>
                           </span>
                         </div>
-
                       </CCardTitle>
                       <div
                         style={{
@@ -241,7 +250,7 @@ const Docs = () => {
                           overflow: 'hidden',
                         }}
                       >
-                        <div className='h-full overflow-auto'>
+                        <div className="h-full overflow-auto">
                           <div>
                             <SwaggerUI url={specUrl} />
                           </div>
