@@ -35,7 +35,7 @@ jobs:
         run: |
           docker build --no-cache -t hixgate-uat .
           echo "Build image complete"
-          docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hixgate-uat:latest
+          docker tag hixgate-uat:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hixgate-uat:latest
 
       - name: Push image to ECR
         run: |
