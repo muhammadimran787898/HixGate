@@ -10,21 +10,6 @@
 		{
 			"name": "Fetch CR Client",
 			"request": {
-				"auth": {
-					"type": "basic",
-					"basic": [
-						{
-							"key": "username",
-							"value": "{{basicAuthUsername}}",
-							"type": "string"
-						},
-						{
-							"key": "password",
-							"value": "{{basicAuthPassword}}",
-							"type": "string"
-						}
-					]
-				},
 				"method": "GET",
 				"header": [
 					{
@@ -33,12 +18,11 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
+					"raw": "{{base_url}}/v3/client-registry/fetch-client?identification_type=National ID&identification_number=xxxxxxxxxx&agent=SAFARICOM-CONSORTIUM-SANDBOX",
 					"host": [
-						"{{baseUrl}}"
+						"{{base_url}}"
 					],
 					"path": [
-						"base_url",
 						"v3",
 						"client-registry",
 						"fetch-client"
@@ -46,15 +30,15 @@
 					"query": [
 						{
 							"key": "identification_type",
-							"value": "<string>"
+							"value": "National ID"
 						},
 						{
 							"key": "identification_number",
-							"value": "<string>"
+							"value": "xxxxxxxxxx"
 						},
 						{
 							"key": "agent",
-							"value": "<string>"
+							"value": "SAFARICOM-CONSORTIUM-SANDBOX"
 						}
 					]
 				}
@@ -76,7 +60,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
+							"raw": "{{baseUrl}}/base_url/v3/client-registry/fetch-client?identification_type=<string>&identification_number=<string>&agent=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -119,21 +103,6 @@
 		{
 			"name": "Update CR Client",
 			"request": {
-				"auth": {
-					"type": "basic",
-					"basic": [
-						{
-							"key": "username",
-							"value": "{{basicAuthUsername}}",
-							"type": "string"
-						},
-						{
-							"key": "password",
-							"value": "{{basicAuthPassword}}",
-							"type": "string"
-						}
-					]
-				},
 				"method": "POST",
 				"header": [
 					{
@@ -147,7 +116,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": " {\n    \"id\": \"CRXXXXXXXXXXXXXX\",\n    \"agent\": \"AGENT HERE\",\n    \"encrypted_pin\":\"\",\n    \"email\": \"\",\n    \"phone\": \"\"\n}",
+					"raw": " {\n    \"id\": \"\",\n    \"agent\": \"SAFARICOM-CONSORTIUM-SANDBOX\",\n    \"encrypted_pin\":\"fUDAPleC8pO8PcitE/rtbt6yk1xQuxgHoCmEa7OcQ5BJJ7UbIItKor/nC5pQXRtWkCdXLpTNyq52X6c7mEthFQPMtfVDuHesNVzkrICFmqK5ErHjxQk9baLmtv2RVhHXPScI+lOTRNL5gtn8j+xPJODBDJYXNQKKCTRYUhzwGeFRIC13A6YlLZlq4bSVZmuiIWY5+fr4UU6dDZR4S0V4CRL6N7CxRCP5JUgsHYxYFaADzP415JonvmIcH/OSir+7SHkba0a9M9gEzJGxZ6NdTvk96x4cGy+GEL4iADj/m4W+76cwFtiJVgJm+6rT6+UabcIwq9zU9yHJU9Li87aAJg==\",\n    \"email\": \"\",\n    \"phone\": \"\"\n}",
 					"options": {
 						"raw": {
 							"headerFamily": "json",
@@ -156,12 +125,11 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/v3/update-client",
+					"raw": "{{base_url}}/v3/update-client",
 					"host": [
-						"{{baseUrl}}"
+						"{{base_url}}"
 					],
 					"path": [
-						"base_url",
 						"v3",
 						"update-client"
 					]
@@ -198,7 +166,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/v3/update-client",
+							"raw": "{{baseUrl}}/base_url/v3/update-client",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -226,21 +194,6 @@
 		{
 			"name": "Search Organization",
 			"request": {
-				"auth": {
-					"type": "basic",
-					"basic": [
-						{
-							"key": "username",
-							"value": "{{basicAuthUsername}}",
-							"type": "string"
-						},
-						{
-							"key": "password",
-							"value": "{{basicAuthPassword}}",
-							"type": "string"
-						}
-					]
-				},
 				"method": "GET",
 				"header": [
 					{
@@ -249,19 +202,18 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/v1/facility-search?facility_code=<string>",
+					"raw": "{{base_url}}/v1/facility-search?facility_code=XXXXXXXXXXX",
 					"host": [
-						"{{baseUrl}}"
+						"{{base_url}}"
 					],
 					"path": [
-						"base_url",
 						"v1",
 						"facility-search"
 					],
 					"query": [
 						{
 							"key": "facility_code",
-							"value": "<string>"
+							"value": "XXXXXXXXXXX"
 						}
 					]
 				}
@@ -283,7 +235,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/v1/facility-search?facility_code=<string>",
+							"raw": "{{baseUrl}}/base_url/v1/facility-search?facility_code=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -317,21 +269,6 @@
 		{
 			"name": "CR Client Registration",
 			"request": {
-				"auth": {
-					"type": "basic",
-					"basic": [
-						{
-							"key": "username",
-							"value": "{{basicAuthUsername}}",
-							"type": "string"
-						},
-						{
-							"key": "password",
-							"value": "{{basicAuthPassword}}",
-							"type": "string"
-						}
-					]
-				},
 				"method": "POST",
 				"header": [
 					{
@@ -345,7 +282,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"agent\": \"AGENT\",\n\t \"encrypted_pin\": \"\",\n    \"identification_number\": \"xxxxxxxx\",\n    \"identification_type\": \"National ID\"\n}",
+					"raw": "{\n    \"agent\": \"SAFARICOM-CONSORTIUM-SANDBOX\",\n\t \"encrypted_pin\": \"fUDAPleC8pO8PcitE/rtbt6yk1xQuxgHoCmEa7OcQ5BJJ7UbIItKor/nC5pQXRtWkCdXLpTNyq52X6c7mEthFQPMtfVDuHesNVzkrICFmqK5ErHjxQk9baLmtv2RVhHXPScI+lOTRNL5gtn8j+xPJODBDJYXNQKKCTRYUhzwGeFRIC13A6YlLZlq4bSVZmuiIWY5+fr4UU6dDZR4S0V4CRL6N7CxRCP5JUgsHYxYFaADzP415JonvmIcH/OSir+7SHkba0a9M9gEzJGxZ6NdTvk96x4cGy+GEL4iADj/m4W+76cwFtiJVgJm+6rT6+UabcIwq9zU9yHJU9Li87aAJg==\",\n    \"identification_number\": \"xxxxxxxxxxx\",\n    \"identification_type\": \"National ID\"\n}",
 					"options": {
 						"raw": {
 							"headerFamily": "json",
@@ -354,12 +291,11 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/register-cr-client",
+					"raw": "{{base_url}}/register-cr-client",
 					"host": [
-						"{{baseUrl}}"
+						"{{base_url}}"
 					],
 					"path": [
-						"base_url",
 						"register-cr-client"
 					]
 				}
@@ -395,7 +331,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/register-cr-client",
+							"raw": "{{baseUrl}}/base_url/register-cr-client",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -421,22 +357,12 @@
 		},
 		{
 			"name": "Search Practitioner",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept-encoding": true
+				}
+			},
 			"request": {
-				"auth": {
-					"type": "basic",
-					"basic": [
-						{
-							"key": "username",
-							"value": "{{basicAuthUsername}}",
-							"type": "string"
-						},
-						{
-							"key": "password",
-							"value": "{{basicAuthPassword}}",
-							"type": "string"
-						}
-					]
-				},
 				"method": "GET",
 				"header": [
 					{
@@ -445,20 +371,18 @@
 					}
 				],
 				"url": {
-					"raw": "{{baseUrl}}/v4/custom/Practitioner?national-id=<string>",
+					"raw": "{{base_url}}/v1/practitioner-search?national-id=xxxxxxxxx",
 					"host": [
-						"{{baseUrl}}"
+						"{{base_url}}"
 					],
 					"path": [
-						"base_url",
-						"v4",
-						"custom",
-						"Practitioner"
+						"v1",
+						"practitioner-search"
 					],
 					"query": [
 						{
 							"key": "national-id",
-							"value": "<string>"
+							"value": "xxxxxxxxx"
 						}
 					]
 				}
@@ -480,7 +404,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/v4/custom/Practitioner?national-id=<string>",
+							"raw": "{{baseUrl}}/base_url/v4/custom/Practitioner?national-id=<string>",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -511,6 +435,118 @@
 					"body": "{}"
 				}
 			]
+		},
+		{
+			"name": "Patient - FHIR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/v4/custom/Patient?national-id=xxxxxxxxx",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v4",
+						"custom",
+						"Patient"
+					],
+					"query": [
+						{
+							"key": "national-id",
+							"value": "xxxxxxxxx"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Practioner - FHIR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/v4/custom/Practitioner?national-id=xxxxxxxxxxxx",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v4",
+						"custom",
+						"Practitioner"
+					],
+					"query": [
+						{
+							"key": "national-id",
+							"value": "xxxxxxxxxxxx"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Organization - FHIR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/v4/custom/Organization?facility-code=xxxxxxxxx",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"v4",
+						"custom",
+						"Organization"
+					],
+					"query": [
+						{
+							"key": "facility-code",
+							"value": "xxxxxxxxx"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "{{password}}",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{username}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
 		}
 	],
 	"variable": [
