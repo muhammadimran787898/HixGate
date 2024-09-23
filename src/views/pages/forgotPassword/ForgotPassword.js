@@ -10,8 +10,6 @@ import { useNavigate } from 'react-router-dom'
 const ForgotPassword = () => {
   const [forgotPasswordError, setForgotPasswordError] = useState('')
 
-
-  
   const [userDataFromCR, setUserDataFromCR] = useState({
     first_name: '',
     middle_name: '',
@@ -116,7 +114,10 @@ const ForgotPassword = () => {
             </div>
           </div>
           {/* ------------------- CASTLE REGISTRATION PROCESS -------------------*/}
-          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto">
+          <div
+            id="registrationProcess"
+            className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
+          >
             {renderStep()}
           </div>
         </div>

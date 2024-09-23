@@ -19,13 +19,13 @@ import {
   FileText,
   Settings,
 } from 'lucide-react'
-import { globalUserBoardingPassesAtom } from './atoms/Atoms'
+import { globalUserBoardingPassesAtom } from '../atoms/Atoms'
 import { useAtom } from 'jotai'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
-import { getCookie } from './Cookies'
+import { getCookie } from '../Cookies'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 
 const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
@@ -60,6 +60,8 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
       'response_by',
       'resolution_by',
       'agreement_status',
+      'resolution_details',
+      // '*',
     ],
     filters: { raised_by: userEmail },
     limit: 1, // Most recent ticket
@@ -70,6 +72,8 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
       setExistingTicket(tickets[0])
     }
   }, [tickets])
+
+  console.log(tickets)
 
   // if (fetchLoading) {
   //   return (
@@ -237,15 +241,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
     )
   }
 
-  const handleProceed = () => {
-    setCurrentStep(currentStep + 1)
-  }
-
   const navigate = useNavigate()
-
-  const handleViewCredentials = () => {
-    navigate('/boarding-pass')
-  }
 
   const checkForUATPass = (userBoardingPasses) => {
     if (!Array.isArray(userBoardingPasses)) return
@@ -341,3 +337,50 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
 }
 
 export default AfyaLinkSupport
+
+// [
+//   {
+//     name: 22,
+//     owner: 'britishsamanth@mail.com',
+//     creation: '2024-09-22 15:15:00.668797',
+//     modified: '2024-09-22 16:25:53.918035',
+//     modified_by: 'Administrator',
+//     docstatus: 0,
+//     idx: 0,
+//     subject: '02 Request for new HMIS UAT credentials',
+//     raised_by: 'britishsamanth@mail.com',
+//     status: 'Open',
+//     priority: 'Medium',
+//     ticket_type: 'HIE UAT CREDENTIALS',
+//     agent_group: null,
+//     ticket_split_from: null,
+//     description: '02 Request for new HMIS UAT credentials',
+//     template: null,
+//     sla: 'Default',
+//     response_by: '2024-09-24 15:15:00.747752',
+//     agreement_status: 'First Response Due',
+//     resolution_by: '2024-09-26 15:15:00.747752',
+//     service_level_agreement_creation: '2024-09-22 15:15:00.747752',
+//     on_hold_since: null,
+//     total_hold_time: null,
+//     first_response_time: null,
+//     first_responded_on: null,
+//     avg_response_time: null,
+//     resolution_details: '<div class="ql-editor read-mode"><p>This is a test resolution</p></div>',
+//     opening_date: '2024-09-22',
+//     opening_time: '15:15:0.668006',
+//     resolution_date: null,
+//     resolution_time: null,
+//     user_resolution_time: null,
+//     contact: null,
+//     customer: null,
+//     email_account: null,
+//     via_customer_portal: 0,
+//     attachment: null,
+//     content_type: null,
+//     feedback_rating: 0,
+//     feedback_text: null,
+//     feedback: null,
+//     feedback_extra: null,
+//   }
+// ]

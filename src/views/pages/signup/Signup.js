@@ -18,7 +18,7 @@ const SignupForm = () => {
     phoneNumber: '+254700562291',
     gender: 'Female',
     identification_type: 'National ID',
-    identification_number: '987656543',
+    identification_number: '7656543',
     birth_date: '1995-02-05',
     system: 'samantha system',
     organization: 'samantha org',
