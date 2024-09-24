@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import useSWR from 'swr'
-import { CCardBody, CInputGroup, CButton, CFormInput, CCallout } from '@coreui/react'
+import { CCardBody, CInputGroup, CButton, CFormInput, CCallout, CSpinner } from '@coreui/react'
 import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 import { toastNotification } from '../utils/ToastNotifications'
@@ -10,6 +10,8 @@ import { useAtom } from 'jotai'
 import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
+import TimeoutCountdown from './TimeoutCountdown'
+
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -19,7 +21,10 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   const [, setFacilityData] = useAtom(facilityDataAtom)
   const [isVerified, setIsVerified] = useState(false)
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
+  const [apiError, setApiError] = useState(null)
+  const [resendOtp, setResendOtp] = useState(false)
   const inputRefs = useRef([])
+  const [newOtp, setNewOtp] = useState(null)
 
   const fetcher = (url) =>
     axios
@@ -41,7 +46,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   const { data: facilityDetails, error: facilityError } = useSWR(
     isVerified
       ? // ? `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
+      `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
       : null,
     fetcher,
   )
@@ -74,9 +79,10 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   }
 
   const handleVerifyOtp = async () => {
+    setIsLoading(true)
     const otp = otpDigits.join('')
     const otpVerificationData = {
-      otp_record: otp_record,
+      otp_record: newOtp ? newOtp : otp_record,
       otp: otp,
     }
 
@@ -95,43 +101,127 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
       if (response.data.message && response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         setIsVerified(true)
+        setIsLoading(false)
       } else {
         const errorMessage = response.data.message.error_message || 'Invalid OTP'
         setError('otp', { type: 'manual', message: errorMessage })
+        setIsLoading(false)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
       setError('otp', { type: 'manual', message: errorMessage })
+      setIsLoading(false)
     }
+  }
+
+  const [isLoading, setIsLoading] = useState(false)
+
+  const handleSendOtp = async () => {
+    setIsLoading(true)
+    setApiError(null)
+    try {
+      const response = await axios.post(
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
+
+        { facility_code: facilityCode },
+        {
+          headers: {
+            Authorization: `Basic ${encodedCredentials}`,
+            // 'accept-encoding': '*',
+            // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
+          },
+        },
+      )
+      // console.log(response)
+      if (response.data.message && response.data.message.otp_record) {
+        setNewOtp(response.data.message.otp_record)
+        toastNotification('OTP sent successfully', 'success')
+        setIsLoading(false)
+        setResendOtp(false)
+        console.log('otp rest,', response.data.message.otp_record)
+      }
+      if (response.data.message && response.data.message.status === 'error') {
+        toastNotification(response.data.message.description, 'danger')
+        setApiError(response.data.message.description)
+      }
+    } catch (error) {
+      // console.log(error)
+      const errorMessage = extractUserError(error)
+      setApiError(errorMessage)
+      toastNotification(errorMessage, 'error')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+
+
+  const handleExpire = () => {
+    setResendOtp(true)
   }
 
   return (
     <div className="w-full m-auto p-6 rounded-lg">
       <div className="text-center mb-4">
         <h2 className="text-xl font-bold">OTP Verification</h2>
-        <p className="text-gray-600">
-          The One-Time Password (OTP) was sent to the registered organization's official phone
-          number for verification.
-        </p>
+        {resendOtp ?
+          <p className="mb-2 text-gray-600">
+            Click below to Resend OTP to the registered organization's official phone number
+          </p> :
+          <p className="text-gray-600">
+            The One-Time Password (OTP) was sent to the registered organization's official phone
+            number for verification.
+          </p>
+        }
       </div>
       <CCardBody>
         <form onSubmit={handleSubmit(handleVerifyOtp)}>
-          <p className="text-center">Please enter the OTP.</p>
-          <div className="flex justify-center mb-4 w-1/2 m-auto">
-            <CInputGroup className="otp-input-group">
-              {otpDigits.map((digit, index) => (
-                <CFormInput
-                  key={index}
-                  className="otp-input m-2 text-center border-2"
-                  maxLength="1"
-                  value={digit}
-                  onChange={(e) => handleOtpInputChange(index, e.target.value)}
-                  ref={(el) => (inputRefs.current[index] = el)}
-                />
-              ))}
-            </CInputGroup>
+          <div>
+            {!resendOtp ? <p className="text-center">Please enter the OTP.</p> : null}
           </div>
+
+          <div>
+            {resendOtp ?
+              <div className='flex justify-end mt-4 text-white' >
+                <CButton
+                  className="w-full"
+                  type="button"
+                  onClick={handleSendOtp}
+                  style={{ backgroundColor: '#176BB1', border: '0px', color: 'white' }}
+                >
+                  {isLoading ? (
+                    <>
+                      <CSpinner
+                        size="sm"
+                        variant="grow"
+                        style={{ width: '1.5rem', height: '1.5rem' }}
+                      />
+                    </>
+                  ) : (
+                    'Resend OTP'
+                  )}
+                </CButton>
+              </div>
+              :
+              <div className="flex justify-center mb-4  w-1/2 min-w-[300px] m-auto">
+                <CInputGroup className="otp-input-group">
+                  {otpDigits.map((digit, index) => (
+                    <CFormInput
+                      key={index}
+                      className="otp-input m-2 text-center border-2"
+                      maxLength="1"
+                      value={digit}
+                      onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                      ref={(el) => (inputRefs.current[index] = el)}
+                    />
+                  ))}
+                </CInputGroup>
+              </div>
+            }
+          </div>
+
           {errors.otp ? (
             <div
               className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-2"
@@ -143,14 +233,35 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
               </div>
             </div>
           ) : null}
-          <div className="flex justify-end mt-4 text-white">
-            <CButton
-              className="w-full"
-              type="submit"
-              style={{ backgroundColor: '#176BB1', border: '0px', color: 'white' }}
-            >
-              Verify OTP
-            </CButton>
+          <div>
+            {!resendOtp ?
+              <div>
+                <div className="flex justify-end mt-4 text-white">
+                  <CButton
+                    className="w-full"
+                    type="submit"
+                    style={{ backgroundColor: '#176BB1', border: '0px', color: 'white' }}
+                  >
+                    {isLoading ? (
+                      <>
+                        <CSpinner
+                          size="sm"
+                          variant="grow"
+                          style={{ width: '1.5rem', height: '1.5rem' }}
+                        />
+                      </>
+                    ) : (
+                      'Verify OTP'
+                    )}
+                  </CButton>
+
+                </div>
+                <div className='mt-3 text-center w-full'>
+                  <p>Haven't received <span className="font-bold">OTP</span></p>
+                  <TimeoutCountdown initialMinutes={1} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                </div>
+              </div>
+              : null}
           </div>
         </form>
       </CCardBody>

@@ -236,7 +236,7 @@ const OTPVerificationPassword = ({
 
                     <div className='mt-3 text-center w-full'>
                       <p>Haven't received <span className="font-bold">OTP</span></p>
-                      <TimeoutCountdown initialMinutes={3} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                      <TimeoutCountdown initialMinutes={1} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
                     </div>
                   </div>
                 }
