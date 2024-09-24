@@ -5,35 +5,46 @@ const S3FileDownloader = ({ apiDocumentationUrl, fileName }) => {
 
   const handleDownload = async () => {
     try {
-      // First, try with 'no-cors' mode
-      const response = await fetch(apiDocumentationUrl, { mode: 'no-cors' });
-      console.log(response);
+      // Fetch the file
+      const response = await fetch(apiDocumentationUrl);
 
-      // If 'no-cors' succeeds, the response will be opaque. 
-      // We can't access its content directly, but we can still trigger a download.
-      if (response.type === 'opaque') {
-        const link = document.createElement('a');
-        link.href = apiDocumentationUrl;
-        link.download = fileName || 'download';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        return;
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // If 'no-cors' didn't result in an opaque response, proceed with normal fetch
+      // Get the blob from the response
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
+
+      // Create a new blob with a modified mime type
+      const newBlob = new Blob([blob], { type: 'application/octet-stream' });
+
+      // Create a link element
       const link = document.createElement('a');
-      link.href = url;
+
+      // Set the download attribute with the desired file name
       link.download = fileName || 'download';
+
+      // Create a URL for our modified blob
+      const url = window.URL.createObjectURL(newBlob);
+
+      // Set the href to the URL
+      link.href = url;
+
+      // Append the link to the body
       document.body.appendChild(link);
+
+      // Programmatically click the link to trigger the download
       link.click();
+
+      // Remove the link from the document
       document.body.removeChild(link);
+
+      // Revoke the URL to free up memory
       window.URL.revokeObjectURL(url);
+
     } catch (error) {
       console.error('Download failed:', error);
-      setError('Download failed due to CORS policy. Please contact the administrator.');
+      setError(`Download failed: ${error.message}`);
     }
   };
 
