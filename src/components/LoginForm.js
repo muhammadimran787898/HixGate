@@ -10,6 +10,8 @@ import { CCallout } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 
+import PasswordToggleButton from './PasswordToggleButton';
+
 const LoginForm = () => {
   const [loginError, setLoginError] = useState('')
   const [isLogin, setIsLogin] = useState(true)
@@ -26,6 +28,12 @@ const LoginForm = () => {
 
   const setLoggedInUser = useSetAtom(loggedInUserAtom)
   const setisLoggedInAtom = useSetAtom(isLoggedInAtom)
+
+  const [showPassword, setShowPassword] = useState(false)
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword)
+  }
 
   // ------------------------- USING FRAPPE AUTH -------------------------
 
@@ -90,60 +98,69 @@ const LoginForm = () => {
                 <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
                   Password
                 </label>
-                <input
-                  type="password"
-                  placeholder="Password"
-                  className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  {...register('password', { required: true })}
-                />
-                {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
-              </div>
-              {customError && (
-                <div
-                  className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
-                  role="alert"
-                >
-                  <div className="flex items-center">
-                    <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
-                    <span className="block sm:inline">{customError}</span>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Password"
+                    className="block w-full px-5 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('password', { required: true })}
+                  />
+                  <div className="absolute inset-y-0 right-0">
+                    <PasswordToggleButton
+                      showPassword={showPassword}
+                      onToggle={togglePasswordVisibility}
+                    />
                   </div>
                 </div>
-              )}
-              {loginError && (
-                <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                  {loginError.message}
-                </CCallout>
-              )}
-              <button
-                className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-                disabled={isLoading}
-                onClick={loginHandler}
-              >
-                <span>Login</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5 rtl:-scale-x-100"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            </form>
-            <p className="mt-4 text-gray-500 dark:text-gray-400">
-              Don&quot;t have an account?
-              <span className="text-blue-500 cursor-pointer" onClick={() => setIsLogin(!isLogin)}>
-                Create one
-              </span>
-            </p>
+              </div>
+              {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
           </div>
-        </div>
+          {customError && (
+            <div
+              className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+              role="alert"
+            >
+              <div className="flex items-center">
+                <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
+                <span className="block sm:inline">{customError}</span>
+              </div>
+            </div>
+          )}
+          {loginError && (
+            <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
+              {loginError.message}
+            </CCallout>
+          )}
+          <button
+            className="flex items-center justify-between w-full px-6 py-3 mt-4 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
+            disabled={isLoading}
+            onClick={loginHandler}
+          >
+            <span>Login</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-5 h-5 rtl:-scale-x-100"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fillRule="evenodd"
+                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </button>
+        </form>
+        <p className="mt-4 text-gray-500 dark:text-gray-400">
+          Don&quot;t have an account?
+          <span className="text-blue-500 cursor-pointer" onClick={() => setIsLogin(!isLogin)}>
+            Create one
+          </span>
+        </p>
       </div>
-    </section>
+    </div>
+      </div >
+    </section >
   )
 }
 

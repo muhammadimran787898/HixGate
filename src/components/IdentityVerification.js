@@ -146,11 +146,11 @@ const IdentityVerification = ({
     setSignupError('')
   }, [])
 
-  const handleProceedForOrganization = (data) => {}
+  const handleProceedForOrganization = (data) => { }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg py-4" color="light">
-        <CCardHeader className="text-center mb-1">
+      <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
+        <CCardHeader className="text-center mb-1 border-transparent bg-gray-100">
           <h2 className="text-2xl mt-2 text-gray-600 font-bold">Create an AfyaLink account</h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
@@ -167,11 +167,10 @@ const IdentityVerification = ({
               <CRow>
                 <CCol>
                   <div
-                    className={`p-2 text-gray-700 rounded-md ${
-                      selectedOption === 'National ID'
-                        ? 'bg-blue-100 border-blue-500'
-                        : 'bg-white border-gray-300'
-                    } border-2`}
+                    className={`p-2 text-gray-700 rounded-md ${selectedOption === 'National ID'
+                      ? 'bg-blue-100 border-blue-500'
+                      : 'bg-white border-gray-300'
+                      } border-2`}
                   >
                     <CFormCheck
                       type="radio"
@@ -286,7 +285,7 @@ const IdentityVerification = ({
             )}
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center">
+        <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
