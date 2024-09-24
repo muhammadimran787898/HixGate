@@ -67,7 +67,11 @@ const ForumTicketCard = ({ ticket }) => {
           </span>
         </div>
         <h4 className="text-md font-medium text-gray-700 mb-2">{ticket.subject}</h4>
-        <p className="text-sm text-gray-600 mb-3">{ticket.description}</p>
+        <div
+          className="text-sm text-gray-700"
+          dangerouslySetInnerHTML={{ __html: ticket.description }}
+        />
+        {/* <p className="text-sm text-gray-600 mb-3" >{ticket.description}</p> */}
         <div className="grid grid-cols-2 gap-2 text-xs text-gray-500">
           <div className="flex items-center">
             <Calendar size={14} className="mr-1" />

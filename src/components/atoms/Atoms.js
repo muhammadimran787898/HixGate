@@ -15,8 +15,10 @@ const selectedOrganizationAtom = atom({})
 const loggedInUsername = atom('')
 const loggedInUseremail = atom('')
 const isLoggedIn = atom(false)
+const isLoggedInAtom = atom(false)
 const reloadOrganizationsAtom = atom(false)
 const currentUserEmailAtom = atom(getCookie('loggedInUserEmail'))
+const allTicketsAtom = atom([])
 
 export {
   currentUserDetailsAtom,
@@ -28,8 +30,10 @@ export {
   globalOrganizationsAtom,
   globalUserBoardingPassesAtom,
   isLoggedIn,
+  isLoggedInAtom,
   isDataLoadedAtom,
   selectedOrganizationAtom,
   reloadOrganizationsAtom,
   currentUserEmailAtom,
+  allTicketsAtom,
 }

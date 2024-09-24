@@ -111,7 +111,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             {isLoading ? (
               <>
                 <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
-                {/* <span className="ml-2">Loading</span> */}
               </>
             ) : (
               'Next'

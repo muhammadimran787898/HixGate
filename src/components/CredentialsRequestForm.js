@@ -44,7 +44,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       const response = await axios.post(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
-
         newBoardingPassData,
         {
           headers: {

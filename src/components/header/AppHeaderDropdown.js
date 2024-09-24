@@ -26,7 +26,7 @@ const AppHeaderDropdown = () => {
     eraseCookie('loggedInUsername')
     eraseCookie('loggedInUserEmail')
     eraseCookie('proxyToken')
-    navigate('/login')
+    navigate('/')
   }
 
   const getInitials = (fullName) => {

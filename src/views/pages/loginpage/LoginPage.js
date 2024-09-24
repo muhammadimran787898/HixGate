@@ -85,7 +85,7 @@ const LoginPage = () => {
               opacity: 0.95,
             }}
           >
-            <div className="m-auto w-1/2">
+            <div className="m-auto w-1/2 cursor-pointer" onClick={() => navigate('/')}>
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
                 <span className="text-blue-400">AFYALINK </span> API GATEWAY
               </p>

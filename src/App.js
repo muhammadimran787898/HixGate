@@ -16,6 +16,7 @@ import 'swagger-ui-react/swagger-ui.css'
 import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
+import LoginSection from './components/auth/LoginSection'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -86,12 +87,12 @@ const App = () => {
                   <Route path="/" name="home" element={<LandingPage />} />
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
-                  {/* <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} /> */}
-                  <Route
+                  <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
+                  {/* <Route
                     path="/afyalink-support"
                     name="Login Page"
                     element={<AfyaLinkSupportExternal />}
-                  />
+                  /> */}
                   <Route path="/register" name="Signup Page" element={<Signup />} />
                   <Route
                     path="/forgot-password"
