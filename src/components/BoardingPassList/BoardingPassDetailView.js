@@ -150,7 +150,6 @@ const BoardingPassDetails = () => {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
-
           },
         },
       )
@@ -203,34 +202,36 @@ const BoardingPassDetails = () => {
             <Ticket className="mr-2 text-[#176BB1]" size={24} />
             {pass.pass_id} Details
           </h3>
-          <div className="flex">
-            {isEditing ? (
+          {pass.workflow_state !== 'Approved' ? (
+            <div className="flex">
+              {isEditing ? (
+                <CButton
+                  onClick={() => setIsEditing(false)}
+                  className="text-[#176BB1] bg-white flex items-center border-1 border-[#176BB1] transition-colors duration-200 mr-3"
+                  style={{
+                    '--cui-btn-hover-bg': '#145d9e',
+                    '--cui-btn-hover-border-color': '#145d9e',
+                    '--cui-btn-hover-color': '#176BB1',
+                  }}
+                >
+                  <XCircle size={18} />
+                  <span className="ml-2">Cancel</span>
+                </CButton>
+              ) : null}
               <CButton
-                onClick={() => setIsEditing(false)}
-                className="text-[#176BB1] bg-white flex items-center border-1 border-[#176BB1] transition-colors duration-200 mr-3"
+                onClick={handleEditSaveClick}
+                className="bg-[#176BB1] text-white flex items-center hover:bg-[#145d9e] transition-colors duration-200"
                 style={{
                   '--cui-btn-hover-bg': '#145d9e',
                   '--cui-btn-hover-border-color': '#145d9e',
-                  '--cui-btn-hover-color': '#176BB1',
+                  '--cui-btn-hover-color': 'white',
                 }}
               >
-                <XCircle size={18} />
-                <span className="ml-2">Cancel</span>
+                {isEditing ? <Save size={18} /> : <Edit size={18} />}
+                <span className="ml-2">{isEditing ? 'Save' : 'Edit'}</span>
               </CButton>
-            ) : null}
-            <CButton
-              onClick={handleEditSaveClick}
-              className="bg-[#176BB1] text-white flex items-center hover:bg-[#145d9e] transition-colors duration-200"
-              style={{
-                '--cui-btn-hover-bg': '#145d9e',
-                '--cui-btn-hover-border-color': '#145d9e',
-                '--cui-btn-hover-color': 'white',
-              }}
-            >
-              {isEditing ? <Save size={18} /> : <Edit size={18} />}
-              <span className="ml-2">{isEditing ? 'Save' : 'Edit'}</span>
-            </CButton>
-          </div>
+            </div>
+          ) : null}
         </div>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
