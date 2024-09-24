@@ -97,7 +97,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         },
       )
 
-      console.log('API Response:', response)
+      // console.log('API Response:', response)
       if (response.status === 200) {
         setCurrentStep(currentStep + 1)
         setSelectedOrganization(true)

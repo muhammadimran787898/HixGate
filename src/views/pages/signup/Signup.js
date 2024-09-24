@@ -113,7 +113,7 @@ const SignupForm = () => {
               width: '70%',
             }}
           >
-            <div className="m-auto w-1/2">
+            <div className="m-auto w-1/2 cursor-pointer" onClick={() => navigate('/')}>
               <p className="text-6xl my-4 mx-4 text-white uppercase font-bold leading-snug ">
                 <span className="text-blue-400">AfyaLink</span> PORTAL
               </p>

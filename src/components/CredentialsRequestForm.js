@@ -4,6 +4,7 @@ import Multiselect from './Multiselect'
 import { InfoIcon } from 'lucide-react'
 import axios from 'axios'
 import { extractResponseError, extractUserError } from '@src/utils/ExractErrors'
+import validator from 'validator'
 import {
   CForm,
   CFormLabel,
@@ -13,6 +14,7 @@ import {
   CFormTextarea,
   CButton,
   CFormSelect,
+  CFormFeedback,
   CFormCheck,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
@@ -24,7 +26,7 @@ const encodedCredentials = btoa(
 )
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
-  const [isLoadind, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
   const {
     control,
@@ -39,13 +41,16 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   })
 
   const createBoardingPass = async (newBoardingPassData) => {
+    const editedNewBoardingPassData = {
+      ...newBoardingPassData,
+      interoperability_layer: 'OpenHIM-Production',
+    }
     try {
       setIsLoading(true)
       const response = await axios.post(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
-
-        newBoardingPassData,
+        editedNewBoardingPassData,
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
@@ -100,6 +105,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     createBoardingPass(formattedData)
   }
 
+  const validateUrl = (value) => {
+    if (!value) return 'URL is required'
+    const urlToValidate = value.startsWith('https://') ? value.slice(8) : value
+    if (validator.isURL(urlToValidate) || urlToValidate.startsWith('/')) {
+      return true
+    }
+    return 'Enter a valid domain or URL'
+  }
   return (
     <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
       <div className="my-2 mt-2 text-left">
@@ -155,27 +168,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
-
-          {/* System field */}
-          {/* <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_name">
-              System<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="system_name"
-              control={control}
-              rules={{ required: 'System is required' }}
-              render={({ field }) => (
-                <CFormSelect id="system_name" {...field}>
-                  <option value="">Select a system</option>
-                  <option value="Tiberbu HMIS">Tiberbu HMIS</option>
-                </CFormSelect>
-              )}
-            />
-            {errors.system_name && (
-              <span className="text-red-500">{errors.system_name.message}</span>
-            )}
-          </div> */}
         </div>
 
         <div className="flex flex-wrap -mx-2">
@@ -239,24 +231,25 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <CFormLabel htmlFor="base_url">
                   Base URL<span className="text-red-600 text-md">*</span>
                 </CFormLabel>
-                <CInputGroup>
-                  <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-                  <Controller
-                    name="base_url"
-                    control={control}
-                    rules={{
-                      required: 'Base URL is required',
-                      pattern: {
-                        value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                        message: 'Enter a valid URL',
-                      },
-                    }}
-                    render={({ field }) => (
-                      <CFormInput id="base_url" {...field} placeholder="example.com" />
-                    )}
-                  />
-                </CInputGroup>
-                {errors.base_url && <span className="text-red-500">{errors.base_url.message}</span>}
+                <Controller
+                  name="base_url"
+                  control={control}
+                  rules={{ validate: validateUrl }}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <CInputGroup>
+                        <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                        <CFormInput
+                          id="base_url"
+                          {...field}
+                          placeholder="example.com or /path"
+                          invalid={!!error}
+                        />
+                      </CInputGroup>
+                      {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
+                    </>
+                  )}
+                />
               </div>
 
               {/* Callback URL field */}
@@ -264,23 +257,25 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <CFormLabel htmlFor="callback_url">
                   Callback URL<span className="text-red-600 text-md">*</span>
                 </CFormLabel>
-                <CInputGroup>
-                  <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-                  <Controller
-                    name="callback_url"
-                    control={control}
-                    rules={{
-                      required: 'Callback URL is required',
-                      pattern: {
-                        value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                        message: 'Enter a valid URL',
-                      },
-                    }}
-                    render={({ field }) => (
-                      <CFormInput id="callback_url" {...field} placeholder="example.com" />
-                    )}
-                  />
-                </CInputGroup>
+                <Controller
+                  name="callback_url"
+                  control={control}
+                  rules={{ validate: validateUrl }}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <CInputGroup>
+                        <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                        <CFormInput
+                          id="callback_url"
+                          {...field}
+                          placeholder="example.com or /path"
+                          invalid={!!error}
+                        />
+                      </CInputGroup>
+                      {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
+                    </>
+                  )}
+                />
                 {errors.callback_url && (
                   <span className="text-red-500">{errors.callback_url.message}</span>
                 )}
@@ -288,23 +283,25 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             </div>
             <div className="mb-4">
               <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
-              <CInputGroup>
-                <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-                <Controller
-                  name="validate_url"
-                  control={control}
-                  rules={{
-                    required: false,
-                    pattern: {
-                      value: /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                      message: 'Enter a valid URL',
-                    },
-                  }}
-                  render={({ field }) => (
-                    <CFormInput id="system_url" {...field} placeholder="example.com" />
-                  )}
-                />
-              </CInputGroup>
+              <Controller
+                name="validate_url"
+                control={control}
+                rules={{ validate: validateUrl }}
+                render={({ field, fieldState: { error } }) => (
+                  <>
+                    <CInputGroup>
+                      <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                      <CFormInput
+                        id="validate_url"
+                        {...field}
+                        placeholder="example.com or /path"
+                        invalid={!!error}
+                      />
+                    </CInputGroup>
+                    {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
+                  </>
+                )}
+              />
               {errors.system_url && (
                 <span className="text-red-500">{errors.system_url.message}</span>
               )}

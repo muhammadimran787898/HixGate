@@ -73,7 +73,7 @@ const QuickStartGuide = ({ UATpass }) => {
 
   useEffect(() => {
     if (UATpass) {
-      console.log('UATpass:', UATpass)
+      // console.log('UATpass:', UATpass)
       setPassData(UATpass)
     }
   }, [UATpass])
@@ -88,41 +88,41 @@ const QuickStartGuide = ({ UATpass }) => {
     toastNotification('Copied to clipboard!', 'success')
   }
 
-  const handleShowCredentials = async () => {
-    console.log('handleShowCredentials')
-    if (UATpass) {
-      setDecrypting(true)
-      console.log(UATpass.password)
-      try {
-        console.log('Attempting to decrypt password for pass:', UATpass.pass_id)
-        console.log('Encrypted password:', UATpass.password) // Log the encrypted password
+  // const handleShowCredentials = async () => {
+  //   console.log('handleShowCredentials')
+  //   if (UATpass) {
+  //     setDecrypting(true)
+  //     console.log(UATpass.password)
+  //     try {
+  //       console.log('Attempting to decrypt password for pass:', UATpass.pass_id)
+  //       console.log('Encrypted password:', UATpass.password) // Log the encrypted password
 
-        const decrypted = await decryptRSA(UATpass.password)
-        console.log(decrypted)
-        console.log('Decryption result:', decrypted) // Log the result of decryption
+  //       const decrypted = await decryptRSA(UATpass.password)
+  //       console.log(decrypted)
+  //       console.log('Decryption result:', decrypted) // Log the result of decryption
 
-        if (decrypted) {
-          console.log('Password decrypted successfully')
-          setShowCredentials(true)
-          setDecryptedPassword(decrypted)
-          navigator.clipboard.writeText(decrypted)
-          copyToClipboard(decrypted)
-          console.log('Decrypted password:', decrypted)
-        } else {
-          throw new Error('Decryption returned null or undefined')
-        }
-      } catch (error) {
-        console.error('Failed to decrypt password:', error)
-        console.error('Error details:', error.message)
-        console.error('Error stack:', error.stack)
-        toastNotification('Failed to decrypt password: ' + error.message, 'error')
-        setShowCredentials(false)
-      } finally {
-        setDecrypting(false)
-      }
-    }
-    setShowCredentials(!showCredentials)
-  }
+  //       if (decrypted) {
+  //         console.log('Password decrypted successfully')
+  //         setShowCredentials(true)
+  //         setDecryptedPassword(decrypted)
+  //         navigator.clipboard.writeText(decrypted)
+  //         copyToClipboard(decrypted)
+  //         console.log('Decrypted password:', decrypted)
+  //       } else {
+  //         throw new Error('Decryption returned null or undefined')
+  //       }
+  //     } catch (error) {
+  //       console.error('Failed to decrypt password:', error)
+  //       console.error('Error details:', error.message)
+  //       console.error('Error stack:', error.stack)
+  //       toastNotification('Failed to decrypt password: ' + error.message, 'error')
+  //       setShowCredentials(false)
+  //     } finally {
+  //       setDecrypting(false)
+  //     }
+  //   }
+  //   setShowCredentials(!showCredentials)
+  // }
   return (
     <>
       <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">

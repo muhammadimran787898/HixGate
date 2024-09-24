@@ -87,7 +87,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       systems: data.systems,
     }
 
-    console.log(newUserData)
+    // console.log(newUserData)
     try {
       // console.log('trying')
       setIsLoading(true)
@@ -124,8 +124,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   if (!signupMessage) return null
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3">
-      <div className="w-full max-w-4xl mt-2 mx-auto p-3 shadow-lg rounded-lg">
-        <CCardHeader className="text-center bg-gray-100">
+      <div className="w-full max-w-4xl mt-2 mx-auto p-3 border-transparent bg-gray-100">
+        <CCardHeader className="text-center border-transparent bg-gray-100">
           <div className="mb-1">
             <img
               src={UndrawConfirmed}
@@ -347,7 +347,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
             </button>
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center bg-gray-100 pt-4">
+        <CCardFooter className="text-center pt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

@@ -12,6 +12,7 @@ import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilShieldAlt, cilCopy, cilCheck } from '@coreui/icons'
+import PasswordToggleButton from './PasswordToggleButton'
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -103,12 +104,18 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
   }
 
+  const [showPassword, setShowPassword] = useState(false)
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword)
+  }
+
   if (!signupMessage) return null
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3 ">
-      <div className="w-full max-w-xl p-2 shadow-lg rounded-lg p-3">
-        <CCardHeader className="text-center bg-gray-100">
+      <div className="w-full max-w-xl p-3">
+        <CCardHeader className="text-center bg-gray-100 border-transparent bg-gray-100">
           <div className="mb-1">
             <img src={UndrawConfirmed} alt="Login illustration" className="w-full max-h-32" />
           </div>
@@ -123,18 +130,27 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 mt-2">
               <div>
                 <label className="block mb-2 text-md text-gray-600">Password</label>
-                <input
-                  type="password"
-                  placeholder="Enter your password"
-                  className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  {...register('password', { required: true })}
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
+                    className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('password', { required: true })}
+                  />
+                  <div className="absolute inset-y-0 right-0 mt-2">
+                    <PasswordToggleButton
+                      showPassword={showPassword}
+                      onToggle={togglePasswordVisibility}
+                    />
+                  </div>
+                </div>
+
                 {errors.password && <p className="text-red-500 text-sm">Password is required</p>}
               </div>
               <div>
                 <label className="block mb-2 text-md text-gray-600">Confirm Password</label>
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="Confirm your password"
                   className="block w-full pl-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                   {...register('confirmPassword', { required: true })}
@@ -195,7 +211,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
             </button>
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center mt-4">
+        <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

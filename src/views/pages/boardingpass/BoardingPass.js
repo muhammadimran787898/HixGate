@@ -96,7 +96,7 @@ const BoardingPass = () => {
     if (userBoardingPasses.length > 0) {
       // setIsLoading(true)
       if (Array.isArray(userBoardingPasses)) {
-        console.log(accessTypeFilter)
+        // console.log(accessTypeFilter)
         const filtered = userBoardingPasses?.filter(
           (pass) =>
             (accessTypeFilter === '' || pass.authorization_type === accessTypeFilter) &&
@@ -218,8 +218,8 @@ const BoardingPass = () => {
         },
       )
 
-      console.log(response.data.message)
-      console.log('Fetch successful')
+      // console.log(response.data.message)
+      // console.log('Fetch successful')
 
       if (response.data.message) {
         setSystems(response.data.message)
@@ -252,13 +252,13 @@ const BoardingPass = () => {
         },
       )
 
-      console.log(response)
+      // console.log(response)
       if (response.data.message.status && response.data.message.status === 'error') {
       } else {
         setFilteredCards(response.data.message)
       }
       // setUserBoardingPasses(response.data.message)
-      console.log(response)
+      // console.log(response)
       // toastNotification('Boarding passes fetched successfully', 'success')
     } catch (error) {
       console.error('Failed to fetch boarding passes:', error)

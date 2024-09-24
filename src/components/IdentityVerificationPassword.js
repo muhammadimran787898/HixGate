@@ -80,7 +80,7 @@ const IdentityVerificationPassword = ({
     try {
       setIsLoading(true)
       const response = await fetcher(url, 'GET')
-      console.log('Fetched data:', response)
+      // console.log('Fetched data:', response)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)
@@ -104,11 +104,13 @@ const IdentityVerificationPassword = ({
     setForgotPasswordError('')
   }, [])
 
-  const handleProceedForOrganization = (data) => {}
+
+
+  const handleProceedForOrganization = (data) => { }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg py-4" color="light">
-        <CCardHeader className="text-center mb-1">
+      <CCard className="w-full max-w-xl py-4 border-transparent" color="light">
+        <CCardHeader className="text-center mb-1 bg-gray-100 border-transparent">
           <h2 className="text-2xl mt-2 text-gray-600 font-bold">
             Reset your AfyaLink account Password
           </h2>
@@ -127,11 +129,10 @@ const IdentityVerificationPassword = ({
               <CRow>
                 <CCol>
                   <div
-                    className={`p-2 text-gray-700 rounded-md ${
-                      selectedOption === 'National ID'
-                        ? 'bg-blue-100 border-blue-500'
-                        : 'bg-white border-gray-300'
-                    } border-1`}
+                    className={`p-2 text-gray-700 rounded-md ${selectedOption === 'National ID'
+                      ? 'bg-blue-100 border-blue-500'
+                      : 'bg-white border-gray-300'
+                      } border-1`}
                   >
                     <CFormCheck
                       type="radio"
@@ -188,6 +189,7 @@ const IdentityVerificationPassword = ({
                   {idVerificationError.message}
                 </CCallout>
               )}
+
             </div>
             {showUpdateDetailsRedirect && (
               <>
@@ -246,7 +248,7 @@ const IdentityVerificationPassword = ({
             )}
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center">
+        <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

@@ -88,9 +88,9 @@ const Docs = () => {
     </ul>
   )
 
-  const apidocumentationurl = '/Kenya_Digital_Superhighway_postman_collection.json'
+  const apidocumentationurl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/kenyahiedocs.json`
 
-  const specUrl = import.meta.env.VITE_API_SPEC_URL
+  const specUrl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/kenyahie.json`
 
   return (
     <CContainer className="mt-1 mb-5">
@@ -227,7 +227,7 @@ const Docs = () => {
                           <span> API Documentation</span>
                           <span>
                             <a
-                              href="boarding-pass-applications"
+                              href="boarding-pass"
                               className="rounded-full px-4 me-4 py-2 my-2 text-[#176bb1] border-1 border-[#176bb1] hover:bg-[#0f4570] hover:text-white"
                             >
                               Create Test Boarding Pass

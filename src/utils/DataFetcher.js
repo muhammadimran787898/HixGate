@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react'
-import { useAtomValue } from 'jotai'
+import { useAtomValue, useSetAtom } from 'jotai'
 import { useAtom } from 'jotai'
 import axios from 'axios'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { getCookie } from '@src/components/Cookies'
 import { selectedOrganizationAtom, reloadOrganizationsAtom } from '@src/components/atoms/Atoms'
-import { currentUserEmailAtom } from '@src/components/atoms/Atoms'
+import { currentUserEmailAtom, allTicketsAtom } from '@src/components/atoms/Atoms'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -17,9 +17,30 @@ const DataFetcher = ({ children }) => {
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
   const selectedOrganization = useAtomValue(selectedOrganizationAtom)
   const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
+  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
 
+  useEffect(() => {
+    fetchAllTickets()
+  }, [setAllTickets])
 
-  // console.log(currentUserEmail)
+  const fetchAllTickets = async () => {
+    try {
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket?fields=[%22*%22]`,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+          },
+        },
+      )
+      // console.log(response)
+      setAllTickets(response.data.data.slice(1) || [])
+      return response.data.data
+    } catch (error) {
+      console.error('Failed to fetch boarding passes:', error)
+      return null
+    }
+  }
 
   useEffect(() => {
     // console.log('fetching user organizations')
@@ -76,7 +97,7 @@ const DataFetcher = ({ children }) => {
   const fetchBoardingPassesByUser = async () => {
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=@gmail.com`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com`,
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
         { email: currentUserEmail },
         {

@@ -22,6 +22,7 @@ import { extractLoginError, extractResponseError, extractUserError } from '@src/
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import { currentUserEmailAtom } from '@src/components/atoms/Atoms'
+import PasswordToggleButton from '@src/components/PasswordToggleButton'
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
@@ -67,8 +68,13 @@ const LoginPage = () => {
   }
 
   const handleForgotPassword = () => {
-    console.log('clicked')
     navigate('/forgot-password')
+  }
+
+  const [showPassword, setShowPassword] = useState(false)
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword)
   }
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
@@ -85,7 +91,7 @@ const LoginPage = () => {
               opacity: 0.95,
             }}
           >
-            <div className="m-auto w-1/2">
+            <div className="m-auto w-1/2 cursor-pointer" onClick={() => navigate('/')}>
               <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
                 <span className="text-blue-400">AFYALINK </span> API GATEWAY
               </p>
@@ -129,12 +135,21 @@ const LoginPage = () => {
                     </div>
                     <div>
                       <label className="block mb-2 text-md text-gray-600">Password</label>
-                      <input
-                        type="password"
-                        placeholder=""
-                        className="block w-full pl-3 p-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                        {...register('password', { required: true })}
-                      />
+                      <div className="relative">
+                        <input
+                          type={showPassword ? 'text' : 'password'}
+                          placeholder=""
+                          className="block w-full pl-3 p-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                          {...register('password', { required: true })}
+                        />
+                        <div className="absolute inset-y-0 right-0 mt-2">
+                          <PasswordToggleButton
+                            showPassword={showPassword}
+                            onToggle={togglePasswordVisibility}
+                          />
+                        </div>
+                      </div>
+
                       {errors.password && (
                         <p className="text-red-500 text-sm">Password is required</p>
                       )}

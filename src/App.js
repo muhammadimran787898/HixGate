@@ -16,6 +16,7 @@ import 'swagger-ui-react/swagger-ui.css'
 import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
+import LoginSection from './components/auth/LoginSection'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))

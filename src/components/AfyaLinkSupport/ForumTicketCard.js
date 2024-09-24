@@ -2,17 +2,7 @@ import React from 'react'
 import { CCard, CCardBody } from '@coreui/react'
 import { Calendar, AlertCircle, Tag, CheckCircle } from 'lucide-react'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
-
-const formatDate = (dateString) => {
-  const options = {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }
-  return new Date(dateString).toLocaleString('en-US', options)
-}
+import { formatDate } from '@src/utils/FormatDate'
 
 const ForumTicketCard = ({ ticket }) => {
   const getStatusColor = (status) => {
@@ -67,7 +57,11 @@ const ForumTicketCard = ({ ticket }) => {
           </span>
         </div>
         <h4 className="text-md font-medium text-gray-700 mb-2">{ticket.subject}</h4>
-        <p className="text-sm text-gray-600 mb-3">{ticket.description}</p>
+        <div
+          className="text-sm text-gray-700"
+          dangerouslySetInnerHTML={{ __html: ticket.description }}
+        />
+        {/* <p className="text-sm text-gray-600 mb-3" >{ticket.description}</p> */}
         <div className="grid grid-cols-2 gap-2 text-xs text-gray-500">
           <div className="flex items-center">
             <Calendar size={14} className="mr-1" />

@@ -9,7 +9,10 @@ import {
   CAlert,
   CSpinner,
   CFormSelect,
+  CModal,
+  CModalBody,
 } from '@coreui/react'
+import axios from 'axios'
 import { MessageCircle, MessageSquare } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
@@ -18,44 +21,67 @@ import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import LandingPageHeader from '../LandingPageHeader/LandingPageHeader'
 import ForumTicketCard from './ForumTicketCard'
 import unDrawNoData from '@src/assets/undraw/undraw_no_data_re_kwbl.svg'
+import LoginSection from '../auth/LoginSection'
+import { allTicketsAtom } from '../atoms/Atoms'
+import { useAtom } from 'jotai'
 
 const AfyaLinkForum = () => {
+  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const [submitStatus, setSubmitStatus] = useState(null)
+  const [showLoginModal, setShowLoginModal] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm()
-  const { createDoc, loading: createLoading, error: createError } = useFrappeCreateDoc()
   const userEmail = getCookie('loggedInUserEmail')
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
-  const {
-    data: tickets,
-    loading: fetchLoading,
-    error: fetchError,
-    mutate,
-  } = useFrappeGetDocList('HD Ticket', {
-    fields: ['*'],
-    limit: 10,
-  })
+
+  // console.log(allTickets)
+
+  const createNewTicket = async (newTicketData) => {
+    try {
+      setIsLoading(true)
+      const response = await axios.post(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
+        newTicketData,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+          },
+        },
+      )
+      // console.log(response)
+      setAllTickets((prevTickets) => [response.data.data, ...prevTickets])
+      setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
+      return response.data.data
+    } catch (error) {
+      console.error('Failed to create ticket:', error)
+      setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
+      return null
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   const onSubmit = async (data) => {
-    try {
-      const response = await createDoc('HD Ticket', {
-        subject: data.subject,
-        description: data.description,
-        raised_by: userEmail,
-        ticket_type: 'HIE UAT CREDENTIALS',
-      })
-
-      console.log('Ticket created:', response)
-      setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
-      mutate()
-      reset()
-    } catch (err) {
-      console.error('Error creating ticket:', err)
-      setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
+    const newTicketData = {
+      ...data,
+      agent_group: import.meta.env.VITE_GLOBAL_HELPDESK_AGENT_GROUP,
+      raised_by: userEmail,
+    }
+    // console.log(newTicketData)
+    if (userEmail) {
+      try {
+        createNewTicket(newTicketData)
+        reset()
+      } catch (err) {
+        console.error('Error creating ticket:', err)
+      }
+    } else {
+      setShowLoginModal(true)
     }
   }
 
@@ -90,15 +116,6 @@ const AfyaLinkForum = () => {
               )}
 
               <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                {/* <CFormInput
-                  type="email"
-                  id="email"
-                  label="Email Address"
-                  placeholder="developer@mail.com"
-                  {...register('raised_by', { required: 'Email is required' })}
-                  invalid={!!errors.email}
-                  feedback={errors.email?.message}
-                /> */}
                 <CFormInput
                   type="text"
                   id="subject"
@@ -109,18 +126,18 @@ const AfyaLinkForum = () => {
                   feedback={errors.subject?.message}
                 />
                 <CFormSelect
-                  id="category"
+                  id="ticket_type"
                   label="Category"
-                  {...register('category', { required: 'Category is required' })}
-                  invalid={!!errors.category}
-                  feedback={errors.category?.message}
+                  {...register('ticket_type', { required: 'Category is required' })}
+                  invalid={!!errors.ticket_type}
+                  feedback={errors.ticket_type?.message}
                 >
                   <option value="">Select a category</option>
-                  <option value="API_USAGE">API Usage</option>
-                  <option value="INTEGRATION">Integration</option>
-                  <option value="TROUBLESHOOTING">Troubleshooting</option>
-                  <option value="FEATURE_REQUEST">Feature Request</option>
-                  <option value="GENERAL">General Discussion</option>
+                  <option value="API Usage">API Usage</option>
+                  <option value="Integration">Integration</option>
+                  <option value="Troubleshooting">Troubleshooting</option>
+                  <option value="Feature Request">Feature Request</option>
+                  <option value="General Discussion">General Discussion</option>
                 </CFormSelect>
                 <CFormTextarea
                   id="description"
@@ -138,9 +155,9 @@ const AfyaLinkForum = () => {
                     color="primary"
                     className="w-full mt-4 px-4 py-2"
                     style={{ backgroundColor: '#176BB1', border: '0px' }}
-                    disabled={createLoading}
+                    disabled={isLoading}
                   >
-                    {createLoading ? 'Posting...' : 'Post Discussion'}
+                    {isLoading ? 'Posting...' : 'Post Discussion'}
                   </CButton>
                 </div>
               </CForm>
@@ -155,7 +172,7 @@ const AfyaLinkForum = () => {
               style={{ maxHeight: 'calc(100vh - 100px)' }}
             >
               {/* <h2 className="text-2xl font-bold mb-4 text-center">Recent Discussions</h2> */}
-              {fetchLoading ? (
+              {/* {fetchLoading ? (
                 <div className="text-center">
                   <CSpinner color="primary" />
                   <p className="mt-2">Loading discussions...</p>
@@ -164,8 +181,8 @@ const AfyaLinkForum = () => {
                 <CAlert color="danger">Error fetching discussions. Please try again.</CAlert>
               ) : (
                 <div className="space-y-4 overflow-y-auto flex-grow">
-                  {tickets && tickets.length > 0 ? (
-                    tickets
+                  {allTickets && allTickets.length > 0 ? (
+                    allTickets
                       .reverse()
                       .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
                   ) : (
@@ -181,11 +198,36 @@ const AfyaLinkForum = () => {
                     </div>
                   )}
                 </div>
-              )}
+              )} */}
+
+              <div className="space-y-4 overflow-y-auto flex-grow">
+                {allTickets && allTickets.length > 0 ? (
+                  allTickets
+                    .reverse()
+                    .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
+                ) : (
+                  <div className="text-center text-gray-500 flex flex-col items-center justify-center h-full">
+                    <img
+                      src={unDrawNoData}
+                      alt="No data illustration"
+                      className=" mx-auto w-full max-h-40"
+                    />
+                    <p className="text-xl font-semibold">No discussions found</p>
+                    <p className="mt-2">Be the first to start a discussion!</p>
+                    <MessageSquare className="mt-4 text-gray-400" size={48} />
+                  </div>
+                )}
+              </div>
             </CCardBody>
           </CCard>
         </div>
       </div>
+
+      <CModal visible={showLoginModal} onClose={() => setShowLoginModal(false)} centered="true">
+        <CModalBody>
+          <LoginSection setShowLoginModal={setShowLoginModal} />
+        </CModalBody>
+      </CModal>
     </div>
   )
 }
