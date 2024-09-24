@@ -56,7 +56,9 @@ const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 // Custom Routes
 const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
 const BoardingPass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
-const BoardingPassDetails = React.lazy(() => import('./views/pages/boardingpass/BoardingPassDetailsPage'))
+const BoardingPassDetails = React.lazy(
+  () => import('./views/pages/boardingpass/BoardingPassDetailsPage'),
+)
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
@@ -70,6 +72,9 @@ const BoardingPassApplications = React.lazy(
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
 const Support = React.lazy(() => import('./views/pages/support/Support'))
+const SupportTicketDetails = React.lazy(
+  () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
+)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -131,6 +136,7 @@ const routes = [
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },
+  { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
 ]
 
 export default routes
