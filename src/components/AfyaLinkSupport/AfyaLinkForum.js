@@ -39,7 +39,7 @@ const AfyaLinkForum = () => {
   const userEmail = getCookie('loggedInUserEmail')
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
 
-  console.log(allTickets)
+  // console.log(allTickets)
 
   const createNewTicket = async (newTicketData) => {
     try {
@@ -53,7 +53,7 @@ const AfyaLinkForum = () => {
           },
         },
       )
-      console.log(response)
+      // console.log(response)
       setAllTickets((prevTickets) => [response.data.data, ...prevTickets])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       return response.data.data
@@ -72,7 +72,7 @@ const AfyaLinkForum = () => {
       agent_group: import.meta.env.VITE_GLOBAL_HELPDESK_AGENT_GROUP,
       raised_by: userEmail,
     }
-    console.log(newTicketData)
+    // console.log(newTicketData)
     if (userEmail) {
       try {
         createNewTicket(newTicketData)
