@@ -9,6 +9,10 @@ const formatDate = (dateString) => {
   return new Date(dateString).toLocaleString('en-US', options)
 }
 
+const formatDateSimple = (dateString) => {
+  return new Date(dateString).toLocaleString()
+}
+
 const calculateDaysRemaining = (expiryDate) => {
   const today = new Date()
   const timeDiff = expiryDate.getTime() - today.getTime()
@@ -21,4 +25,4 @@ const calculateExpiryDate = (creationDateString) => {
   const expiryDate = new Date(creationDate.getTime() + 90 * 24 * 60 * 60 * 1000)
   return expiryDate.toISOString().slice(0, 19).replace('T', ' ')
 }
-export { formatDate, calculateDaysRemaining, calculateExpiryDate }
+export { formatDate, formatDateSimple, calculateDaysRemaining, calculateExpiryDate }

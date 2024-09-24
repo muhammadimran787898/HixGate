@@ -1,277 +1,241 @@
 import React, { useState, useEffect } from 'react'
 import {
   CCard,
+  CCardHeader,
   CCardBody,
+  CTable,
+  CTableBody,
+  CTableDataCell,
+  CTableHead,
+  CTableHeaderCell,
+  CTableRow,
   CButton,
+  CModal,
+  CModalBody,
+  CModalHeader,
+  CModalTitle,
   CForm,
   CFormInput,
   CFormTextarea,
   CAlert,
   CSpinner,
+  CFormSelect,
 } from '@coreui/react'
-import {
-  Ticket,
-  Calendar,
-  Clock,
-  AlertCircle,
-  CheckCircle,
-  User,
-  FileText,
-  Settings,
-} from 'lucide-react'
-import { globalUserBoardingPassesAtom } from '../atoms/Atoms'
+import CIcon from '@coreui/icons-react'
+import { cilInfo } from '@coreui/icons'
 import { useAtom } from 'jotai'
-import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import 'tailwindcss/tailwind.css'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
 import { getCookie } from '../Cookies'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
+import { useCreateNewTicket } from './CreateNewTicket'
+import { useFetchTicketsPerUser } from './FetchTicketsByUser'
+import RenderTicketDetails from './RenderTicketDetails'
+import { getStatusColor } from '@src/utils/GetStatusColor'
+import { Tag } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
-const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
-  const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
-  const [hasUATPass, setHasUATPass] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null)
-  const [existingTicket, setExistingTicket] = useState(null)
+const AfyaLinkSupport = () => {
+  const [selectedTicket, setSelectedTicket] = useState(null)
+  const [showDetailsModal, setShowDetailsModal] = useState(false)
+  const [showNewTicketModal, setShowNewTicketModal] = useState(false)
+  const [showInfoAlert, setShowInfoAlert] = useState(true)
+  const userEmail = getCookie('loggedInUserEmail')
+  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
+  const { createNewTicket, submitStatus, isLoading: isCreatingTicket } = useCreateNewTicket()
+  const navigate = useNavigate()
+  const {
+    fetchTicketsByUser,
+    allTicketsByUser,
+    isLoading: isFetchingTickets,
+  } = useFetchTicketsPerUser()
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm()
-  const { createDoc, loading: createLoading, error: createError } = useFrappeCreateDoc()
-  const userEmail = getCookie('loggedInUserEmail')
-  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
-  const {
-    data: tickets,
-    loading: fetchLoading,
-    error: fetchError,
-    mutate,
-  } = useFrappeGetDocList('HD Ticket', {
-    fields: [
-      'name',
-      'subject',
-      'status',
-      'priority',
-      'creation',
-      'modified',
-      'description',
-      'sla',
-      'response_by',
-      'resolution_by',
-      'agreement_status',
-      'resolution_details',
-      // '*',
-    ],
-    filters: { raised_by: userEmail },
-    limit: 1, // Most recent ticket
-  })
-
-  useEffect(() => {
-    if (tickets && tickets.length > 0) {
-      setExistingTicket(tickets[0])
-    }
-  }, [tickets])
-
-  // console.log(tickets)
-
-  // if (fetchLoading) {
-  //   return (
-  //     <CCard>
-  //       <CCardBody className="text-center p-6">
-  //         <CSpinner color="primary" />
-  //         <p className="mt-2">Loading ticket information...</p>
-  //       </CCardBody>
-  //     </CCard>
-  //   )
-  // }
-
-  // if (createError) {
-  //   console.log(fetchError)
-  // }
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString()
+    return new Date(dateString).toLocaleDateString()
   }
 
+  // console.log(allTicketsByUser)
   const onSubmit = async (data) => {
-    try {
-      const response = await createDoc('HD Ticket', {
-        subject: data.subject,
-        description: data.description,
-        raised_by: userEmail,
-        ticket_type: 'HIE UAT CREDENTIALS',
-      })
+    const newTicketData = {
+      subject: data.subject,
+      description: data.description,
+      raised_by: userEmail,
+      ticket_type: data.ticket_type,
+      agent_group: import.meta.env.VITE_GLOBAL_HELPDESK_AGENT_GROUP,
+    }
 
-      // console.log('Ticket created:', response)
-      setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
-      mutate()
+    const createdTicket = await createNewTicket(newTicketData)
+    if (createdTicket) {
+      fetchTicketsByUser()
+      setShowNewTicketModal(false)
       reset()
-    } catch (err) {
-      console.error('Error creating ticket:', err)
-      setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
     }
   }
-
-  const renderTicketDetails = () => {
-    if (!existingTicket) return null
-
-    const getStatusColor = (status) => {
-      switch (status.toLowerCase()) {
-        case 'open':
-          return 'text-yellow-500 bg-yellow-100'
-        case 'in review':
-          return 'text-blue-500 bg-blue-100'
-        case 'closed':
-          return 'text-green-500 bg-green-100'
-        default:
-          return 'text-gray-500 bg-gray-100'
-      }
-    }
-
-    const statusColor = getStatusColor(existingTicket.status)
-
-    return (
-      <CCard className="border-0 shadow-lg">
-        <CCardBody className="p-6">
-          <h3 className="text-xl font-bold mb-6 text-gray-800 flex items-center">
-            <Ticket className="mr-2" size={24} />
-            Your UAT Credentials Request
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-4">
-              <p className="flex items-center text-gray-700">
-                <User className="mr-2" size={18} />
-                <strong className="mr-2">Ticket ID:</strong> {existingTicket.name}
-              </p>
-              <p className="flex items-center text-gray-700">
-                <FileText className="mr-2" size={18} />
-                <strong className="mr-2">Subject:</strong> {existingTicket.subject}
-              </p>
-              <p className="flex items-center">
-                <AlertCircle className="mr-2" size={18} />
-                <strong className="mr-2">Status:</strong>
-                <span className={`font-semibold px-2 py-1 rounded-full ${statusColor}`}>
-                  {existingTicket.status}
-                </span>
-              </p>
-              <p className="flex items-center text-gray-700">
-                <CheckCircle className="mr-2" size={18} />
-                <strong className="mr-2">Priority:</strong> {existingTicket.priority}
-              </p>
-            </div>
-            <div className="space-y-4">
-              <p className="flex items-center text-gray-700">
-                <Clock className="mr-2" size={18} />
-                <strong className="mr-2">SLA:</strong> {existingTicket.sla}
-              </p>
-              <p className="flex items-center text-gray-700">
-                <AlertCircle className="mr-2" size={18} />
-                <strong className="mr-2">Agreement Status:</strong>{' '}
-                {existingTicket.agreement_status}
-              </p>
-              <p className="flex items-center text-gray-700">
-                <Calendar className="mr-2" size={18} />
-                <strong className="mr-2">Created On:</strong> {formatDate(existingTicket.creation)}
-              </p>
-            </div>
-          </div>
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-            <p className="text-gray-700">
-              <strong className="mr-2">Description:</strong> {existingTicket.description}
-            </p>
-          </div>
-        </CCardBody>
-      </CCard>
-    )
-  }
-
-  if (fetchLoading) {
-    return (
-      <CCard>
-        <CCardBody className="text-center p-6">
-          <CSpinner color="primary" />
-          <p className="mt-2">Loading ticket information...</p>
-        </CCardBody>
-      </CCard>
-    )
-  }
-  const ProcessOverview = () => {
-    const steps = [
-      { icon: <FileText size={24} />, text: 'Apply for test credentials', current: true },
-      { icon: <Settings size={24} />, text: 'Configure your platform', current: false },
-      { icon: <CheckCircle size={24} />, text: 'Publish it for certification', current: false },
-    ]
-
-    return (
-      <CCard className="border-0 shadow-md mb-6">
-        <CCardBody className="p-6">
-          {/* <h3 className="text-xl font-semibold mb-4">Process Overview</h3> */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-            {steps.map((step, index) => (
-              <div key={index} className="flex items-center mb-4 md:mb-0">
-                <div
-                  className={`flex items-center justify-center w-10 h-10 rounded-full mr-3 ${step.current ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-600'}`}
-                >
-                  {step.icon}
-                </div>
-                <div className="flex flex-col">
-                  <span
-                    className={`font-medium ${step.current ? 'text-blue-500' : 'text-gray-600'}`}
-                  >
-                    Step {index + 1}
-                  </span>
-                  <span className={`text-sm ${step.current ? 'text-blue-500' : 'text-gray-500'}`}>
-                    {step.text}
-                  </span>
-                </div>
-                {index < steps.length - 1 && (
-                  <div className="hidden md:block w-12 h-1 mx-4 bg-gray-200">
-                    <div
-                      className={`h-full ${index === 0 ? 'bg-blue-500' : 'bg-gray-200'}`}
-                      style={{ width: '100%' }}
-                    ></div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </CCardBody>
-      </CCard>
-    )
-  }
-
-  const navigate = useNavigate()
-
-  const checkForUATPass = (userBoardingPasses) => {
-    if (!Array.isArray(userBoardingPasses)) return
-    const hasUAT = userBoardingPasses.some((pass) => pass.authorization_type === 'U')
-    if (hasUAT) {
-      setHasUATPass(true)
-    } else {
-      setHasUATPass(false)
-    }
-  }
-
-  useEffect(() => {
-    checkForUATPass(userBoardingPasses)
-  }, [userBoardingPasses, setHasUATPass])
 
   return (
-    <CCard>
-      <CCardBody className="bg-blue-50 p-6">
-        <h2 className="text-2xl font-bold mb-4 text-center">AFYALINK Developer Portal Support</h2>
+    <div className="w-full">
+      {showInfoAlert && (
+        <CAlert
+          color="info"
+          variant="outline"
+          className="d-flex align-items-center mb-1 position-relative bg-blue-200 b-l-4 border-blue-400"
+          onClick={() => setShowInfoAlert(false)}
+        >
+          <CIcon icon={cilInfo} className="flex-shrink-0 me-3" width={24} height={24} />
+          <div className="fs-6">
+            Here, you can view and manage your support tickets for the AFYALINK Developer Portal.
+          </div>
+        </CAlert>
+      )}
+      <CCard className="mb-4">
+        <CCardHeader className="flex items-center justify-between">
+          <div className="flex items-center">
+            <strong className="text-lg">Your Tickets</strong>
+            {!showInfoAlert && (
+              <CIcon
+                icon={cilInfo}
+                className="ms-2 text-xl cursor-pointer text-blue-200"
+                onClick={() => setShowInfoAlert(true)}
+              />
+            )}
+          </div>
+          <div className="text-white">
+            <div className="flex">
+              <button
+                className="ml-3 px-2 py-2 w-full min-w-[100px] bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+                onClick={() => setShowNewTicketModal(true)}
+              >
+                {isCreatingTicket ? (
+                  <CSpinner
+                    size="sm"
+                    variant="grow"
+                    style={{ width: '1.5rem', height: '1.5rem' }}
+                  />
+                ) : (
+                  'New Ticket'
+                )}
+              </button>
+            </div>
+          </div>
+        </CCardHeader>
 
-        {existingTicket ? (
-          renderTicketDetails()
-        ) : (
-          <>
-            {/* <ProcessOverview /> */}
-            <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
-              Please fill out the form below to create a support ticket and we will get back to you
-              as soon as possible.
-            </p>
+        <CCardBody className="">
+          {isFetchingTickets ? (
+            <div className="flex flex-col items-center justify-center h-64">
+              <CSpinner
+                size="sm"
+                variant="grow"
+                className="mb-3"
+                style={{ width: '1.5rem', height: '1.5rem' }}
+              />
+              <p className="text-md font-semibold">Loading Data...</p>
+            </div>
+          ) : (
+            <CTable hover responsive className="shadow-sm">
+              <CTableHead>
+                <CTableRow className="bg-light">
+                  <CTableHeaderCell scope="col">Ticket ID</CTableHeaderCell>
+                  <CTableHeaderCell scope="col">Category</CTableHeaderCell>
+                  <CTableHeaderCell scope="col">Subject</CTableHeaderCell>
+                  <CTableHeaderCell scope="col" className="text-center">
+                    Priority
+                  </CTableHeaderCell>
+                  <CTableHeaderCell scope="col" className="text-center">
+                    Created On
+                  </CTableHeaderCell>
+                  <CTableHeaderCell scope="col" className="text-center">
+                    Status
+                  </CTableHeaderCell>
+                  <CTableHeaderCell scope="col" className="text-center">
+                    Details
+                  </CTableHeaderCell>
+                </CTableRow>
+              </CTableHead>
+              <CTableBody>
+                {allTicketsByUser && allTicketsByUser.length > 0 ? (
+                  allTicketsByUser.map((ticket, index) => (
+                    <CTableRow
+                      key={index}
+                      className="cursor-pointer transition-all duration-300 hover:bg-gray-200"
+                    >
+                      <CTableDataCell>
+                        <span className="text-[#176BB1] text-center">{ticket.name}</span>
+                      </CTableDataCell>
+                      <CTableDataCell>
+                        {/* <Tag size={14} className="mr-1" /> */}
+                        <span className="text-[#176BB1]">{ticket.ticket_type}</span>
+                      </CTableDataCell>
+                      <CTableDataCell>
+                        <span className="py-1 rounded-md text-sm">{ticket.subject}</span>
+                      </CTableDataCell>
 
+                      <CTableDataCell className="text-center">
+                        <span className="text-center">{ticket.priority}</span>
+                      </CTableDataCell>
+                      <CTableDataCell className="text-center">
+                        <span className="text-center">{formatDate(ticket.creation)}</span>
+                      </CTableDataCell>
+                      <CTableDataCell>
+                        <span
+                          className={`px-2 py-1 rounded-full text-xs font-medium flex items-center justify-center ${getStatusColor(ticket.status)}`}
+                        >
+                          <span
+                            className="w-2 h-2 mr-1.5 rounded-full"
+                            style={{ backgroundColor: 'currentColor' }}
+                          ></span>
+                          {capitalizeFirstLetter(ticket.status)}
+                        </span>
+                      </CTableDataCell>
+                      <CTableDataCell className="text-center">
+                        <span
+                          className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm cursor-pointer"
+                          onClick={() => {
+                            setSelectedTicket(ticket)
+                            // setShowDetailsModal(true)
+                            navigate(`/support/${ticket.name}`)
+                          }}
+                        >
+                          View
+                        </span>
+                      </CTableDataCell>
+                    </CTableRow>
+                  ))
+                ) : (
+                  <CTableRow>
+                    <CTableDataCell colSpan="6" className="text-center py-4">
+                      No tickets available
+                    </CTableDataCell>
+                  </CTableRow>
+                )}
+              </CTableBody>
+            </CTable>
+          )}
+        </CCardBody>
+
+        {/* Ticket Details Modal */}
+        <CModal visible={showDetailsModal} onClose={() => setShowDetailsModal(false)} size="lg">
+          <CModalHeader closeButton>
+            <CModalTitle>Ticket Details</CModalTitle>
+          </CModalHeader>
+          <CModalBody>
+            <RenderTicketDetails selectedTicket={selectedTicket} />
+          </CModalBody>
+        </CModal>
+
+        {/* New Ticket Modal */}
+        <CModal visible={showNewTicketModal} onClose={() => setShowNewTicketModal(false)} size="lg">
+          <CModalHeader closeButton>
+            <CModalTitle>Raise a New Ticket</CModalTitle>
+          </CModalHeader>
+
+          <CModalBody>
             {submitStatus && (
               <CAlert color={submitStatus.type} className="mb-4">
                 {submitStatus.message}
@@ -279,34 +243,49 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
             )}
 
             <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <CFormInput
-                type="email"
-                id="email_address"
-                label="Email Address"
-                placeholder="your-email@mail.com"
-                {...register('email_address', { required: 'Email Address is required' })}
-                invalid={!!errors.email_address}
-                feedback={errors.email_address?.message}
-              />
+              <div className="mb-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg overflow-hidden">
+                <div className="p-4">
+                  <p className="text-gray-700">
+                    Feel free to raise any issues or ask questions and our team will get back to you
+                    as soon as possible.
+                    {/* <span className=" text-red-600"> Please remember:</span> */}
+                  </p>
+                  {/* <ul className="list-disc list-inside mt-2 text-sm text-gray-600">
+                    <li>
+                      Do not post any personal or private information (e.g., API keys, passwords)
+                    </li>
+                  </ul> */}
+                </div>
+              </div>
               <CFormInput
                 type="text"
                 id="subject"
-                // value={`UAT credentials request for ${userName}`}
                 label="Subject"
                 {...register('subject', { required: 'Subject is required' })}
                 invalid={!!errors.subject}
                 feedback={errors.subject?.message}
-                // readOnly
               />
+              <CFormSelect
+                id="ticket_type"
+                label="Category"
+                {...register('ticket_type', { required: 'Category is required' })}
+                invalid={!!errors.ticket_type}
+                feedback={errors.ticket_type?.message}
+              >
+                <option value="">Select a category</option>
+                <option value="API Usage">API Usage</option>
+                <option value="Integration">Integration</option>
+                <option value="Troubleshooting">Troubleshooting</option>
+                <option value="Feature Request">Feature Request</option>
+                <option value="General Discussion">General Discussion</option>
+              </CFormSelect>
               <CFormTextarea
                 id="description"
                 label="Description"
-                // value={`UAT credentials request for ${userName}`}
                 rows="4"
                 {...register('description', { required: 'Description is required' })}
                 invalid={!!errors.description}
                 feedback={errors.description?.message}
-                // readOnly
               />
 
               <div className="text-center">
@@ -315,24 +294,16 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
                   color="primary"
                   className="w-full mt-4 px-4 py-2"
                   style={{ backgroundColor: '#176BB1', border: '0px' }}
-                  disabled={createLoading}
+                  disabled={isCreatingTicket}
                 >
-                  {createLoading ? 'Submitting...' : 'Raise a ticket'}
+                  {isCreatingTicket ? 'Submitting...' : 'Raise a ticket'}
                 </CButton>
               </div>
             </CForm>
-          </>
-        )}
-
-        <p className="mt-6 text-sm text-center text-gray-600">
-          If you need assistance, please contact{' '}
-          <a href="mailto:support@dha.go.ke" className="text-blue-600 hover:underline">
-            support@dha.go.ke
-          </a>
-          .
-        </p>
-      </CCardBody>
-    </CCard>
+          </CModalBody>
+        </CModal>
+      </CCard>
+    </div>
   )
 }
 
@@ -384,3 +355,20 @@ export default AfyaLinkSupport
 //     feedback_extra: null,
 //   }
 // ]
+
+// try {
+//   const response = await createDoc('HD Ticket', {
+//     subject: data.subject,
+//     description: data.description,
+//     raised_by: userEmail,
+//     ticket_type: data.ticket_type,
+//     agent_group: 'HIE UAT CREDENTIALS',
+//   })
+//   setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
+//   mutate()
+//   reset()
+//   setShowNewTicketModal(false)
+// } catch (err) {
+//   console.error('Error creating ticket:', err)
+//   setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
+// }

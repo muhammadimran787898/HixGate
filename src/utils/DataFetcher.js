@@ -184,6 +184,30 @@ const DataFetcher = ({ children }) => {
     setBoardingPassCounts(counts)
   }
 
+  const fetchCurrentUserDetails = async (formData) => {
+    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=${formData.identification_number}`
+
+    try {
+      setIsLoading(true)
+      const response = await fetcher(url, 'GET')
+      // console.log('Fetched data:', response)
+      if (response.message.status == 'error') {
+        console.error('This user does not exist')
+      }
+
+      if (response.message.status === 'success') {
+        // setCurrentUser(response.message.data)
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error)
+      const errorMessage = extractUserError(error)
+      setForgotPasswordError(errorMessage)
+      setIsLoading(false)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return children
 }
 

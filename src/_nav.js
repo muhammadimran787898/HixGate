@@ -58,17 +58,17 @@ const _nav = [
     to: '/hangar',
     icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
   },
-  // {
-  //   component: CNavTitle,
-  //   name: 'User Management',
-  // },
+  {
+    component: CNavTitle,
+    name: 'User Management',
+  },
 
-  // {
-  //   component: CNavItem,
-  //   name: 'Support',
-  //   to: '/support',
-  //   icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
-  // },
+  {
+    component: CNavItem,
+    name: 'Support',
+    to: '/support',
+    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
+  },
   // {
   //   component: CNavItem,
   //   name: 'Profile',

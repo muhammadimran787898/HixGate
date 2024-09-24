@@ -54,7 +54,7 @@ const AfyaLinkForum = () => {
         },
       )
       // console.log(response)
-      setAllTickets((prevTickets) => [response.data.data, ...prevTickets])
+      setAllTickets((prevTickets) => [...prevTickets, response.data.data])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       return response.data.data
     } catch (error) {
@@ -79,6 +79,7 @@ const AfyaLinkForum = () => {
         reset()
       } catch (err) {
         console.error('Error creating ticket:', err)
+      } finally {
       }
     } else {
       setShowLoginModal(true)
@@ -88,7 +89,7 @@ const AfyaLinkForum = () => {
   return (
     <div className="">
       <LandingPageHeader />
-      <div className="py-8 text-center">
+      <div className="py-4 text-center">
         <h1 className="text-3xl font-bold text-gray-800 mb-3 flex items-center justify-center">
           {/* <BookOpen className="mr-3" size={36} /> */}
           Developer Central
@@ -105,9 +106,22 @@ const AfyaLinkForum = () => {
                 <MessageCircle className="mr-2" />
                 Start a Discussion
               </h2>
-              <p className="mb-6 text-gray-700 bg-blue-100 p-4 rounded-lg border-l-4 border-blue-500">
-                Raise an issue, ask questions, or discuss topics related to our APIs and services.
-              </p>
+              <div className="mb-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg overflow-hidden">
+                <div className="p-4">
+                  <h4 className="text-blue-700 font-semibold mb-2">Welcome to Our Support Forum</h4>
+                  <p className="text-gray-700">
+                    Feel free to raise issues, ask questions, or discuss topics related to our APIs
+                    and services.
+                    <span className=" text-red-600"> Please remember:</span>
+                  </p>
+                  <ul className="list-disc list-inside mt-2 text-sm text-gray-600">
+                    <li>
+                      Do not post any personal or private information (e.g., API keys, passwords)
+                    </li>
+                    <li>This is a public forum visible to all users</li>
+                  </ul>
+                </div>
+              </div>
 
               {submitStatus && (
                 <CAlert color={submitStatus.type} className="mb-4">

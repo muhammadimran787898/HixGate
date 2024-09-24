@@ -19,6 +19,7 @@ const isLoggedInAtom = atom(false)
 const reloadOrganizationsAtom = atom(false)
 const currentUserEmailAtom = atom(getCookie('loggedInUserEmail'))
 const allTicketsAtom = atom([])
+const allTicketsByUserAtom = atom([])
 
 export {
   currentUserDetailsAtom,
@@ -36,4 +37,5 @@ export {
   reloadOrganizationsAtom,
   currentUserEmailAtom,
   allTicketsAtom,
+  allTicketsByUserAtom,
 }
