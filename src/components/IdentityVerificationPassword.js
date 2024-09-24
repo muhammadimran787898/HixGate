@@ -80,7 +80,7 @@ const IdentityVerificationPassword = ({
     try {
       setIsLoading(true)
       const response = await fetcher(url, 'GET')
-      console.log('Fetched data:', response)
+      // console.log('Fetched data:', response)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)

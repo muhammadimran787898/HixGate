@@ -87,7 +87,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       systems: data.systems,
     }
 
-    console.log(newUserData)
+    // console.log(newUserData)
     try {
       // console.log('trying')
       setIsLoading(true)

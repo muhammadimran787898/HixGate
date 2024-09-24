@@ -33,7 +33,7 @@ const DataFetcher = ({ children }) => {
           },
         },
       )
-      console.log(response)
+      // console.log(response)
       setAllTickets(response.data.data.slice(1) || [])
       return response.data.data
     } catch (error) {

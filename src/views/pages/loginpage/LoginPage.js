@@ -68,7 +68,6 @@ const LoginPage = () => {
   }
 
   const handleForgotPassword = () => {
-    console.log('clicked')
     navigate('/forgot-password')
   }
 

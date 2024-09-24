@@ -77,7 +77,7 @@ const OTPVerificationPassword = ({
     setOtpDigits(newOtpDigits)
   }
 
-  console.log(userDataFromCR)
+  // console.log(userDataFromCR)
   const handleSendOtp = async () => {
     setIsLoading(true)
 
@@ -86,7 +86,7 @@ const OTPVerificationPassword = ({
       // phone: '+254700562291',
     }
 
-    console.log(data)
+    // console.log(data)
 
     try {
       const response = await fetcher(

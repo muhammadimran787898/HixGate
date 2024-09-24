@@ -72,7 +72,7 @@ const LoginSection = ({ setShowLoginModal }) => {
   }
 
   const handleForgotPassword = () => {
-    console.log('clicked')
+    // console.log('clicked')
     navigate('/forgot-password')
   }
 

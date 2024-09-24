@@ -73,7 +73,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
     }
   }, [tickets])
 
-  console.log(tickets)
+  // console.log(tickets)
 
   // if (fetchLoading) {
   //   return (
@@ -86,9 +86,9 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
   //   )
   // }
 
-  if (createError) {
-    console.log(fetchError)
-  }
+  // if (createError) {
+  //   console.log(fetchError)
+  // }
 
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleString()
@@ -103,7 +103,7 @@ const AfyaLinkSupport = ({ currentStep, setCurrentStep }) => {
         ticket_type: 'HIE UAT CREDENTIALS',
       })
 
-      console.log('Ticket created:', response)
+      // console.log('Ticket created:', response)
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       mutate()
       reset()

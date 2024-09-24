@@ -65,7 +65,7 @@ const BoardingPassDetails = () => {
     }
   }
 
-  console.log(pass)
+  // console.log(pass)
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleString()
   }
@@ -88,17 +88,17 @@ const BoardingPassDetails = () => {
     if (!showCredentials && !decryptedPassword && pass) {
       setDecrypting(true)
       try {
-        console.log('Attempting to decrypt password for pass:', pass.pass_id)
-        console.log('Encrypted password:', pass.password) // Log the encrypted password
+        // console.log('Attempting to decrypt password for pass:', pass.pass_id)
+        // console.log('Encrypted password:', pass.password) // Log the encrypted password
 
         const decrypted = await decryptRSA(pass.password)
 
-        console.log('Decryption result:', decrypted) // Log the result of decryption
+        // console.log('Decryption result:', decrypted) // Log the result of decryption
 
         if (decrypted) {
-          console.log('Password decrypted successfully')
+          // console.log('Password decrypted successfully')
           setDecryptedPassword(decrypted)
-          console.log('Decrypted password:', decrypted)
+          // console.log('Decrypted password:', decrypted)
         } else {
           throw new Error('Decryption returned null or undefined')
         }
