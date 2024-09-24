@@ -76,7 +76,9 @@ const BoardingPass = () => {
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
+  const [newCredsIsLoading, setNewCredsIsLoading] = useState(false)
   const [systems, setSystems] = useState([])
+
 
   // console.log(userBoardingPasses)
 
@@ -117,7 +119,9 @@ const BoardingPass = () => {
   }, [accessTypeFilter, organizationFilter, passIdFilter, selectedOrg, userBoardingPasses])
 
   const handleRequestNewAuth = () => {
+    setNewCredsIsLoading(true)
     fetchSystems().then(() => {
+      setNewCredsIsLoading(false)
       setShowRequestForm(true)
     })
 
@@ -673,19 +677,30 @@ const BoardingPass = () => {
                 Back
               </button>
             ) : // <button
-            //   className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
-            //   onClick={() => navigate('/boarding-pass-applications')}
-            // >
-            //   Onboard Facility
-            // </button>
-            null}
+              //   className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+              //   onClick={() => navigate('/boarding-pass-applications')}
+              // >
+              //   Onboard Facility
+              // </button>
+              null}
 
-            <button
-              className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
-              onClick={handleRequestNewAuth}
-            >
-              New Credentials
-            </button>
+            <div className='flex'>
+              <button
+                className="ml-3 px-2 py-2 w-full min-w-[300px] bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+                onClick={handleRequestNewAuth}
+              >
+                {newCredsIsLoading ?
+                  <CSpinner
+                    size="sm"
+                    variant="grow"
+                    style={{ width: '1.5rem', height: '1.5rem' }}
+                  />
+                  : " New Credentials"
+                }
+
+              </button>
+            </div>
+
           </div>
         </CCardHeader>
         {/* <BoardingPassDetailView pass={selectedBoardingPass} /> */}
@@ -717,7 +732,7 @@ const BoardingPass = () => {
           onClose={handleCloseModal}
           size="lg"
           alignment="center"
-          //
+        //
         >
           <CModalHeader
             closeButton

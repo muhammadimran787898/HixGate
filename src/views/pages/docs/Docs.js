@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import EmptyPage from '../../../components/EmptyState'
+import S3FileDownloader from '../../../components/S3FileDownloader'
+
 import { useNavigate } from 'react-router-dom'
 import {
   CNav,
@@ -225,20 +227,15 @@ const Docs = () => {
                       <CCardTitle>
                         <div className="flex justify-between">
                           <span> API Documentation</span>
-                          <span>
+                          <span className='flex gap-3'>
                             <a
                               href="boarding-pass"
                               className="rounded-full px-4 me-4 py-2 my-2 text-[#176bb1] border-1 border-[#176bb1] hover:bg-[#0f4570] hover:text-white"
                             >
                               Create Test Boarding Pass
                             </a>
-                            <a
-                              href={apidocumentationurl}
-                              download
-                              className="rounded-full px-4 me-4 py-2 text-white bg-[#176bb1]"
-                            >
-                              Download Postman Collection
-                            </a>
+                            <S3FileDownloader apiDocumentationUrl={apidocumentationurl} fileName="Kenya_Digital_Superhighway_Postman_Collection.json" />
+
                           </span>
                         </div>
                       </CCardTitle>
