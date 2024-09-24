@@ -116,15 +116,6 @@ const AfyaLinkForum = () => {
               )}
 
               <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                {/* <CFormInput
-                  type="email"
-                  id="email"
-                  label="Email Address"
-                  placeholder="developer@mail.com"
-                  {...register('raised_by', { required: 'Email is required' })}
-                  invalid={!!errors.email}
-                  feedback={errors.email?.message}
-                /> */}
                 <CFormInput
                   type="text"
                   id="subject"

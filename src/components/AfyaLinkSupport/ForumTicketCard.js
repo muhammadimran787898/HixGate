@@ -2,17 +2,7 @@ import React from 'react'
 import { CCard, CCardBody } from '@coreui/react'
 import { Calendar, AlertCircle, Tag, CheckCircle } from 'lucide-react'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
-
-const formatDate = (dateString) => {
-  const options = {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }
-  return new Date(dateString).toLocaleString('en-US', options)
-}
+import { formatDate } from '@src/utils/FormatDate'
 
 const ForumTicketCard = ({ ticket }) => {
   const getStatusColor = (status) => {
