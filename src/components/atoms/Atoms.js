@@ -21,7 +21,7 @@ const currentUserEmailAtom = atom(getCookie('loggedInUserEmail'))
 const allTicketsAtom = atom([])
 const allTicketsByUserAtom = atom([])
 const loggedInUserDetailsAtom = atom({})
-const reversedTicketsAtom = atom((get) => [...get(allTicketsAtom)].reverse())
+const currentTicketPageAtom = atom(1)
 
 export {
   currentUserDetailsAtom,
@@ -41,5 +41,5 @@ export {
   allTicketsAtom,
   allTicketsByUserAtom,
   loggedInUserDetailsAtom,
-  reversedTicketsAtom,
+  currentTicketPageAtom,
 }

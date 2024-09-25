@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   CCard,
   CCardBody,
@@ -25,21 +25,39 @@ import LoginSection from '../auth/LoginSection'
 import { allTicketsAtom } from '../atoms/Atoms'
 import { useAtom, useAtomValue } from 'jotai'
 import { useCreateNewTicket } from './CreateNewTicket'
-import { loggedInUserDetailsAtom } from '../atoms/Atoms'
+import { currentTicketPageAtom } from '../atoms/Atoms'
+import { useTicketsFetcher } from '../CustomHooks/PaginatedTicketFetcher'
 
 const AfyaLinkForum = () => {
-  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
+  // const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const [showLoginModal, setShowLoginModal] = useState(false)
+  const [currentTicketPage, setCurrentTicketPage] = useAtom(currentTicketPageAtom)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+  const userEmail = getCookie('loggedInUserEmail')
+  const { createNewTicket, submitStatus, isLoading, setIsLoading, setSubmitStatus } =
+    useCreateNewTicket()
+  const {
+    allTickets,
+    fetchAllTickets,
+    isLoading: isLoadingTickets,
+    error,
+    selectedCategory,
+    handleCategoryChange,
+  } = useTicketsFetcher()
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm()
-  const userEmail = getCookie('loggedInUserEmail')
-  const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
-  const { createNewTicket, submitStatus, isLoading, setIsLoading, setSubmitStatus } =
-    useCreateNewTicket()
+
+  const handleViewMore = () => {
+    fetchAllTickets()
+  }
+
+  useEffect(() => {
+    fetchAllTickets(1, null)
+  }, [fetchAllTickets])
 
   const onSubmit = async (data) => {
     const newTicketData = {
@@ -61,12 +79,20 @@ const AfyaLinkForum = () => {
     }
   }
 
+  const categories = [
+    'All Categories',
+    'API Usage',
+    'Integration',
+    'Troubleshooting',
+    'Feature Request',
+    'General Discussion',
+  ]
+
   return (
     <div className="">
       <LandingPageHeader />
       <div className="py-4 text-center">
         <h1 className="text-3xl font-bold text-gray-800 mb-3 flex items-center justify-center">
-          {/* <BookOpen className="mr-3" size={36} /> */}
           Developer Central
         </h1>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -160,51 +186,56 @@ const AfyaLinkForum = () => {
               className="bg-gray-50 p-6 flex flex-col"
               style={{ maxHeight: 'calc(100vh - 100px)' }}
             >
-              {/* <h2 className="text-2xl font-bold mb-4 text-center">Recent Discussions</h2> */}
-              {/* {fetchLoading ? (
-                <div className="text-center">
-                  <CSpinner color="primary" />
-                  <p className="mt-2">Loading discussions...</p>
+              <div className="space-y-4 overflow-y-auto flex-grow">
+                <div className="flex items-center">
+                  {/* <label
+                    htmlFor="category-select"
+                    className="mr-2 text-sm font-medium text-gray-700"
+                  >
+                    Category:
+                  </label> */}
+                  <select
+                    id="category-select"
+                    value={selectedCategory}
+                    onChange={(e) => handleCategoryChange(e.target.value)}
+                    className="px-4 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  >
+                    {categories.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
+                  </select>
                 </div>
-              ) : fetchError ? (
-                <CAlert color="danger">Error fetching discussions. Please try again.</CAlert>
-              ) : (
-                <div className="space-y-4 overflow-y-auto flex-grow">
-                  {allTickets && allTickets.length > 0 ? (
-                    allTickets
-                      .reverse()
-                      .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
-                  ) : (
+                {allTickets && allTickets.length > 0 ? (
+                  <>
+                    {allTickets.map((ticket) => (
+                      <ForumTicketCard key={ticket.name} ticket={ticket} />
+                    ))}
+                    {!isLoadingTickets && (
+                      <p
+                        className="text-blue-500 cursor-pointer text-center mt-4"
+                        onClick={handleViewMore}
+                      >
+                        View More
+                      </p>
+                    )}
+                    {isLoadingTickets && <p className="text-center text-sm">Loading...</p>}
+                    {error && <p>{error}</p>}
+                  </>
+                ) : (
+                  !isLoadingTickets && (
                     <div className="text-center text-gray-500 flex flex-col items-center justify-center h-full">
                       <img
                         src={unDrawNoData}
                         alt="No data illustration"
-                        className=" mx-auto w-full max-h-40"
+                        className="mx-auto w-full max-h-40"
                       />
                       <p className="text-xl font-semibold">No discussions found</p>
                       <p className="mt-2">Be the first to start a discussion!</p>
                       <MessageSquare className="mt-4 text-gray-400" size={48} />
                     </div>
-                  )}
-                </div>
-              )} */}
-
-              <div className="space-y-4 overflow-y-auto flex-grow">
-                {allTickets && allTickets.length > 0 ? (
-                  [...allTickets]
-                    .reverse()
-                    .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
-                ) : (
-                  <div className="text-center text-gray-500 flex flex-col items-center justify-center h-full">
-                    <img
-                      src={unDrawNoData}
-                      alt="No data illustration"
-                      className=" mx-auto w-full max-h-40"
-                    />
-                    <p className="text-xl font-semibold">No discussions found</p>
-                    <p className="mt-2">Be the first to start a discussion!</p>
-                    <MessageSquare className="mt-4 text-gray-400" size={48} />
-                  </div>
+                  )
                 )}
               </div>
             </CCardBody>
