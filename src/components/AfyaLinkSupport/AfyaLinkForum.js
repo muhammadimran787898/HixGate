@@ -23,13 +23,13 @@ import ForumTicketCard from './ForumTicketCard'
 import unDrawNoData from '@src/assets/undraw/undraw_no_data_re_kwbl.svg'
 import LoginSection from '../auth/LoginSection'
 import { allTicketsAtom } from '../atoms/Atoms'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
+import { useCreateNewTicket } from './CreateNewTicket'
+import { loggedInUserDetailsAtom } from '../atoms/Atoms'
 
 const AfyaLinkForum = () => {
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
-  const [submitStatus, setSubmitStatus] = useState(null)
   const [showLoginModal, setShowLoginModal] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -38,33 +38,8 @@ const AfyaLinkForum = () => {
   } = useForm()
   const userEmail = getCookie('loggedInUserEmail')
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
-
-  // console.log(allTickets)
-
-  const createNewTicket = async (newTicketData) => {
-    try {
-      setIsLoading(true)
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-        newTicketData,
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-          },
-        },
-      )
-      // console.log(response)
-      setAllTickets((prevTickets) => [...prevTickets, response.data.data])
-      setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
-      return response.data.data
-    } catch (error) {
-      console.error('Failed to create ticket:', error)
-      setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
-      return null
-    } finally {
-      setIsLoading(false)
-    }
-  }
+  const { createNewTicket, submitStatus, isLoading, setIsLoading, setSubmitStatus } =
+    useCreateNewTicket()
 
   const onSubmit = async (data) => {
     const newTicketData = {
@@ -216,7 +191,7 @@ const AfyaLinkForum = () => {
 
               <div className="space-y-4 overflow-y-auto flex-grow">
                 {allTickets && allTickets.length > 0 ? (
-                  allTickets
+                  [...allTickets]
                     .reverse()
                     .map((ticket) => <ForumTicketCard key={ticket.name} ticket={ticket} />)
                 ) : (

@@ -65,7 +65,6 @@ const IdentityVerificationPassword = ({
   const [isLoading, setIsLoading] = useState(false)
   const [proceedToRegister, setProceedToRegister] = useState(false)
 
-
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
 
@@ -85,7 +84,6 @@ const IdentityVerificationPassword = ({
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)
       }
-
       if (response.message.status === 'success') {
         setUserDataFromCR(response.message.data)
         onNext()
@@ -104,9 +102,7 @@ const IdentityVerificationPassword = ({
     setForgotPasswordError('')
   }, [])
 
-
-
-  const handleProceedForOrganization = (data) => { }
+  const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl py-4 border-transparent" color="light">
@@ -129,10 +125,11 @@ const IdentityVerificationPassword = ({
               <CRow>
                 <CCol>
                   <div
-                    className={`p-2 text-gray-700 rounded-md ${selectedOption === 'National ID'
-                      ? 'bg-blue-100 border-blue-500'
-                      : 'bg-white border-gray-300'
-                      } border-1`}
+                    className={`p-2 text-gray-700 rounded-md ${
+                      selectedOption === 'National ID'
+                        ? 'bg-blue-100 border-blue-500'
+                        : 'bg-white border-gray-300'
+                    } border-1`}
                   >
                     <CFormCheck
                       type="radio"
@@ -189,7 +186,6 @@ const IdentityVerificationPassword = ({
                   {idVerificationError.message}
                 </CCallout>
               )}
-
             </div>
             {showUpdateDetailsRedirect && (
               <>
