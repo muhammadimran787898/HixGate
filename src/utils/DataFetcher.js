@@ -3,8 +3,13 @@ import { useAtomValue, useSetAtom } from 'jotai'
 import { useAtom } from 'jotai'
 import axios from 'axios'
 import { useGlobalData } from '@src/GlobalDataContext'
+import { useTicketsFetcher } from '@src/components/CustomHooks/PaginatedTicketFetcher'
 import { getCookie } from '@src/components/Cookies'
-import { selectedOrganizationAtom, reloadOrganizationsAtom } from '@src/components/atoms/Atoms'
+import {
+  selectedOrganizationAtom,
+  reloadOrganizationsAtom,
+  currentTicketPageAtom,
+} from '@src/components/atoms/Atoms'
 import {
   currentUserEmailAtom,
   allTicketsAtom,
@@ -17,35 +22,17 @@ const encodedCredentials = btoa(
 const DataFetcher = ({ children }) => {
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
     useGlobalData()
-
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
   const selectedOrganization = useAtomValue(selectedOrganizationAtom)
   const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
+  const { fetchAllTickets, pageSize } = useTicketsFetcher()
+  const currentTicketPage = useAtomValue(currentTicketPageAtom)
 
-  useEffect(() => {
-    fetchAllTickets()
-  }, [setAllTickets])
-
-  const fetchAllTickets = async () => {
-    try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket?fields=[%22*%22]`,
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-          },
-        },
-      )
-      // console.log(response)
-      setAllTickets(response.data.data.slice(1) || [])
-      return response.data.data
-    } catch (error) {
-      console.error('Failed to fetch boarding passes:', error)
-      return null
-    }
-  }
+  // useEffect(() => {
+  //   fetchAllTickets(currentTicketPage, pageSize)
+  // }, [setAllTickets, currentTicketPage])
 
   useEffect(() => {
     // console.log('fetching user organizations')
@@ -69,6 +56,24 @@ const DataFetcher = ({ children }) => {
     reloadOrganization,
   ])
 
+  const fetchAllTicketsWithoutPagination = async () => {
+    try {
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket?fields=[%22*%22]`,
+        {
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+          },
+        },
+      )
+      // console.log(response)
+      setAllTickets(response.data.data.slice(1) || [])
+      return response.data.data
+    } catch (error) {
+      console.error('Failed to fetch boarding passes:', error)
+      return null
+    }
+  }
   const fetchUserOrganizations = async () => {
     try {
       const response = await axios.post(

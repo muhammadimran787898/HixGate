@@ -53,7 +53,7 @@ export const useCreateNewTicket = () => {
         // console.log(addCommentResponse)
       }
 
-      setAllTickets((prevTickets) => [...prevTickets, createTicketResponse.data.data])
+      setAllTickets((prevTickets) => [createTicketResponse.data.data, ...prevTickets])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       toastNotification('Your ticket has been successfully created', 'success')
       return createTicketResponse.data.data
