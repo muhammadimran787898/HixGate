@@ -29,7 +29,9 @@ const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
-const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
+const encodedCredentials = btoa(
+  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
+)
 
 const fetcher = async (url, method = 'GET', body = null) => {
   try {
@@ -146,7 +148,7 @@ const IdentityVerification = ({
     setSignupError('')
   }, [])
 
-  const handleProceedForOrganization = (data) => { }
+  const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
@@ -167,10 +169,11 @@ const IdentityVerification = ({
               <CRow>
                 <CCol>
                   <div
-                    className={`p-2 text-gray-700 rounded-md ${selectedOption === 'National ID'
-                      ? 'bg-blue-100 border-blue-500'
-                      : 'bg-white border-gray-300'
-                      } border-2`}
+                    className={`p-2 text-gray-700 rounded-md ${
+                      selectedOption === 'National ID'
+                        ? 'bg-blue-100 border-blue-500'
+                        : 'bg-white border-gray-300'
+                    } border-2`}
                   >
                     <CFormCheck
                       type="radio"

@@ -5,7 +5,11 @@ import axios from 'axios'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { getCookie } from '@src/components/Cookies'
 import { selectedOrganizationAtom, reloadOrganizationsAtom } from '@src/components/atoms/Atoms'
-import { currentUserEmailAtom, allTicketsAtom } from '@src/components/atoms/Atoms'
+import {
+  currentUserEmailAtom,
+  allTicketsAtom,
+  loggedInUserDetailsAtom,
+} from '@src/components/atoms/Atoms'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -18,6 +22,7 @@ const DataFetcher = ({ children }) => {
   const selectedOrganization = useAtomValue(selectedOrganizationAtom)
   const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
+  const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
 
   useEffect(() => {
     fetchAllTickets()
@@ -49,6 +54,7 @@ const DataFetcher = ({ children }) => {
       if (currentUserEmail) {
         await fetchUserOrganizations()
         await fetchBoardingPassesByUser()
+        await fetchCurrentUserDetails()
       }
       setIsLoading(false)
     }
@@ -185,24 +191,27 @@ const DataFetcher = ({ children }) => {
   }
 
   const fetchCurrentUserDetails = async (formData) => {
-    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=${formData.identification_number}`
-
     try {
       setIsLoading(true)
-      const response = await fetcher(url, 'GET')
-      // console.log('Fetched data:', response)
-      if (response.message.status == 'error') {
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=${currentUserEmail}`,
+        {
+          headers: {
+            Authorization: `Basic ${encodedCredentials}`,
+          },
+        },
+      )
+      // console.log('Fetched user data:', response)
+      if (response.data.message.status == 'error') {
         console.error('This user does not exist')
       }
 
-      if (response.message.status === 'success') {
-        // setCurrentUser(response.message.data)
+      if (response.data.message.status === 'success') {
+        setLoggedInUserDetails(response.data.message.data)
       }
     } catch (error) {
-      console.error('Error fetching data:', error)
-      const errorMessage = extractUserError(error)
-      setForgotPasswordError(errorMessage)
-      setIsLoading(false)
+      console.error('Failed to create ticket:', error)
+      return null
     } finally {
       setIsLoading(false)
     }
