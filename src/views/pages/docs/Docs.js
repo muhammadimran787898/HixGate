@@ -158,7 +158,7 @@ const Docs = () => {
                 color="primary"
                 className="mt-3"
                 style={buttonStyles}
-                onClick={() => navigate('/boarding-pass-applications')}
+                onClick={() => navigate('/facility-onboarding')}
               >
                 Create Test Boarding Pass
               </CButton>
@@ -179,7 +179,7 @@ const Docs = () => {
                 color="primary"
                 className="mt-3"
                 style={buttonStyles}
-                onClick={() => navigate('/boarding-pass-applications')}
+                onClick={() => navigate('/facility-onboarding')}
               >
                 Create Production Boarding Pass
               </CButton>

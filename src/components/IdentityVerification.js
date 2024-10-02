@@ -24,6 +24,7 @@ import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -33,16 +34,24 @@ const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 
+const crFetchClientAuth = `Basic ${encodedCredentials}`
+
 const fetcher = async (url, method = 'GET', body = null) => {
   try {
+    const isClientRegistry = url.includes('client-registry')
+
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+    }
+
     const response = await axios({
       method,
       url,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Basic ${encodedCredentials}`,
-      },
+      headers,
+      data: body,
     })
+
     return response.data
   } catch (error) {
     console.error('Error fetching data:', error)
@@ -98,9 +107,7 @@ const IdentityVerification = ({
         try {
           const formattedPayload = JSON.stringify(payloadCR)
           const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
-          // const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/nrb-ecitizen-api/nrb-ecitizen-api?id_number=${payloadNRB.id_number}&type=citizen`
           const response = await fetcher(url, 'GET')
-          // console.log('Fetched data:', response)
           if (response.message.total == 0) {
             setSignupError('Sorry, this user does not exist.')
             setStep(4)
@@ -141,6 +148,7 @@ const IdentityVerification = ({
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
     } finally {
+      setIsLoading(false)
     }
   }
 

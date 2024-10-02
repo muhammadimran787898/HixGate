@@ -30,7 +30,7 @@ const _nav = [
   {
     component: CNavItem,
     name: 'Facilities',
-    to: '/boarding-pass-applications',
+    to: '/facility-onboarding',
     icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" style={iconStyles} />,
   },
   {

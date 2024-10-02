@@ -12,7 +12,6 @@ import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import TimeoutCountdown from './TimeoutCountdown'
 
-
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -31,7 +30,6 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
       .get(url, {
         headers: {
           Authorization: `Basic ${encodedCredentials}`,
-
           // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
         },
       })
@@ -46,7 +44,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   const { data: facilityDetails, error: facilityError } = useSWR(
     isVerified
       ? // ? `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
-      `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
       : null,
     fetcher,
   )
@@ -156,8 +154,6 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
   }
 
-
-
   const handleExpire = () => {
     setResendOtp(true)
   }
@@ -166,25 +162,24 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     <div className="w-full m-auto p-6 rounded-lg">
       <div className="text-center mb-4">
         <h2 className="text-xl font-bold">OTP Verification</h2>
-        {resendOtp ?
+        {resendOtp ? (
           <p className="mb-2 text-gray-600">
             Click below to Resend OTP to the registered organization's official phone number
-          </p> :
+          </p>
+        ) : (
           <p className="text-gray-600">
             The One-Time Password (OTP) was sent to the registered organization's official phone
             number for verification.
           </p>
-        }
+        )}
       </div>
       <CCardBody>
         <form onSubmit={handleSubmit(handleVerifyOtp)}>
-          <div>
-            {!resendOtp ? <p className="text-center">Please enter the OTP.</p> : null}
-          </div>
+          <div>{!resendOtp ? <p className="text-center">Please enter the OTP.</p> : null}</div>
 
           <div>
-            {resendOtp ?
-              <div className='flex justify-end mt-4 text-white' >
+            {resendOtp ? (
+              <div className="flex justify-end mt-4 text-white">
                 <CButton
                   className="w-full"
                   type="button"
@@ -204,7 +199,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                   )}
                 </CButton>
               </div>
-              :
+            ) : (
               <div className="flex justify-center mb-4  w-1/2 min-w-[300px] m-auto">
                 <CInputGroup className="otp-input-group">
                   {otpDigits.map((digit, index) => (
@@ -219,7 +214,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                   ))}
                 </CInputGroup>
               </div>
-            }
+            )}
           </div>
 
           {errors.otp ? (
@@ -234,7 +229,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
             </div>
           ) : null}
           <div>
-            {!resendOtp ?
+            {!resendOtp ? (
               <div>
                 <div className="flex justify-end mt-4 text-white">
                   <CButton
@@ -254,14 +249,19 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                       'Verify OTP'
                     )}
                   </CButton>
-
                 </div>
-                <div className='mt-3 text-center w-full'>
-                  <p>Haven't received <span className="font-bold">OTP</span></p>
-                  <TimeoutCountdown initialMinutes={1} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                <div className="mt-3 text-center w-full">
+                  <p>
+                    Haven't received <span className="font-bold">OTP</span>
+                  </p>
+                  <TimeoutCountdown
+                    initialMinutes={1}
+                    textBeforeCountdownClock="Resend in "
+                    onExpire={handleExpire}
+                  />
                 </div>
               </div>
-              : null}
+            ) : null}
           </div>
         </form>
       </CCardBody>

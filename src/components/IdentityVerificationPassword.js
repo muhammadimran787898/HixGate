@@ -24,6 +24,8 @@ import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
+import { generateJWT } from '@src/utils/JWTGenerator'
+
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -39,7 +41,8 @@ const fetcher = async (url, method = 'GET', body = null) => {
       headers: {
         'Content-Type': 'application/json',
         // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-        Authorization: `Basic ${encodedCredentials}`,
+        // Authorization: `Basic ${encodedCredentials}`,
+        Authorization: `Bearer ${await generateJWT()}`,
       },
     })
     return response.data

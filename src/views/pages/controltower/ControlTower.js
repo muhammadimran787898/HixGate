@@ -184,7 +184,7 @@ export default Dashboard
           <CButton
             color="primary"
             className="mt-2 bg-[#176BB1] items-center text-center hover:bg-[#0e4d80] transition-colors duration-300"
-            href="/boarding-pass-applications"
+            href="/facility-onboarding"
             style={{ backgroundColor: '#176BB1' }}
           >
             Get Started

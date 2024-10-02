@@ -14,6 +14,7 @@ import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -27,7 +28,8 @@ const fetcher = async (url, method = 'POST', body) => {
     headers: {
       'Content-Type': 'application/json',
       // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-      Authorization: `Basic ${encodedCredentials}`,
+      // Authorization: `Basic ${encodedCredentials}`,
+      Authorization: `Bearer ${await generateJWT()}`,
     },
   })
   return response.data
