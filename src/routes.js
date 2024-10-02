@@ -132,7 +132,7 @@ const routes = [
   { path: '/hangar', name: 'Hangar', element: Hangar },
   { path: '/docs', name: 'Docs', element: Docs },
   { path: '/settings', name: 'Settings', element: Settings },
-  { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
+  { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },

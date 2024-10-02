@@ -16,11 +16,13 @@ import {
   CFormSelect,
   CFormFeedback,
   CFormCheck,
+  CAlert,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from './Cookies'
+import { generateJWT } from '@src/utils/JWTGenerator'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -37,6 +39,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   } = useForm({
     defaultValues: {
       applications: defaultAppOptions || [],
+      requestCertificates: false,
     },
   })
 
@@ -54,7 +57,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
@@ -81,18 +85,20 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       setValue('callback_url', 'example.com')
       setValue('validate_url', 'example.com')
       setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'PUBLIC CERTIFICATE')
+      setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchSystemInstalled, setValue])
 
+  const watchRequestCertificates = watch('has_requested_certificates')
+
+  React.useEffect(() => {
+    if (watchRequestCertificates) {
+      setValue('public_key', 'PUBLIC KEY')
+      setValue('private_key', 'SIGNED CERTIFICATE')
+    }
+  }, [watchRequestCertificates, setValue])
+
   const handleSystemApplicationDetails = async (data) => {
-    // if (isSystemInstalled === false) {
-    //   // console.log('User will be contacted for system deployment')
-    //   // Add logic to handle the case when the system is not installed
-    // } else {
-    //   console.log('Form submitted:', data)
-    //   // Add logic to handle the form submission when the system is installed
-    // }
     const formattedData = {
       ...data,
       system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
@@ -307,53 +313,82 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               )}
             </div>
 
-            <div className="flex flex-wrap -mx-2">
-              {/* Public Key field */}
-              <div className="w-full md:w-1/2 px-2 mb-4">
-                <CFormLabel htmlFor="public_key">
-                  Public Key<span className="text-red-600 text-md">*</span>
-                </CFormLabel>
-                <Controller
-                  name="public_key"
-                  control={control}
-                  rules={{ required: 'Public key is required' }}
-                  render={({ field }) => (
-                    <CFormTextarea
-                      id="public_key"
-                      {...field}
-                      rows="8"
-                      placeholder="Enter public key"
-                    />
-                  )}
-                />
-                {errors.public_key && (
-                  <span className="text-red-500">{errors.public_key.message}</span>
+            <div className="mb-4">
+              <Controller
+                name="has_requested_certificates"
+                control={control}
+                render={({ field }) => (
+                  <CFormCheck
+                    id="has_requested_certificates"
+                    label="Please issue me with a set of certificates"
+                    {...field}
+                    checked={field.value}
+                    onChange={(e) => field.onChange(e.target.checked)}
+                  />
                 )}
-              </div>
-
-              {/* Signed Certificate field */}
-              <div className="w-full md:w-1/2 px-2 mb-4">
-                <CFormLabel htmlFor="signed_certificate">
-                  Signed Certificate<span className="text-red-600 text-md">*</span>
-                </CFormLabel>
-                <Controller
-                  name="private_key"
-                  control={control}
-                  rules={{ required: 'Signed Certificate is required' }}
-                  render={({ field }) => (
-                    <CFormTextarea
-                      id="private_key"
-                      {...field}
-                      rows="8"
-                      placeholder="Enter Signed Certificate"
-                    />
-                  )}
-                />
-                {errors.private_key && (
-                  <span className="text-red-500">{errors.signed_certificate.message}</span>
-                )}
-              </div>
+              />
             </div>
+
+            {watchRequestCertificates && (
+              <CAlert color="info">
+                By selecting this option, you authorize us to securely generate and provide you with
+                the following cryptographic credentials which will be used for secure communication
+                and data exchange.
+                <ul className="list-disc pl-5 mt-2">
+                  <li>Public Key</li>
+                  <li>Private Key</li>
+                  <li>Digital Certificate</li>
+                </ul>
+              </CAlert>
+            )}
+
+            {!watchRequestCertificates && (
+              <div className="flex flex-wrap -mx-2">
+                <div className="w-full md:w-1/2 px-2 mb-4">
+                  <CFormLabel htmlFor="public_key">
+                    Public Key<span className="text-red-600 text-md">*</span>
+                  </CFormLabel>
+                  <Controller
+                    name="public_key"
+                    control={control}
+                    rules={{ required: 'Public key is required' }}
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <CFormTextarea
+                          id="public_key"
+                          {...field}
+                          rows="8"
+                          placeholder="Enter public key"
+                        />
+                        {error && <span className="text-red-500">{error.message}</span>}
+                      </>
+                    )}
+                  />
+                </div>
+
+                <div className="w-full md:w-1/2 px-2 mb-4">
+                  <CFormLabel htmlFor="private_key">
+                    Signed Certificate<span className="text-red-600 text-md">*</span>
+                  </CFormLabel>
+                  <Controller
+                    name="private_key"
+                    control={control}
+                    rules={{ required: 'Signed Certificate is required' }}
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <CFormTextarea
+                          id="private_key"
+                          {...field}
+                          rows="8"
+                          placeholder="Enter Signed Certificate"
+                        />
+                        {error && <span className="text-red-500">{error.message}</span>}
+                      </>
+                    )}
+                  />
+                </div>
+              </div>
+            )}
           </>
         )}
 

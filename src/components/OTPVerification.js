@@ -34,6 +34,7 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
+      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
       Authorization: `Basic ${encodedCredentials}`,
     },
   })
@@ -82,6 +83,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     try {
       const response = await fetcher(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/hie_castle.hie_castle.api.doctype_apis.send_otp`,
         'POST',
         data,
       )
@@ -153,7 +155,11 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
               />
             </div>
             <div>
-              {resendOtp ? <p className="text-blue-700 font-semibold">Resend code to this number</p> : <p className="text-blue-700 font-semibold">Send code to this number</p>}
+              {resendOtp ? (
+                <p className="text-blue-700 font-semibold">Resend code to this number</p>
+              ) : (
+                <p className="text-blue-700 font-semibold">Send code to this number</p>
+              )}
               <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
             <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
@@ -164,9 +170,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
           {/* OTP Input */}
           {otpSent ? (
             <form onSubmit={handleSubmit(handleVerifyOtp)}>
-              {!resendOtp ?
+              {!resendOtp ? (
                 <div>
-                  <p className='text-gray-600'>Please enter the OTP sent to your mobile number.</p>
+                  <p className="text-gray-600">Please enter the OTP sent to your mobile number.</p>
                   <div className="flex justify-center mb-4">
                     <CInputGroup className="otp-input-group">
                       {otpDigits.map((digit, index) => (
@@ -186,14 +192,20 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                       ))}
                     </CInputGroup>
                   </div>
-                </div> : null}
+                </div>
+              ) : null}
 
-              {resendOtp ?
+              {resendOtp ? (
                 <div>
                   <p className="mb-2 text-gray-600">
                     Click below to Resend OTP to your registered mobile number.
                   </p>
-                  <CButton type="button" onClick={handleSubmit(handleSendOtp)} color="primary" className="w-full py-2">
+                  <CButton
+                    type="button"
+                    onClick={handleSubmit(handleSendOtp)}
+                    color="primary"
+                    className="w-full py-2"
+                  >
                     {isLoading ? (
                       <>
                         <CSpinner
@@ -207,7 +219,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                     )}
                   </CButton>
                 </div>
-                :
+              ) : (
                 <div>
                   <CButton type="submit" color="primary" className="w-full py-2">
                     {isLoading ? (
@@ -222,12 +234,18 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                       'Submit'
                     )}
                   </CButton>
-                  <div className='mt-3 text-center w-full'>
-                    <p>Haven't received <span className="font-bold">OTP</span></p>
-                    <TimeoutCountdown initialMinutes={3} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                  <div className="mt-3 text-center w-full">
+                    <p>
+                      Haven't received <span className="font-bold">OTP</span>
+                    </p>
+                    <TimeoutCountdown
+                      initialMinutes={3}
+                      textBeforeCountdownClock="Resend in "
+                      onExpire={handleExpire}
+                    />
                   </div>
                 </div>
-              }
+              )}
               {signupError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {signupError}
@@ -236,7 +254,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p className="mb-2 text-gray-600">Click below to send OTP to your registered mobile number.</p>
+              <p className="mb-2 text-gray-600">
+                Click below to send OTP to your registered mobile number.
+              </p>
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (

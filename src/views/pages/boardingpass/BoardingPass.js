@@ -677,7 +677,7 @@ const BoardingPass = () => {
               </button>
             ) : // <button
             //   className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
-            //   onClick={() => navigate('/boarding-pass-applications')}
+            //   onClick={() => navigate('/facility-onboarding')}
             // >
             //   Onboard Facility
             // </button>

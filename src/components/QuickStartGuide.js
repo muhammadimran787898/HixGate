@@ -189,7 +189,7 @@ const QuickStartGuide = ({ UATpass }) => {
                     </div>
                     <div className="flex items-start">
                       <Rocket className="text-red-500 mr-3 mt-1" size={24} />
-                      <a href='/boarding-pass-applications'>
+                      <a href='/facility-onboarding'>
                         <div>
                           <h3 className="text-lg font-semibold mb-2">Go Live</h3>
                           <p>When you're ready, easily transition to production credentials.</p>
@@ -230,7 +230,7 @@ const QuickStartGuide = ({ UATpass }) => {
                   </p> */}
 
                   <div className="flex justify-center">
-                    <Link to="/boarding-pass-applications">
+                    <Link to="/facility-onboarding">
                       <CButton
                         color="success"
                         size="lg"

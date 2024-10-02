@@ -29,6 +29,8 @@ import { globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
+import { generateJWT } from '@src/utils/JWTGenerator'
+
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -139,17 +141,21 @@ const BoardingPassDetails = () => {
     toastNotification('Copied to clipboard!', 'success')
   }
   const onSubmit = async (data) => {
-    // console.log('Edited fields:', data)
+    const requestData = {
+      ...data,
+      name: pass.name,
+    }
     try {
       setLoading(true)
       const response = await axios.put(
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/${pass.name}`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-update-boarding-pass/${pass.name}`,
-        data,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-update-boarding-pass`,
+        requestData,
         {
           headers: {
             Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
@@ -375,6 +381,30 @@ const BoardingPassDetails = () => {
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <h4 className="text-lg font-semibold mb-2 text-[#176BB1]">Credentials</h4>
             <div className="space-y-2">
+              <p className="flex items-center">
+                <strong className="mr-2">Base URL:</strong>
+                {pass.authorization_type === 'P' ? (
+                  <a
+                    href="https://hie.paperless.co.ke"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline text-md"
+                  >
+                    hie.paperless.co.ke
+                  </a>
+                ) : pass.authorization_type === 'U' ? (
+                  <a
+                    href="https://sandbox.kenya-hie.health"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    sandbox.kenya-hie.health
+                  </a>
+                ) : (
+                  'No base URL available'
+                )}
+              </p>
               <p className="flex items-center">
                 <strong className="mr-2">Username:</strong>
                 <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>

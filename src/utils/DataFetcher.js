@@ -15,6 +15,8 @@ import {
   allTicketsAtom,
   loggedInUserDetailsAtom,
 } from '@src/components/atoms/Atoms'
+import { generateJWT } from '@src/utils/JWTGenerator'
+
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -30,12 +32,7 @@ const DataFetcher = ({ children }) => {
   const { fetchAllTickets, pageSize } = useTicketsFetcher()
   const currentTicketPage = useAtomValue(currentTicketPageAtom)
 
-  // useEffect(() => {
-  //   fetchAllTickets(currentTicketPage, pageSize)
-  // }, [setAllTickets, currentTicketPage])
-
   useEffect(() => {
-    // console.log('fetching user organizations')
     const fetchData = async () => {
       setIsLoading(true)
       if (currentUserEmail) {
@@ -56,34 +53,17 @@ const DataFetcher = ({ children }) => {
     reloadOrganization,
   ])
 
-  const fetchAllTicketsWithoutPagination = async () => {
-    try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket?fields=[%22*%22]`,
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-          },
-        },
-      )
-      // console.log(response)
-      setAllTickets(response.data.data.slice(1) || [])
-      return response.data.data
-    } catch (error) {
-      console.error('Failed to fetch boarding passes:', error)
-      return null
-    }
-  }
   const fetchUserOrganizations = async () => {
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
-        { email: currentUserEmail },
+      const response = await axios.get(
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user?email=${currentUserEmail}`,
+        // { email: currentUserEmail },
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
@@ -94,11 +74,11 @@ const DataFetcher = ({ children }) => {
       // console.log(organizations)
 
       setUserOrganizations(organizations)
-      if (organizations.length > 0) {
-        // console.log('fetching user boarding passes')
+      // if (organizations.length > 0) {
+      //   // console.log('fetching user boarding passes')
 
-        await fetchAllBoardingPasses(organizations)
-      }
+      //   await fetchAllBoardingPasses(organizations)
+      // }
     } catch (error) {
       console.error('Failed to fetch organizations:', error)
       // Handle error (e.g., show toast notification)
@@ -107,14 +87,15 @@ const DataFetcher = ({ children }) => {
 
   const fetchBoardingPassesByUser = async () => {
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=michellemwangim@gmail.com`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user`,
-        { email: currentUserEmail },
+      const response = await axios.get(
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=${currentUserEmail}`,
+        // { email: currentUserEmail },
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
@@ -130,52 +111,8 @@ const DataFetcher = ({ children }) => {
         updateBoardingPassCounts(response.data.message.length)
       }
     } catch (error) {
-      console.error('Failed to fetch organizations:', error)
-      // Handle error (e.g., show toast notification)
-    }
-  }
-
-  const fetchAllBoardingPasses = async (organizations) => {
-    const allBoardingPasses = []
-    // console.log(allBoardingPasses)
-    for (const org of organizations) {
-      try {
-        const passes = await fetchBoardingPassesByOrganization(org.organization_name)
-        if (!passes.error) {
-          // console.log(passes)
-          if (passes) {
-            const orgBoardingPasses = passes?.map((pass) => ({
-              ...pass,
-              organization: org.organization_name,
-            }))
-            allBoardingPasses.push(...orgBoardingPasses)
-          }
-          // console.log(allBoardingPasses)
-        }
-      } catch (error) {
-        console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
-      }
-    }
-    // setUserBoardingPasses(allBoardingPasses)
-    updateBoardingPassCounts(allBoardingPasses)
-  }
-
-  const fetchBoardingPassesByOrganization = async (organizationName) => {
-    try {
-      const encodedOrganization = encodeURIComponent(organizationName)
-      const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
-        {
-          headers: {
-            Authorization: `Basic ${encodedCredentials}`,
-          },
-        },
-      )
-      // console.log(response)
-      return response.data.message
-    } catch (error) {
       console.error('Failed to fetch boarding passes:', error)
-      return null
+      // Handle error (e.g., show toast notification)
     }
   }
 
@@ -202,7 +139,8 @@ const DataFetcher = ({ children }) => {
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=${currentUserEmail}`,
         {
           headers: {
-            Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
@@ -215,7 +153,7 @@ const DataFetcher = ({ children }) => {
         setLoggedInUserDetails(response.data.message.data)
       }
     } catch (error) {
-      console.error('Failed to create ticket:', error)
+      console.error('Failed to fetch current user:', error)
       return null
     } finally {
       setIsLoading(false)
@@ -226,3 +164,66 @@ const DataFetcher = ({ children }) => {
 }
 
 export default DataFetcher
+
+// const fetchAllBoardingPasses = async (organizations) => {
+//   const allBoardingPasses = []
+//   // console.log(allBoardingPasses)
+//   for (const org of organizations) {
+//     try {
+//       const passes = await fetchBoardingPassesByOrganization(org.organization_name)
+//       if (!passes.error) {
+//         // console.log(passes)
+//         if (passes) {
+//           const orgBoardingPasses = passes?.map((pass) => ({
+//             ...pass,
+//             organization: org.organization_name,
+//           }))
+//           allBoardingPasses.push(...orgBoardingPasses)
+//         }
+//         // console.log(allBoardingPasses)
+//       }
+//     } catch (error) {
+//       console.error(`Error fetching boarding passes for ${org.organization_name}:`, error)
+//     }
+//   }
+//   // setUserBoardingPasses(allBoardingPasses)
+//   updateBoardingPassCounts(allBoardingPasses)
+// }
+
+// const fetchAllTicketsWithoutPagination = async () => {
+//   try {
+//     const response = await axios.get(
+//       `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket?fields=[%22*%22]`,
+//       {
+//         headers: {
+//           Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+//         },
+//       },
+//     )
+//     // console.log(response)
+//     setAllTickets(response.data.data.slice(1) || [])
+//     return response.data.data
+//   } catch (error) {
+//     console.error('Failed to fetch boarding passes:', error)
+//     return null
+//   }
+// }
+
+// const fetchBoardingPassesByOrganization = async (organizationName) => {
+//   try {
+//     const encodedOrganization = encodeURIComponent(organizationName)
+//     const response = await axios.get(
+//       `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-boarding-pass?organization=${encodedOrganization}`,
+//       {
+//         headers: {
+//           Authorization: `Basic ${encodedCredentials}`,
+//         },
+//       },
+//     )
+//     // console.log(response)
+//     return response.data.message
+//   } catch (error) {
+//     console.error('Failed to fetch boarding passes:', error)
+//     return null
+//   }
+// }

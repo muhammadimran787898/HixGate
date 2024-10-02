@@ -8,6 +8,7 @@ import { useAtom } from 'jotai'
 import { facilityCodeAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
@@ -40,12 +41,11 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         {
           headers: {
             Authorization: `Basic ${encodedCredentials}`,
-            // 'accept-encoding': '*',
-            // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
+            // Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
-      // console.log(response)
+      console.log(response)
       if (response.data.message && response.data.message.otp_record) {
         // console.log(response)
         setOTPRecord(response.data.message.otp_record)
@@ -98,6 +98,21 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
               <CIcon icon={cilWarning} className="w-5 h-5 mr-2" />
               <span className="block sm:inline">{apiError}</span>
             </div>
+          </div>
+        ) : null}
+        {apiError === 'No organization matching facility code' ? (
+          <div className="mt-6 text-center">
+            <p className="text-sm text-gray-600">
+              Can't find the facility you're looking for?{' '}
+              <a
+                href="https://forms.gle/UQnxYavT2a3dWcRW7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Click here to provide details, and we'll add it for you.
+              </a>
+            </p>
           </div>
         ) : null}
         <div className="flex justify-end mt-4">
