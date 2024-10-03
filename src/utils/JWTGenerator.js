@@ -13,7 +13,7 @@ export async function generateJWT() {
   const payload = {
     key: key,
     iat: now,
-    exp: now + 200, // Expiry period
+    exp: now + 20, // Expiry period
   }
 
   try {
