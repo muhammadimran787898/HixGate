@@ -23,11 +23,14 @@ import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from './Cookies'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import { useGlobalData } from '@src/GlobalDataContext'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
+  const { setUserBoardingPasses, userBoardingPasses, setBoardingPassCounts, boardingPassCounts } =
+    useGlobalData()
   const [isLoading, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
   const {
@@ -64,6 +67,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       )
       // console.log(response.data.message.slice(-1)[0])
       const newBoardingPass = response.data.message.slice(-1)[0]
+      setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+      setBoardingPassCounts(() => boardingPassCounts + 1)
       toastNotification(
         `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
         'success',

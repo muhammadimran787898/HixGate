@@ -42,7 +42,8 @@ const fetcher = async (url, method = 'GET', body = null) => {
 
     const headers = {
       'Content-Type': 'application/json',
-      Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+      // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+      Authorization: `Bearer ${await generateJWT()}`,
     }
 
     const response = await axios({
