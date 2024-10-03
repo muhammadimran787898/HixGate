@@ -127,7 +127,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         {
           headers: {
             Authorization: `Basic ${encodedCredentials}`,
-            // 'accept-encoding': '*',
+            // Authorization: `Bearer ${await generateJWT()}`,
             // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
           },
         },
@@ -138,7 +138,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         toastNotification('OTP sent successfully', 'success')
         setIsLoading(false)
         setResendOtp(false)
-        console.log('otp rest,', response.data.message.otp_record)
+        // console.log('otp rest,', response.data.message.otp_record)
       }
       if (response.data.message && response.data.message.status === 'error') {
         toastNotification(response.data.message.description, 'danger')

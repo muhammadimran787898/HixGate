@@ -45,7 +45,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
           },
         },
       )
-      console.log(response)
+      // console.log(response)
       if (response.data.message && response.data.message.otp_record) {
         // console.log(response)
         setOTPRecord(response.data.message.otp_record)
