@@ -21,6 +21,7 @@ import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
 import TimeoutCountdown from './TimeoutCountdown'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -35,7 +36,8 @@ const fetcher = async (url, method = 'POST', body) => {
     headers: {
       'Content-Type': 'application/json',
       // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      Authorization: `Basic ${encodedCredentials}`,
+      // Authorization: `Basic ${encodedCredentials}`,
+      Authorization: `Bearer ${await generateJWT()}`,
     },
   })
   return response.data
