@@ -380,60 +380,117 @@ const BoardingPassDetails = () => {
         {pass.workflow_state === 'Approved' && (
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <h4 className="text-lg font-semibold mb-2 text-[#176BB1]">Credentials</h4>
-            <div className="space-y-2">
-              <p className="flex items-center">
-                <strong className="mr-2">Base URL:</strong>
-                {pass.authorization_type === 'P' ? (
-                  <a
-                    href="https://hie.paperless.co.ke"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline text-md"
-                  >
-                    hie.paperless.co.ke
-                  </a>
-                ) : pass.authorization_type === 'U' ? (
-                  <a
-                    href="https://sandbox.kenya-hie.health"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
-                  >
-                    sandbox.kenya-hie.health
-                  </a>
-                ) : (
-                  'No base URL available'
-                )}
-              </p>
-              <p className="flex items-center">
-                <strong className="mr-2">Username:</strong>
-                <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>
-                {showCredentials && (
-                  <Copy
-                    className="ml-2 cursor-pointer text-[#176BB1]"
-                    size={16}
-                    onClick={() => copyToClipboard(pass.username)}
-                  />
-                )}
-              </p>
-              <p className="flex items-center">
-                <strong className="mr-2">Password:</strong>
-                <span>
-                  {showCredentials
-                    ? decryptedPassword
+            <div className="flex">
+              <div className="space-y-2 w-1/2">
+                <p className="flex items-center">
+                  <strong className="mr-2">Base URL:</strong>
+                  {pass.authorization_type === 'P' ? (
+                    <a
+                      href="https://hie.paperless.co.ke"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline text-md"
+                    >
+                      hie.paperless.co.ke
+                    </a>
+                  ) : pass.authorization_type === 'U' ? (
+                    <a
+                      href="https://sandbox.kenya-hie.health"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      sandbox.kenya-hie.health
+                    </a>
+                  ) : (
+                    'No base URL available'
+                  )}
+                </p>
+                <p className="flex items-center">
+                  <strong className="mr-2">Username:</strong>
+                  <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>
+                  {showCredentials && (
+                    <Copy
+                      className="ml-2 cursor-pointer text-[#176BB1]"
+                      size={16}
+                      onClick={() => copyToClipboard(pass.username)}
+                    />
+                  )}
+                </p>
+                <p className="flex items-center">
+                  <strong className="mr-2">Password:</strong>
+                  <span>
+                    {showCredentials
                       ? decryptedPassword
-                      : 'Decrypting...'
-                    : '*'.repeat(12)}
-                </span>
-                {showCredentials && decryptedPassword && (
-                  <Copy
-                    className="ml-2 cursor-pointer text-[#176BB1]"
-                    size={16}
-                    onClick={() => copyToClipboard(decryptedPassword)}
-                  />
-                )}
-              </p>
+                        ? decryptedPassword
+                        : 'Decrypting...'
+                      : '*'.repeat(12)}
+                  </span>
+                  {showCredentials && decryptedPassword && (
+                    <Copy
+                      className="ml-2 cursor-pointer text-[#176BB1]"
+                      size={16}
+                      onClick={() => copyToClipboard(decryptedPassword)}
+                    />
+                  )}
+                </p>
+              </div>
+              <div className="space-y-2 w-1/2">
+                <p className="flex items-center">
+                  <strong className="mr-2">Base URL:</strong>
+                  {pass.authorization_type === 'P' ? (
+                    <a
+                      href="https://api.dha.go.ke"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline text-md"
+                    >
+                      https://api.dha.go.ke
+                    </a>
+                  ) : pass.authorization_type === 'U' ? (
+                    <a
+                      href="https://api.dha.go.ke"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:underline"
+                    >
+                      api.dha.go.ke
+                    </a>
+                  ) : (
+                    'No base URL available'
+                  )}
+                </p>
+                <p className="flex items-center">
+                  <strong className="mr-2">Key:</strong>
+                  <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>
+                  {showCredentials && (
+                    <Copy
+                      className="ml-2 cursor-pointer text-[#176BB1]"
+                      size={16}
+                      onClick={() => copyToClipboard(pass.username)}
+                    />
+                  )}
+                </p>
+                <p className="flex items-center">
+                  <strong className="mr-2">Secret:</strong>
+                  <span>
+                    {showCredentials
+                      ? decryptedPassword
+                        ? decryptedPassword
+                        : 'Decrypting...'
+                      : '*'.repeat(12)}
+                  </span>
+                  {showCredentials && decryptedPassword && (
+                    <Copy
+                      className="ml-2 cursor-pointer text-[#176BB1]"
+                      size={16}
+                      onClick={() => copyToClipboard(decryptedPassword)}
+                    />
+                  )}
+                </p>
+              </div>
             </div>
+
             <CButton
               className="mt-4 w-full bg-[#176BB1] text-white"
               onClick={handleShowCredentials}
