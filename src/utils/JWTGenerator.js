@@ -1,8 +1,15 @@
 import * as jose from 'jose'
 
 export async function generateJWT() {
-  const key = import.meta.env.VITE_HIXGATE_CONSUMER_KEY
-  const secret = import.meta.env.VITE_HIXGATE_CONSUMER_SECRET
+  const isDevelopment = import.meta.env.VITE_MODE === 'development'
+
+  const key = isDevelopment
+    ? import.meta.env.VITE_HIXGATE_CONSUMER_KEY_UAT
+    : import.meta.env.VITE_HIXGATE_CONSUMER_KEY_PROD
+
+  const secret = isDevelopment
+    ? import.meta.env.VITE_HIXGATE_CONSUMER_SECRET_UAT
+    : import.meta.env.VITE_HIXGATE_CONSUMER_SECRET_PROD
 
   if (!key || !secret) {
     throw new Error('Sorry, key or secret not found!')
@@ -13,7 +20,7 @@ export async function generateJWT() {
   const payload = {
     key: key,
     iat: now,
-    exp: now + 20, // Expiry period
+    exp: now + 2000, // Expiry period
   }
 
   try {
