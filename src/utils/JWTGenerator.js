@@ -15,12 +15,12 @@ export async function generateJWT() {
     throw new Error('Sorry, key or secret not found!')
   }
 
-  const now = Math.floor(Date.now() / 1000) // Current time in seconds
+  const now = Math.floor(Date.now() / 1000)
 
   const payload = {
     key: key,
     iat: now,
-    exp: now + 2000, // Expiry period
+    exp: now + 20,
   }
 
   try {
