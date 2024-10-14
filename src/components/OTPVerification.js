@@ -84,7 +84,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
 
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-send-otp`,
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/hie_castle.hie_castle.api.doctype_apis.send_otp`,
         'POST',
         data,
@@ -112,7 +113,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     }
     try {
       const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-validate-otp`,
         'POST',
         otpVerificationData,
       )
