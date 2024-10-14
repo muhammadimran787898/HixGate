@@ -23,9 +23,9 @@ const RegistrationInfo = ({ onNext }) => {
     setIsTermsChecked(e.target.checked)
   }
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3 ">
-      <div className="w-full max-w-xl p-2 shadow-lg rounded-lg">
-        <CCardHeader className="text-center mb-4">
+    <div className="flex justify-center items-center min-h-screen bg-gray-100 w-full m-0 p-3">
+      <div className="w-full max-w-xl border-transparent bg-gray-100 py-4 px-3">
+        <CCardHeader className="text-center mb-4 border-transparent bg-gray-100">
           <h2 className="text-2xl font-bold text-gray-700">Register on AfyaLink</h2>
         </CCardHeader>
         <CCardBody>
@@ -67,7 +67,7 @@ const RegistrationInfo = ({ onNext }) => {
             </CButton>
           </div>
         </CCardBody>
-        <CCardFooter className="text-center mt-4">
+        <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

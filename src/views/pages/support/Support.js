@@ -1,9 +1,9 @@
-import AfyaLinkSupport from '@src/components/AfyaLinkSupport'
+import AfyaLinkSupport from '@src/components/AfyaLinkSupport/AfyaLinkSupport'
 import React from 'react'
 
 const Support = () => {
   return (
-    <div className="w-5/6 m-auto">
+    <div className=" w-full m-auto">
       <AfyaLinkSupport />
     </div>
   )

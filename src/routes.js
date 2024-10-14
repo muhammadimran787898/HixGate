@@ -1,6 +1,6 @@
 import React from 'react'
 import Protected from './Protected'
-import AfyaLinkSupport from './components/AfyaLinkSupport'
+import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -56,6 +56,9 @@ const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 // Custom Routes
 const Profile = React.lazy(() => import('./views/pages/profile/Profile'))
 const BoardingPass = React.lazy(() => import('./views/pages/boardingpass/BoardingPass'))
+const BoardingPassDetails = React.lazy(
+  () => import('./views/pages/boardingpass/BoardingPassDetailsPage'),
+)
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
@@ -69,6 +72,9 @@ const BoardingPassApplications = React.lazy(
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
 const Support = React.lazy(() => import('./views/pages/support/Support'))
+const SupportTicketDetails = React.lazy(
+  () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
+)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -120,15 +126,17 @@ const routes = [
   // ----------------- CUSTOM PATHS -----------------
   { path: '/profile', name: 'Profile', element: Profile },
   { path: '/boarding-pass', name: 'Boarding Pass', element: BoardingPass },
+  { path: '/boarding-pass/:id', name: 'Boarding Pass Details', element: BoardingPassDetails },
   { path: '/empty', name: 'empty', element: EmptyState },
   { path: '/control-tower', name: 'Control Tower', element: ControlTower },
   { path: '/hangar', name: 'Hangar', element: Hangar },
   { path: '/docs', name: 'Docs', element: Docs },
   { path: '/settings', name: 'Settings', element: Settings },
-  { path: '/boarding-pass-applications', name: 'Applications', element: BoardingPassApplications },
+  { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },
+  { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
 ]
 
 export default routes

@@ -8,6 +8,7 @@ import { useAtom } from 'jotai'
 import { facilityCodeAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
@@ -26,8 +27,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
   // const encodedCredentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
   const onSubmit = async (data) => {
-    console.log(`encoded creds: ${encodedCredentials}`)
-
     setIsLoading(true)
     setApiError(null)
     // fetch-facility-send-otp
@@ -42,14 +41,13 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         {
           headers: {
             Authorization: `Basic ${encodedCredentials}`,
-            // 'accept-encoding': '*',
-            // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
+            // Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
-      console.log(response)
+      // console.log(response)
       if (response.data.message && response.data.message.otp_record) {
-        console.log(response)
+        // console.log(response)
         setOTPRecord(response.data.message.otp_record)
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
@@ -84,8 +82,10 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
           <CAlert color="info" className="mt-4">
             <p>
+              This is the unique Registration Number or Master Facility List (MFL) code for the
+              facility you are onboarding. <br />
               If successful, a One Time Pin (OTP) verification message will be sent to the facility
-              admin. Kindly contact them to receive the OTP.
+              administrator. Kindly contact them to receive the OTP.
             </p>
           </CAlert>
         </div>
@@ -100,6 +100,21 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             </div>
           </div>
         ) : null}
+        {apiError === 'No organization matching facility code' ? (
+          <div className="mt-6 text-center">
+            <p className="text-sm text-gray-600">
+              Can't find the facility you're looking for?{' '}
+              <a
+                href="https://forms.gle/UQnxYavT2a3dWcRW7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:text-blue-800 underline"
+              >
+                Click here to provide details, and we'll add it for you.
+              </a>
+            </p>
+          </div>
+        ) : null}
         <div className="flex justify-end mt-4">
           <CButton
             className="w-full"
@@ -111,7 +126,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
             {isLoading ? (
               <>
                 <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
-                {/* <span className="ml-2">Loading</span> */}
               </>
             ) : (
               'Next'

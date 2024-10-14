@@ -20,7 +20,8 @@ import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 import maskData from './DataMasking'
 import { extractUserError } from '../utils/ExractErrors'
-
+import TimeoutCountdown from './TimeoutCountdown'
+import { generateJWT } from '@src/utils/JWTGenerator'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -33,14 +34,20 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Basic ${encodedCredentials}`,
+      // Authorization: `Basic ${encodedCredentials}`,
+      Authorization: `Bearer ${await generateJWT()}`,
     },
   })
   return response.data
 }
 
-const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordError, forgotPasswordError }) => {
-  const phone = userDataFromCR.phoneNumber
+const OTPVerificationPassword = ({
+  onNext,
+  userDataFromCR,
+  setForgotPasswordError,
+  forgotPasswordError,
+}) => {
+  const phone = userDataFromCR.phone
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
   const inputRefs = useRef([])
@@ -71,12 +78,16 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
     setOtpDigits(newOtpDigits)
   }
 
+  // console.log(userDataFromCR)
   const handleSendOtp = async () => {
     setIsLoading(true)
+
     const data = {
-      phone: userDataFromCR.phoneNumber,
+      phone: userDataFromCR.phone,
       // phone: '+254700562291',
     }
+
+    // console.log(data)
 
     try {
       const response = await fetcher(
@@ -88,6 +99,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
       toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
+      setResendOtp(false)
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
@@ -126,10 +138,15 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
     // setOtpSent(false)
   }
 
+  const [resendOtp, setResendOtp] = useState(false)
+  const handleExpire = () => {
+    setResendOtp(true)
+  }
+
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl p-6 shadow-lg rounded-lg" color="light">
-        <CCardHeader className="bg-gray-100 dark:bg-gray-900 text-center mb-4">
+      <CCard className="w-full max-w-xl p-6 border-transparent bg-gray-100" color="light">
+        <CCardHeader className="bg-gray-100  text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">
             The One-Time Password (OTP) will be sent to your registered phone number for
@@ -146,7 +163,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
               />
             </div>
             <div>
-              <p className="text-blue-700 font-semibold">Send code to this number</p>
+              {resendOtp ? <p className="text-blue-700 font-semibold">Resend code to this number</p> : <p className="text-blue-700 font-semibold">Send code to this number</p>}
               <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
             <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
@@ -157,29 +174,76 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
           {/* OTP Input */}
           {otpSent ? (
             <form onSubmit={handleSubmit(handleVerifyOtp)}>
-              <p className="text-gray-600">Please enter the OTP sent to your mobile number.</p>
-              <div className="flex justify-center mb-4">
-                <CInputGroup className="otp-input-group">
-                  {otpDigits.map((digit, index) => (
-                    <CFormInput
-                      key={index}
-                      maxLength="1"
-                      value={digit}
-                      onChange={(e) => handleOtpInputChange(index, e.target.value)}
-                      ref={(el) => (inputRefs.current[index] = el)}
-                      className="w-full p-2 mx-1 text-center  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      style={{
-                        backgroundColor: 'white',
-                        color: '#1f2937', 
-                        borderColor: '#3b82f6',
-                      }}
-                    />
-                  ))}
-                </CInputGroup>
+              {!resendOtp ?
+                <div>
+                  <p className="text-gray-600">Please enter the OTP sent to your mobile number.</p>
+                  <div className="flex justify-center mb-4">
+                    <CInputGroup className="otp-input-group">
+                      {otpDigits.map((digit, index) => (
+                        <CFormInput
+                          key={index}
+                          maxLength="1"
+                          value={digit}
+                          onChange={(e) => handleOtpInputChange(index, e.target.value)}
+                          ref={(el) => (inputRefs.current[index] = el)}
+                          className="w-full p-2 mx-1 text-center  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                          style={{
+                            backgroundColor: 'white',
+                            color: '#1f2937',
+                            borderColor: '#3b82f6',
+                          }}
+                        />
+                      ))}
+                    </CInputGroup>
+                  </div>
+                </div>
+                : null}
+
+              <div>
+                {resendOtp ?
+                  <div>
+                    <p className="mb-2 text-gray-600">
+                      Click below to Resend OTP to your registered mobile number.
+                    </p>
+                    <CButton type="button" onClick={handleSubmit(handleSendOtp)} color="primary" className="w-full py-2">
+                      {isLoading ? (
+                        <>
+                          <CSpinner
+                            size="sm"
+                            variant="grow"
+                            style={{ width: '1.5rem', height: '1.5rem' }}
+                          />
+                        </>
+                      ) : (
+                        'Resend OTP'
+                      )}
+                    </CButton>
+                  </div>
+                  :
+                  <div>
+                    <CButton type="submit" color="primary" className="w-full py-2">
+                      {isLoading ? (
+                        <>
+                          <CSpinner
+                            size="sm"
+                            variant="grow"
+                            style={{ width: '1.5rem', height: '1.5rem' }}
+                          />
+                        </>
+                      ) : (
+                        'Submit'
+                      )}
+                    </CButton>
+
+                    <div className='mt-3 text-center w-full'>
+                      <p>Haven't received <span className="font-bold">OTP</span></p>
+                      <TimeoutCountdown initialMinutes={1} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                    </div>
+                  </div>
+                }
               </div>
-              <CButton type="submit" color="primary" className="w-full py-2">
-                Submit
-              </CButton>
+
+
               {forgotPasswordError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {forgotPasswordError}
@@ -188,7 +252,11 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
             </form>
           ) : (
             <form onSubmit={handleSubmit(handleSendOtp)}>
-              <p className="mb-2 text-gray-600">Click below to send OTP to your registered mobile number.</p>
+              <p className="mb-2 text-gray-600">
+                Click below to send OTP to your registered mobile number.
+              </p>
+
+
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (
@@ -211,7 +279,7 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
             </form>
           )}
 
-          <CCardFooter className="text-center mt-4">
+          <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
             <p className="text-gray-600">
               Already have an account?{' '}
               <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
@@ -224,5 +292,6 @@ const OTPVerificationPassword = ({ onNext, userDataFromCR, setForgotPasswordErro
     </div>
   )
 }
+
 
 export default OTPVerificationPassword

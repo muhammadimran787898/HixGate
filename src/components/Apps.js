@@ -27,114 +27,21 @@ import { cilCheckCircle, cilGlobeAlt, cilArrowCircleRight, cilArrowCircleLeft } 
 import CIcon from '@coreui/icons-react'
 import LandingPageHeader from './LandingPageHeader/LandingPageHeader'
 
-const Footer = () => (
-  <footer className="footer bg-light text-dark py-4">
-    <CContainer fluid>
-      <CRow>
-        {/* Logo and tagline */}
-        <CCol xs={12} md={3} className="mb-4 mb-md-0 items-center text-center">
-          <CNavbarBrand href="/" className="d-flex align-items-center mb-2 text-center m-auto">
-            <img src={afyaLinkLogoBlue} alt="Afyalink Logo" width="50%" className="m-auto" />
-          </CNavbarBrand>
-          <p className="small">All-in-one Collaborative API Development Platform</p>
-          <div className="flex justify-center social-icons d-flex gap-3 mb-3 m-auto">
-            <CIcon icon={cilCheckCircle} size="xl" />
-            <CIcon icon={cilCheckCircle} size="xl" />
-            <CIcon icon={cilCheckCircle} size="xl" />
-            <CIcon icon={cilCheckCircle} size="xl" />
-            <CIcon icon={cilCheckCircle} size="xl" />
-          </div>
-          <CDropdown>
-            <CDropdownToggle color="dark">English</CDropdownToggle>
-            <CDropdownMenu>
-              <CDropdownItem href="#">English</CDropdownItem>
-              {/* Add more language options as needed */}
-            </CDropdownMenu>
-          </CDropdown>
-        </CCol>
 
-        {/* Navigation columns */}
-        <CCol xs={12} md={9}>
-          <CRow>
-            {/* <CCol xs={6} md={3}>
-              <h6 className="mb-3">Download</h6>
-              <CNavbarNav className="flex-column">
-                <CNavItem>
-                  <CNavLink href="#">Download AfyaLink</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">AfyaLink Web</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">AfyaLink CLI</CNavLink>
-                </CNavItem>
-              </CNavbarNav>
-            </CCol> */}
-            {/* <CCol xs={6} md={3}>
-              <h6 className="mb-3">Resources</h6>
-              <CNavbarNav className="flex-column">
-                <CNavItem>
-                  <CNavLink href="#">Blog</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Help Docs</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Articles</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Switch from Postman</CNavLink>
-                </CNavItem>
-              </CNavbarNav>
-            </CCol> */}
-            {/* <CCol xs={6} md={3}>
-              <h6 className="mb-3">Products</h6>
-              <CNavbarNav className="flex-column">
-                <CNavItem>
-                  <CNavLink href="#">Changelog</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Pricing</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">About us</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Contact us</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Feedback</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">Service status</CNavLink>
-                </CNavItem>
-              </CNavbarNav>
-            </CCol> */}
-            <CCol xs={6} md={3}>
-              <h6 className="mb-3">Features</h6>
-              <CNavbarNav className="flex-column">
-                <CNavItem>
-                  <CNavLink href="#">API request</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">API documentation</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">API mocking</CNavLink>
-                </CNavItem>
-                <CNavItem>
-                  <CNavLink href="#">API testing</CNavLink>
-                </CNavItem>
-              </CNavbarNav>
-            </CCol>
-          </CRow>
+const Footer = () => (
+  <footer className="bg-light text-dark py-5">
+    <CContainer>
+      <CRow className="justify-content-center text-center">
+        <CCol xs={12} md={4} className="mb-0">
+          <CNavbarBrand href="/" className="d-inline-block mb-0">
+            <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="200" className="img-fluid" />
+          </CNavbarBrand>
+          <p className="text-lg mt-3">All-in-one Collaborative API Development Platform</p>
         </CCol>
       </CRow>
-
-      {/* Copyright */}
-      <CRow className="mt-4">
-        <CCol xs={12} className="text-center ">
-          <small>&copy; 2024 AfyaLink, Inc.</small>
+      <CRow className="mt-1">
+        <CCol className="text-center">
+          <small>&copy; {new Date().getFullYear()} AfyaLink, Inc. All rights reserved.</small>
         </CCol>
       </CRow>
     </CContainer>
@@ -150,42 +57,37 @@ const Apps = () => {
       : appsData.filter((app) => app.category === selectedCategory)
 
   return (
-    <div
-      style={{
-        // backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(${whiteLights})`,
-        opacity: 1,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        minHeight: '100vh',
-        backgroundRepeat: false,
-      }}
-    >
+    <div className="bg-white min-h-full relative">
       <LandingPageHeader />
-      <div className="text-center my-6">
+      <div className="w-full text-center my-6 grid ">
         {/* <h1 className="text-gray-600">AFYALINK APPS</h1> */}
-        <p className="text-xl mt-2 text-gray-500">
-          Unlock limitless possibilities and forge connections to a vast universe of APIs.
-        </p>
+        <h2 className="text-xl mt-3 text-gray-900 font-bold">
+          Unlock limitless possibilities and forge connections to a vast universe of <span className="text-[#096bb0]">APIs</span>.
+        </h2>
       </div>
-      <div className="flex w-5/6 m-auto">
-        <div className="w-1/6">
-          <AppsCategoryMenu onCategorySelect={setSelectedCategory} />
-        </div>
-        <div className="w-5/6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-2 mx-auto max-w-7xl">
-            {filteredApps.map((app) => (
-              <AppCard
-                page="my_apps"
-                key={app.id}
-                title={app.title}
-                views={app.views}
-                stars={app.stars}
-                description={app.description}
-                category={app.category}
-                bgColor={app.bgColor}
-                className="transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
-              />
-            ))}
+      <div className='w-full md:w-[90%] m-auto'>
+        <div className="w-full sm:flex relative">
+          <div className="w-full sm:w-1/6 sm:min-w-60 top-0 md:relative md:border-s-1 ">
+            <AppsCategoryMenu onCategorySelect={setSelectedCategory} />
+          </div>
+          <div className="w-full sm:w-5/6">
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2'>
+              {filteredApps.map((app) => (
+                <AppCard
+                  page="my_apps"
+                  key={app.id}
+                  title={app.title}
+                  views={app.views}
+                  stars={app.stars}
+                  description={app.description}
+                  category={app.category}
+                  bgColor={app.bgColor}
+                  className="transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
+                />
+
+              ))}
+
+            </div>
           </div>
         </div>
       </div>

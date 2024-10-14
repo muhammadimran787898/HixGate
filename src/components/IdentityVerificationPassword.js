@@ -19,11 +19,13 @@ import {
   CSpinner,
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
-import { cilCheckCircle } from '@coreui/icons'
+import { cilCheckCircle, cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
+import { generateJWT } from '@src/utils/JWTGenerator'
+
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -38,7 +40,9 @@ const fetcher = async (url, method = 'GET', body = null) => {
       url,
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Basic ${encodedCredentials}`,
+        // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+        // Authorization: `Basic ${encodedCredentials}`,
+        Authorization: `Bearer ${await generateJWT()}`,
       },
     })
     return response.data
@@ -62,6 +66,7 @@ const IdentityVerificationPassword = ({
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [proceedToRegister, setProceedToRegister] = useState(false)
 
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
@@ -72,54 +77,26 @@ const IdentityVerificationPassword = ({
   }
 
   const handleProceedForCitizen = async (formData) => {
-    setIsLoading(true)
-    const payloadCR = {
-      identification_type: formData.identification_type,
-      identification_number: formData.identification_number,
-    }
-    // const payloadNRB = {
-    //   type: formData.identification_type,
-    //   id_number: formData.identification_number,
-    // }
-    const formattedPayload = JSON.stringify(payloadCR)
-    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/client-registry/fetch-client?payload=${formattedPayload}`
-    // const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/nrb-ecitizen-api/nrb-ecitizen-api?id_number=${payloadNRB.id_number}&type=citizen`
+    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=${formData.identification_number}`
 
     try {
+      setIsLoading(true)
       const response = await fetcher(url, 'GET')
       // console.log('Fetched data:', response)
-      if (response.message.total == 0) {
-        setForgotPasswordError('Sorry, this user does not exist.')
-        setStep(4)
+      if (response.message.status == 'error') {
+        setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
+        setProceedToRegister(true)
       }
-      const fullData = response.message.result[0]
-
-      if (fullData.phone == '') {
-        setShowhowUpdateDetailsRedirect(true)
-        return
+      if (response.message.status === 'success') {
+        setUserDataFromCR(response.message.data)
+        onNext()
       }
-
-      const retrievedData = {
-        cr_id: fullData.id,
-        first_name: fullData.first_name,
-        middle_name: fullData.middle_name,
-        last_name: fullData.last_name,
-        gender: fullData.gender,
-        email: fullData.email,
-        phoneNumber: fullData.phone,
-        citizenship: fullData.citizenship,
-        identification_type: fullData.identification_type,
-        identification_number: fullData.identification_number,
-        birth_date: fullData.birth_date,
-      }
-      setUserDataFromCR(retrievedData)
-      // toastNotification('Successfully retrieved data', 'success')
-      setIsLoading(false)
-      onNext()
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
+      setIsLoading(false)
+    } finally {
       setIsLoading(false)
     }
   }
@@ -131,9 +108,11 @@ const IdentityVerificationPassword = ({
   const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
-      <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
-        <CCardHeader className="text-center mb-1">
-          <h2 className="text-2xl mt-2 text-gray-600 font-bold">Reset your AfyaLink account Password</h2>
+      <CCard className="w-full max-w-xl py-4 border-transparent" color="light">
+        <CCardHeader className="text-center mb-1 bg-gray-100 border-transparent">
+          <h2 className="text-2xl mt-2 text-gray-600 font-bold">
+            Reset your AfyaLink account Password
+          </h2>
           <p className="text-gray-600">Enter your identification details below to be verified</p>
         </CCardHeader>
         <CCardBody>
@@ -193,18 +172,18 @@ const IdentityVerificationPassword = ({
               <CFormLabel>
                 {selectedOption === 'National ID' ? 'ID Number' : 'Organization ID'}
               </CFormLabel>
-              
-               <CFormInput
-                  type="text"
-                  {...register('identification_number', { required: true })}
-                  placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
-                  className="w-full p-2  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  style={{
-                    backgroundColor: 'white',
-                    color: '#1f2937', 
-                    borderColor: '#3b82f6',
-                  }}
-                />
+
+              <CFormInput
+                type="text"
+                {...register('identification_number', { required: true })}
+                placeholder={`Enter your ${selectedOption === 'National ID' ? 'ID number' : 'Organization ID'}`}
+                className="w-full p-2  !bg-white dark:!bg-white !text-gray-800 dark:!text-gray-800 border-1 border-blue-500 rounded-md !placeholder-gray-400 dark:!placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                style={{
+                  backgroundColor: 'white',
+                  color: '#1f2937',
+                  borderColor: '#3b82f6',
+                }}
+              />
               {idVerificationError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
                   {idVerificationError.message}
@@ -228,28 +207,47 @@ const IdentityVerificationPassword = ({
               </>
             )}
             {forgotPasswordError && (
-              <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                {forgotPasswordError}
-              </CCallout>
+              <div
+                className="w-full bg-red-100 border-l-4 border-red-500 text-red-700 mt-3 px-4 py-3 rounded-r relative my-1"
+                role="alert"
+              >
+                <div className="flex items-center">
+                  <CIcon icon={cilWarning} className="w-5 h-5 mr-2 flex-shrink-0" />
+                  <span className="block sm:inline">{forgotPasswordError}</span>
+                </div>
+              </div>
             )}
             {!showUpdateDetailsRedirect && (
-              <CButton type="submit" color="primary" className="w-full py-2 mt-4">
-                {isLoading ? (
-                  <>
-                    <CSpinner
-                      size="sm"
-                      variant="grow"
-                      style={{ width: '1.5rem', height: '1.5rem' }}
-                    />
-                  </>
+              <div>
+                {proceedToRegister ? (
+                  <CButton
+                    type="button"
+                    onClick={() => navigate('/register')}
+                    color="primary"
+                    className="w-full py-2 mt-4"
+                  >
+                    Proceed to Register
+                  </CButton>
                 ) : (
-                  'Proceed'
+                  <CButton type="submit" color="primary" className="w-full py-2 mt-4">
+                    {isLoading ? (
+                      <>
+                        <CSpinner
+                          size="sm"
+                          variant="grow"
+                          style={{ width: '1.5rem', height: '1.5rem' }}
+                        />
+                      </>
+                    ) : (
+                      'Proceed'
+                    )}
+                  </CButton>
                 )}
-              </CButton>
+              </div>
             )}
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center">
+        <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
             <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>

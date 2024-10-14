@@ -1,0 +1,47 @@
+import React, { useEffect, useCallback, useState } from 'react'
+import { useAtom } from 'jotai'
+import axios from 'axios'
+import { getCookie } from '@src/components/Cookies'
+import { allTicketsByUserAtom } from '@src/components/atoms/Atoms'
+
+export const useFetchTicketsPerUser = () => {
+  const [allTicketsByUser, setAllTicketsByUser] = useAtom(allTicketsByUserAtom)
+  const [isLoading, setIsLoading] = useState(true)
+  const userEmail = getCookie('loggedInUserEmail')
+
+  const fetchTicketsByUser = useCallback(async () => {
+    setIsLoading(true)
+    try {
+      const response = await axios.get(
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
+        {
+          params: {
+            fields: '["*"]',
+            filters: JSON.stringify([['raised_by', '=', userEmail]]),
+          },
+          headers: {
+            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+          },
+        },
+      )
+      setAllTicketsByUser(response.data.data || [])
+      return response.data.data
+    } catch (error) {
+      console.error('Failed to fetch tickets:', error)
+      return null
+    } finally {
+      setIsLoading(false)
+    }
+  }, [userEmail, setAllTicketsByUser, setIsLoading])
+
+  useEffect(() => {
+    fetchTicketsByUser().finally(() => setIsLoading(false))
+  }, [fetchTicketsByUser])
+
+  return {
+    fetchTicketsByUser,
+    setAllTicketsByUser,
+    allTicketsByUser,
+    isLoading,
+  }
+}

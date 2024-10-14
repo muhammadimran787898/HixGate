@@ -14,12 +14,14 @@ const SignupForm = () => {
     first_name: 'Samantha',
     middle_name: 'Chumantha',
     last_name: 'Klamintha',
-    email: 'britishsam@mail.com',
+    email: 'britishsaman@mail.com',
     phoneNumber: '+254700562291',
     gender: 'Female',
     identification_type: 'National ID',
-    identification_number: '31709830',
+    identification_number: '12345678',
     birth_date: '1995-02-05',
+    system: 'samantha system',
+    organization: 'samantha org',
   })
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
@@ -111,7 +113,7 @@ const SignupForm = () => {
               width: '70%',
             }}
           >
-            <div className="m-auto w-2/3">
+            <div className="m-auto w-1/2 cursor-pointer" onClick={() => navigate('/')}>
               <p className="text-6xl my-4 mx-4 text-white uppercase font-bold leading-snug ">
                 <span className="text-blue-400">AfyaLink</span> PORTAL
               </p>
@@ -122,7 +124,10 @@ const SignupForm = () => {
             </div>
           </div>
           {/* ------------------- CASTLE REGISTRATION PROCESS -------------------*/}
-          <div id="registrationProcess" className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto">
+          <div
+            id="registrationProcess"
+            className="p-0 xl:w-1/2 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
+          >
             {renderStep()}
           </div>
         </div>

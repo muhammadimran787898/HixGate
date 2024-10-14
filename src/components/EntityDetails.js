@@ -18,6 +18,8 @@ import { useAtom } from 'jotai'
 import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
 import { getCookie } from './Cookies'
+import { reloadOrganizationsAtom } from './atoms/Atoms'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -27,6 +29,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
+  const [selectedOrganization, setSelectedOrganization] = useAtom(reloadOrganizationsAtom)
+
   const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
   // console.log(maskedFacilityData)
@@ -72,6 +76,10 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       contact_person_email: data.contact_person_email,
       contact_telephone: contact_phone,
       telephone_no: telephone_no,
+      physical_address: data.physical_address,
+      county: data.county,
+      sub_county: data.sub_county,
+      industry: data.industry,
       user: getCookie('loggedInUserEmail'),
     }
 
@@ -85,13 +93,16 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
-      console.log('API Response:', response)
+
+      // console.log('API Response:', response)
       if (response.status === 200) {
         setCurrentStep(currentStep + 1)
+        setSelectedOrganization(true)
       }
     } catch (error) {
       console.error('Failed to submit faility details:', error)
@@ -113,7 +124,19 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
           <CFormLabel htmlFor="facilityName">Facility Name</CFormLabel>
           <CFormInput type="text" id="facilityName" {...register('facility_name')} readOnly />
         </div>
+
         <div className="mb-3">
+          <CFormLabel htmlFor="facilityName">Industry</CFormLabel>
+          <CFormInput
+            type="text"
+            // value={industry.name}
+            id="industry"
+            {...register('industry')}
+            // readOnly
+          />
+        </div>
+
+        {/* <div className="mb-3">
           <CFormLabel htmlFor="industry">Industry</CFormLabel>
           <Controller
             name="industry"
@@ -138,7 +161,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             )}
           />
           {errors.industry && <CAlert color="danger">{errors.industry.message}</CAlert>}
-        </div>
+        </div> */}
       </div>
       <div className="w-full md:w-1/2 p-2">
         <div className="mb-3">
@@ -159,16 +182,16 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
             <CFormLabel htmlFor="county">County</CFormLabel>
-            <CFormInput type="text" id="county" {...register('county')} readOnly />
+            <CFormInput type="text" id="county" {...register('county')} />
           </div>
           <div className="w-full md:w-1/2 px-2">
             <CFormLabel htmlFor="subCounty">Sub County</CFormLabel>
-            <CFormInput type="text" id="subCounty" {...register('sub_county')} readOnly />
+            <CFormInput type="text" id="subCounty" {...register('sub_county')} />
           </div>
         </div>
         <div className="mb-3">
           <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
-          <CFormTextarea id="physicalAddress" {...register('physical_address')} readOnly rows={2} />
+          <CFormTextarea id="physicalAddress" {...register('physical_address')} rows={2} />
         </div>
       </div>
       <div className="w-full p-2">

@@ -45,11 +45,14 @@ const SignupForm = () => {
     >
       <div className="flex justify-center items-center h-full text-center">
         <div className="flex m-auto justify-center items-center bg-black dark:bg-gray-950 p-8 rounded-lg shadow-lg xl:w-1/2 w-3/4 opacity-90">
-          <div className="hidden md:flex flex-wrap items-center justify-center h-full w-1/2 text-center text-white">
+          <div
+            className="hidden md:flex flex-wrap items-center justify-center h-full w-1/2 text-center text-white cursor-pointer"
+            onClick={() => navigate('/')}
+          >
             <p className="text-4xl my-8 mx-4 uppercase ">
               <span className="text-blue-800">AfyaLink</span> Portal
             </p>
-            <p className="text-lg m-4">
+            <p className="text-xl m-4">
               Accelerate Connectivity of your health facility to the digital superhighway with
               Developer-First HIE APIs
             </p>
