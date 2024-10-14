@@ -2,12 +2,12 @@ import React from 'react'
 import unDrawRedirect from '../assets/undraw/undraw_road_sign_re_3kc3.svg'
 import { CCard, CCardBody, CCardFooter, CCardHeader, CAlert, CButton } from '@coreui/react'
 import { useNavigate } from 'react-router-dom'
-
+import { EXTERNAL_URLS } from '@src/constants/urls'
 const RedirectToAfyangu = () => {
   const navigate = useNavigate()
 
   const afyanguRedirect = () => {
-    window.location.href = 'https://afyayangu.go.ke/#/registration'
+    window.location.href = EXTERNAL_URLS.AFYA_YANGU_REGISTRATION
   }
 
   const loginRedirect = () => {
@@ -18,7 +18,7 @@ const RedirectToAfyangu = () => {
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl shadow-lg rounded-lg" color="light">
         <CCardHeader>
-          <h3 className='text-gray-600'>Account Not Found</h3>
+          <h3 className="text-gray-600">Account Not Found</h3>
         </CCardHeader>
         <CCardBody>
           <div>
@@ -33,11 +33,11 @@ const RedirectToAfyangu = () => {
             <br />
             You can register online at{' '}
             <a
-              href="https://afyayangu.go.ke/#/registration"
+              href={EXTERNAL_URLS.AFYA_YANGU_REGISTRATION}
               target="_blank"
               rel="noopener noreferrer"
             >
-              https://afyayangu.go.ke/#/registration
+              {EXTERNAL_URLS.AFYA_YANGU_REGISTRATION}
             </a>{' '}
             or through our USSD service by dialing <strong>*147#</strong>.
           </CAlert>
