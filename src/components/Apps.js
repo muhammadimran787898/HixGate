@@ -27,7 +27,6 @@ import { cilCheckCircle, cilGlobeAlt, cilArrowCircleRight, cilArrowCircleLeft } 
 import CIcon from '@coreui/icons-react'
 import LandingPageHeader from './LandingPageHeader/LandingPageHeader'
 
-
 const Footer = () => (
   <footer className="bg-light text-dark py-5">
     <CContainer>
@@ -62,16 +61,17 @@ const Apps = () => {
       <div className="w-full text-center my-6 grid ">
         {/* <h1 className="text-gray-600">AFYALINK APPS</h1> */}
         <h2 className="text-xl mt-3 text-gray-900 font-bold">
-          Unlock limitless possibilities and forge connections to a vast universe of <span className="text-[#096bb0]">APIs</span>.
+          Unlock limitless possibilities and forge connections to a vast universe of{' '}
+          <span className="text-[#096bb0]">APIs</span>.
         </h2>
       </div>
-      <div className='w-full md:w-[90%] m-auto'>
+      <div className="w-full md:w-[90%] m-auto">
         <div className="w-full sm:flex relative">
           <div className="w-full sm:w-1/6 sm:min-w-60 top-0 md:relative md:border-s-1 ">
             <AppsCategoryMenu onCategorySelect={setSelectedCategory} />
           </div>
           <div className="w-full sm:w-5/6">
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2'>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2">
               {filteredApps.map((app) => (
                 <AppCard
                   page="my_apps"
@@ -84,9 +84,7 @@ const Apps = () => {
                   bgColor={app.bgColor}
                   className="transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
                 />
-
               ))}
-
             </div>
           </div>
         </div>

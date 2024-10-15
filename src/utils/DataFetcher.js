@@ -56,12 +56,12 @@ const DataFetcher = ({ children }) => {
   const fetchUserOrganizations = async () => {
     try {
       const response = await axios.get(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user?email=${currentUserEmail}`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user?email=${currentUserEmail}`,
-        // { email: currentUserEmail },
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
             Authorization: `Bearer ${await generateJWT()}`,
           },
@@ -88,13 +88,14 @@ const DataFetcher = ({ children }) => {
   const fetchBoardingPassesByUser = async () => {
     try {
       const response = await axios.get(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=${currentUserEmail}`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=${currentUserEmail}`,
         // { email: currentUserEmail },
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
             Authorization: `Bearer ${await generateJWT()}`,
           },
         },
