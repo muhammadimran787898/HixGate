@@ -83,7 +83,7 @@ const ForgotPassword = () => {
         return <RedirectToAfyangu />
 
       default:
-        return null
+        return nullpm
     }
   }
 

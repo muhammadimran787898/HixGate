@@ -1,5 +1,4 @@
-/* eslint-disable react/prop-types */
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toastNotification } from '../utils/ToastNotifications'
 import {
@@ -58,6 +57,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [resendOtp, setResendOtp] = useState(false)
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -66,16 +66,19 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     }
   }, [])
 
-  const handleOtpInputChange = (index, value) => {
-    if (value && index < otpDigits.length - 1) {
-      inputRefs.current[index + 1].focus()
-    }
-    const newOtpDigits = [...otpDigits]
-    newOtpDigits[index] = value
-    setOtpDigits(newOtpDigits)
-  }
+  const handleOtpInputChange = useCallback(
+    (index, value) => {
+      if (value && index < otpDigits.length - 1) {
+        inputRefs.current[index + 1].focus()
+      }
+      const newOtpDigits = [...otpDigits]
+      newOtpDigits[index] = value
+      setOtpDigits(newOtpDigits)
+    },
+    [otpDigits],
+  )
 
-  const handleSendOtp = async () => {
+  const handleSendOtp = useCallback(async () => {
     setIsLoading(true)
     const data = {
       phone: userDataFromCR.phoneNumber,
@@ -101,9 +104,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [userDataFromCR, setSignupError])
 
-  const handleVerifyOtp = async () => {
+  const handleVerifyOtp = useCallback(async () => {
     setIsLoading(true)
     const otp = otpDigits.join('')
     const otpVerificationData = {
@@ -130,12 +133,11 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       setIsLoading(false)
     }
     // setOtpSent(false)
-  }
+  }, [otpDigits, otp_record, setSignupError, onNext])
 
-  const [resendOtp, setResendOtp] = useState(false)
-  const handleExpire = () => {
+  const handleExpire = useCallback(() => {
     setResendOtp(true)
-  }
+  }, [])
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
@@ -237,9 +239,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                     )}
                   </CButton>
                   <div className="mt-3 text-center w-full">
-                    <p>
-                      Haven't received <span className="font-bold">OTP</span>
-                    </p>
+                    <p>{`Haven't received <span className="font-bold">OTP</span>`}</p>
                     <TimeoutCountdown
                       initialMinutes={3}
                       textBeforeCountdownClock="Resend in "

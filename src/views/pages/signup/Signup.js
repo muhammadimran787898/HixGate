@@ -1,12 +1,13 @@
 import '../../../Customcss.css'
 import React, { useState, useEffect } from 'react'
-import IdentityVerification from '../../../components/IdentityVerification'
+import IdentityVerification from '../IdentityVerification'
 import RegistrationInfo from '../../../components/RegistrationInfo'
 import OTPVerification from '../../../components/OTPVerification'
 import RegistrationConfirmation from '../../../components/RegistrationConfirmation'
 import RedirectToAfyangu from '../../../components/RedirectToAfyangu'
 import { getCookie } from '@src/components/Cookies'
 import { useNavigate } from 'react-router-dom'
+import DynamicProcess from '@src/utils/Dynamicformhandling'
 
 const SignupForm = () => {
   const [signupError, setSignupError] = useState('')
@@ -23,7 +24,6 @@ const SignupForm = () => {
     system: 'samantha system',
     organization: 'samantha org',
   })
-  const [step, setStep] = useState(0)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -33,6 +33,7 @@ const SignupForm = () => {
     }
   }, [navigate])
 
+  const [step, setStep] = useState(0)
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
     const handleBeforeUnload = () => {
@@ -128,6 +129,7 @@ const SignupForm = () => {
             id="registrationProcess"
             className="p-0 xl:w-1/2 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
           >
+            <DynamicProcess flowType="signup" data={userDataFromCR} />
             {renderStep()}
           </div>
         </div>

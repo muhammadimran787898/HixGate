@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
-import { toastNotification } from '../utils/ToastNotifications'
+
 import {
   CCard,
   CCardBody,
@@ -19,12 +19,13 @@ import {
   CSpinner,
 } from '@coreui/react'
 import 'tailwindcss/tailwind.css'
-import { cilCheckCircle, cilWarning } from '@coreui/icons'
+import { cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import RegisterFormfooter from './registerFormfooter'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -36,29 +37,35 @@ const encodedCredentials = btoa(
 
 const crFetchClientAuth = `Basic ${encodedCredentials}`
 
-const fetcher = async (url, method = 'GET', body = null) => {
-  try {
-    const isClientRegistry = url.includes('client-registry')
+const fetcher = useCallback(
+  async (url, method = 'GET', body = null) => {
+    try {
+      const isClientRegistry = url.includes('client-registry')
 
-    const headers = {
-      'Content-Type': 'application/json',
-      // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
-      Authorization: `Bearer ${await generateJWT()}`,
+      // Memoizing headers to avoid re-creating them on every call
+      const headers = await useMemo(
+        async () => ({
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${await generateJWT()}`,
+        }),
+        [isClientRegistry],
+      )
+
+      const response = await axios({
+        method,
+        url,
+        headers,
+        data: body,
+      })
+
+      return response.data
+    } catch (error) {
+      console.error('Error fetching data:', error)
+      throw error
     }
-
-    const response = await axios({
-      method,
-      url,
-      headers,
-      data: body,
-    })
-
-    return response.data
-  } catch (error) {
-    console.error('Error fetching data:', error)
-    throw error
-  }
-}
+  },
+  [], // Dependencies for the useCallback, currently empty if you don't need to track external variables
+)
 
 const IdentityVerification = ({
   onNext,
@@ -70,7 +77,6 @@ const IdentityVerification = ({
 }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
-  const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToLogin, setProceedToLogin] = useState(false)
@@ -153,11 +159,12 @@ const IdentityVerification = ({
     }
   }
 
+  const handleProceedForOrganization = (data) => {}
+
   useEffect(() => {
     setSignupError('')
   }, [])
 
-  const handleProceedForOrganization = (data) => {}
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
@@ -297,14 +304,7 @@ const IdentityVerification = ({
             )}
           </CForm>
         </CCardBody>
-        <CCardFooter className="text-center border-transparent bg-gray-100">
-          <p className="text-gray-600">
-            Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
-            </span>
-          </p>
-        </CCardFooter>
+        <RegisterFormfooter />
       </CCard>
     </div>
   )
