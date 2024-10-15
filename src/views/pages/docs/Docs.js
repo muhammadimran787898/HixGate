@@ -90,7 +90,7 @@ const Docs = () => {
     </ul>
   )
 
-  const apidocumentationurl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/kenyahiedocs.json`
+  const apidocumentationurl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/docs.json`
 
   const specUrl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/kenyahie.json`
 

@@ -93,6 +93,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
             // Authorization: `Basic ${encodedCredentials}`,
             Authorization: `Bearer ${await generateJWT()}`,
           },
