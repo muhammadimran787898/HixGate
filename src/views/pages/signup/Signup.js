@@ -33,7 +33,6 @@ const SignupForm = () => {
     }
   }, [navigate])
 
-  const [step, setStep] = useState(0)
   // Reset step when navigating away or forward/back in the browser
   useEffect(() => {
     const handleBeforeUnload = () => {
@@ -45,58 +44,58 @@ const SignupForm = () => {
     }
   }, [])
 
-  const nextStep = () => {
-    setStep(step + 1)
-  }
+  // const nextStep = () => {
+  //   setStep(step + 1)
+  // }
 
-  const prevStep = () => {
-    if (step > 0) {
-      setStep(step - 1)
-    }
-  }
+  // const prevStep = () => {
+  //   if (step > 0) {
+  //     setStep(step - 1)
+  //   }
+  // }
 
-  const renderStep = () => {
-    switch (step) {
-      case 0:
-        return <RegistrationInfo onNext={nextStep} />
-      case 1:
-        return (
-          <IdentityVerification
-            onNext={nextStep}
-            onPrev={prevStep}
-            setUserDataFromCR={setUserDataFromCR}
-            signupError={signupError}
-            setSignupError={setSignupError}
-            step={step}
-            setStep={setStep}
-          />
-        )
-      case 2:
-        return (
-          <OTPVerification
-            onNext={nextStep}
-            onPrev={prevStep}
-            userDataFromCR={userDataFromCR}
-            signupError={signupError}
-            setSignupError={setSignupError}
-          />
-        )
-      case 3:
-        return (
-          <RegistrationConfirmation
-            userDataFromCR={userDataFromCR}
-            setUserDataFromCR={setUserDataFromCR}
-            signupError={signupError}
-            setSignupError={setSignupError}
-          />
-        )
-      case 4:
-        return <RedirectToAfyangu />
+  // const renderStep = () => {
+  //   switch (step) {
+  //     case 0:
+  //       return <RegistrationInfo onNext={nextStep} />
+  //     case 1:
+  //       return (
+  //         <IdentityVerification
+  //           onNext={nextStep}
+  //           onPrev={prevStep}
+  //           setUserDataFromCR={setUserDataFromCR}
+  //           signupError={signupError}
+  //           setSignupError={setSignupError}
+  //           step={step}
+  //           setStep={setStep}
+  //         />
+  //       )
+  //     case 2:
+  //       return (
+  //         <OTPVerification
+  //           onNext={nextStep}
+  //           onPrev={prevStep}
+  //           userDataFromCR={userDataFromCR}
+  //           signupError={signupError}
+  //           setSignupError={setSignupError}
+  //         />
+  //       )
+  //     case 3:
+  //       return (
+  //         <RegistrationConfirmation
+  //           userDataFromCR={userDataFromCR}
+  //           setUserDataFromCR={setUserDataFromCR}
+  //           signupError={signupError}
+  //           setSignupError={setSignupError}
+  //         />
+  //       )
+  //     case 4:
+  //       return <RedirectToAfyangu />
 
-      default:
-        return null
-    }
-  }
+  //     default:
+  //       return null
+  //   }
+  // }
 
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
@@ -129,7 +128,6 @@ const SignupForm = () => {
             id="registrationProcess"
             className="p-0 xl:w-1/2 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
           >
-            <DynamicProcess flowType="signup" data={userDataFromCR} />
             {renderStep()}
           </div>
         </div>

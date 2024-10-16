@@ -26,7 +26,6 @@ import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
-
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
 const CR_USERNAME = import.meta.env.VITE_CR_USERNAME

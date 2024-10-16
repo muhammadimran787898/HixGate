@@ -1,7 +1,7 @@
 import React from 'react'
 import unDrawRedirect from '../assets/undraw/undraw_road_sign_re_3kc3.svg'
 import { CCard, CCardBody, CCardFooter, CCardHeader, CAlert, CButton } from '@coreui/react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const RedirectToAfyangu = () => {
   const navigate = useNavigate()
@@ -32,20 +32,20 @@ const RedirectToAfyangu = () => {
             Please proceed to the Afyangu portal to create your account. <br />
             <br />
             You can register online at{' '}
-            <a
+            <Link
               href="https://afyayangu.go.ke/#/registration"
               target="_blank"
               rel="noopener noreferrer"
             >
               https://afyayangu.go.ke/#/registration
-            </a>{' '}
+            </Link>{' '}
             or through our USSD service by dialing <strong>*147#</strong>.
           </CAlert>
           <CCardFooter className="text-center mt-4">
             <p className="text-gray-600">
               Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
+              <span className="text-blue-600 cursor-pointer">
+                <Link href="/login">Sign In</Link>
               </span>
             </p>
           </CCardFooter>

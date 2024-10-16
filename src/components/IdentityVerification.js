@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
 
@@ -82,7 +81,7 @@ const IdentityVerification = ({
   const [proceedToLogin, setProceedToLogin] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
-  const [url, setUrl] = useState(null)
+  // const [url, setUrl] = useState(null)
   const navigate = useNavigate()
 
   const handleOptionChange = (option) => {
@@ -117,7 +116,7 @@ const IdentityVerification = ({
           const response = await fetcher(url, 'GET')
           if (response.message.total == 0) {
             setSignupError('Sorry, this user does not exist.')
-            setStep(4)
+            setStep(4)5
           }
           const fullData = response.message.result[0]
 
@@ -333,3 +332,5 @@ export default IdentityVerification
 </CFormText>
 </div> */
 }
+
+

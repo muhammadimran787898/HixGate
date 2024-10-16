@@ -10,12 +10,32 @@ import { cardsData } from '../dummyData/dummyData'
 const AuthorizedAPIs = () => {
   const [showCredentials, setShowCredentials] = useState({})
 
-
   const handleShowCredentials = (index) => {
     setShowCredentials((prevState) => ({
       ...prevState,
       [index]: !prevState[index],
     }))
+  }
+
+  const CopyToClipboard = ({ card }) => {
+    // Function to copy text to clipboard
+    const handleCopy = async () => {
+      try {
+        await navigator.clipboard.writeText(card.apiKey) // Copy to clipboard
+        toastNotification('Successfully copied to clipboard!', 'success') // Show success notification
+      } catch (error) {
+        toastNotification('Failed to copy to clipboard', 'error') // Show error notification in case of failure
+      }
+    }
+
+    return (
+      <CIcon
+        icon={cilCopy}
+        height={15}
+        style={{ cursor: 'pointer', marginLeft: '5px' }}
+        onClick={handleCopy} // Call handleCopy when clicked
+      />
+    )
   }
 
   return (
@@ -108,7 +128,8 @@ const AuthorizedAPIs = () => {
                         {showCredentials[index]
                           ? card.apiSecret
                           : card.apiSecret.substring(0, 3) + '...'}
-                        <CopyToClipboard text={card.apiSecret}>
+                        <CopyToClipboard text={card.apiSecret} />
+                        {/* <CopyToClipboard text={card.apiSecret}>
                           <CIcon
                             icon={cilCopy}
                             height={15}
@@ -117,7 +138,7 @@ const AuthorizedAPIs = () => {
                               toastNotification('Successfully copied to clipboard!', 'success')
                             }
                           />
-                        </CopyToClipboard>
+                        </CopyToClipboard> */}
                       </CCardText>
                       <CCardText className="text-left">
                         <strong>Licensed sub-entities :</strong> {card.subEntities.length}
