@@ -17,27 +17,6 @@ const AuthorizedAPIs = () => {
     }))
   }
 
-<<<<<<< HEAD
-  const CopyToClipboard = ({ card }) => {
-    // Function to copy text to clipboard
-    const handleCopy = async () => {
-      try {
-        await navigator.clipboard.writeText(card.apiKey) // Copy to clipboard
-        toastNotification('Successfully copied to clipboard!', 'success') // Show success notification
-      } catch (error) {
-        toastNotification('Failed to copy to clipboard', 'error') // Show error notification in case of failure
-      }
-    }
-
-    return (
-      <CIcon
-        icon={cilCopy}
-        height={15}
-        style={{ cursor: 'pointer', marginLeft: '5px' }}
-        onClick={handleCopy} // Call handleCopy when clicked
-      />
-    )
-=======
   const handleCopy = (card) => {
     try {
       navigator.clipboard.writeText(card.apiKey) // Copy to clipboard
@@ -45,7 +24,6 @@ const AuthorizedAPIs = () => {
     } catch (error) {
       toastNotification('Failed to copy to clipboard', 'error') // Show error notification in case of failure
     }
->>>>>>> 893b5a1 (optimization & enhanced)
   }
 
   return (
@@ -122,7 +100,7 @@ const AuthorizedAPIs = () => {
                       <CCardText>
                         <strong>API Key:</strong>{' '}
                         {showCredentials[index] ? card.apiKey : card.apiKey.substring(0, 3) + '...'}
-                        {/* <CopyToClipboard text={card.apiKey}>
+                        <CopyToClipboard text={card.apiKey}>
                           <CIcon
                             icon={cilCopy}
                             height={15}
@@ -131,13 +109,7 @@ const AuthorizedAPIs = () => {
                               toastNotification('Successfully copied to clipboard!', 'success')
                             }
                           />
-                        </CopyToClipboard> */}
-                        <CIcon
-                          icon={cilCopy}
-                          height={15}
-                          style={{ cursor: 'pointer', marginLeft: '5px' }}
-                          onClick={() => handleCopy(card)} // Call handleCopy when clicked
-                        />
+                        </CopyToClipboard>
                       </CCardText>
                       <CCardText>
                         <strong>APIs Secret:</strong>{' '}
