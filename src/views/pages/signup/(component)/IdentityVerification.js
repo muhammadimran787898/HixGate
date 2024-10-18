@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
-<<<<<<< HEAD:src/components/IdentityVerification.js
-
-=======
 import { toastNotification } from '../../../../utils/ToastNotifications'
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 import {
   CCard,
   CCardBody,
@@ -29,11 +25,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../../../../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
-<<<<<<< HEAD:src/components/IdentityVerification.js
-import RegisterFormfooter from './registerFormfooter'
-=======
 import { fetcher } from '@src/lib/fetcher'
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -45,37 +37,6 @@ const encodedCredentials = btoa(
 
 const crFetchClientAuth = `Basic ${encodedCredentials}`
 
-<<<<<<< HEAD:src/components/IdentityVerification.js
-const fetcher = useCallback(
-  async (url, method = 'GET', body = null) => {
-    try {
-      const isClientRegistry = url.includes('client-registry')
-
-      // Memoizing headers to avoid re-creating them on every call
-      const headers = await useMemo(
-        async () => ({
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${await generateJWT()}`,
-        }),
-        [isClientRegistry],
-      )
-
-      const response = await axios({
-        method,
-        url,
-        headers,
-        data: body,
-      })
-
-      return response.data
-    } catch (error) {
-      console.error('Error fetching data:', error)
-      throw error
-    }
-  },
-  [], // Dependencies for the useCallback, currently empty if you don't need to track external variables
-)
-=======
 // const fetcher = async (url, method = 'GET', body = null) => {
 //   try {
 //     const isClientRegifstry = url.includes('client-registry')
@@ -99,7 +60,6 @@ const fetcher = useCallback(
 //     throw error
 //   }
 // }
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 
 const IdentityVerification = ({
   onNext,
@@ -151,7 +111,7 @@ const IdentityVerification = ({
           const response = await fetcher(url, 'GET')
           if (response.message.total == 0) {
             setSignupError('Sorry, this user does not exist.')
-            setStep(4)5
+            setStep(4)
           }
           const fullData = response.message.result[0]
 
@@ -193,18 +153,13 @@ const IdentityVerification = ({
     }
   }
 
-  const handleProceedForOrganization = (data) => {}
-
   useEffect(() => {
     setSignupError('')
   }, [])
 
-<<<<<<< HEAD:src/components/IdentityVerification.js
-=======
   const handleProceedForOrganization = (data) => {
     console.log(data)
   }
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
@@ -344,9 +299,6 @@ const IdentityVerification = ({
             )}
           </CForm>
         </CCardBody>
-<<<<<<< HEAD:src/components/IdentityVerification.js
-        <RegisterFormfooter />
-=======
         <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?
@@ -357,7 +309,6 @@ const IdentityVerification = ({
             </span>
           </p>
         </CCardFooter>
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
       </CCard>
     </div>
   )
@@ -386,5 +337,3 @@ export default React.memo(IdentityVerification)
 </CFormText>
 </div> */
 }
-
-

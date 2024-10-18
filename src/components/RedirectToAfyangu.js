@@ -45,13 +45,7 @@ const RedirectToAfyangu = () => {
             <p className="text-gray-600">
               Already have an account?{' '}
               <span className="text-blue-600 cursor-pointer">
-<<<<<<< HEAD
                 <Link href="/login">Sign In</Link>
-=======
-                <Link to="/login" className="mx-2 text-base">
-                  Sign In
-                </Link>
->>>>>>> 893b5a1 (optimization & enhanced)
               </span>
             </p>
           </CCardFooter>

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-export const baseURL = `${process.env.PUBLIC_API_ADDRESS}`
-=======
 // export const baseURL = `${process.env.PUBLIC_API_ADDRESS}`
->>>>>>> 893b5a1 (optimization & enhanced)
 
 export const fetcher = async (url, options) => {
   const { method = 'GET', data, token, formData } = options || {}
@@ -10,10 +6,7 @@ export const fetcher = async (url, options) => {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
-<<<<<<< HEAD
-=======
       'Content-Type': 'application/json',
->>>>>>> 893b5a1 (optimization & enhanced)
     },
     cache: 'no-store',
   }
@@ -29,11 +22,7 @@ export const fetcher = async (url, options) => {
 
   try {
     // Make the fetch request
-<<<<<<< HEAD
-    let response = await fetch(`${baseURL}api/${url}`, reqOptions)
-=======
     let response = await fetch(`${url}`, reqOptions)
->>>>>>> 893b5a1 (optimization & enhanced)
     console.log('From Fetcher ===>>>', response)
 
     // Try parsing the response as JSON

@@ -244,13 +244,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
                     )}
                   </CButton>
                   <div className="mt-3 text-center w-full">
-<<<<<<< HEAD:src/components/OTPVerification.js
-                    <p>{`Haven't received <span className="font-bold">OTP</span>`}</p>
-=======
                     <p>
                       Haven t received <span className="font-bold">OTP</span>
                     </p>
->>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/OTPVerification.js
                     <TimeoutCountdown
                       initialMinutes={3}
                       textBeforeCountdownClock="Resend in "
