@@ -24,6 +24,8 @@ import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from './Cookies'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { useGlobalData } from '@src/GlobalDataContext'
+import { ENDPOINTS } from '@src/api/apiConfig'
+import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -33,6 +35,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     useGlobalData()
   const [isLoading, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
+  const createBoardingPass = useCreateBoardingPass()
+
   const {
     control,
     handleSubmit,
@@ -46,25 +50,27 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
-  const createBoardingPass = async (newBoardingPassData) => {
+  const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
       interoperability_layer: 'OpenHIM-Production',
     }
     try {
       setIsLoading(true)
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
-        editedNewBoardingPassData,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
+      // const response = await axios.post(
+      //   // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+      //   `${ENDPOINTS.CREATE_BOARDING_PASS}`,
+      //   editedNewBoardingPassData,
+      //   {
+      //     headers: {
+      //       // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+      //       // Authorization: `Basic ${encodedCredentials}`,
+      //       Authorization:  `Bearer ${await generateJWT()}`,
+      //     },
+      //   },
+      // )
+      const response = await createBoardingPass(editedNewBoardingPassData)
+      console.log('responce', response)
       // console.log(response.data.message.slice(-1)[0])
       const newBoardingPass = response.data.message.slice(-1)[0]
       setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
@@ -113,7 +119,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     }
     // console.log(formattedData)
 
-    createBoardingPass(formattedData)
+    createNewBoardingPass(formattedData)
   }
 
   const validateUrl = (value) => {
