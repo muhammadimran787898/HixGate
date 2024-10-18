@@ -1,13 +1,10 @@
-import '../../../Customcss.css'
 import React, { useState, useEffect } from 'react'
-import IdentityVerificationPassword from '../../../components/IdentityVerificationPassword'
-import OTPVerificationPassword from '../../../components/OTPVerificationPassword'
-import ResetPasswordPage from '@src/components/ResetPasswordPage'
-import RedirectToAfyangu from '../../../components/RedirectToAfyangu'
 import { getCookie } from '@src/components/Cookies'
 import { useNavigate } from 'react-router-dom'
+import ForgotStep from './ForgotStep'
 
 const ForgotPassword = () => {
+<<<<<<< HEAD
   const [forgotPasswordError, setForgotPasswordError] = useState('')
 
   const [userDataFromCR, setUserDataFromCR] = useState({
@@ -87,6 +84,8 @@ const ForgotPassword = () => {
     }
   }
 
+=======
+>>>>>>> 893b5a1 (optimization & enhanced)
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
       <div className="flex justify-center items-center h-full text-center">
@@ -118,7 +117,7 @@ const ForgotPassword = () => {
             id="registrationProcess"
             className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
           >
-            {renderStep()}
+            <ForgotStep />
           </div>
         </div>
       </div>
@@ -126,4 +125,4 @@ const ForgotPassword = () => {
   )
 }
 
-export default ForgotPassword
+export default React.memo(ForgotPassword)

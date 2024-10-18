@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+import { Link } from 'react-router-dom'
 import {
   CCard,
   CCardBody,
@@ -17,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import TimeoutCountdown from './TimeoutCountdown'
+import maskData from '../../../../components/DataMasking'
+import { extractUserError } from '../../../../utils/ExractErrors'
+import TimeoutCountdown from '../../../../components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
@@ -42,7 +43,7 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }) => {
+const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, setStep }) => {
   const phone = userDataFromCR.phoneNumber
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
@@ -125,6 +126,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         onNext()
+
+        setResendOtp(3)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
@@ -241,7 +244,13 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                     )}
                   </CButton>
                   <div className="mt-3 text-center w-full">
+<<<<<<< HEAD:src/components/OTPVerification.js
                     <p>{`Haven't received <span className="font-bold">OTP</span>`}</p>
+=======
+                    <p>
+                      Haven t received <span className="font-bold">OTP</span>
+                    </p>
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/OTPVerification.js
                     <TimeoutCountdown
                       initialMinutes={3}
                       textBeforeCountdownClock="Resend in "
@@ -286,8 +295,10 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
           <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
             <p className="text-gray-600">
               Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
+              <span className="text-blue-600 cursor-pointer">
+                <Link to="/login" className="mx-2 text-base">
+                  Sign In
+                </Link>
               </span>
             </p>
           </CCardFooter>
@@ -297,4 +308,4 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   )
 }
 
-export default OTPVerification
+export default React.memo(OTPVerification)

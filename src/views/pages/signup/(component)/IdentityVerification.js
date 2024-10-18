@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
+<<<<<<< HEAD:src/components/IdentityVerification.js
 
+=======
+import { toastNotification } from '../../../../utils/ToastNotifications'
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 import {
   CCard,
   CCardBody,
@@ -17,14 +21,19 @@ import {
   CFormCheck,
   CSpinner,
 } from '@coreui/react'
+import { Link } from 'react-router-dom'
 import 'tailwindcss/tailwind.css'
 import { cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { extractUserError } from '../utils/ExractErrors'
+import { extractUserError } from '../../../../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
+<<<<<<< HEAD:src/components/IdentityVerification.js
 import RegisterFormfooter from './registerFormfooter'
+=======
+import { fetcher } from '@src/lib/fetcher'
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -36,6 +45,7 @@ const encodedCredentials = btoa(
 
 const crFetchClientAuth = `Basic ${encodedCredentials}`
 
+<<<<<<< HEAD:src/components/IdentityVerification.js
 const fetcher = useCallback(
   async (url, method = 'GET', body = null) => {
     try {
@@ -65,6 +75,31 @@ const fetcher = useCallback(
   },
   [], // Dependencies for the useCallback, currently empty if you don't need to track external variables
 )
+=======
+// const fetcher = async (url, method = 'GET', body = null) => {
+//   try {
+//     const isClientRegifstry = url.includes('client-registry')
+
+//     const headers = {
+//       'Content-Type': 'application/json',
+//       // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+//       Authorization: `Bearer ${await generateJWT()}`,
+//     }
+
+//     const response = await axios({
+//       method,
+//       url,
+//       headers,
+//       data: body,
+//     })
+
+//     return response.data
+//   } catch (error) {
+//     console.error('Error fetching data:', error)
+//     throw error
+//   }
+// }
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
 
 const IdentityVerification = ({
   onNext,
@@ -164,6 +199,12 @@ const IdentityVerification = ({
     setSignupError('')
   }, [])
 
+<<<<<<< HEAD:src/components/IdentityVerification.js
+=======
+  const handleProceedForOrganization = (data) => {
+    console.log(data)
+  }
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
@@ -303,13 +344,26 @@ const IdentityVerification = ({
             )}
           </CForm>
         </CCardBody>
+<<<<<<< HEAD:src/components/IdentityVerification.js
         <RegisterFormfooter />
+=======
+        <CCardFooter className="text-center border-transparent bg-gray-100">
+          <p className="text-gray-600">
+            Already have an account?
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
+            </span>
+          </p>
+        </CCardFooter>
+>>>>>>> 893b5a1 (optimization & enhanced):src/views/pages/signup/(component)/IdentityVerification.js
       </CCard>
     </div>
   )
 }
 
-export default IdentityVerification
+export default React.memo(IdentityVerification)
 
 // PHONE NUMBER INPUT
 {

@@ -20,6 +20,11 @@ module.exports = {
   rules: {
     'react/prop-types': 'off',
     'no-unused-vars': 'off',
+<<<<<<< HEAD
+=======
+    'react/jsx-uses-react': 'error',
+    'react/jsx-uses-vars': 'error',
+>>>>>>> 893b5a1 (optimization & enhanced)
 
     // Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
     // e.g. "@typescript-eslint/explicit-function-return-type": "off",

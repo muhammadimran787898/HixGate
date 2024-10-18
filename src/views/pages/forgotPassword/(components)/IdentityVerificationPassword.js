@@ -22,7 +22,9 @@ import 'tailwindcss/tailwind.css'
 import { cilCheckCircle, cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
+import { fetcher } from '@src/components/CustomFetcher'
+
+import { useNavigate, Link } from 'react-router-dom'
 import { extractUserError } from '../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
@@ -32,24 +34,24 @@ const CR_USERNAME = import.meta.env.VITE_CR_USERNAME
 const CR_PASSWORD = import.meta.env.VITE_CR_PASSWORD
 const encodedCredentials = btoa(`${CR_USERNAME}:${CR_PASSWORD}`)
 
-const fetcher = async (url, method = 'GET', body = null) => {
-  try {
-    const response = await axios({
-      method,
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-        // Authorization: `Basic ${encodedCredentials}`,
-        Authorization: `Bearer ${await generateJWT()}`,
-      },
-    })
-    return response.data
-  } catch (error) {
-    console.error('Error fetching data:', error)
-    throw error
-  }
-}
+// const fetcher = async (url, method = 'GET', body = null) => {
+//   try {
+//     const response = await axios({
+//       method,
+//       url,
+//       headers: {
+//         'Content-Type': 'application/json',
+//         // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+//         // Authorization: `Basic ${encodedCredentials}`,
+//         Authorization: `Bearer ${await generateJWT()}`,
+//       },
+//     })
+//     return response.data
+//   } catch (error) {
+//     console.error('Error fetching data:', error)
+//     throw error
+//   }
+// }
 
 const IdentityVerificationPassword = ({
   onNext,
@@ -249,8 +251,10 @@ const IdentityVerificationPassword = ({
         <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>
@@ -259,7 +263,7 @@ const IdentityVerificationPassword = ({
   )
 }
 
-export default IdentityVerificationPassword
+export default React.memo(IdentityVerificationPassword)
 
 // PHONE NUMBER INPUT
 {
