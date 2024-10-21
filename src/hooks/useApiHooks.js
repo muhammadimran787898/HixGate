@@ -4,10 +4,16 @@ import { ENDPOINTS } from '@src/api/apiConfig'
 
 const fetcher = (url) => axiosInstance.get(url).then((res) => res.data)
 
+const swrOptions = {
+  revalidateOnFocus: false,
+  revalidateOnReconnect: false,
+  refreshInterval: 0,
+}
 export const useFetchUserOrganizations = (email) => {
   const { data, error, isLoading } = useSWR(
     email ? `${ENDPOINTS.HIXGATE_FETCH_FACILITIES}${email}` : null,
     fetcher,
+    swrOptions,
   )
 
   return {
@@ -21,6 +27,7 @@ export const useFetchBoardingPassesByUser = (email) => {
   const { data, error, isLoading } = useSWR(
     email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS}${email}` : null,
     fetcher,
+    swrOptions,
   )
 
   return {
@@ -34,6 +41,7 @@ export const useFetchCurrentUserDetails = (email) => {
   const { data, error } = useSWR(
     email ? `${ENDPOINTS.FETCH_CURRENT_USER_DETAILS}${email}` : null,
     fetcher,
+    swrOptions,
   )
 
   return {
