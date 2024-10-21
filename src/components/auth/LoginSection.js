@@ -1,4 +1,3 @@
-import '@src/Customcss.css'
 import { Link } from 'react-router-dom'
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
@@ -82,7 +81,7 @@ const LoginSection = ({ setShowLoginModal }) => {
     setShowPassword(!showPassword)
   }
   return (
-    <div className="bg-gray-100 h-full align-middle items-center flex overflow-auto w-full m-auto">
+    <div className="  bg-gray-100 h-full align-middle items-center flex overflow-auto w-full m-auto">
       <div className="bg-gray-100 w-full max-w-xl p-2 m-auto">
         <div className="m-3">
           <div className="text-center mb-4 ">

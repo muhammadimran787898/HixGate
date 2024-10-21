@@ -25,7 +25,7 @@ import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '../../../../utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
-import { fetcher } from '@src/lib/fetcher'
+// import { fetcher } from '@src/lib/fetcher'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -37,29 +37,29 @@ const encodedCredentials = btoa(
 
 const crFetchClientAuth = `Basic ${encodedCredentials}`
 
-// const fetcher = async (url, method = 'GET', body = null) => {
-//   try {
-//     const isClientRegifstry = url.includes('client-registry')
+const fetcher = async (url, method = 'GET', body = null) => {
+  try {
+    const isClientRegifstry = url.includes('client-registry')
 
-//     const headers = {
-//       'Content-Type': 'application/json',
-//       // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
-//       Authorization: `Bearer ${await generateJWT()}`,
-//     }
+    const headers = {
+      'Content-Type': 'application/json',
+      // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+      Authorization: `Bearer ${await generateJWT()}`,
+    }
 
-//     const response = await axios({
-//       method,
-//       url,
-//       headers,
-//       data: body,
-//     })
+    const response = await axios({
+      method,
+      url,
+      headers,
+      data: body,
+    })
 
-//     return response.data
-//   } catch (error) {
-//     console.error('Error fetching data:', error)
-//     throw error
-//   }
-// }
+    return response.data
+  } catch (error) {
+    console.error('Error fetching data:', error)
+    throw error
+  }
+}
 
 const IdentityVerification = ({
   onNext,

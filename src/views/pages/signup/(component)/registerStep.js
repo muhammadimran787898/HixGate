@@ -23,15 +23,15 @@ export default function RegisterStep() {
   const [step, setStep] = useState(0)
 
   // Reset step when navigating away or forward/back in the browser
-  // useEffect(() => {
-  //   const handleBeforeUnload = () => {
-  //     setStep(0)
-  //   }
-  //   window.addEventListener('beforeunload', handleBeforeUnload)
-  //   return () => {
-  //     window.removeEventListener('beforeunload', handleBeforeUnload)
-  //   }
-  // }, [])
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      setStep(0)
+    }
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+    }
+  }, [])
 
   const nextStep = () => {
     setStep(step + 1)
