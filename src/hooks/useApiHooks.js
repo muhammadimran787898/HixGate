@@ -32,7 +32,7 @@ export const useFetchBoardingPassesByUser = (email) => {
 
 export const useFetchCurrentUserDetails = (email) => {
   const { data, error } = useSWR(
-    email ? `${ENDPOINTS.HIE_CLIENT}/hixgate-fetch-hie-developer?email=${email}` : null,
+    email ? `${ENDPOINTS.FETCH_CURRENT_USER_DETAILS}${email}` : null,
     fetcher,
   )
 
