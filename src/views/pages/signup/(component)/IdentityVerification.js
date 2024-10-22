@@ -38,29 +38,29 @@ const encodedCredentials = btoa(
 
 const crFetchClientAuth = `Basic ${encodedCredentials}`
 
-// const fetcher = async (url, method = 'GET', body = null) => {
-//   try {
-//     const isClientRegifstry = url.includes('client-registry')
+const fetcher = async (url, method = 'GET', body = null) => {
+  try {
+    const isClientRegifstry = url.includes('client-registry')
 
-//     const headers = {
-//       'Content-Type': 'application/json',
-//       // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
-//       Authorization: `Bearer ${await generateJWT()}`,
-//     }
+    const headers = {
+      'Content-Type': 'application/json',
+      // Authorization: isClientRegistry ? crFetchClientAuth : `Bearer ${await generateJWT()}`,
+      Authorization: `Bearer ${await generateJWT()}`,
+    }
 
-//     const response = await axios({
-//       method,
-//       url,
-//       headers,
-//       data: body,
-//     })
+    const response = await axios({
+      method,
+      url,
+      headers,
+      data: body,
+    })
 
-//     return response.data
-//   } catch (error) {
-//     console.error('Error fetching data:', error)
-//     throw error
-//   }
-// }
+    return response.data
+  } catch (error) {
+    console.error('Error fetching data:', error)
+    throw error
+  }
+}
 
 const IdentityVerification = ({
   onNext,

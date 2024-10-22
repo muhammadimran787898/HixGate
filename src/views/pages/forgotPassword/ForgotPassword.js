@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { getCookie } from '@src/components/Cookies'
 import { useNavigate } from 'react-router-dom'
-import ForgotStep from './ForgotStep'
+import ForgotStep from './(components)/stepForgotpassword'
 
 const ForgotPassword = () => {
   return (
