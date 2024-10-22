@@ -40,8 +40,8 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         { facility_code: data.facilityCode },
         {
           headers: {
-            Authorization: `Basic ${encodedCredentials}`,
-            // Authorization: `Bearer ${await generateJWT()}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
