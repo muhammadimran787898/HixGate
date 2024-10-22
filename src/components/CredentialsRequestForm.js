@@ -53,8 +53,11 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
-      interoperability_layer: 'OpenHIM-Production',
+      // interoperability_layer: 'OpenHIM-Production',
+      interoperability_layer: 'APISix-Sandbox',
+      consumer_group: 'Standard',
     }
+    console.log(editedNewBoardingPassData)
     try {
       setIsLoading(true)
       // const response = await axios.post(
@@ -113,9 +116,10 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     const formattedData = {
       ...data,
       system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      authorization_type: 'P',
+      // authorization_type: 'P',
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
+      authorization_type: data.environment_type,
     }
     // console.log(formattedData)
 
@@ -135,6 +139,27 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       <div className="my-2 mt-2 text-left">
         <div className="flex flex-wrap -mx-2">
           {/* Organization field */}
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="environment_type">
+              Environment Type<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="environment_type"
+              control={control}
+              defaultValue=""
+              rules={{ required: 'Environment type is required' }}
+              render={({ field }) => (
+                <CFormSelect id="environment_type" {...field}>
+                  <option value="">Select environment type</option>
+                  <option value="U">UAT</option>
+                  <option value="P">PROD</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.environment_type && (
+              <span className="text-red-500">{errors.environment_type.message}</span>
+            )}
+          </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="organization">
               Facility<span className="text-red-600 text-md">*</span>
@@ -159,7 +184,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.organization.message}</span>
             )}
           </div>
+        </div>
 
+        <div className="flex flex-wrap -mx-2">
           {/* System Dropdown field */}
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
@@ -185,9 +212,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
-        </div>
-
-        <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -208,36 +232,35 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             />
             {errors.package && <span className="text-red-500">{errors.package.message}</span>}
           </div>
-
-          {/* System Installation Check */}
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_installed">
-              Do you have this system installed?
-              <span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="system_installed"
-              control={control}
-              rules={{ required: 'This information is required' }}
-              render={({ field }) => (
-                <CFormSelect
-                  id="system_installed"
-                  {...field}
-                  onChange={(e) => {
-                    field.onChange(e)
-                    setIsSystemInstalled(e.target.value === 'true')
-                  }}
-                >
-                  <option value="">Select an option</option>
-                  <option value="true">Yes</option>
-                  <option value="false">No</option>
-                </CFormSelect>
-              )}
-            />
-            {errors.system_installed && (
-              <span className="text-red-500">{errors.system_installed.message}</span>
+        </div>
+        {/* System Installation Check */}
+        <div className="w-full md:w-1/2 px-2 mb-4">
+          <CFormLabel htmlFor="system_installed">
+            Do you have this system installed?
+            <span className="text-red-600 text-md">*</span>
+          </CFormLabel>
+          <Controller
+            name="system_installed"
+            control={control}
+            rules={{ required: 'This information is required' }}
+            render={({ field }) => (
+              <CFormSelect
+                id="system_installed"
+                {...field}
+                onChange={(e) => {
+                  field.onChange(e)
+                  setIsSystemInstalled(e.target.value === 'true')
+                }}
+              >
+                <option value="">Select an option</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </CFormSelect>
             )}
-          </div>
+          />
+          {errors.system_installed && (
+            <span className="text-red-500">{errors.system_installed.message}</span>
+          )}
         </div>
 
         {isSystemInstalled === true && (

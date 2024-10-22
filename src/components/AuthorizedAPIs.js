@@ -10,7 +10,6 @@ import { cardsData } from '../dummyData/dummyData'
 const AuthorizedAPIs = () => {
   const [showCredentials, setShowCredentials] = useState({})
 
-
   const handleShowCredentials = (index) => {
     setShowCredentials((prevState) => ({
       ...prevState,
