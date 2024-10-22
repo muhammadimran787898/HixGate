@@ -91,7 +91,8 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         otpVerificationData,
         {
           headers: {
-            Authorization: `Basic ${encodedCredentials}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
             // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
           },
         },
@@ -126,8 +127,8 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         { facility_code: facilityCode },
         {
           headers: {
-            Authorization: `Basic ${encodedCredentials}`,
-            // Authorization: `Bearer ${await generateJWT()}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
             // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
           },
         },

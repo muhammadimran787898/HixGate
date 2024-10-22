@@ -138,8 +138,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
       <div className="my-2 mt-2 text-left">
         <div className="flex flex-wrap -mx-2">
-          {/* Organization field */}
-          <div className="w-full md:w-1/2 px-2 mb-4">
+          {/* <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="environment_type">
               Environment Type<span className="text-red-600 text-md">*</span>
             </CFormLabel>
@@ -158,6 +157,30 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             />
             {errors.environment_type && (
               <span className="text-red-500">{errors.environment_type.message}</span>
+            )}
+          </div> */}
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_name">
+              System<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="system_name"
+              control={control}
+              defaultValue=""
+              rules={{ required: 'System is required' }}
+              render={({ field }) => (
+                <CFormSelect id="system_name" {...field}>
+                  <option value="">Select a system</option>
+                  {systems?.map((system, index) => (
+                    <option key={index} value={system.system_name}>
+                      {system.system_name}
+                    </option>
+                  ))}
+                </CFormSelect>
+              )}
+            />
+            {errors.system_name && (
+              <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
@@ -187,31 +210,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         </div>
 
         <div className="flex flex-wrap -mx-2">
-          {/* System Dropdown field */}
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="system_name">
-              System<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="system_name"
-              control={control}
-              defaultValue=""
-              rules={{ required: 'System is required' }}
-              render={({ field }) => (
-                <CFormSelect id="system_name" {...field}>
-                  <option value="">Select a system</option>
-                  {systems?.map((system, index) => (
-                    <option key={index} value={system.system_name}>
-                      {system.system_name}
-                    </option>
-                  ))}
-                </CFormSelect>
-              )}
-            />
-            {errors.system_name && (
-              <span className="text-red-500">{errors.system_name.message}</span>
-            )}
-          </div>
+
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -232,35 +231,34 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             />
             {errors.package && <span className="text-red-500">{errors.package.message}</span>}
           </div>
-        </div>
-        {/* System Installation Check */}
-        <div className="w-full md:w-1/2 px-2 mb-4">
-          <CFormLabel htmlFor="system_installed">
-            Do you have this system installed?
-            <span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="system_installed"
-            control={control}
-            rules={{ required: 'This information is required' }}
-            render={({ field }) => (
-              <CFormSelect
-                id="system_installed"
-                {...field}
-                onChange={(e) => {
-                  field.onChange(e)
-                  setIsSystemInstalled(e.target.value === 'true')
-                }}
-              >
-                <option value="">Select an option</option>
-                <option value="true">Yes</option>
-                <option value="false">No</option>
-              </CFormSelect>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_installed">
+              Do you have this system installed?
+              <span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="system_installed"
+              control={control}
+              rules={{ required: 'This information is required' }}
+              render={({ field }) => (
+                <CFormSelect
+                  id="system_installed"
+                  {...field}
+                  onChange={(e) => {
+                    field.onChange(e)
+                    setIsSystemInstalled(e.target.value === 'true')
+                  }}
+                >
+                  <option value="">Select an option</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.system_installed && (
+              <span className="text-red-500">{errors.system_installed.message}</span>
             )}
-          />
-          {errors.system_installed && (
-            <span className="text-red-500">{errors.system_installed.message}</span>
-          )}
+          </div>
         </div>
 
         {isSystemInstalled === true && (
@@ -465,8 +463,4 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 
 export default RequestCredentialsForm
 
-// frappehelpdesk
-// install locally
-// create doctype called HDticket
-// get all documents linked to this user
-// hd ticket
+
