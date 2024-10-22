@@ -2,6 +2,16 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+.parallax {
+  height: 100vh;
+  /* background-image: url('https://images.unsplash.com/photo-1494621930069-4fd4b2e24a11?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=715&q=80'); */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: kenBurnsZoom 5s alternate; /* 20s duration, infinite loop, alternate direction */
+  /* animation: kenBurnsZoom 20s infinite alternate; 20s duration, infinite loop, alternate direction */
+}
+
 body {
   background: #fff !important;
 }
@@ -29,7 +39,7 @@ body {
   z-index: 1;
 }
 
-.white_overlay~* {
+.white_overlay ~ * {
   z-index: 2;
 }
 

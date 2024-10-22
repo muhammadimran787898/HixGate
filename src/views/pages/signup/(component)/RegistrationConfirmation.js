@@ -1,13 +1,13 @@
-import '../'
+import '../../../..'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
-import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import { useNavigate, Link } from 'react-router-dom'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import CopyToClipboard from 'react-copy-to-clipboard'
+import maskData from '../../../../components/DataMasking'
+import { extractUserError } from '../../../../utils/ExractErrors'
+
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
@@ -352,8 +352,10 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
         <CCardFooter className="text-center pt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>

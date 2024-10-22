@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { toastNotification } from '../utils/ToastNotifications'
 import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
@@ -214,8 +214,10 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
         <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>
@@ -224,4 +226,4 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   )
 }
 
-export default ResetPasswordPage
+export default React.memo(ResetPasswordPage)

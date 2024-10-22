@@ -1,92 +1,9 @@
-import '../../../Customcss.css'
 import React, { useState, useEffect } from 'react'
-import IdentityVerificationPassword from '../../../components/IdentityVerificationPassword'
-import OTPVerificationPassword from '../../../components/OTPVerificationPassword'
-import ResetPasswordPage from '@src/components/ResetPasswordPage'
-import RedirectToAfyangu from '../../../components/RedirectToAfyangu'
 import { getCookie } from '@src/components/Cookies'
 import { useNavigate } from 'react-router-dom'
+import ForgotStep from './ForgotStep'
 
 const ForgotPassword = () => {
-  const [forgotPasswordError, setForgotPasswordError] = useState('')
-
-  const [userDataFromCR, setUserDataFromCR] = useState({
-    first_name: '',
-    middle_name: '',
-    last_name: '',
-    email: '',
-    phoneNumber: '',
-    gender: '',
-    identification_type: 'National ID',
-    identification_number: '',
-    birth_date: '',
-  })
-  const [step, setStep] = useState(0)
-  const navigate = useNavigate()
-
-  // Reset step when navigating away or forward/back in the browser
-  useEffect(() => {
-    const handleBeforeUnload = () => {
-      setStep(0)
-    }
-    window.addEventListener('beforeunload', handleBeforeUnload)
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload)
-    }
-  }, [])
-
-  const nextStep = () => {
-    setStep(step + 1)
-  }
-
-  const prevStep = () => {
-    if (step > 0) {
-      setStep(step - 1)
-    }
-  }
-
-  const renderStep = () => {
-    switch (step) {
-      case 0:
-        return (
-          <IdentityVerificationPassword
-            onNext={nextStep}
-            onPrev={prevStep}
-            setUserDataFromCR={setUserDataFromCR}
-            forgotPasswordError={forgotPasswordError}
-            setForgotPasswordError={setForgotPasswordError}
-            step={step}
-            setStep={setStep}
-          />
-        )
-      case 1:
-        return (
-          <OTPVerificationPassword
-            onNext={nextStep}
-            onPrev={prevStep}
-            userDataFromCR={userDataFromCR}
-            forgotPasswordError={forgotPasswordError}
-            setForgotPasswordError={setForgotPasswordError}
-          />
-        )
-      case 2:
-        return (
-          <ResetPasswordPage
-            onNext={nextStep}
-            onPrev={prevStep}
-            userDataFromCR={userDataFromCR}
-            forgotPasswordError={forgotPasswordError}
-            setForgotPasswordError={setForgotPasswordError}
-          />
-        )
-      case 3:
-        return <RedirectToAfyangu />
-
-      default:
-        return null
-    }
-  }
-
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
       <div className="flex justify-center items-center h-full text-center">
@@ -118,7 +35,7 @@ const ForgotPassword = () => {
             id="registrationProcess"
             className="p-0 xl:w-5/12 lg:w:1/2 w-5/6 max-h-screen overflow-auto"
           >
-            {renderStep()}
+            <ForgotStep />
           </div>
         </div>
       </div>
@@ -126,4 +43,4 @@ const ForgotPassword = () => {
   )
 }
 
-export default ForgotPassword
+export default React.memo(ForgotPassword)
