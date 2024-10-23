@@ -156,6 +156,19 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.environment_type.message}</span>
             )}
           </div> */}
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="environment_type">
+              Environment Type<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="environment_type"
+              control={control}
+              defaultValue="P"
+              render={({ field }) => (
+                <div className="form-control bg-gray-100 p-2 rounded">Production</div>
+              )}
+            />
+          </div>
 
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
@@ -181,6 +194,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="organization">
               Facility<span className="text-red-600 text-md">*</span>
@@ -205,9 +221,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.organization.message}</span>
             )}
           </div>
-        </div>
-
-        <div className="flex flex-wrap -mx-2">
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
