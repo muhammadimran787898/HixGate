@@ -57,7 +57,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
       authorization_type: data.environment_type || 'P',
-      // organization: 'CRECIA MEDICAL CLINIC',
+      organization: 'CRECIA MEDICAL CLINIC',
     }
     createNewBoardingPass(formattedData)
   }

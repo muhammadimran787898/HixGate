@@ -32,6 +32,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     // axios.defaults.withCredentials = true
 
     try {
+      console.log('making call')
       const response = await axios.post(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/method/healthpro.api.lib.send_otp`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
@@ -45,7 +46,9 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
           },
         },
       )
-      // console.log(response)
+      console.log(response)
+      console.log('after making call')
+
       if (response.data.message && response.data.message.otp_record) {
         // console.log(response)
         setOTPRecord(response.data.message.otp_record)
@@ -58,7 +61,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         setApiError(response.data.message.description)
       }
     } catch (error) {
-      // console.log(error)
+      console.log(error)
       const errorMessage = extractUserError(error)
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')
