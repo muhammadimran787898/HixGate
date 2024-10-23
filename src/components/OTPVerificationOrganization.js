@@ -11,6 +11,7 @@ import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import TimeoutCountdown from './TimeoutCountdown'
+import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
