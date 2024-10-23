@@ -25,12 +25,28 @@ export const useBoardingPasses = () => {
   }
 }
 
+// export const useCreateBoardingPass = () => {
+//   const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
+
+//   const createPass = async (data) => {
+//     await createBoardingPass(data)
+//     mutate('boardingPasses')
+//   }
+
+//   return createPass
+// }
+
 export const useCreateBoardingPass = () => {
   const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
 
   const createPass = async (data) => {
-    await createBoardingPass(data)
-    mutate('boardingPasses')
+    try {
+      const response = await createBoardingPass(data)
+      await mutate('boardingPasses')
+      return response // Return the response so it can be used by the calling function
+    } catch (error) {
+      throw error // Propagate the error to be handled by the calling function
+    }
   }
 
   return createPass
