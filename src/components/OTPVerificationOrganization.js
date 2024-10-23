@@ -26,15 +26,20 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   const inputRefs = useRef([])
   const [newOtp, setNewOtp] = useState(null)
 
-  const fetcher = (url) =>
-    axios
-      .get(url, {
+  const fetcher = async (url) => {
+    try {
+      const jwt = await generateJWT()
+      const response = await axios.get(url, {
         headers: {
-          Authorization: `Basic ${encodedCredentials}`,
-          // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
+          Authorization: `Bearer ${jwt}`,
         },
       })
-      .then((res) => res.data)
+      return response.data
+    } catch (error) {
+      console.error('Fetch error:', error)
+      throw error
+    }
+  }
 
   const {
     handleSubmit,
@@ -62,11 +67,20 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
   }, [])
 
-  if (facilityError) {
-    console.error('Facility Data Not Found:', facilityError)
-    const errorMessage = extractUserError(facilityError)
-    setError('Facility Data', { type: 'manual', message: errorMessage })
-  }
+  useEffect(() => {
+    if (facilityError) {
+      console.error('Facility Data Not Found:', facilityError)
+      const errorMessage = extractUserError(facilityError)
+      setApiError(errorMessage)
+      toastNotification(errorMessage, 'error')
+    }
+  }, [facilityError])
+
+  // if (facilityError) {
+  //   console.error('Facility Data Not Found:', facilityError)
+  //   const errorMessage = extractUserError(facilityError)
+  //   setError('Facility Data', { type: 'manual', message: errorMessage })
+  // }
 
   const handleOtpInputChange = (index, value) => {
     if (value && index < otpDigits.length - 1) {
