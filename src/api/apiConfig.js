@@ -9,6 +9,11 @@ const ENDPOINTS = {
   FETCH_USER_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=`,
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
+
+  // DIRECT
+  FETCH_USER_BOARDING_PASS_DIRECT: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass`,
+  CREATE_BOARDING_PASS_DIRECT: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
+  FETCH_CURRENT_USER_DETAILS_DIRECT: `${API_BASE_URL}/hiecastle-local/hixgate-fetch-hie-developer?email=`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }

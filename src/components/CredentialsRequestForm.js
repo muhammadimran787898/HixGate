@@ -50,11 +50,24 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
+  const handleSystemApplicationDetails = async (data) => {
+    const formattedData = {
+      ...data,
+      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
+      applications: data.applications.map((app) => app.value),
+      hie_developer: getCookie('loggedInUserEmail'),
+      authorization_type: data.environment_type || 'P',
+      // organization: 'CRECIA MEDICAL CLINIC',
+    }
+    createNewBoardingPass(formattedData)
+  }
+
   const createNewBoardingPass = async (newBoardingPassData) => {
+    console.log(newBoardingPassData)
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
-      // interoperability_layer: 'OpenHIM-Production',
-      interoperability_layer: 'APISix-Sandbox',
+      interoperability_layer:
+        newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
     console.log(editedNewBoardingPassData)
@@ -111,20 +124,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchRequestCertificates, setValue])
-
-  const handleSystemApplicationDetails = async (data) => {
-    const formattedData = {
-      ...data,
-      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      // authorization_type: 'P',
-      applications: data.applications.map((app) => app.value),
-      hie_developer: getCookie('loggedInUserEmail'),
-      authorization_type: data.environment_type,
-    }
-    // console.log(formattedData)
-
-    createNewBoardingPass(formattedData)
-  }
 
   const validateUrl = (value) => {
     if (!value) return 'URL is required'
@@ -191,7 +190,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               name="organization"
               control={control}
               defaultValue=""
-              rules={{ required: 'Organization is required' }}
+              // rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
                   <option value="">Select an organization</option>
