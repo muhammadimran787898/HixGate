@@ -50,6 +50,34 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
+  // const createNewBoardingPass = async (newBoardingPassData) => {
+  //   const editedNewBoardingPassData = {
+  //     ...newBoardingPassData,
+  //     interoperability_layer:
+  //       newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
+  //     consumer_group: 'Standard',
+  //   }
+  //   console.log(editedNewBoardingPassData)
+  //   try {
+  //     setIsLoading(true)
+  //     const response = await createBoardingPass(editedNewBoardingPassData)
+  //     const newBoardingPass = response.data.message.slice(-1)[0]
+  //     setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+  //     setBoardingPassCounts(() => boardingPassCounts + 1)
+  //     toastNotification(
+  //       `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+  //       'success',
+  //     )
+  //     setShowRequestForm(false)
+  //   } catch (error) {
+  //     console.error('Failed to create boarding passes:', error)
+  //     const errorMessage = extractUserError(error)
+  //     toastNotification(errorMessage, 'error')
+  //   } finally {
+  //     setIsLoading(false)
+  //   }
+  // }
+
   const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
@@ -57,18 +85,24 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
-    console.log(editedNewBoardingPassData)
+
     try {
       setIsLoading(true)
       const response = await createBoardingPass(editedNewBoardingPassData)
-      const newBoardingPass = response.data.message.slice(-1)[0]
-      setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
-      setBoardingPassCounts(() => boardingPassCounts + 1)
-      toastNotification(
-        `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
-        'success',
-      )
-      setShowRequestForm(false)
+
+      // Add null check to safely access response data
+      if (response && response.data && response.data.message) {
+        const newBoardingPass = response.data.message.slice(-1)[0]
+        setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+        setBoardingPassCounts((prev) => prev + 1)
+        toastNotification(
+          `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+          'success',
+        )
+        setShowRequestForm(false)
+      } else {
+        throw new Error('Invalid response format')
+      }
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
       const errorMessage = extractUserError(error)
