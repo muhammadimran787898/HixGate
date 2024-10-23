@@ -60,21 +60,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     console.log(editedNewBoardingPassData)
     try {
       setIsLoading(true)
-      // const response = await axios.post(
-      //   // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
-      //   `${ENDPOINTS.CREATE_BOARDING_PASS}`,
-      //   editedNewBoardingPassData,
-      //   {
-      //     headers: {
-      //       // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      //       // Authorization: `Basic ${encodedCredentials}`,
-      //       Authorization:  `Bearer ${await generateJWT()}`,
-      //     },
-      //   },
-      // )
       const response = await createBoardingPass(editedNewBoardingPassData)
-      console.log('responce', response)
-      // console.log(response.data.message.slice(-1)[0])
       const newBoardingPass = response.data.message.slice(-1)[0]
       setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
       setBoardingPassCounts(() => boardingPassCounts + 1)
