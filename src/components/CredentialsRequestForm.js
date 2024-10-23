@@ -53,8 +53,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
-      // interoperability_layer: 'OpenHIM-Production',
-      interoperability_layer: 'APISix-Sandbox',
+      interoperability_layer:
+        newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
     console.log(editedNewBoardingPassData)
@@ -116,13 +116,10 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     const formattedData = {
       ...data,
       system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      // authorization_type: 'P',
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
-      authorization_type: data.environment_type,
+      authorization_type: data.environment_type || 'P',
     }
-    // console.log(formattedData)
-
     createNewBoardingPass(formattedData)
   }
 
@@ -159,6 +156,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.environment_type.message}</span>
             )}
           </div> */}
+
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
               System<span className="text-red-600 text-md">*</span>
@@ -210,7 +208,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         </div>
 
         <div className="flex flex-wrap -mx-2">
-
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -462,5 +459,3 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 }
 
 export default RequestCredentialsForm
-
-
