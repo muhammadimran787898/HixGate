@@ -210,7 +210,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         </div>
 
         <div className="flex flex-wrap -mx-2">
-
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -462,5 +461,3 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 }
 
 export default RequestCredentialsForm
-
-
