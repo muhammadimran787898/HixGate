@@ -95,7 +95,7 @@ const Kyc = () => {
     const testingData = {
       email: 'scm@mail.com',
     }
-    const url = `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}/api/method/hie_castle.hie_castle.api.user.deactivate_user`
+    const url = `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}${EXTERNAL_URLS.API_DEACTIVATE_USER}`
     try {
       const response = await fetcher(url, token, testingData)
       console.log('Response:', response)
