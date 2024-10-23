@@ -41,7 +41,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
           headers: {
             // Authorization: `Basic ${encodedCredentials}`,
             Authorization: `Bearer ${await generateJWT()}`,
-            // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
           },
         },
       )
