@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
-import { toastNotification } from '../../../../utils/ToastNotifications'
 import {
   CCard,
   CCardBody,

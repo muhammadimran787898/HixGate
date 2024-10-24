@@ -1,7 +1,6 @@
 /* eslint-disable react/prop-types */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
-import { toastNotification } from '../utils/ToastNotifications'
 import {
   CCard,
   CCardBody,
@@ -25,7 +24,7 @@ import axios from 'axios'
 import { fetcher } from '@src/components/CustomFetcher'
 
 import { useNavigate, Link } from 'react-router-dom'
-import { extractUserError } from '../utils/ExractErrors'
+import { extractUserError } from '@src/utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL

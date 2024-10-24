@@ -1,7 +1,6 @@
-/* eslint-disable react/prop-types */
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
+import { toastNotification } from '../../../../utils/ToastNotifications'
 
 import {
   CCard,
@@ -19,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import TimeoutCountdown from './TimeoutCountdown'
+import maskData from '../../../../components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+import TimeoutCountdown from '../../../../components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
