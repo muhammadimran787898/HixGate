@@ -180,7 +180,7 @@ const LandingPage = () => {
           <h1 className="text-4xl mb-10 text-[#096BB0]  ">AFYALINK API GATEWAY</h1>
           <p className="text-xl text-[#2474ad] max-w-[500px] mb-6 ">
             Accelerate Connectivity of your health facility to the digital superhighway with
-            Developer-First HIE APIs
+            Developer-First HIE APIs.
           </p>
           <CButton
             type="button"

@@ -74,14 +74,14 @@ const CredentialsDisplay = ({
             />
             <CredentialItem
               label="Secret"
-              // value={
-              //   showCredentials
-              //     ? decryptedSecret === 'Secret not available'
-              //       ? decryptedSecret
-              //       : decryptedSecret || 'Decrypting...'
-              //     : '••••••••••••'
-              // }
-              value="Secret not available"
+              value={
+                showCredentials
+                  ? decryptedSecret === 'Secret not available'
+                    ? decryptedSecret
+                    : decryptedSecret || 'Decrypting...'
+                  : '••••••••••••'
+              }
+              // value="Secret not available"
               icon={Key}
             />
           </CCol>

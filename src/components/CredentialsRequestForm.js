@@ -24,6 +24,8 @@ import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from './Cookies'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { useGlobalData } from '@src/GlobalDataContext'
+import { ENDPOINTS } from '@src/api/apiConfig'
+import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -33,6 +35,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     useGlobalData()
   const [isLoading, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
+  const createBoardingPass = useCreateBoardingPass()
+
   const {
     control,
     handleSubmit,
@@ -46,38 +50,59 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
-  const createBoardingPass = async (newBoardingPassData) => {
+  // const createNewBoardingPass = async (newBoardingPassData) => {
+  //   const editedNewBoardingPassData = {
+  //     ...newBoardingPassData,
+  //     interoperability_layer:
+  //       newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
+  //     consumer_group: 'Standard',
+  //   }
+  //   console.log(editedNewBoardingPassData)
+  //   try {
+  //     setIsLoading(true)
+  //     const response = await createBoardingPass(editedNewBoardingPassData)
+  //     const newBoardingPass = response.data.message.slice(-1)[0]
+  //     setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+  //     setBoardingPassCounts(() => boardingPassCounts + 1)
+  //     toastNotification(
+  //       `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+  //       'success',
+  //     )
+  //     setShowRequestForm(false)
+  //   } catch (error) {
+  //     console.error('Failed to create boarding passes:', error)
+  //     const errorMessage = extractUserError(error)
+  //     toastNotification(errorMessage, 'error')
+  //   } finally {
+  //     setIsLoading(false)
+  //   }
+  // }
+
+  const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
-      // interoperability_layer: 'OpenHIM-Production',
-      interoperability_layer: 'APISix-Sandbox',
+      interoperability_layer:
+        newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
-    console.log(editedNewBoardingPassData)
+
     try {
       setIsLoading(true)
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
-        editedNewBoardingPassData,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
-      // console.log(response.data.message.slice(-1)[0])
-      const newBoardingPass = response.data.message.slice(-1)[0]
-      setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
-      setBoardingPassCounts(() => boardingPassCounts + 1)
-      toastNotification(
-        `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
-        'success',
-      )
-      setShowRequestForm(false)
+      const response = await createBoardingPass(editedNewBoardingPassData)
+
+      // Add null check to safely access response data
+      if (response && response.data && response.data.message) {
+        const newBoardingPass = response.data.message.slice(-1)[0]
+        setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+        setBoardingPassCounts((prev) => prev + 1)
+        toastNotification(
+          `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+          'success',
+        )
+        setShowRequestForm(false)
+      } else {
+        throw new Error('Invalid response format')
+      }
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
       const errorMessage = extractUserError(error)
@@ -111,13 +136,11 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     const formattedData = {
       ...data,
       system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      // authorization_type: 'P',
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
-      authorization_type: data.environment_type,
+      authorization_type: data.environment_type || 'P',
     }
-    // console.log(formattedData)
-    createBoardingPass(formattedData)
+    createNewBoardingPass(formattedData)
   }
 
   const validateUrl = (value) => {
@@ -132,8 +155,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
       <div className="my-2 mt-2 text-left">
         <div className="flex flex-wrap -mx-2">
-          {/* Organization field */}
-          <div className="w-full md:w-1/2 px-2 mb-4">
+          {/* <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="environment_type">
               Environment Type<span className="text-red-600 text-md">*</span>
             </CFormLabel>
@@ -153,35 +175,21 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             {errors.environment_type && (
               <span className="text-red-500">{errors.environment_type.message}</span>
             )}
-          </div>
+          </div> */}
           <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="organization">
-              Facility<span className="text-red-600 text-md">*</span>
+            <CFormLabel htmlFor="environment_type">
+              Environment Type<span className="text-red-600 text-md">*</span>
             </CFormLabel>
             <Controller
-              name="organization"
+              name="environment_type"
               control={control}
-              defaultValue=""
-              rules={{ required: 'Organization is required' }}
+              defaultValue="P"
               render={({ field }) => (
-                <CFormSelect id="organization" {...field}>
-                  <option value="">Select an organization</option>
-                  {organizations?.map((org, index) => (
-                    <option key={index} value={org}>
-                      {org}
-                    </option>
-                  ))}
-                </CFormSelect>
+                <div className="form-control bg-gray-100 p-2 rounded">Production</div>
               )}
             />
-            {errors.organization && (
-              <span className="text-red-500">{errors.organization.message}</span>
-            )}
           </div>
-        </div>
 
-        <div className="flex flex-wrap -mx-2">
-          {/* System Dropdown field */}
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
               System<span className="text-red-600 text-md">*</span>
@@ -206,6 +214,33 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               <span className="text-red-500">{errors.system_name.message}</span>
             )}
           </div>
+        </div>
+
+        <div className="flex flex-wrap -mx-2">
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="organization">
+              Facility<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="organization"
+              control={control}
+              defaultValue=""
+              rules={{ required: 'Organization is required' }}
+              render={({ field }) => (
+                <CFormSelect id="organization" {...field}>
+                  <option value="">Select an organization</option>
+                  {organizations?.map((org, index) => (
+                    <option key={index} value={org}>
+                      {org}
+                    </option>
+                  ))}
+                </CFormSelect>
+              )}
+            />
+            {errors.organization && (
+              <span className="text-red-500">{errors.organization.message}</span>
+            )}
+          </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -226,35 +261,34 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             />
             {errors.package && <span className="text-red-500">{errors.package.message}</span>}
           </div>
-        </div>
-        {/* System Installation Check */}
-        <div className="w-full md:w-1/2 px-2 mb-4">
-          <CFormLabel htmlFor="system_installed">
-            Do you have this system installed?
-            <span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Controller
-            name="system_installed"
-            control={control}
-            rules={{ required: 'This information is required' }}
-            render={({ field }) => (
-              <CFormSelect
-                id="system_installed"
-                {...field}
-                onChange={(e) => {
-                  field.onChange(e)
-                  setIsSystemInstalled(e.target.value === 'true')
-                }}
-              >
-                <option value="">Select an option</option>
-                <option value="true">Yes</option>
-                <option value="false">No</option>
-              </CFormSelect>
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="system_installed">
+              Do you have this system installed?
+              <span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="system_installed"
+              control={control}
+              rules={{ required: 'This information is required' }}
+              render={({ field }) => (
+                <CFormSelect
+                  id="system_installed"
+                  {...field}
+                  onChange={(e) => {
+                    field.onChange(e)
+                    setIsSystemInstalled(e.target.value === 'true')
+                  }}
+                >
+                  <option value="">Select an option</option>
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </CFormSelect>
+              )}
+            />
+            {errors.system_installed && (
+              <span className="text-red-500">{errors.system_installed.message}</span>
             )}
-          />
-          {errors.system_installed && (
-            <span className="text-red-500">{errors.system_installed.message}</span>
-          )}
+          </div>
         </div>
 
         {isSystemInstalled === true && (
@@ -458,9 +492,3 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 }
 
 export default RequestCredentialsForm
-
-// frappehelpdesk
-// install locally
-// create doctype called HDticket
-// get all documents linked to this user
-// hd ticket

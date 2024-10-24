@@ -70,7 +70,7 @@ const LoginForm = () => {
             </p>
             <p className="text-lg m-4">
               Accelerate Connectivity of your health facility to the digital superhighway with
-              Developer-First HIE APIs
+              Developer-First HIE APIs.
             </p>
           </div>
           <div className="lg:w-1/2 w-full lg:py-8 lg:px-8 py-4 px-2 m-4">

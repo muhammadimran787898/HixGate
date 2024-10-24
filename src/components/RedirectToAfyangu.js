@@ -1,13 +1,13 @@
 import React from 'react'
 import unDrawRedirect from '../assets/undraw/undraw_road_sign_re_3kc3.svg'
 import { CCard, CCardBody, CCardFooter, CCardHeader, CAlert, CButton } from '@coreui/react'
-import { Link, useNavigate } from 'react-router-dom'
-
+import { useNavigate } from 'react-router-dom'
+import { EXTERNAL_URLS } from '@src/constants/urls'
 const RedirectToAfyangu = () => {
   const navigate = useNavigate()
 
   const afyanguRedirect = () => {
-    window.location.href = 'https://afyayangu.go.ke/#/registration'
+    window.location.href = EXTERNAL_URLS.AFYA_YANGU_REGISTRATION
   }
 
   const loginRedirect = () => {
@@ -32,6 +32,8 @@ const RedirectToAfyangu = () => {
             Please proceed to the Afyangu portal to create your account. <br />
             <br />
             You can register online at{' '}
+            <a
+              href={EXTERNAL_URLS.AFYA_YANGU_REGISTRATION}
             <Link
               href="https://afyayangu.go.ke/#/registration"
               target="_blank"
