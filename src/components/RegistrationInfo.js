@@ -1,8 +1,10 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React from 'react'
+import { useState } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
 import { CCard, CCardBody, CCardHeader, CButton, CCardFooter, CFormCheck } from '@coreui/react'
 
 import { useForm } from 'react-hook-form'
+
 import 'tailwindcss/tailwind.css'
 
 const RegistrationInfo = ({ onNext }) => {
@@ -70,8 +72,10 @@ const RegistrationInfo = ({ onNext }) => {
         <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>

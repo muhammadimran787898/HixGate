@@ -1,7 +1,7 @@
-/* eslint-disable react/prop-types */
 import React, { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
+import { useNavigate, Link } from 'react-router-dom'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+
 import {
   CCard,
   CCardBody,
@@ -18,11 +18,10 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import TimeoutCountdown from './TimeoutCountdown'
+import maskData from '../../../../components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+import TimeoutCountdown from '../../../../components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
-
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -35,7 +34,6 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
       // Authorization: `Basic ${encodedCredentials}`,
       Authorization: `Bearer ${await generateJWT()}`,
     },
@@ -43,8 +41,13 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }) => {
-  const phone = userDataFromCR.phoneNumber
+const OTPVerificationPassword = ({
+  onNext,
+  userDataFromCR,
+  setForgotPasswordError,
+  forgotPasswordError,
+}) => {
+  const phone = userDataFromCR.phone
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
   const inputRefs = useRef([])
@@ -75,18 +78,20 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     setOtpDigits(newOtpDigits)
   }
 
+  // console.log(userDataFromCR)
   const handleSendOtp = async () => {
     setIsLoading(true)
+
     const data = {
-      phone: userDataFromCR.phoneNumber,
+      phone: userDataFromCR.phone,
       // phone: '+254700562291',
     }
 
+    // console.log(data)
+
     try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-send-otp`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/hie_castle.hie_castle.api.doctype_apis.send_otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
         'POST',
         data,
       )
@@ -98,7 +103,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
+      setForgotPasswordError(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -113,8 +118,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     }
     try {
       const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-validate-otp`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
         'POST',
         otpVerificationData,
       )
@@ -126,7 +130,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
+      setForgotPasswordError(errorMessage)
       onNext()
     } finally {
       setIsLoading(false)
@@ -142,7 +146,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl p-6 border-transparent bg-gray-100" color="light">
-        <CCardHeader className="text-center mb-4 border-transparent bg-gray-100">
+        <CCardHeader className="bg-gray-100  text-center mb-4">
           <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
           <p className="text-gray-600">
             The One-Time Password (OTP) will be sent to your registered phone number for
@@ -199,60 +203,64 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                 </div>
               ) : null}
 
-              {resendOtp ? (
-                <div>
-                  <p className="mb-2 text-gray-600">
-                    Click below to Resend OTP to your registered mobile number.
-                  </p>
-                  <CButton
-                    type="button"
-                    onClick={handleSubmit(handleSendOtp)}
-                    color="primary"
-                    className="w-full py-2"
-                  >
-                    {isLoading ? (
-                      <>
-                        <CSpinner
-                          size="sm"
-                          variant="grow"
-                          style={{ width: '1.5rem', height: '1.5rem' }}
-                        />
-                      </>
-                    ) : (
-                      'Resend OTP'
-                    )}
-                  </CButton>
-                </div>
-              ) : (
-                <div>
-                  <CButton type="submit" color="primary" className="w-full py-2">
-                    {isLoading ? (
-                      <>
-                        <CSpinner
-                          size="sm"
-                          variant="grow"
-                          style={{ width: '1.5rem', height: '1.5rem' }}
-                        />
-                      </>
-                    ) : (
-                      'Submit'
-                    )}
-                  </CButton>
-                  <div className="mt-3 text-center w-full">
-                    <p>
-                      Haven't received <span className="font-bold">OTP</span>
+              <div>
+                {resendOtp ? (
+                  <div>
+                    <p className="mb-2 text-gray-600">
+                      Click below to Resend OTP to your registered mobile number.
                     </p>
-                    <TimeoutCountdown
-                      initialMinutes={3}
-                      textBeforeCountdownClock="Resend in "
-                      onExpire={handleExpire}
-                    />
+                    <CButton
+                      type="button"
+                      onClick={handleSubmit(handleSendOtp)}
+                      color="primary"
+                      className="w-full py-2"
+                    >
+                      {isLoading ? (
+                        <>
+                          <CSpinner
+                            size="sm"
+                            variant="grow"
+                            style={{ width: '1.5rem', height: '1.5rem' }}
+                          />
+                        </>
+                      ) : (
+                        'Resend OTP'
+                      )}
+                    </CButton>
                   </div>
-                </div>
-              )}
-              {signupError && (
+                ) : (
+                  <div>
+                    <CButton type="submit" color="primary" className="w-full py-2">
+                      {isLoading ? (
+                        <>
+                          <CSpinner
+                            size="sm"
+                            variant="grow"
+                            style={{ width: '1.5rem', height: '1.5rem' }}
+                          />
+                        </>
+                      ) : (
+                        'Submit'
+                      )}
+                    </CButton>
+
+                    <div className="mt-3 text-center w-full">
+                      <p>
+                        Haven&apos;t received <span className="font-bold">OTP</span>
+                      </p>
+                      <TimeoutCountdown
+                        initialMinutes={1}
+                        textBeforeCountdownClock="Resend in "
+                        onExpire={handleExpire}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {forgotPasswordError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                  {signupError}
+                  {forgotPasswordError}
                 </CCallout>
               )}
             </form>
@@ -275,9 +283,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                   'Send OTP'
                 )}
               </CButton>
-              {signupError && (
+              {forgotPasswordError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                  {signupError}
+                  {forgotPasswordError}
                 </CCallout>
               )}
             </form>
@@ -286,8 +294,10 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
           <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
             <p className="text-gray-600">
               Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
+              <span className="text-blue-600 cursor-pointer">
+                <Link to="/login" className="mx-2 text-base">
+                  Sign In
+                </Link>
               </span>
             </p>
           </CCardFooter>
@@ -297,4 +307,4 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   )
 }
 
-export default OTPVerification
+export default React.memo(OTPVerificationPassword)

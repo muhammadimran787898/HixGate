@@ -40,7 +40,7 @@ const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
     formState: { errors },
   } = useForm()
   const { createDoc, loading: createLoading, error: createError } = useFrappeCreateDoc()
-  
+
   const {
     data: tickets,
     loading: fetchLoading,

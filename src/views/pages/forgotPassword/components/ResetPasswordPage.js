@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
-import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import { useNavigate, Link } from 'react-router-dom'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+
+import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
+
+import maskData from '../../../../components/DataMasking'
+
+import { extractUserError } from '@src/utils/ExractErrors'
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
-import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
+import { generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import { enforcePasswordPolicy } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilShieldAlt, cilCopy, cilCheck } from '@coreui/icons'
-import PasswordToggleButton from './PasswordToggleButton'
+import PasswordToggleButton from '../../../../components/PasswordToggleButton'
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
@@ -214,8 +218,10 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
         <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>
@@ -224,4 +230,4 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   )
 }
 
-export default ResetPasswordPage
+export default React.memo(ResetPasswordPage)
