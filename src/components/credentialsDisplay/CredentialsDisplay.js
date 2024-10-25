@@ -34,8 +34,6 @@ const CredentialsDisplay = ({
     </div>
   )
 
-  console.log(import.meta.env.ALLOW_SELF_TOKEN_GENERATION)
-
   return (
     <CCard className="mt-4 shadow-sm">
       <CCardHeader className="bg-[#176BB1] text-white">
