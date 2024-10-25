@@ -1,6 +1,6 @@
 import React from 'react'
 import { CCard, CCardBody, CCol, CContainer, CRow } from '@coreui/react'
-import RegisterForm from './(components)/registerForm'
+import RegisterForm from './components/registerForm'
 
 const Register = () => {
   return (
