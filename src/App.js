@@ -43,7 +43,6 @@ const App = () => {
 
   const userToken = () => {
     return `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
-    // return `token 6df486f5b4150c8:e378d428732b22f`
   }
 
   const frappeConfig = {
@@ -88,11 +87,6 @@ const App = () => {
                   <Route path="/500" name="Page 500" element={<Page500 />} />
                   <Route path="/login" name="Login Page" element={<LoginPage />} />
                   <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
-                  {/* <Route
-                    path="/afyalink-support"
-                    name="Login Page"
-                    element={<AfyaLinkSupportExternal />}
-                  /> */}
                   <Route path="/register" name="Signup Page" element={<Signup />} />
                   <Route
                     path="/forgot-password"

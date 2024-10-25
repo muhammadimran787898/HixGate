@@ -2,7 +2,7 @@ import React from 'react'
 import unDrawRedirect from '../assets/undraw/undraw_road_sign_re_3kc3.svg'
 import { CCard, CCardBody, CCardFooter, CCardHeader, CAlert, CButton } from '@coreui/react'
 import { Link, useNavigate } from 'react-router-dom'
-
+import { EXTERNAL_URLS } from '@src/constants/urls'
 const RedirectToAfyangu = () => {
   const navigate = useNavigate()
 
@@ -33,7 +33,7 @@ const RedirectToAfyangu = () => {
             <br />
             You can register online at{' '}
             <Link
-              href="https://afyayangu.go.ke/#/registration"
+              href={EXTERNAL_URLS.AFYA_YANGU_REGISTRATION}
               target="_blank"
               rel="noopener noreferrer"
             >

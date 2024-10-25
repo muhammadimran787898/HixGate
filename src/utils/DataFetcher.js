@@ -74,9 +74,7 @@ const DataFetcher = ({ children }) => {
   // ])
 
   useEffect(() => {
-    console.log('here it ran again')
     if (currentUserEmail) {
-      console.log('here it ran again', currentUserEmail)
       setIsLoading(orgLoading || passLoading || userDetailsLoading)
 
       if (!orgError && organizations) {

@@ -2,7 +2,17 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { CCard, CCardBody, CSpinner, CButton } from '@coreui/react'
+import {
+  CCard,
+  CCardBody,
+  CSpinner,
+  CButton,
+  CCardHeader,
+  CRow,
+  CCol,
+  CTooltip,
+} from '@coreui/react'
+import { cilLockLocked, cilLockUnlocked, cilCopy, cilExternalLink } from '@coreui/icons'
 import { useAtom } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { formatDate, calculateDaysRemaining, calculateExpiryDate } from '@src/utils/FormatDate'
@@ -30,6 +40,8 @@ import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import CIcon from '@coreui/icons-react'
+import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -42,8 +54,10 @@ const BoardingPassDetails = () => {
   const [userBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [showCredentials, setShowCredentials] = useState(false)
   const [decryptedPassword, setDecryptedPassword] = useState(null)
+  const [decryptedSecret, setDecryptedSecret] = useState(null)
   const [decrypting, setDecrypting] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
+  const [baseURL, setBaseURL] = useState('')
   const { register, handleSubmit, setValue } = useForm()
 
   const getStatusColor = (status) => {
@@ -86,6 +100,7 @@ const BoardingPassDetails = () => {
       const foundPass = userBoardingPasses.find((p) => p.name === id)
       setPass(foundPass || null)
       setLoading(false)
+      baseURLSetter(foundPass)
     }
 
     if (userBoardingPasses.length > 0) {
@@ -106,34 +121,39 @@ const BoardingPassDetails = () => {
   }, [pass, setValue])
 
   const handleShowCredentials = async () => {
-    if (!showCredentials && !decryptedPassword && pass) {
+    if (!showCredentials && (!decryptedPassword || !decryptedSecret) && pass) {
       setDecrypting(true)
       try {
-        // console.log('Attempting to decrypt password for pass:', pass.pass_id)
-        // console.log('Encrypted password:', pass.password) // Log the encrypted password
+        let decryptedPass = 'Key not available'
+        let decryptedSec = 'Secret not available'
 
-        const decrypted = await decryptRSA(pass.password)
-
-        // console.log('Decryption result:', decrypted) // Log the result of decryption
-
-        if (decrypted) {
-          // console.log('Password decrypted successfully')
-          setDecryptedPassword(decrypted)
-          // console.log('Decrypted password:', decrypted)
-        } else {
-          throw new Error('Decryption returned null or undefined')
+        if (pass.password && pass.password.trim() !== '') {
+          decryptedPass = await decryptRSA(pass.password)
         }
+
+        if (pass.client_secret && pass.client_secret.trim() !== '') {
+          decryptedSec = await decryptRSA(pass.client_secret)
+        }
+
+        setDecryptedPassword(decryptedPass)
+        setDecryptedSecret(decryptedSec)
       } catch (error) {
-        console.error('Failed to decrypt password:', error)
-        console.error('Error details:', error.message)
-        console.error('Error stack:', error.stack)
-        toastNotification('Failed to decrypt password: ' + error.message, 'error')
+        console.error('Failed to decrypt credentials:', error)
+        toastNotification('Failed to decrypt credentials: ' + error.message, 'error')
         setShowCredentials(false)
       } finally {
         setDecrypting(false)
       }
     }
     setShowCredentials(!showCredentials)
+  }
+
+  const baseURLSetter = (currentPass) => {
+    if (currentPass.authorization_type === 'P') {
+      setBaseURL(import.meta.env.VITE_IL_PROD_BASE_URL)
+    } else {
+      setBaseURL(import.meta.env.VITE_IL_UAT_BASE_URL)
+    }
   }
 
   const copyToClipboard = (text) => {
@@ -376,35 +396,32 @@ const BoardingPassDetails = () => {
             </p>
           </div>
         </form>
-
         {pass.workflow_state === 'Approved' && (
+          <CredentialsDisplay
+            pass={pass}
+            baseURL={baseURL}
+            showCredentials={showCredentials}
+            decryptedPassword={decryptedPassword}
+            decryptedSecret={decryptedSecret}
+            handleShowCredentials={handleShowCredentials}
+            copyToClipboard={copyToClipboard}
+          />
+        )}
+        {/* {pass.workflow_state === 'Approved' && (
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             <h4 className="text-lg font-semibold mb-2 text-[#176BB1]">Credentials</h4>
             <div className="flex">
               <div className="space-y-2 w-1/2">
                 <p className="flex items-center">
                   <strong className="mr-2">Base URL:</strong>
-                  {pass.authorization_type === 'P' ? (
-                    <a
-                      href="https://hie.paperless.co.ke"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline text-md"
-                    >
-                      hie.paperless.co.ke
-                    </a>
-                  ) : pass.authorization_type === 'U' ? (
-                    <a
-                      href="https://sandbox.kenya-hie.health"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline"
-                    >
-                      sandbox.kenya-hie.health
-                    </a>
-                  ) : (
-                    'No base URL available'
-                  )}
+                  <a
+                    href={baseURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline text-md"
+                  >
+                    {baseURL}
+                  </a>
                 </p>
                 <p className="flex items-center">
                   <strong className="mr-2">Username:</strong>
@@ -438,27 +455,14 @@ const BoardingPassDetails = () => {
               <div className="space-y-2 w-1/2">
                 <p className="flex items-center">
                   <strong className="mr-2">Base URL:</strong>
-                  {pass.authorization_type === 'P' ? (
-                    <a
-                      href="https://api.dha.go.ke"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline text-md"
-                    >
-                      https://api.dha.go.ke
-                    </a>
-                  ) : pass.authorization_type === 'U' ? (
-                    <a
-                      href="https://api.dha.go.ke"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-blue-600 hover:underline"
-                    >
-                      api.dha.go.ke
-                    </a>
-                  ) : (
-                    'No base URL available'
-                  )}
+                  <a
+                    href={baseURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline text-md"
+                  >
+                    {baseURL}
+                  </a>
                 </p>
                 <p className="flex items-center">
                   <strong className="mr-2">Key:</strong>
@@ -511,7 +515,8 @@ const BoardingPassDetails = () => {
               )}
             </CButton>
           </div>
-        )}
+        )} */}
+
         <div className="flex justify-end">
           <p className="text-sm mt-4">Last Modified: {formatDate(pass.modified)}</p>
         </div>

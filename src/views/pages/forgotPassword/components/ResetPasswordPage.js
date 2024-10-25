@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
-import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+
+import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
+
+import maskData from '../../../../components/DataMasking'
+
+import { extractUserError } from '@src/utils/ExractErrors'
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
-import { enforcePasswordPolicy, generateStrongPassword } from '../utils/EnforcePasswordPolicy'
+import { generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import { enforcePasswordPolicy } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilShieldAlt, cilCopy, cilCheck } from '@coreui/icons'
-import PasswordToggleButton from './PasswordToggleButton'
+import PasswordToggleButton from '../../../../components/PasswordToggleButton'
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({

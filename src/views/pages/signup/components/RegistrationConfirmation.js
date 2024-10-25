@@ -1,4 +1,3 @@
-import '../../../..'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
@@ -9,7 +8,6 @@ import maskData from '../../../../components/DataMasking'
 import { extractUserError } from '../../../../utils/ExractErrors'
 
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
-import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'

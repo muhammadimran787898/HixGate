@@ -25,7 +25,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
   )
 
-  // const encodedCredentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
   const onSubmit = async (data) => {
     setIsLoading(true)
     setApiError(null)
@@ -34,14 +33,14 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
     try {
       const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/method/healthpro.api.lib.send_otp`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
 
         { facility_code: data.facilityCode },
         {
           headers: {
-            Authorization: `Basic ${encodedCredentials}`,
-            // Authorization: `Bearer ${await generateJWT()}`,
+            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
