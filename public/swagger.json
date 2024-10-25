@@ -6,11 +6,11 @@
     },
     "servers": [
         {
-            "url": "sandbox.kenya-hie.health",
+            "url": "api-uat.tiberbu.health",
             "description": "HIE server"
         }
     ],
-    "host": "sandbox.kenya-hie.health",
+    "host": "api-uat.tiberbu.health",
     "tags": [
         "Client Registry"
     ],

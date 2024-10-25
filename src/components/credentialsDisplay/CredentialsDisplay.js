@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { CCard, CCardBody, CCardHeader, CButton, CRow, CCol, CTooltip, CAlert } from '@coreui/react'
 import { Eye, EyeOff, Copy, ExternalLink, Key, User } from 'lucide-react'
 
@@ -34,7 +34,7 @@ const CredentialsDisplay = ({
     </div>
   )
 
-  const mainColor = '#176BB1'
+  console.log(import.meta.env.ALLOW_SELF_TOKEN_GENERATION)
 
   return (
     <CCard className="mt-4 shadow-sm">
@@ -55,7 +55,7 @@ const CredentialsDisplay = ({
           </a>
         </CAlert>
 
-        <CRow className="mt-4 mx-4">
+        {/* <CRow className="mt-4 mx-4">
           <CCol md={6}>
             <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
             <CredentialItem label="Username" value={pass.username} icon={User} />
@@ -85,7 +85,35 @@ const CredentialsDisplay = ({
               icon={Key}
             />
           </CCol>
-        </CRow>
+        </CRow> */}
+
+        <div className="mt-4 mx-4">
+          <h5 className="mb-3 text-[#176BB1] fw-bold">Authentication Credentials</h5>
+          <CredentialItem label="Username" value={pass.username} icon={User} />
+          <CredentialItem
+            label="Password"
+            value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
+            icon={Key}
+          />
+          <CredentialItem
+            label="Consumer Key"
+            value={pass.client_id || 'Key not available'}
+            icon={User}
+          />
+          {import.meta.env.VITE_ALLOW_SELF_TOKEN_GENERATION === 'true' ? (
+            <CredentialItem
+              label="Consumer Secret"
+              value={
+                showCredentials
+                  ? decryptedSecret === 'Secret not available'
+                    ? decryptedSecret
+                    : decryptedSecret || 'Decrypting...'
+                  : '••••••••••••'
+              }
+              icon={Key}
+            />
+          ) : null}
+        </div>
 
         <CButton
           className="mt-4 w-100 d-flex align-items-center justify-content-center"
