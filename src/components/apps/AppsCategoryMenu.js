@@ -52,10 +52,9 @@ const AppsCategoryMenu = ({ onCategorySelect }) => {
           {filteredCategories.map((category) => (
             <div
               key={category}
-              className={`p-2 cursor-pointer transition-colors duration-200 ${activeCategory === category
-                ? 'bg-[#176BB0] text-white'
-                : 'hover:bg-purple-100'
-                }`}
+              className={`p-2 cursor-pointer transition-colors duration-200 ${
+                activeCategory === category ? 'bg-[#176BB0] text-white' : 'hover:bg-purple-100'
+              }`}
               onClick={() => handleCategoryClick(category)}
             >
               {category}

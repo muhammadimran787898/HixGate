@@ -1,5 +1,4 @@
-import '@src/Customcss.css'
-
+import { Link } from 'react-router-dom'
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -82,14 +81,14 @@ const LoginSection = ({ setShowLoginModal }) => {
     setShowPassword(!showPassword)
   }
   return (
-    <div className="bg-gray-100 h-full align-middle items-center flex overflow-auto w-full m-auto">
+    <div className="  bg-gray-100 h-full align-middle items-center flex overflow-auto w-full m-auto">
       <div className="bg-gray-100 w-full max-w-xl p-2 m-auto">
         <div className="m-3">
           <div className="text-center mb-4 ">
             <div className="mb-4">
               <img src={UndrawLogin} alt="Login illustration" className="w-2/3 h-auto m-auto" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink</h2>
+            <h2 className="text-2xl font-bold text-gray-800">Login to AfyaLink </h2>
           </div>
           <div>
             <p className="text-gray-700 text-center">Please login to continue</p>
@@ -177,17 +176,17 @@ const LoginSection = ({ setShowLoginModal }) => {
         </div>
         <CCardFooter className="text-center mt-1 text-lg">
           <p className="text-gray-600">
-            Don't have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/register')}>
-              Sign up
+            Don&apos;t have an account?
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/register">Sign up</Link>
             </span>
           </p>
 
           {/* "Forgot Password?" section */}
           <p className=" mt-2 mb-4 text-center text-sm text-gray-700">
-            <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
+            <Link to="#" className="text-blue-600" onClick={handleForgotPassword}>
               Forgot Password?
-            </a>
+            </Link>
           </p>
         </CCardFooter>
       </div>
