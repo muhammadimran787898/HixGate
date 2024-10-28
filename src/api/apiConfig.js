@@ -9,6 +9,13 @@ const ENDPOINTS = {
   FETCH_USER_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=`,
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
+
+  HIECASTLE_DIRECT: `${API_BASE_URL}/hiecastle-direct`,
+  HIXGATE_REGISTER_CLIENT: `${API_BASE_URL}/hiecastle/hixgate-register-client`,
+
+  HEALTHPRO_SEND_OTP: `${API_BASE_URL}/healthpro/healthpro-send-otp`,
+  HEALTHPRO_VALIDATE_OTP: `${API_BASE_URL}/healthpro/healthpro-validate-otp`,
+  HEALTHPRO_FETCH_ORGANIZATION: `${API_BASE_URL}/healthpro/healthpro-fetch-organization`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
