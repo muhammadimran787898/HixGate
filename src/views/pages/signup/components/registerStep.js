@@ -3,7 +3,7 @@ import IdentityVerification from './IdentityVerification'
 import RegistrationInfo from './RegistrationInfo'
 import OTPVerification from './OTPVerification'
 import RegistrationConfirmation from './RegistrationConfirmation'
-import RedirectToAfyangu from '../../../../components/RedirectToAfyangu'
+import RedirectToAfyangu from '@src/components/RedirectToAfyangu'
 
 export default function RegisterStep() {
   const [signupError, setSignupError] = useState('')

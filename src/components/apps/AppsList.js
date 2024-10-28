@@ -17,7 +17,7 @@ const AppsList = () => {
           <AppsCategoryMenu onCategorySelect={setSelectedCategory} />
         </div>
         <div className="w-full sm:w-5/6">
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2'>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-2">
             {filteredApps.map((app) => (
               <AppCard
                 page="my_apps"
@@ -30,7 +30,6 @@ const AppsList = () => {
                 bgColor={app.bgColor}
                 className="transition-all duration-300 hover:-translate-y-2 hover:shadow-lg"
               />
-
             ))}
           </div>
         </div>

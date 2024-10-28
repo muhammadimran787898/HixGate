@@ -22,7 +22,7 @@ import { cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { extractUserError } from '../../../../utils/ExractErrors'
+import { extractUserError } from '@src/utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
 // import { fetcher } from '@src/lib/fetcher'
 

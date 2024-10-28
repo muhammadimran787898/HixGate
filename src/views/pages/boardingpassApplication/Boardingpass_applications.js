@@ -64,7 +64,7 @@ const Boardingpass_applications = () => {
         >
           <CIcon icon={cilInfo} className="flex-shrink-0 me-3" width={24} height={24} />
           <div className="fs-6">
-            This is the first step to accessing the facility's system and obtaining integration
+            This is the first step to accessing the facility&poss system and obtaining integration
             credentials. Here, you can onboard a facility using its unique registration number. You
             can also view a list of all the facilitioes you have Onboarded.
           </div>
