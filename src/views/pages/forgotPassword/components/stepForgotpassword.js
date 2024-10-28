@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo } from 'react'
 import IdentityVerificationPassword from './IdentityVerificationPassword'
 import OTPVerificationPassword from './OTPVerificationPassword'
 import ResetPasswordPage from './ResetPasswordPage'
-import RedirectToAfyangu from '../../../../components/RedirectToAfyangu'
+import RedirectToAfyangu from '@src/components/RedirectToAfyangu'
 
 export default function ForgotStep() {
   const [forgotPasswordError, setForgotPasswordError] = useState('')

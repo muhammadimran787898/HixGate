@@ -18,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from '../../../../components/DataMasking'
+import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
-import TimeoutCountdown from '../../../../components/TimeoutCountdown'
+import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,

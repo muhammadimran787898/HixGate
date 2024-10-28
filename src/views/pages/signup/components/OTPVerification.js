@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../../../../utils/ToastNotifications'
+import { toastNotification } from '@src/utils/ToastNotifications'
 import { Link } from 'react-router-dom'
 import {
   CCard,
@@ -18,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from '../../../../components/DataMasking'
-import { extractUserError } from '../../../../utils/ExractErrors'
-import TimeoutCountdown from '../../../../components/TimeoutCountdown'
+import maskData from '@src/components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(

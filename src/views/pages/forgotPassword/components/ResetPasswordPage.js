@@ -16,7 +16,7 @@ import { generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import { enforcePasswordPolicy } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilShieldAlt, cilCopy, cilCheck } from '@coreui/icons'
-import PasswordToggleButton from '../../../../components/PasswordToggleButton'
+import PasswordToggleButton from '@src/components/PasswordToggleButton'
 
 const fetcher = async (url, method = 'POST', body) => {
   const response = await axios({
