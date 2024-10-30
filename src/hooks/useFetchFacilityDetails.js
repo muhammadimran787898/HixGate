@@ -1,5 +1,3 @@
-// src/components/hooks/useFetchFacilityDetails.js
-
 import useSWR from 'swr'
 import { useAtom } from 'jotai'
 import { useEffect } from 'react'
