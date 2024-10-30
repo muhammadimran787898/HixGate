@@ -25,6 +25,9 @@ const ENDPOINTS = {
   HIXGATE_VALIDATE_OTP: `${API_BASE_URL}/hiecastle/hixgate-validate-otp`,
   TIBERBU_SEND_OTP: `${API_BASE_URL}/clientregistry/tiberbu-send-otp`,
   TIBERBU_VALIDATE_OTP: `${API_BASE_URL}/clientregistry/tiberbu-validate-otp`,
+
+  CHECK_IDENTITY_IDENTIFICATION: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=`,
+  CHECK_IN_CLIENT_REGISTERY: `${API_BASE_URL}/clientregistry/client-registry/fetch-client?payload=`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
