@@ -1,12 +1,12 @@
 import useSWR, { mutate } from 'swr'
 import { useAtom } from 'jotai'
-import { allBoardingPassesAtom } from '@src/components/atoms/Atoms'
-import { createBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
+import { globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
+import { createBoardingPass, editBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
 
 const fetcher = () => getBoardingPasses().then((res) => res.data)
 
 export const useBoardingPasses = () => {
-  const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
+  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
 
   const { data, error, isLoading } = useSWR('boardingPasses', fetcher, {
     revalidateOnFocus: false,
@@ -25,29 +25,44 @@ export const useBoardingPasses = () => {
   }
 }
 
-// export const useCreateBoardingPass = () => {
-//   const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
-
-//   const createPass = async (data) => {
-//     await createBoardingPass(data)
-//     mutate('boardingPasses')
-//   }
-
-//   return createPass
-// }
+export const updateBoardingPass = (id, data) => {
+  return axiosInstance.put(`${ENDPOINTS.HIXGATE_FETCH_FACILITIES}${id}`, data, {
+    headers: {
+      Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+    },
+  })
+}
 
 export const useCreateBoardingPass = () => {
-  const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
+  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
 
   const createPass = async (data) => {
     try {
       const response = await createBoardingPass(data)
       await mutate('boardingPasses')
-      return response // Return the response so it can be used by the calling function
+      return response
     } catch (error) {
-      throw error // Propagate the error to be handled by the calling function
+      throw error
     }
   }
 
   return createPass
+}
+
+export const useEditBoardingPass = () => {
+  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
+
+  const editPass = async (id, data) => {
+    try {
+      const response = await editBoardingPass(id, data)
+      await mutate('boardingPasses') // Revalidate SWR cache
+      toastNotification('Boarding pass updated successfully', 'success')
+      return response
+    } catch (error) {
+      console.error('Failed to edit boarding pass:', error)
+      throw error
+    }
+  }
+
+  return { editPass }
 }
