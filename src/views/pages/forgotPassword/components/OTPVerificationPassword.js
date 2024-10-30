@@ -14,32 +14,16 @@ import {
   CSpinner,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
-import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
 import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
 import TimeoutCountdown from '@src/components/TimeoutCountdown'
-import { generateJWT } from '@src/utils/JWTGenerator'
+import { useOTP } from '@src/hooks/useOTP'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
-
-const fetcher = async (url, method = 'POST', body) => {
-  // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      // Authorization: `Basic ${encodedCredentials}`,
-      Authorization: `Bearer ${await generateJWT()}`,
-    },
-  })
-  return response.data
-}
 
 const OTPVerificationPassword = ({
   onNext,
@@ -61,6 +45,7 @@ const OTPVerificationPassword = ({
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const { sendTiberbuOtp, validateTiberbuOtp, isLoading: otpLoading, otpError: error } = useOTP()
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -87,21 +72,15 @@ const OTPVerificationPassword = ({
       // phone: '+254700562291',
     }
 
-    // console.log(data)
-
     try {
-      const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
-        'POST',
-        data,
-      )
+      const response = await sendTiberbuOtp(data)
       // console.log('Response:', response)
       toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
       setResendOtp(false)
     } catch (error) {
-      console.error('Error fetching data:', error)
+      console.error('Error fetching data:', error, otpError)
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
     } finally {
@@ -117,12 +96,7 @@ const OTPVerificationPassword = ({
       otp: otp,
     }
     try {
-      const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
-        'POST',
-        otpVerificationData,
-      )
-      // console.log('OTP Verify Response:', response)
+      const response = await validateTiberbuOtp(otpVerificationData)
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         onNext()
