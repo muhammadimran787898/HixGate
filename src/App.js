@@ -17,6 +17,7 @@ import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
 import LoginSection from './components/auth/LoginSection'
+import { ENDPOINTS } from './api/apiConfig'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -46,7 +47,7 @@ const App = () => {
   }
 
   const frappeConfig = {
-    url: `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct`,
+    url: `${ENDPOINTS.HIECASTLE_DIRECT}`,
     tokenParams: {
       // useToken: true,
       token: userToken(),

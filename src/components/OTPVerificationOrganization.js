@@ -12,6 +12,8 @@ import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import TimeoutCountdown from './TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import { useOrganization } from '@src/hooks/useOrganization'
+import { useFetchFacilityDetails } from '@src/hooks/useFetchFacilityDetails'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -26,34 +28,21 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   const inputRefs = useRef([])
   const [newOtp, setNewOtp] = useState(null)
 
-  const fetcher = async (url) => {
-    try {
-      const jwt = await generateJWT()
-      const response = await axios.get(url, {
-        headers: {
-          Authorization: `Bearer ${jwt}`,
-        },
-      })
-      return response.data
-    } catch (error) {
-      console.error('Fetch error:', error)
-      throw error
-    }
-  }
-
   const {
     handleSubmit,
     setError,
     formState: { errors },
   } = useForm()
 
-  const { data: facilityDetails, error: facilityError } = useSWR(
-    isVerified
-      ? // ? `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-fetch-organization?facility_code=${facilityCode}`
-      : null,
-    fetcher,
-  )
+  const { sendOtp, isLoading: isSendingOtp, error: sendOtpError } = useOrganization()
+  const { verifyOtp, isLoading: isVerifyingOtp, error: verifyOtpError } = useOrganization()
+
+  const {
+    facilityDetails,
+    isLoading: isFetchingFacility,
+    isError: facilityError,
+  } = useFetchFacilityDetails(facilityCode, isVerified)
+
   useEffect(() => {
     if (facilityDetails && facilityDetails.message) {
       setFacilityData(facilityDetails)
@@ -100,18 +89,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
 
     try {
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.validate_otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-validate-otp`,
-        otpVerificationData,
-        {
-          headers: {
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-            // Authorization: `token ${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_KEY}:${import.meta.env.VITE_HOSTED_HEALTHPRO_ADMIN_SECRET}`,
-          },
-        },
-      )
+      const response = await verifyOtp(currentOtpRecord, otp)
       if (response.data.message && response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         setIsVerified(true)
@@ -129,25 +107,13 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
   }
 
-  const [isLoading, setIsLoading] = useState(false)
+  const isLoading = isSendingOtp || isVerifyingOtp || isFetchingFacility
 
   const handleSendOtp = async () => {
     setIsLoading(true)
     setApiError(null)
     try {
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
-
-        { facility_code: facilityCode },
-        {
-          headers: {
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-            // Authorization: `token ${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_KEY}:${import.meta.env.VITE_HEALTHPRO_PROD_ADMIN_SECRET}`,
-          },
-        },
-      )
+      const response = await sendOtp(facilityCode)
       // console.log(response)
       if (response.data.message && response.data.message.otp_record) {
         setNewOtp(response.data.message.otp_record)

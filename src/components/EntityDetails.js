@@ -19,7 +19,6 @@ import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
 import { getCookie } from './Cookies'
 import { reloadOrganizationsAtom } from './atoms/Atoms'
-import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -31,7 +30,6 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const maskedFacilityData = maskData(facilityData)
   const [selectedOrganization, setSelectedOrganization] = useAtom(reloadOrganizationsAtom)
 
-  const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
   // console.log(maskedFacilityData)
   const {
@@ -52,10 +50,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     setSelectedIndustry(selectedValue)
     setValue('industry', selectedValue)
   }
-
+  const { updateEntityDetails, isLoading, error } = useRegisterClient()
   const onSubmit = async (data) => {
-    setIsLoading(true)
-
     // console.log('Form data:', facilityData)
     let contact_phone = data.contact_telephone
     let telephone_no = facilityData.telephone_no
@@ -86,19 +82,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     // console.log(updatedFacilityData)
 
     try {
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-register-client`,
-        updatedFacilityData,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
+      const response = await updateEntityDetails(updatedFacilityData)
 
       // console.log('API Response:', response)
       if (response.status === 200) {

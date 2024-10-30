@@ -1,14 +1,13 @@
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { CForm, CFormLabel, CFormInput, CSpinner, CAlert, CButton } from '@coreui/react'
-import axios from 'axios'
 import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityCodeAtom } from './atoms/Atoms'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
-import { generateJWT } from '@src/utils/JWTGenerator'
+import { useOrganization } from '@src/hooks/useOrganization'
 
 const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord }) => {
   const {
@@ -18,32 +17,20 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
   } = useForm({ mode: 'onChange' })
 
   const [, setFacilityCode] = useAtom(facilityCodeAtom)
-  const [isLoading, setIsLoading] = useState(false)
+  // const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState(null)
 
   const encodedCredentials = btoa(
     `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
   )
+  const { sendOtp, isLoading, error } = useOrganization()
 
   const onSubmit = async (data) => {
-    setIsLoading(true)
+    // setIsLoading(true)
     setApiError(null)
-    // fetch-facility-send-otp
-    // axios.defaults.withCredentials = true
 
     try {
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/method/healthpro.api.lib.send_otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
-
-        { facility_code: data.facilityCode },
-        {
-          headers: {
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
+      const response = await sendOtp(data.facilityCode)
       // console.log(response)
       if (response.data.message && response.data.message.otp_record) {
         // console.log(response)
@@ -62,7 +49,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')
     } finally {
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 
