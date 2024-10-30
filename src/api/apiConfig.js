@@ -6,9 +6,25 @@ const ENDPOINTS = {
   HIXGATE_FETCH_FACILITIES: `${API_BASE_URL}/hiecastle/hixgate-fetch-facilities-by-user?email=`,
   DEACTIVATE_USER: `${FRAPPE_BASE_URL}/api/method/hie_castle.hie_castle.api.user.deactivate_user`,
   AFYA_YANGU_REGISTRATION: `https://afyayangu.go.ke/#/registration`,
+  FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
+
+  HIECASTLE_DIRECT: `${API_BASE_URL}/hiecastle-direct`,
+  HIXGATE_REGISTER_CLIENT: `${API_BASE_URL}/hiecastle/hixgate-register-client`,
+
+  HEALTHPRO_SEND_OTP: `${API_BASE_URL}/healthpro/healthpro-send-otp`,
+  HEALTHPRO_VALIDATE_OTP: `${API_BASE_URL}/healthpro/healthpro-validate-otp`,
+  HEALTHPRO_FETCH_ORGANIZATION: `${API_BASE_URL}/healthpro/healthpro-fetch-organization`,
+
   FETCH_USER_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=`,
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
-  FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
+  EDIT_BOARDING_PASS: `${API_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/`,
+
+  FETCH_SYSTEMS: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
+
+  HIXGATE_SEND_OTP: `${API_BASE_URL}/hiecastle/hixgate-send-otp`,
+  HIXGATE_VALIDATE_OTP: `${API_BASE_URL}/hiecastle/hixgate-validate-otp`,
+  TIBERBU_SEND_OTP: `${API_BASE_URL}/clientregistry/tiberbu-send-otp`,
+  TIBERBU_VALIDATE_OTP: `${API_BASE_URL}/clientregistry/tiberbu-validate-otp`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
