@@ -28,6 +28,15 @@ const ENDPOINTS = {
   HEALTHPRO_SEND_OTP: `${API_BASE_URL}/healthpro/healthpro-send-otp`,
   HEALTHPRO_VALIDATE_OTP: `${API_BASE_URL}/healthpro/healthpro-validate-otp`,
   HEALTHPRO_FETCH_ORGANIZATION: `${API_BASE_URL}/healthpro/healthpro-fetch-organization`,
+
+  CREATE_TICKET: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
+  ADD_COMMENT: `${API_BASE_URL}/helpdesk/api/resource/Communication`,
+
+  RESET_PASSWORD: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
+  REGISTER_USER: `${API_BASE_URL}/hiecastle/hixgate-user-registration`,
+
+  API_DOCUMENTATION_URL: `${API_BASE_URL}/documentation/docs.json`,
+  SPEC_URL: `${API_BASE_URL}/documentation/kenyahie.json`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
