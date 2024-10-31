@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom'
 import { toastNotification } from '../../../../utils/ToastNotifications'
 
 import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.svg'
-import axios from 'axios'
 
 import maskData from '../../../../components/DataMasking'
 
@@ -17,19 +16,7 @@ import { enforcePasswordPolicy } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilShieldAlt, cilCopy, cilCheck } from '@coreui/icons'
 import PasswordToggleButton from '@src/components/PasswordToggleButton'
-
-const fetcher = async (url, method = 'POST', body) => {
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-    },
-  })
-  return response.data
-}
+import { useResetPassword } from '@src/hooks/useResetPassword'
 
 const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPasswordError }) => {
   const {
@@ -43,9 +30,11 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
   const [signupMessage, setSignupMessage] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const { isLoading } = useFrappeAuth()
+  const { isLoading: isAuthLoading } = useFrappeAuth()
   const [buttonLoading, setButtonLoading] = useState(false)
 
+  const [showPassword, setShowPassword] = useState(false)
+  const { triggerResetPassword, isLoading, resetPasswordError } = useResetPassword()
   const maskedUserData = maskData(userDataFromCR)
 
   useEffect(() => {
@@ -78,16 +67,11 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
 
     const newUserData = {
       password: data.password,
-      email: userDataFromCR.email, // Use the email from userDataFromCR
+      email: userDataFromCR.email,
     }
 
     try {
-      const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
-        'POST',
-        newUserData,
-      )
-      // console.log('Success Response:', response)
+      await triggerResetPassword(newUserData)
       toastNotification('Password Reset Successful. Proceed to login', 'success')
       reset()
       setButtonLoading(false)
@@ -108,7 +92,11 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
     setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
   }
 
-  const [showPassword, setShowPassword] = useState(false)
+  useEffect(() => {
+    if (resetPasswordError) {
+      setForgotPasswordError(extractUserError(resetPasswordError))
+    }
+  }, [resetPasswordError, setForgotPasswordError])
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword)
@@ -198,10 +186,10 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
             )}
             <button
               className="flex items-center justify-center w-full px-6 py-3 mt-1 text-sm tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-lg hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-              disabled={buttonLoading}
+              disabled={buttonLoading || isLoading}
               type="submit"
             >
-              {buttonLoading ? (
+              {buttonLoading || isLoading ? (
                 <>
                   <CSpinner
                     size="sm"
