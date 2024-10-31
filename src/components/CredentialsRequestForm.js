@@ -50,52 +50,31 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
-  const handleSystemApplicationDetails = async (data) => {
-    const formattedData = {
-      ...data,
-      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      applications: data.applications.map((app) => app.value),
-      hie_developer: getCookie('loggedInUserEmail'),
-      authorization_type: data.environment_type || 'P',
-      organization: 'CRECIA MEDICAL CLINIC',
-    }
-    createNewBoardingPass(formattedData)
-  }
-
   const createNewBoardingPass = async (newBoardingPassData) => {
-    console.log(newBoardingPassData)
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
       interoperability_layer:
         newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
-    console.log(editedNewBoardingPassData)
+
     try {
       setIsLoading(true)
-      // const response = await axios.post(
-      //   // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_boarding_pass`,
-      //   `${ENDPOINTS.CREATE_BOARDING_PASS}`,
-      //   editedNewBoardingPassData,
-      //   {
-      //     headers: {
-      //       // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      //       // Authorization: `Basic ${encodedCredentials}`,
-      //       Authorization:  `Bearer ${await generateJWT()}`,
-      //     },
-      //   },
-      // )
       const response = await createBoardingPass(editedNewBoardingPassData)
-      console.log('responce', response)
-      // console.log(response.data.message.slice(-1)[0])
-      const newBoardingPass = response.data.message.slice(-1)[0]
-      setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
-      setBoardingPassCounts(() => boardingPassCounts + 1)
-      toastNotification(
-        `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
-        'success',
-      )
-      setShowRequestForm(false)
+
+      // Add null check to safely access response data
+      if (response && response.data && response.data.message) {
+        const newBoardingPass = response.data.message.slice(-1)[0]
+        setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
+        setBoardingPassCounts((prev) => prev + 1)
+        toastNotification(
+          `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
+          'success',
+        )
+        setShowRequestForm(false)
+      } else {
+        throw new Error('Invalid response format')
+      }
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
       const errorMessage = extractUserError(error)
@@ -112,7 +91,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       setValue('callback_url', 'example.com')
       setValue('validate_url', 'example.com')
       setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchSystemInstalled, setValue])
 
@@ -121,9 +100,20 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   React.useEffect(() => {
     if (watchRequestCertificates) {
       setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchRequestCertificates, setValue])
+
+  const handleSystemApplicationDetails = async (data) => {
+    const formattedData = {
+      ...data,
+      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
+      applications: data.applications.map((app) => app.value),
+      hie_developer: getCookie('loggedInUserEmail'),
+      authorization_type: data.environment_type || 'P',
+    }
+    createNewBoardingPass(formattedData)
+  }
 
   const validateUrl = (value) => {
     if (!value) return 'URL is required'
@@ -171,6 +161,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               )}
             />
           </div>
+
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="system_name">
               System<span className="text-red-600 text-md">*</span>
@@ -206,7 +197,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               name="organization"
               control={control}
               defaultValue=""
-              // rules={{ required: 'Organization is required' }}
+              rules={{ required: 'Organization is required' }}
               render={({ field }) => (
                 <CFormSelect id="organization" {...field}>
                   <option value="">Select an organization</option>
@@ -356,14 +347,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               )}
             </div>
 
-            <div className="mb-4">
+            {/* <div className="mb-4">
               <Controller
                 name="has_requested_certificates"
                 control={control}
                 render={({ field }) => (
                   <CFormCheck
                     id="has_requested_certificates"
-                    label="Please issue me with a set of certificates"
+                    label="I have my own Public Key"
                     {...field}
                     checked={field.value}
                     onChange={(e) => field.onChange(e.target.checked)}
@@ -380,7 +371,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <ul className="list-disc pl-5 mt-2">
                   <li>Public Key</li>
                   <li>Private Key</li>
-                  <li>Digital Certificate</li>
                 </ul>
               </CAlert>
             )}
@@ -431,7 +421,83 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                   />
                 </div>
               </div>
-            )}
+            )} */}
+            <div className="mb-6 border p-4 rounded-lg bg-gray-50">
+              <div className="mb-4">
+                <h4 className="text-lg font-medium mb-2">Public Key Configuration</h4>
+                <p className="text-gray-600 mb-4">
+                  We need a public key to encrypt sensitive data that will be sent to your system.
+                  You can either provide your own public key or let us generate a key pair for you.
+                </p>
+
+                <Controller
+                  name="has_requested_certificates"
+                  control={control}
+                  render={({ field }) => (
+                    <>
+                      <CFormCheck
+                        id="has_requested_certificates"
+                        label="I have my own public key to provide"
+                        {...field}
+                        checked={field.value}
+                        onChange={(e) => field.onChange(e.target.checked)}
+                      />
+                    </>
+                  )}
+                />
+              </div>
+
+              {watchRequestCertificates ? (
+                <div className="w-full px-2 mb-4">
+                  <CFormLabel htmlFor="public_key">
+                    Your Public Key<span className="text-red-600 text-md">*</span>
+                  </CFormLabel>
+                  <Controller
+                    name="public_key"
+                    control={control}
+                    rules={{ required: 'Public key is required' }}
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <CFormTextarea
+                          id="public_key"
+                          {...field}
+                          rows="8"
+                          placeholder="Paste your public key here (PEM format)"
+                          className="font-mono text-sm"
+                        />
+                        {error && <span className="text-red-500">{error.message}</span>}
+                      </>
+                    )}
+                  />
+                  <p className="text-sm text-gray-500 mt-2">
+                    Please provide your public key in PEM format. This key will be used to encrypt
+                    data sent to your system.
+                  </p>
+                </div>
+              ) : (
+                <CAlert color="info" className="mt-3">
+                  <div className="flex items-start">
+                    <InfoIcon className="mr-2 mt-1 h-5 w-5 flex-shrink-0" />
+                    <div>
+                      <p className="font-medium mb-2">We'll generate secure keys for you</p>
+                      <p className="text-sm">
+                        Since you don't have your own public key, we'll generate a secure key pair
+                        for you:
+                      </p>
+                      <ul className="list-disc pl-5 mt-2 text-sm">
+                        <li>A public key that we'll use to encrypt data sent to you</li>
+                        <li>
+                          A private key that you'll use to decrypt the data (keep this secure!)
+                        </li>
+                      </ul>
+                      <p className="text-sm mt-2">
+                        These credentials will be provided to you securely after approval.
+                      </p>
+                    </div>
+                  </div>
+                </CAlert>
+              )}
+            </div>
           </>
         )}
 

@@ -6,5 +6,5 @@ export const createBoardingPass = (data) => {
 }
 
 export const getBoardingPasses = () => {
-  return axiosInstance.get(ENDPOINTS.FETCH_USER_BOARDING_PASS_DIRECT)
+  return axiosInstance.get(ENDPOINTS.FETCH_USER_BOARDING_PASS_LOCAL)
 }

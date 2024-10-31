@@ -14,7 +14,6 @@ axiosInstance.interceptors.request.use(
   async (config) => {
     const token = await generateJWT()
     if (token) {
-      // config.headers.Authorization = `Bearer ${token}`
       config.headers.Authorization = `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`
     }
     return config
