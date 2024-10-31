@@ -181,10 +181,6 @@ const BoardingPass = () => {
 
   const encodedOrganization = encodeURIComponent(organization)
 
-  // useEffect(() => {
-  //   fetchUserOrganizations()
-  // }, [showRequestForm])
-
   return (
     <>
       {showInfoAlert && (

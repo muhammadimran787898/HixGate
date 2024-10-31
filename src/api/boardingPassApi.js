@@ -15,5 +15,5 @@ export const createBoardingPass = async (data) => {
 }
 
 export const getBoardingPasses = () => {
-  return axiosInstance.get(ENDPOINTS.FETCH_USER_BOARDING_PASS)
+  return axiosInstance.get(ENDPOINTS.FETCH_USER_BOARDING_PASS_LOCAL)
 }
