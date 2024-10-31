@@ -12,29 +12,10 @@ import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
-import { generateJWT } from '@src/utils/JWTGenerator'
 
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
-
-const fetcher = async (url, method = 'POST', body) => {
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-      // Authorization: `Basic ${encodedCredentials}`,
-      Authorization: `Bearer ${await generateJWT()}`,
-    },
-  })
-  return response.data
-}
+import { useRegisterUser } from '@src/hooks/useRegisterUser'
 
 const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError }) => {
-  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -46,6 +27,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   const [signupMessage, setSignupMessage] = useState('')
 
   // ------------------------- USING FRAPPE AUTH -------------------------
+  const { triggerRegisterUser, isLoading, registerUserError } = useRegisterUser()
 
   const maskedUserData = maskData(userDataFromCR)
 
@@ -59,6 +41,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       setValue(key, maskedUserData[key])
     })
   }, [setValue])
+
+  useEffect(() => {
+    if (registerUserError) {
+      setSignupError(extractUserError(registerUserError))
+    }
+  }, [registerUserError, setSignupError])
 
   const signupHandler = async (data) => {
     // console.log('Signup Data: ', data)
@@ -87,27 +75,13 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       systems: data.systems,
     }
 
-    // console.log(newUserData)
     try {
-      // console.log('trying')
-      setIsLoading(true)
-      const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
-        'POST',
-        newUserData,
-      )
-      // console.log('Success Response:', response)
+      await triggerRegisterUser(newUserData)
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')
-      // console.log('end of trying')
     } catch (error) {
-      const duplicateError = extractUserError(error)
-      console.log(duplicateError)
-      const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
-      console.error('Error response:', error)
+      console.error('Registration failed:', error)
     } finally {
       setIsLoading(false)
     }
