@@ -50,34 +50,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     },
   })
 
-  // const createNewBoardingPass = async (newBoardingPassData) => {
-  //   const editedNewBoardingPassData = {
-  //     ...newBoardingPassData,
-  //     interoperability_layer:
-  //       newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
-  //     consumer_group: 'Standard',
-  //   }
-  //   console.log(editedNewBoardingPassData)
-  //   try {
-  //     setIsLoading(true)
-  //     const response = await createBoardingPass(editedNewBoardingPassData)
-  //     const newBoardingPass = response.data.message.slice(-1)[0]
-  //     setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
-  //     setBoardingPassCounts(() => boardingPassCounts + 1)
-  //     toastNotification(
-  //       `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
-  //       'success',
-  //     )
-  //     setShowRequestForm(false)
-  //   } catch (error) {
-  //     console.error('Failed to create boarding passes:', error)
-  //     const errorMessage = extractUserError(error)
-  //     toastNotification(errorMessage, 'error')
-  //   } finally {
-  //     setIsLoading(false)
-  //   }
-  // }
-
   const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
       ...newBoardingPassData,
@@ -119,7 +91,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       setValue('callback_url', 'example.com')
       setValue('validate_url', 'example.com')
       setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchSystemInstalled, setValue])
 
@@ -128,7 +100,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   React.useEffect(() => {
     if (watchRequestCertificates) {
       setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchRequestCertificates, setValue])
 
@@ -375,14 +347,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
               )}
             </div>
 
-            <div className="mb-4">
+            {/* <div className="mb-4">
               <Controller
                 name="has_requested_certificates"
                 control={control}
                 render={({ field }) => (
                   <CFormCheck
                     id="has_requested_certificates"
-                    label="Please issue me with a set of certificates"
+                    label="I have my own Public Key"
                     {...field}
                     checked={field.value}
                     onChange={(e) => field.onChange(e.target.checked)}
@@ -399,7 +371,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <ul className="list-disc pl-5 mt-2">
                   <li>Public Key</li>
                   <li>Private Key</li>
-                  <li>Digital Certificate</li>
                 </ul>
               </CAlert>
             )}
@@ -450,7 +421,83 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                   />
                 </div>
               </div>
-            )}
+            )} */}
+            <div className="mb-6 border p-4 rounded-lg bg-gray-50">
+              <div className="mb-4">
+                <h4 className="text-lg font-medium mb-2">Public Key Configuration</h4>
+                <p className="text-gray-600 mb-4">
+                  We need a public key to encrypt sensitive data that will be sent to your system.
+                  You can either provide your own public key or let us generate a key pair for you.
+                </p>
+
+                <Controller
+                  name="has_requested_certificates"
+                  control={control}
+                  render={({ field }) => (
+                    <>
+                      <CFormCheck
+                        id="has_requested_certificates"
+                        label="I have my own public key to provide"
+                        {...field}
+                        checked={field.value}
+                        onChange={(e) => field.onChange(e.target.checked)}
+                      />
+                    </>
+                  )}
+                />
+              </div>
+
+              {watchRequestCertificates ? (
+                <div className="w-full px-2 mb-4">
+                  <CFormLabel htmlFor="public_key">
+                    Your Public Key<span className="text-red-600 text-md">*</span>
+                  </CFormLabel>
+                  <Controller
+                    name="public_key"
+                    control={control}
+                    rules={{ required: 'Public key is required' }}
+                    render={({ field, fieldState: { error } }) => (
+                      <>
+                        <CFormTextarea
+                          id="public_key"
+                          {...field}
+                          rows="8"
+                          placeholder="Paste your public key here (PEM format)"
+                          className="font-mono text-sm"
+                        />
+                        {error && <span className="text-red-500">{error.message}</span>}
+                      </>
+                    )}
+                  />
+                  <p className="text-sm text-gray-500 mt-2">
+                    Please provide your public key in PEM format. This key will be used to encrypt
+                    data sent to your system.
+                  </p>
+                </div>
+              ) : (
+                <CAlert color="info" className="mt-3">
+                  <div className="flex items-start">
+                    <InfoIcon className="mr-2 mt-1 h-5 w-5 flex-shrink-0" />
+                    <div>
+                      <p className="font-medium mb-2">We'll generate secure keys for you</p>
+                      <p className="text-sm">
+                        Since you don't have your own public key, we'll generate a secure key pair
+                        for you:
+                      </p>
+                      <ul className="list-disc pl-5 mt-2 text-sm">
+                        <li>A public key that we'll use to encrypt data sent to you</li>
+                        <li>
+                          A private key that you'll use to decrypt the data (keep this secure!)
+                        </li>
+                      </ul>
+                      <p className="text-sm mt-2">
+                        These credentials will be provided to you securely after approval.
+                      </p>
+                    </div>
+                  </div>
+                </CAlert>
+              )}
+            </div>
           </>
         )}
 

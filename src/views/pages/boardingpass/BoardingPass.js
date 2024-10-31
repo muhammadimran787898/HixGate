@@ -24,7 +24,7 @@ import {
   globalOrganizationsAtom,
   selectedOrganizationAtom,
 } from '@src/components/atoms/Atoms'
-
+import { generateJWT } from '@src/utils/JWTGenerator'
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
 
 const encodedCredentials = btoa(
@@ -155,12 +155,14 @@ const BoardingPass = () => {
   const fetchSystems = async () => {
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-systems`,
         {
           headers: {
             // Authorization: `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
+            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
             // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
+            Authorization: `Bearer ${await generateJWT()}`,
           },
         },
       )
