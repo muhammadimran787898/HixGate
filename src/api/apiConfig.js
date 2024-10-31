@@ -31,6 +31,7 @@ const ENDPOINTS = {
 
   CREATE_TICKET: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
   ADD_COMMENT: `${API_BASE_URL}/helpdesk/api/resource/Communication`,
+  TICKET_URL: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
 
   RESET_PASSWORD: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
   REGISTER_USER: `${API_BASE_URL}/hiecastle/hixgate-user-registration`,
