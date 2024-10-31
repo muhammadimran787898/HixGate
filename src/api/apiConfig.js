@@ -9,7 +9,7 @@ const ENDPOINTS = {
   FETCH_USER_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=`,
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
-  FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,
+  FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle/hixgate-fetch-private-key?email=`,
 
   // DIRECT OR LOCAL
   FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.doctype.boarding_pass.boarding_pass.fetch_private_key?boarding_pass_name=`,

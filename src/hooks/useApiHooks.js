@@ -11,7 +11,7 @@ const swrOptions = {
 }
 export const useFetchUserOrganizations = (email) => {
   const { data, error, isLoading } = useSWR(
-    email ? `${ENDPOINTS.HIXGATE_FETCH_FACILITIES_LOCAL}${email}` : null,
+    email ? `${ENDPOINTS.HIXGATE_FETCH_FACILITIES}${email}` : null,
     fetcher,
     swrOptions,
   )
@@ -25,7 +25,7 @@ export const useFetchUserOrganizations = (email) => {
 
 export const useFetchBoardingPassesByUser = (email) => {
   const { data, error, isLoading } = useSWR(
-    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS_LOCAL}${email}` : null,
+    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS}${email}` : null,
     fetcher,
     swrOptions,
   )
@@ -40,7 +40,7 @@ export const useFetchBoardingPassesByUser = (email) => {
 export const useFetchPrivateKey = (boardingpassname, shouldFetch = false) => {
   const { data, error, isLoading } = useSWR(
     boardingpassname && shouldFetch
-      ? `${ENDPOINTS.FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL}${boardingpassname}`
+      ? `${ENDPOINTS.FETCH_BOARDING_PASS_PRIVATE_KEY}${boardingpassname}`
       : null,
     fetcher,
     swrOptions,
@@ -59,7 +59,7 @@ export const useFetchPrivateKey = (boardingpassname, shouldFetch = false) => {
 
 export const useFetchCurrentUserDetails = (email) => {
   const { data, error } = useSWR(
-    email ? `${ENDPOINTS.FETCH_CURRENT_USER_DETAILS_LOCAL}${email}` : null,
+    email ? `${ENDPOINTS.FETCH_CURRENT_USER_DETAILS}${email}` : null,
     fetcher,
     swrOptions,
   )

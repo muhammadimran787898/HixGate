@@ -25,9 +25,9 @@ const fetcher = async (url, method = 'POST', body) => {
     data: body,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
+      // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
       // Authorization: `Basic ${encodedCredentials}`,
-      // Authorization: `Bearer ${await generateJWT()}`,
+      Authorization: `Bearer ${await generateJWT()}`,
     },
   })
   return response.data
@@ -90,8 +90,8 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     try {
       setIsLoading(true)
       const response = await fetcher(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.user.register_user`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
+        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
+        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
         'POST',
         newUserData,
       )
