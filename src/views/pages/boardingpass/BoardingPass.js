@@ -26,6 +26,7 @@ import {
 } from '@src/components/atoms/Atoms'
 
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
+import { useSystems } from '@src/hooks/useSystems'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -47,8 +48,7 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [newCredsIsLoading, setNewCredsIsLoading] = useState(false)
-  const [systems, setSystems] = useState([])
-
+  const { systems, isLoading: systemsLoading } = useSystems()
   // console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
@@ -89,12 +89,8 @@ const BoardingPass = () => {
 
   const handleRequestNewAuth = () => {
     setNewCredsIsLoading(true)
-    fetchSystems().then(() => {
-      setNewCredsIsLoading(false)
-      setShowRequestForm(true)
-    })
-
-    // setShowPrerequisitesChecklist(true)
+    setNewCredsIsLoading(false)
+    setShowRequestForm(true)
   }
 
   const handleCloseRequestForm = () => {
@@ -150,29 +146,6 @@ const BoardingPass = () => {
     if (cardClass === 'U') return 'bg-gray-200 dark:bg-gray-600 text-white'
     if (cardClass === 'P') return 'bg-green-500'
     return 'bg-white dark:bg-gray-700'
-  }
-
-  const fetchSystems = async () => {
-    try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-          },
-        },
-      )
-
-      // console.log(response.data.message)
-
-      if (response.data.message) {
-        setSystems(response.data.message)
-      }
-    } catch (error) {
-      console.error('Failed to fetch systems:', error)
-    }
   }
 
   const [organization, setOrganization] = useState('Michelle Hospital')
