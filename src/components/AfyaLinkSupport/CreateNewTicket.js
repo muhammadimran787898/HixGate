@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import axios from 'axios'
 import { allTicketsAtom } from '../atoms/Atoms'
 import { useAtom, useAtomValue } from 'jotai'
 import { toastNotification } from '@src/utils/ToastNotifications'

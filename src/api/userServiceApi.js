@@ -14,7 +14,8 @@ export const resetPassword = async (data) => {
     throw error
   }
 }
-export const userRegistration = async (data) => {
+
+export const registerUser = async (data) => {
   try {
     const response = await axiosInstance.post(ENDPOINTS.REGISTER_USER, data)
     return response.data
