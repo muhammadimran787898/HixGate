@@ -177,7 +177,7 @@ const BoardingPassDetails = () => {
     } catch (error) {
       console.error('Failed to edit boarding passes:', error)
       const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
+      toastNotification('Failed to edit boarding passes', 'error')
     } finally {
       setLoading(false)
       setIsEditing(false)
