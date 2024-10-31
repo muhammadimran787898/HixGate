@@ -4,6 +4,7 @@ import { allTicketsAtom } from '../atoms/Atoms'
 import { useAtom, useAtomValue } from 'jotai'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { loggedInUserDetailsAtom } from '../atoms/Atoms'
+import { addCommentToTicket, createTicketRequest } from '@src/api/ticketApi'
 
 export const useCreateNewTicket = () => {
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
@@ -15,16 +16,16 @@ export const useCreateNewTicket = () => {
   const createNewTicket = async (newTicketData) => {
     try {
       setIsLoading(true)
-      const createTicketResponse = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-        newTicketData,
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-          },
-        },
-      )
-
+      // const createTicketResponse = await axios.post(
+      //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
+      //   newTicketData,
+      //   {
+      //     headers: {
+      //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+      //     },
+      //   },
+      // )
+      const createTicketResponse = await createTicketRequest(newTicketData)
       const createdTicket = createTicketResponse.data.data
       if (createdTicket) {
         const userContactInfo =
@@ -41,15 +42,17 @@ export const useCreateNewTicket = () => {
           content: userContactInfo,
           sender: 'api@support.dha.go.ke',
         }
-        const addCommentResponse = await axios.post(
-          `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/Communication`,
-          commentInfo,
-          {
-            headers: {
-              Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-            },
-          },
-        )
+        // const addCommentResponse = await axios.post(
+        //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/Communication`,
+        //   commentInfo,
+        //   {
+        //     headers: {
+        //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+        //     },
+        //   },
+        // )
+
+        const addCommentResponse = await addCommentToTicket(commentInfo)
         // console.log(addCommentResponse)
       }
 
@@ -86,15 +89,16 @@ export const useCreateNewTicketWithoutComments = () => {
   const createNewTicket = async (newTicketData) => {
     try {
       setIsLoading(true)
-      const response = await axios.post(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-        newTicketData,
-        {
-          headers: {
-            Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-          },
-        },
-      )
+      // const response = await axios.post(
+      //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
+      //   newTicketData,
+      //   {
+      //     headers: {
+      //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
+      //     },
+      //   },
+      // )
+      const response = createTicketRequest(newTicketData)
       setAllTickets((prevTickets) => [...prevTickets, response.data.data])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       toastNotification('Your ticket has been successfully created', 'success')
