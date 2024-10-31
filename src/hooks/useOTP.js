@@ -2,13 +2,12 @@
 
 import { useState } from 'react'
 import {
-  sendHixgateOtp,
-  validateHixgateOtp,
-  sendTiberbuOtp,
-  validateTiberbuOtp,
+  sendHixgateOTP,
+  validateHixgateOTP,
+  sendTiberbuOTP,
+  validateTiberbuOTP,
 } from '../api/otpApi'
 import { toastNotification } from '../utils/ToastNotifications'
-import { extractUserError } from '../utils/ExractErrors'
 
 export const useOTP = () => {
   const [isLoading, setIsLoading] = useState(false)
@@ -17,7 +16,7 @@ export const useOTP = () => {
   const sendHixgateOtp = async (data) => {
     setIsLoading(true)
     try {
-      const response = await sendHixgateOtp(data)
+      const response = await sendHixgateOTP(data)
       return response
     } catch (error) {
       console.error('Error sending Hixgate OTP:', error)
@@ -31,7 +30,7 @@ export const useOTP = () => {
   const validateHixgateOtp = async (data) => {
     setIsLoading(true)
     try {
-      const response = await validateHixgateOtp(data)
+      const response = await validateHixgateOTP(data)
       if (response.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
       }
@@ -47,7 +46,7 @@ export const useOTP = () => {
   const sendTiberbuOtp = async (data) => {
     setIsLoading(true)
     try {
-      const response = await sendTiberbuOtp(data)
+      const response = await sendTiberbuOTP(data)
       return response
     } catch (error) {
       throw error
@@ -59,7 +58,7 @@ export const useOTP = () => {
   const validateTiberbuOtp = async (data) => {
     setIsLoading(true)
     try {
-      const response = await validateTiberbuOtp(data)
+      const response = await validateTiberbuOTP(data)
       return response
     } catch (error) {
       setError(error)
