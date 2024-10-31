@@ -5,7 +5,7 @@ import axios from 'axios'
 import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
-import { facilityCodeAtom } from './atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import { generateJWT } from '@src/utils/JWTGenerator'
@@ -16,6 +16,8 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
     handleSubmit,
     formState: { errors, isValid },
   } = useForm({ mode: 'onChange' })
+
+  const { facilityCodeAtom } = facilityAtoms
 
   const [, setFacilityCode] = useAtom(facilityCodeAtom)
   const [isLoading, setIsLoading] = useState(false)
@@ -102,14 +104,14 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         {apiError === 'No organization matching facility code' ? (
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
-              Can't find the facility you're looking for?{' '}
+              Can&apos;t find the facility you&apos;re looking for?{' '}
               <a
                 href="https://forms.gle/UQnxYavT2a3dWcRW7"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:text-blue-800 underline"
               >
-                Click here to provide details, and we'll add it for you.
+                Click here to provide details, and we&apos;ll add it for you.
               </a>
             </p>
           </div>

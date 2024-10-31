@@ -12,7 +12,7 @@ import {
   CModal,
   CModalBody,
 } from '@coreui/react'
-import axios from 'axios'
+
 import { MessageCircle, MessageSquare } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
@@ -21,16 +21,17 @@ import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import LandingPageHeader from '../LandingPageHeader/LandingPageHeader'
 import ForumTicketCard from './ForumTicketCard'
 import unDrawNoData from '@src/assets/undraw/undraw_no_data_re_kwbl.svg'
+import { ticketAtoms } from '@src/state/atoms/index'
 import LoginSection from '../auth/LoginSection'
-import { allTicketsAtom } from '../atoms/Atoms'
-import { useAtom, useAtomValue } from 'jotai'
+import { useAtom } from 'jotai'
 import { useCreateNewTicket } from './CreateNewTicket'
-import { currentTicketPageAtom } from '../atoms/Atoms'
 import { useTicketsFetcher } from '../CustomHooks/PaginatedTicketFetcher'
 
 const AfyaLinkForum = () => {
   // const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
+
   const [showLoginModal, setShowLoginModal] = useState(false)
+  const { currentTicketPageAtom } = ticketAtoms
   const [currentTicketPage, setCurrentTicketPage] = useAtom(currentTicketPageAtom)
   const [isLoadingMore, setIsLoadingMore] = useState(false)
   const userEmail = getCookie('loggedInUserEmail')

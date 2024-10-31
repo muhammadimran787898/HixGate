@@ -1,11 +1,12 @@
-// GlobalDataContext.js
 import React, { createContext, useContext, useState } from 'react'
 import { useAtom } from 'jotai'
-import { globalOrganizationsAtom, globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/facilityAtoms'
 
 const GlobalDataContext = createContext()
 
 export const useGlobalData = () => useContext(GlobalDataContext)
+
+const { globalOrganizationsAtom, globalUserBoardingPassesAtom } = facilityAtoms
 
 export const GlobalDataProvider = ({ children }) => {
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)

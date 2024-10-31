@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import axios from 'axios'
-import { allTicketsAtom } from '../atoms/Atoms'
+
 import { useAtom, useAtomValue } from 'jotai'
 import { toastNotification } from '@src/utils/ToastNotifications'
-import { loggedInUserDetailsAtom } from '../atoms/Atoms'
+import { userDetailsAtoms, ticketAtoms } from '@src/state/atoms/index'
 
 export const useCreateNewTicket = () => {
+  const { loggedInUserDetailsAtom } = userDetailsAtoms
+  const { allTicketsAtom } = ticketAtoms
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const [submitStatus, setSubmitStatus] = useState(null)
   const [showLoginModal, setShowLoginModal] = useState(false)

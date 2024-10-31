@@ -12,10 +12,13 @@ import styles from './Header.module.css'
 import '@coreui/coreui/dist/css/coreui.min.css'
 import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import { useAtom } from 'jotai'
-import { loggedInUsername, isLoggedInAtom } from '@src/components/atoms/Atoms'
-import { getCookie, eraseCookie } from '@src/components/Cookies'
+import { authAtoms } from '@src/state/atoms/authAtoms'
+
+import { getCookie } from '@src/utils/CookieUtils'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
+
+const { isLoggedIn, isLoggedInAtom } = authAtoms
 
 const useLoginState = () => {
   const [username, setUsername] = useAtom(loggedInUsername)

@@ -19,20 +19,23 @@ import {
   FileText,
   Settings,
 } from 'lucide-react'
-import { globalUserBoardingPassesAtom } from './atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 import { useAtom } from 'jotai'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
 import { getCookie } from './Cookies'
+
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 
 const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
+  const { globalUserBoardingPassesAtom } = facilityAtoms
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [hasUATPass, setHasUATPass] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
   const [existingTicket, setExistingTicket] = useState(null)
+
   const {
     register,
     handleSubmit,

@@ -21,7 +21,7 @@ import {
 import { toastNotification } from '../utils/ToastNotifications'
 import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
-import { getCookie } from './Cookies'
+import { getCookie } from '@src/utils/CookieUtils'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { ENDPOINTS } from '@src/api/apiConfig'

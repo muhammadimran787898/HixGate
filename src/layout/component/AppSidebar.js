@@ -12,14 +12,13 @@ import {
 import CIcon from '@coreui/icons-react'
 
 import { AppSidebarNav } from './AppSidebarNav'
+import navigation from '@src/_nav'
 
 import { logo } from 'src/assets/brand/logo'
 import { sygnet } from 'src/assets/brand/sygnet'
 import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import afyaLinkLogoBlue from '@src/assets/images/afyaLinkLogoBlue.svg'
 import { useNavigate } from 'react-router-dom'
-// sidebar nav config
-import navigation from '../_nav'
 
 const AppSidebar = () => {
   const dispatch = useDispatch()

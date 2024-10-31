@@ -35,13 +35,14 @@ import {
   XCircle,
   X,
 } from 'lucide-react'
-import { globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
+
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import CIcon from '@coreui/icons-react'
 import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
+import { facilityAtoms } from '@src/state/atoms/index'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -49,6 +50,8 @@ const encodedCredentials = btoa(
 
 const BoardingPassDetails = () => {
   const { id } = useParams()
+
+  const { globalUserBoardingPassesAtom } = facilityAtoms
   const [pass, setPass] = useState(null)
   const [loading, setLoading] = useState(true)
   const [userBoardingPasses] = useAtom(globalUserBoardingPassesAtom)

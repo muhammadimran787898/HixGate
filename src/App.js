@@ -17,7 +17,8 @@ import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
 import LoginSection from './components/auth/LoginSection'
-
+import { DevTools } from 'jotai-devtools'
+import { Provider as JotaiProvider } from 'jotai'
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
@@ -56,51 +57,54 @@ const App = () => {
   }
 
   return (
-    <FrappeProvider {...frappeConfig}>
-      <GlobalDataProvider>
-        <DataFetcher>
-          <BrowserRouter basename="/">
-            <Suspense
-              fallback={
-                <div className="pt-3 text-center">
-                  <CSpinner color="primary" variant="grow" />
-                </div>
-              }
-            >
-              <UserProvider>
-                {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
-                <ToastContainer
-                  position="top-right"
-                  autoClose={3000}
-                  hideProgressBar={false}
-                  newestOnTop={true}
-                  closeOnClick
-                  rtl={false}
-                  draggable
-                  pauseOnHover
-                  theme="colored"
-                />
-                <Routes>
-                  <Route path="/404" name="Page 404" element={<Page404 />} />
-                  <Route path="/apps" name="apps" element={<Apps />} />
-                  <Route path="/" name="home" element={<LandingPage />} />
-                  <Route path="/500" name="Page 500" element={<Page500 />} />
-                  <Route path="/login" name="Login Page" element={<LoginPage />} />
-                  <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
-                  <Route path="/register" name="Signup Page" element={<Signup />} />
-                  <Route
-                    path="/forgot-password"
-                    name="Forgot Password Page"
-                    element={<ForgotPassword />}
+    <JotaiProvider>
+      <FrappeProvider {...frappeConfig}>
+        <GlobalDataProvider>
+          <DataFetcher>
+            <BrowserRouter basename="/">
+              <Suspense
+                fallback={
+                  <div className="pt-3 text-center">
+                    <CSpinner color="primary" variant="grow" />
+                  </div>
+                }
+              >
+                <UserProvider>
+                  {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
+                  <ToastContainer
+                    position="top-right"
+                    autoClose={3000}
+                    hideProgressBar={false}
+                    newestOnTop={true}
+                    closeOnClick
+                    rtl={false}
+                    draggable
+                    pauseOnHover
+                    theme="colored"
                   />
-                  <Route path="*" name="Home" element={<DefaultLayout />} />
-                </Routes>
-              </UserProvider>
-            </Suspense>
-          </BrowserRouter>
-        </DataFetcher>
-      </GlobalDataProvider>
-    </FrappeProvider>
+                  <Routes>
+                    <Route path="/404" name="Page 404" element={<Page404 />} />
+                    <Route path="/apps" name="apps" element={<Apps />} />
+                    <Route path="/" name="home" element={<LandingPage />} />
+                    <Route path="/500" name="Page 500" element={<Page500 />} />
+                    <Route path="/login" name="Login Page" element={<LoginPage />} />
+                    <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
+                    <Route path="/register" name="Signup Page" element={<Signup />} />
+                    <Route
+                      path="/forgot-password"
+                      name="Forgot Password Page"
+                      element={<ForgotPassword />}
+                    />
+                    <Route path="*" name="Home" element={<DefaultLayout />} />
+                  </Routes>
+                  <DevTools />
+                </UserProvider>
+              </Suspense>
+            </BrowserRouter>
+          </DataFetcher>
+        </GlobalDataProvider>
+      </FrappeProvider>
+    </JotaiProvider>
   )
 }
 

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { toastNotification } from '../../../../utils/ToastNotifications'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 import {
   CCard,

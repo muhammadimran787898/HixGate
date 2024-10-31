@@ -27,26 +27,6 @@ import { cilCheckCircle, cilGlobeAlt, cilArrowCircleRight, cilArrowCircleLeft } 
 import CIcon from '@coreui/icons-react'
 import LandingPageHeader from './LandingPageHeader/LandingPageHeader'
 
-const Footer = () => (
-  <footer className="bg-light text-dark py-5">
-    <CContainer>
-      <CRow className="justify-content-center text-center">
-        <CCol xs={12} md={4} className="mb-0">
-          <CNavbarBrand href="/" className="d-inline-block mb-0">
-            <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="200" className="img-fluid" />
-          </CNavbarBrand>
-          <p className="text-lg mt-3">All-in-one Collaborative API Development Platform</p>
-        </CCol>
-      </CRow>
-      <CRow className="mt-1">
-        <CCol className="text-center">
-          <small>&copy; {new Date().getFullYear()} AfyaLink, Inc. All rights reserved.</small>
-        </CCol>
-      </CRow>
-    </CContainer>
-  </footer>
-)
-
 const Apps = () => {
   const [selectedCategory, setSelectedCategory] = useState('All')
 
@@ -90,7 +70,23 @@ const Apps = () => {
         </div>
       </div>
 
-      <Footer />
+      <footer className="bg-light text-dark py-5">
+        <CContainer>
+          <CRow className="justify-content-center text-center">
+            <CCol xs={12} md={4} className="mb-0">
+              <CNavbarBrand href="/" className="d-inline-block mb-0">
+                <img src={afyaLinkLogoBlue} alt="AfyaLink Logo" width="200" className="img-fluid" />
+              </CNavbarBrand>
+              <p className="text-lg mt-3">All-in-one Collaborative API Development Platform</p>
+            </CCol>
+          </CRow>
+          <CRow className="mt-1">
+            <CCol className="text-center">
+              <small>&copy; {new Date().getFullYear()} AfyaLink, Inc. All rights reserved.</small>
+            </CCol>
+          </CRow>
+        </CContainer>
+      </footer>
     </div>
   )
 }

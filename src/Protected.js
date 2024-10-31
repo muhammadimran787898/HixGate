@@ -2,9 +2,11 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CButton, CCard, CCardBody, CCardHeader, CAlert } from '@coreui/react'
 import unDrawRestricted from './assets/undraw/undraw_secure_login_pdn4.svg'
-import { getCookie } from './components/Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 const Protected = ({ children }) => {
   const navigate = useNavigate()
+
   const sessionID = getCookie('sid')
   const userId = getCookie('user_id')
   const loggedInUserEmail = getCookie('loggedInUserEmail')

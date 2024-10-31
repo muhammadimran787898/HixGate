@@ -31,12 +31,14 @@ import {
 import UATAuthRequest from '../../../components/UATAuthRequest'
 import UATAuthStepper from '../../../components/UATAuthStepper'
 import CIcon from '@coreui/icons-react'
-import { globalOrganizationsAtom } from '@src/components/atoms/Atoms'
+
 import { useAtom } from 'jotai'
-import { globalUserBoardingPassesAtom, selectedOrganizationAtom } from '@src/components/atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 
 const Boardingpass_applications = () => {
   const { register, handleSubmit, setValue } = useForm()
+
+  const { globalUserBoardingPassesAtom, selectedOrganizationAtom } = facilityAtoms
 
   const [isVerified, setIsVerified] = useState(true)
   const [showInfoAlert, setShowInfoAlert] = useState(true)

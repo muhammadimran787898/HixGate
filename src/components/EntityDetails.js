@@ -15,10 +15,11 @@ import { fetcher } from './CustomFetcher'
 import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError, extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
-import { facilityDataAtom } from './atoms/Atoms'
+
 import maskData from './DataMasking'
-import { getCookie } from './Cookies'
-import { reloadOrganizationsAtom } from './atoms/Atoms'
+
+import { getCookie } from '@src/utils/CookieUtils'
+import { facilityAtoms, dataLoadingAtoms } from '@src/state/atoms/index'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
@@ -26,6 +27,8 @@ const encodedCredentials = btoa(
 )
 
 const EntityDetails = ({ currentStep, setCurrentStep }) => {
+  const { facilityDataAtom } = facilityAtoms
+  const { reloadOrganizationsAtom } = dataLoadingAtoms
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
@@ -34,6 +37,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
   // console.log(maskedFacilityData)
+
   const {
     register,
     handleSubmit,

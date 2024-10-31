@@ -2,9 +2,10 @@ import React, { useEffect, useCallback, useState } from 'react'
 import { useAtom } from 'jotai'
 import axios from 'axios'
 import { getCookie } from '@src/components/Cookies'
-import { allTicketsByUserAtom } from '@src/components/atoms/Atoms'
+import { ticketAtoms } from '@src/state/atoms/index'
 
 export const useFetchTicketsPerUser = () => {
+  const { allTicketsByUserAtom } = ticketAtoms
   const [allTicketsByUser, setAllTicketsByUser] = useAtom(allTicketsByUserAtom)
   const [isLoading, setIsLoading] = useState(true)
   const userEmail = getCookie('loggedInUserEmail')

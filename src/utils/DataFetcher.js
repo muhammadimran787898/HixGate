@@ -1,20 +1,10 @@
-import React, { useEffect } from 'react'
+import React, { memo, useEffect } from 'react'
 import { useAtomValue, useSetAtom } from 'jotai'
 import { useAtom } from 'jotai'
-import axios from 'axios'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useTicketsFetcher } from '@src/components/CustomHooks/PaginatedTicketFetcher'
-import { getCookie } from '@src/components/Cookies'
-import {
-  selectedOrganizationAtom,
-  reloadOrganizationsAtom,
-  currentTicketPageAtom,
-} from '@src/components/atoms/Atoms'
-import {
-  currentUserEmailAtom,
-  allTicketsAtom,
-  loggedInUserDetailsAtom,
-} from '@src/components/atoms/Atoms'
+import { authAtoms, userDetailsAtoms, facilityAtoms, ticketAtoms } from '@src/state/atoms/index'
+
 import {
   useFetchUserOrganizations,
   useFetchBoardingPassesByUser,
@@ -26,15 +16,25 @@ const encodedCredentials = btoa(
 )
 
 const DataFetcher = ({ children }) => {
+  const { allTicketsAtom, currentTicketPageAtom } = ticketAtoms
+  const { currentUserEmailAtom } = authAtoms
+  const { selectedOrganizationAtom, reloadOrganizationsAtom } = facilityAtoms
+  const { loggedInUserDetailsAtom } = userDetailsAtoms
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
-    useGlobalData()
+    facilityAtoms
+
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
+
   const selectedOrganization = useAtomValue(selectedOrganizationAtom)
   const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
-  const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
-  const { fetchAllTickets, pageSize } = useTicketsFetcher()
+
   const currentTicketPage = useAtomValue(currentTicketPageAtom)
+  const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
+
+  const { fetchAllTickets, pageSize } = useTicketsFetcher()
+
+  useGlobalData()
 
   const {
     organizations,

@@ -19,11 +19,7 @@ import { toastNotification } from '../../../utils/ToastNotifications'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
 import { cardsData } from '../../../dummyData/dummyData'
 import { decryptRSA } from '@src/utils/Decrypt'
-import {
-  globalUserBoardingPassesAtom,
-  globalOrganizationsAtom,
-  selectedOrganizationAtom,
-} from '@src/components/atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/facilityAtoms'
 
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
 
@@ -32,6 +28,8 @@ const encodedCredentials = btoa(
 )
 
 const BoardingPass = () => {
+  const { globalUserBoardingPassesAtom, globalOrganizationsAtom, selectedOrganizationAtom } =
+    facilityAtoms
   const [showCredentials, setShowCredentials] = useState({})
   const [decryptedPasswords, setDecryptedPasswords] = useState({})
   const [selectedCard, setSelectedCard] = useState(null)

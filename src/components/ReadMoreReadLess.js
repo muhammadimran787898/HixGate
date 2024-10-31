@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 import ReactReadMoreReadLess from 'react-read-more-read-less'
 
 class myComponent extends Component {
