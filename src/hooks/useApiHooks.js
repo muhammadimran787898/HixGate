@@ -37,6 +37,26 @@ export const useFetchBoardingPassesByUser = (email) => {
   }
 }
 
+export const useFetchPrivateKey = (boardingpassname, shouldFetch = false) => {
+  const { data, error, isLoading } = useSWR(
+    boardingpassname && shouldFetch
+      ? `${ENDPOINTS.FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL}${boardingpassname}`
+      : null,
+    fetcher,
+    swrOptions,
+  )
+
+  // console.log('API Response:', data)
+
+  return {
+    privateKey: data?.message.data?.private_key || '',
+    message: data?.message?.message || '',
+    status: data?.message?.status || '',
+    isLoading,
+    isError: error || data?.message?.status === 'error',
+  }
+}
+
 export const useFetchCurrentUserDetails = (email) => {
   const { data, error } = useSWR(
     email ? `${ENDPOINTS.FETCH_CURRENT_USER_DETAILS_LOCAL}${email}` : null,

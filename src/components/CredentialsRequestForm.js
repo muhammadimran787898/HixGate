@@ -47,6 +47,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     defaultValues: {
       applications: defaultAppOptions || [],
       requestCertificates: false,
+      generate_client_keys: false,
     },
   })
 
@@ -90,16 +91,16 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       setValue('base_url', 'example.com')
       setValue('callback_url', 'example.com')
       setValue('validate_url', 'example.com')
-      setValue('public_key', 'PUBLIC KEY')
+      // setValue('public_key', 'PUBLIC KEY')
       // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchSystemInstalled, setValue])
 
-  const watchRequestCertificates = watch('has_requested_certificates')
+  const watchRequestCertificates = watch('generate_client_keys')
 
   React.useEffect(() => {
     if (watchRequestCertificates) {
-      setValue('public_key', 'PUBLIC KEY')
+      // setValue('public_key', 'PUBLIC KEY')
       // setValue('private_key', 'SIGNED CERTIFICATE')
     }
   }, [watchRequestCertificates, setValue])
@@ -108,6 +109,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     const formattedData = {
       ...data,
       system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
+      generate_client_keys: data.generate_client_keys ? 'Yes' : 'No',
       applications: data.applications.map((app) => app.value),
       hie_developer: getCookie('loggedInUserEmail'),
       authorization_type: data.environment_type || 'P',
@@ -349,11 +351,11 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 
             {/* <div className="mb-4">
               <Controller
-                name="has_requested_certificates"
+                name="generate_client_keys"
                 control={control}
                 render={({ field }) => (
                   <CFormCheck
-                    id="has_requested_certificates"
+                    id="generate_client_keys"
                     label="I have my own Public Key"
                     {...field}
                     checked={field.value}
@@ -431,12 +433,12 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 </p>
 
                 <Controller
-                  name="has_requested_certificates"
+                  name="generate_client_keys"
                   control={control}
                   render={({ field }) => (
                     <>
                       <CFormCheck
-                        id="has_requested_certificates"
+                        id="generate_client_keys"
                         label="I have my own public key to provide"
                         {...field}
                         checked={field.value}

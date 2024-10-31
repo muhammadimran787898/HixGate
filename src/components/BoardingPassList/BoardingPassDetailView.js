@@ -17,6 +17,7 @@ import { useAtom } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { formatDate, calculateDaysRemaining, calculateExpiryDate } from '@src/utils/FormatDate'
 import { extractUserError } from '@src/utils/ExractErrors'
+import PrivateKeyReveal from './PrivateKeyReveal'
 import {
   Ticket,
   User,
@@ -42,6 +43,7 @@ import ReadMoreReadLess from 'react-read-more-read-less'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import CIcon from '@coreui/icons-react'
 import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
+import PublicKeyDisplay from './PublicKeyDisplay'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -110,6 +112,8 @@ const BoardingPassDetails = () => {
     }
   }, [id, userBoardingPasses])
 
+  console.log(pass)
+
   useEffect(() => {
     if (pass) {
       setValue('base_url', pass.base_url)
@@ -161,6 +165,7 @@ const BoardingPassDetails = () => {
     toastNotification('Copied to clipboard!', 'success')
   }
   const onSubmit = async (data) => {
+    console.log(data)
     const requestData = {
       ...data,
       name: pass.name,
@@ -337,56 +342,16 @@ const BoardingPassDetails = () => {
             </div>
           </div>
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-            <div className="flex items-start mb-3">
-              <Lock className="mr-2 text-[#176BB1] mt-1" size={18} />
-              <div className="flex-grow">
-                <strong>Public Key:</strong>
-                {isEditing ? (
-                  <textarea
-                    {...register('public_key')}
-                    className="w-full mt-1 p-2 border rounded"
-                    rows="6"
-                  />
-                ) : (
-                  <div className="block mt-1 break-all text-md">
-                    <ReadMoreReadLess
-                      charLimit={200}
-                      readMoreText={'See more'}
-                      readLessText={'See less'}
-                      readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                      readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                    >
-                      {pass.public_key}
-                    </ReadMoreReadLess>
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="flex items-start mb-3">
-              <Lock className="mr-2 text-[#176BB1] mt-1" size={18} />
-              <div className="flex-grow">
-                <strong>Signed Certificate:</strong>
-                {isEditing ? (
-                  <textarea
-                    {...register('private_key')}
-                    className="w-full mt-1 p-2 border rounded"
-                    rows="6"
-                  />
-                ) : (
-                  <div className="block mt-1 break-all">
-                    <ReadMoreReadLess
-                      charLimit={200}
-                      readMoreText={'Read more'}
-                      readLessText={'Read less'}
-                      readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                      readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                    >
-                      {pass.private_key}
-                    </ReadMoreReadLess>
-                  </div>
-                )}
-              </div>
-            </div>
+            {pass && (
+              <PublicKeyDisplay
+                publicKey={pass.public_key}
+                isEditing={isEditing}
+                register={register}
+              />
+            )}
+
+            {pass && <PrivateKeyReveal boardingPassName={pass.name} />}
+
             <p className="text-gray-700 flex items-start mb-3">
               <Calendar className="mr-2 text-[#176BB1] mt-1" size={18} />
               <span>
@@ -407,115 +372,6 @@ const BoardingPassDetails = () => {
             copyToClipboard={copyToClipboard}
           />
         )}
-        {/* {pass.workflow_state === 'Approved' && (
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-            <h4 className="text-lg font-semibold mb-2 text-[#176BB1]">Credentials</h4>
-            <div className="flex">
-              <div className="space-y-2 w-1/2">
-                <p className="flex items-center">
-                  <strong className="mr-2">Base URL:</strong>
-                  <a
-                    href={baseURL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline text-md"
-                  >
-                    {baseURL}
-                  </a>
-                </p>
-                <p className="flex items-center">
-                  <strong className="mr-2">Username:</strong>
-                  <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>
-                  {showCredentials && (
-                    <Copy
-                      className="ml-2 cursor-pointer text-[#176BB1]"
-                      size={16}
-                      onClick={() => copyToClipboard(pass.username)}
-                    />
-                  )}
-                </p>
-                <p className="flex items-center">
-                  <strong className="mr-2">Password:</strong>
-                  <span>
-                    {showCredentials
-                      ? decryptedPassword
-                        ? decryptedPassword
-                        : 'Decrypting...'
-                      : '*'.repeat(12)}
-                  </span>
-                  {showCredentials && decryptedPassword && (
-                    <Copy
-                      className="ml-2 cursor-pointer text-[#176BB1]"
-                      size={16}
-                      onClick={() => copyToClipboard(decryptedPassword)}
-                    />
-                  )}
-                </p>
-              </div>
-              <div className="space-y-2 w-1/2">
-                <p className="flex items-center">
-                  <strong className="mr-2">Base URL:</strong>
-                  <a
-                    href={baseURL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline text-md"
-                  >
-                    {baseURL}
-                  </a>
-                </p>
-                <p className="flex items-center">
-                  <strong className="mr-2">Key:</strong>
-                  <span>{showCredentials ? pass.username : '*'.repeat(12)}</span>
-                  {showCredentials && (
-                    <Copy
-                      className="ml-2 cursor-pointer text-[#176BB1]"
-                      size={16}
-                      onClick={() => copyToClipboard(pass.username)}
-                    />
-                  )}
-                </p>
-                <p className="flex items-center">
-                  <strong className="mr-2">Secret:</strong>
-                  <span>
-                    {showCredentials
-                      ? decryptedPassword
-                        ? decryptedPassword
-                        : 'Decrypting...'
-                      : '*'.repeat(12)}
-                  </span>
-                  {showCredentials && decryptedPassword && (
-                    <Copy
-                      className="ml-2 cursor-pointer text-[#176BB1]"
-                      size={16}
-                      onClick={() => copyToClipboard(decryptedPassword)}
-                    />
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <CButton
-              className="mt-4 w-full bg-[#176BB1] text-white"
-              onClick={handleShowCredentials}
-              style={{
-                '--cui-btn-hover-bg': '#145d9e',
-                '--cui-btn-hover-border-color': '#145d9e',
-                '--cui-btn-hover-color': '#176BB1',
-              }}
-            >
-              {showCredentials ? (
-                <div className="flex justify-center items-center">
-                  Hide Credentials <EyeOff className="ml-2" size={18} />
-                </div>
-              ) : (
-                <div className="flex justify-center items-center">
-                  Show Credentials <Eye className="ml-2" size={18} />
-                </div>
-              )}
-            </CButton>
-          </div>
-        )} */}
 
         <div className="flex justify-end">
           <p className="text-sm mt-4">Last Modified: {formatDate(pass.modified)}</p>
@@ -526,30 +382,3 @@ const BoardingPassDetails = () => {
 }
 
 export default BoardingPassDetails
-// {
-//   "name": "DHABP00168",
-//   "creation": "2024-09-24 12:29:51.057130",
-//   "modified": "2024-09-24 12:29:51.057130",
-//   "modified_by": "api@castle.com",
-//   "owner": "api@castle.com",
-//   "docstatus": 0,
-//   "organization": "CRECIA MEDICAL CLINIC",
-//   "system_name": "Funsoft HMIS",
-//   "base_url": "example.com/api/method/validate.class.func_name",
-//   "authorization_type": "P",
-//   "validate_url": "https://hrs.com/validate",
-//   "callback_url": "hrs.com/confirm",
-//   "package": "Kenya Digital Health Superhighway",
-//   "interoperability_layer": "",
-//   "public_key": "PUBLIC KEY",
-//   "private_key": "SIGNED CERTIFICATE",
-//   "client_id": "",
-//   "client_secret": "",
-//   "username": "",
-//   "password": "",
-//   "hie_developer": "michellemwangim@gmail.com",
-//   "workflow_state": "Draft",
-//   "system_installed": "Yes",
-//   "pass_id": "DHABP00168",
-//   "products": []
-// }
