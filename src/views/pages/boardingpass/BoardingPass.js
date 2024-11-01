@@ -377,7 +377,7 @@ const BoardingPass = () => {
           alignment="center"
         >
           <CModalHeader closeButton className="font-bold">
-            Request New Credentials
+            Request New Production Credentials
           </CModalHeader>
           <CModalBody className=" ">
             <RequestCredentialsForm

@@ -46,11 +46,26 @@ export const useFetchPrivateKey = (boardingpassname, shouldFetch = false) => {
     swrOptions,
   )
 
-  // console.log('API Response:', data)
-
   return {
     privateKey: data?.message.data?.private_key || '',
     message: data?.message?.message || '',
+    status: data?.message?.status || '',
+    isLoading,
+    isError: error || data?.message?.status === 'error',
+  }
+}
+
+export const useGenerateClientKeys = (generateNow = false) => {
+  const { data, error, isLoading } = useSWR(
+    generateNow && `${ENDPOINTS.HIXGATE_GENERATE_CLIENT_KEYS_LOCAL}`,
+    fetcher,
+    swrOptions,
+  )
+
+  // console.log('API Response:', data)
+
+  return {
+    keys: data?.message.data || '',
     status: data?.message?.status || '',
     isLoading,
     isError: error || data?.message?.status === 'error',
