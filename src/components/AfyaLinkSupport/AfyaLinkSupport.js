@@ -35,6 +35,7 @@ import RenderTicketDetails from './RenderTicketDetails'
 import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { authAtoms } from '@src/state/atoms/index'
 
 const AfyaLinkSupport = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
@@ -42,6 +43,7 @@ const AfyaLinkSupport = () => {
   const [showNewTicketModal, setShowNewTicketModal] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const userEmail = getCookie('loggedInUserEmail')
+  const { loggedInUsername } = authAtoms
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
   const { createNewTicket, submitStatus, isLoading: isCreatingTicket } = useCreateNewTicket()
   const navigate = useNavigate()

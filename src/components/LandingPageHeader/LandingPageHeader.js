@@ -18,9 +18,8 @@ import { getCookie } from '@src/utils/CookieUtils'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
 
-const { isLoggedIn, isLoggedInAtom } = authAtoms
-
 const useLoginState = () => {
+  const { loggedInUsername, isLoggedInAtom } = authAtoms
   const [username, setUsername] = useAtom(loggedInUsername)
   const [isLoggedIn, setIsLoggedIn] = useAtom(isLoggedInAtom)
 

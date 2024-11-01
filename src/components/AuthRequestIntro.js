@@ -19,7 +19,7 @@ import {
   FileText,
   Settings,
 } from 'lucide-react'
-import { facilityAtoms } from '@src/state/atoms/index'
+import { facilityAtoms, authAtoms } from '@src/state/atoms/index'
 import { useAtom } from 'jotai'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -31,6 +31,7 @@ import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 
 const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
   const { globalUserBoardingPassesAtom } = facilityAtoms
+  const { loggedInUsername } = authAtoms
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [hasUATPass, setHasUATPass] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)

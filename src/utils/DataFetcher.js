@@ -3,7 +3,13 @@ import { useAtomValue, useSetAtom } from 'jotai'
 import { useAtom } from 'jotai'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useTicketsFetcher } from '@src/components/CustomHooks/PaginatedTicketFetcher'
-import { authAtoms, userDetailsAtoms, facilityAtoms, ticketAtoms } from '@src/state/atoms/index'
+import {
+  authAtoms,
+  userDetailsAtoms,
+  facilityAtoms,
+  ticketAtoms,
+  dataLoadingAtoms,
+} from '@src/state/atoms/index'
 
 import {
   useFetchUserOrganizations,
@@ -18,7 +24,8 @@ const encodedCredentials = btoa(
 const DataFetcher = ({ children }) => {
   const { allTicketsAtom, currentTicketPageAtom } = ticketAtoms
   const { currentUserEmailAtom } = authAtoms
-  const { selectedOrganizationAtom, reloadOrganizationsAtom } = facilityAtoms
+  const { selectedOrganizationAtom } = facilityAtoms
+  const { reloadOrganizationsAtom } = dataLoadingAtoms
   const { loggedInUserDetailsAtom } = userDetailsAtoms
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
     facilityAtoms
