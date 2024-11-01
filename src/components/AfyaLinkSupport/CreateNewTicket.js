@@ -15,17 +15,9 @@ export const useCreateNewTicket = () => {
   const createNewTicket = async (newTicketData) => {
     try {
       setIsLoading(true)
-      // const createTicketResponse = await axios.post(
-      //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-      //   newTicketData,
-      //   {
-      //     headers: {
-      //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-      //     },
-      //   },
-      // )
+
       const createTicketResponse = await createTicketRequest(newTicketData)
-      const createdTicket = createTicketResponse.data.data
+      const createdTicket = createTicketResponse.data
       if (createdTicket) {
         const userContactInfo =
           `Contact Info\nName: ${loggedInUserDetails.first_name} ${loggedInUserDetails.last_name}\nPhone Number: ${loggedInUserDetails.phone}\nEmail: ${loggedInUserDetails.email}`.replace(
@@ -41,15 +33,6 @@ export const useCreateNewTicket = () => {
           content: userContactInfo,
           sender: 'api@support.dha.go.ke',
         }
-        // const addCommentResponse = await axios.post(
-        //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/Communication`,
-        //   commentInfo,
-        //   {
-        //     headers: {
-        //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-        //     },
-        //   },
-        // )
 
         const addCommentResponse = await addCommentToTicket(commentInfo)
         // console.log(addCommentResponse)
@@ -58,7 +41,7 @@ export const useCreateNewTicket = () => {
       setAllTickets((prevTickets) => [createTicketResponse.data.data, ...prevTickets])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       toastNotification('Your ticket has been successfully created', 'success')
-      return createTicketResponse.data.data
+      return createTicketResponse.data
     } catch (error) {
       console.error('Failed to create ticket:', error)
       setSubmitStatus({ type: 'danger', message: 'Failed to create ticket. Please try again.' })
@@ -88,15 +71,7 @@ export const useCreateNewTicketWithoutComments = () => {
   const createNewTicket = async (newTicketData) => {
     try {
       setIsLoading(true)
-      // const response = await axios.post(
-      //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-      //   newTicketData,
-      //   {
-      //     headers: {
-      //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-      //     },
-      //   },
-      // )
+
       const response = createTicketRequest(newTicketData)
       setAllTickets((prevTickets) => [...prevTickets, response.data.data])
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })

@@ -26,7 +26,7 @@ const SupportTicketDetails = () => {
     }
   }, [id, allTicketsByUser])
 
-  if (isLoading) {
+  if (isLoading || isLoadingTickets) {
     return (
       <CCard>
         <CCardBody className="text-center p-6">

@@ -3,6 +3,7 @@ import { AuthType } from './authTypes'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { extractApiError } from '@src/utils/ExractErrors'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 const axiosInstance = axios.create({
   baseURL: ENDPOINTS.API_BASE_URL,
@@ -30,7 +31,7 @@ axiosInstance.interceptors.request.use(
         break
 
       case AuthType.SUPPORT:
-        config.headers.Authorization = `token ${import.meta.env.VITE_SUPPORT_KEY}:${import.meta.env.VITE_SUPPORT_SECRET}`
+        config.headers.Authorization = `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`
         break
 
       case AuthType.JWT:

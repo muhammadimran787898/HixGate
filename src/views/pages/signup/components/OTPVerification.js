@@ -75,11 +75,12 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
     try {
       const response = await sendHixgateOtp(data)
       toastNotification('OTP Sent successfully', 'success')
+      console.log('otp response', response)
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
       setResendOtp(false)
     } catch (error) {
-      console.error('Error fetching data:', error, otpError)
+      console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
     } finally {

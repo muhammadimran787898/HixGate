@@ -25,6 +25,7 @@ import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '@src/utils/ExractErrors'
 
 import { useCheckIdentity, useFetchClientData } from '@src/hooks/useVerifyIdentity'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 const IdentityVerification = ({
   onNext,

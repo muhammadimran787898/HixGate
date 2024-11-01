@@ -1,4 +1,7 @@
+import axiosInstance from '@src/services/axiosInstance'
 import { ENDPOINTS } from './apiConfig'
+import { AuthType } from '@src/services/authTypes'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 export const createTicketRequest = async (newTicketData) => {
   try {
@@ -12,17 +15,7 @@ export const createTicketRequest = async (newTicketData) => {
   }
 }
 
-export const addCommentToTicket = async (createdTicketName, userContactInfo) => {
-  const commentInfo = {
-    doctype: 'Communication',
-    communication_type: 'Comment',
-    comment_type: 'Info',
-    reference_doctype: 'HD Ticket',
-    reference_name: createdTicketName,
-    content: userContactInfo,
-    sender: 'api@support.dha.go.ke',
-  }
-
+export const addCommentToTicket = async (commentInfo) => {
   try {
     const response = await axiosInstance.post(ENDPOINTS.ADD_COMMENT, commentInfo, {
       authType: AuthType.SUPPORT,
@@ -36,16 +29,17 @@ export const addCommentToTicket = async (createdTicketName, userContactInfo) => 
 
 export const getTicketsByUser = async (userEmail) => {
   try {
-    const response = await axiosInstance.get(ENDPOINTS.FETCH_TICKETS, {
+    const response = await axiosInstance.get(ENDPOINTS.TICKET_URL, {
       params: {
         fields: '["*"]',
         filters: JSON.stringify([['raised_by', '=', userEmail]]),
       },
       authType: AuthType.SUPPORT,
     })
-    return response.data.data || []
+    return response.data.data
   } catch (error) {
     console.error('Failed to fetch tickets by user:', error)
+    toastNotification(error, 'error')
     throw error
   }
 }
@@ -65,7 +59,7 @@ export const getAllTickets = async (page = 1, pageSize = 10, category = null) =>
         order_by: 'creation desc',
         filters: JSON.stringify(filters),
       },
-      authType: AuthType.ADMIN,
+      authType: AuthType.SUPPORT,
     })
 
     return response.data

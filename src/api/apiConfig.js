@@ -29,7 +29,6 @@ const ENDPOINTS = {
   HEALTHPRO_VALIDATE_OTP: `${API_BASE_URL}/healthpro/healthpro-validate-otp`,
   HEALTHPRO_FETCH_ORGANIZATION: `${API_BASE_URL}/healthpro/healthpro-fetch-organization`,
 
-  CREATE_TICKET: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
   ADD_COMMENT: `${API_BASE_URL}/helpdesk/api/resource/Communication`,
   TICKET_URL: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
 

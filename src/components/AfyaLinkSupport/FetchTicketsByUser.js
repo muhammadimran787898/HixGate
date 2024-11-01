@@ -27,8 +27,9 @@ export const useFetchTicketsPerUser = () => {
       // )
 
       const response = await getTicketsByUser(userEmail)
-      setAllTicketsByUser(response.data.data || [])
-      return response.data.data
+      console.log('response', response)
+      setAllTicketsByUser(response || [])
+      return response
     } catch (error) {
       console.error('Failed to fetch tickets:', error)
       return null

@@ -34,19 +34,22 @@ import RenderTicketDetails from './RenderTicketDetails'
 import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { allTicketsAtom, allTicketsByUserAtom } from '../atoms/Atoms'
 
 const AfyaLinkSupport = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
+  const [allTicketsByUser, setAllTicketsByUser] = useAtom(allTicketsByUserAtom)
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [showNewTicketModal, setShowNewTicketModal] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
+  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const userEmail = getCookie('loggedInUserEmail')
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
   const { createNewTicket, submitStatus, isLoading: isCreatingTicket } = useCreateNewTicket()
   const navigate = useNavigate()
   const {
     fetchTicketsByUser,
-    allTicketsByUser,
+    allTicketsByUser: allTicketsfromFetch,
     isLoading: isFetchingTickets,
   } = useFetchTicketsPerUser()
 
@@ -72,9 +75,13 @@ const AfyaLinkSupport = () => {
     }
 
     const createdTicket = await createNewTicket(newTicketData)
+    console.log('createdTicket', createdTicket)
     if (createdTicket) {
-      fetchTicketsByUser()
+      console.log('createdTicket', createdTicket)
+      await fetchTicketsByUser()
+      console.log('Modal state before closing:', showNewTicketModal)
       setShowNewTicketModal(false)
+      console.log('Modal state after closing:', showNewTicketModal)
       reset()
     }
   }
@@ -159,8 +166,8 @@ const AfyaLinkSupport = () => {
                 </CTableRow>
               </CTableHead>
               <CTableBody>
-                {allTicketsByUser && allTicketsByUser.length > 0 ? (
-                  allTicketsByUser.map((ticket, index) => (
+                {allTicketsfromFetch && allTicketsfromFetch.length > 0 ? (
+                  allTicketsfromFetch.map((ticket, index) => (
                     <CTableRow
                       key={index}
                       className="cursor-pointer transition-all duration-300 hover:bg-gray-200"

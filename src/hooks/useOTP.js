@@ -17,7 +17,7 @@ export const useOTP = () => {
     setIsLoading(true)
     try {
       const response = await sendHixgateOTP(data)
-      return response
+      return response.data
     } catch (error) {
       console.error('Error sending Hixgate OTP:', error)
       setError(error)
