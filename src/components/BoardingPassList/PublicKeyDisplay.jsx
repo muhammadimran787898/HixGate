@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Copy, Info } from 'lucide-react'
 
-const PublicKeyDisplay = ({ publicKey, isEditing = false,register }) => {
+const PublicKeyDisplay = ({ publicKey, isEditing = false, register }) => {
   const [isCopied, setIsCopied] = useState(false)
   const [keyValue, setKeyValue] = useState(publicKey)
 
@@ -44,7 +44,7 @@ const PublicKeyDisplay = ({ publicKey, isEditing = false,register }) => {
         </button>
       </div>
 
-      <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-3">
+      {/* <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-3">
         <div className="flex">
           <Info className="h-6 w-6 text-[#176BB1]" />
           <div className="ml-3">
@@ -58,15 +58,16 @@ const PublicKeyDisplay = ({ publicKey, isEditing = false,register }) => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <div className="relative">
         <textarea
           readOnly={!isEditing}
           rows={8}
+          value={publicKey}
           {...register('public_key')}
           onChange={handleKeyChange}
-          className={`w-full h-60 font-mono text-sm p-3 bg-white border rounded ${
+          className={`w-full h-60 font-mono text-sm p-3 bg-white text-gray-700 border rounded ${
             !isEditing ? 'cursor-not-allowed' : ''
           }`}
         />
