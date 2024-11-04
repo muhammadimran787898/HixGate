@@ -36,9 +36,8 @@ import { useAtom } from 'jotai'
 import { facilityAtoms } from '@src/state/atoms/index'
 
 const Boardingpass_applications = () => {
+  const { selectedOrganizationAtom, globalOrganizationsAtom } = facilityAtoms
   const { register, handleSubmit, setValue } = useForm()
-
-  const { globalUserBoardingPassesAtom, selectedOrganizationAtom } = facilityAtoms
 
   const [isVerified, setIsVerified] = useState(true)
   const [showInfoAlert, setShowInfoAlert] = useState(true)

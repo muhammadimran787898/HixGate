@@ -18,8 +18,7 @@ import {
 import { toastNotification } from '../../../utils/ToastNotifications'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
 import { cardsData } from '../../../dummyData/dummyData'
-import { decryptRSA } from '@src/utils/Decrypt'
-import { facilityAtoms } from '@src/state/atoms/facilityAtoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
 

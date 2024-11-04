@@ -6,9 +6,9 @@ const GlobalDataContext = createContext()
 
 export const useGlobalData = () => useContext(GlobalDataContext)
 
-const { globalOrganizationsAtom, globalUserBoardingPassesAtom } = facilityAtoms
-
 export const GlobalDataProvider = ({ children }) => {
+  const { globalOrganizationsAtom, globalUserBoardingPassesAtom } = facilityAtoms
+
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
