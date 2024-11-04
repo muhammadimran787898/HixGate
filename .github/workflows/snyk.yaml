@@ -21,20 +21,20 @@ jobs:
       - name: Install Snyk
         run: npm install -g snyk
 
-      # - name: Configure AWS credentials
-      #   uses: aws-actions/configure-aws-credentials@v2
-      #   with:
-      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      #     aws-region: us-east-1
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
       
-      # - name: Login to Amazon ECR
-      #   run: |
-      #     aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | \
-      #     docker login --username AWS --password-stdin 813389018368.dkr.ecr.us-east-1.amazonaws.com
+      - name: Login to Amazon ECR
+        run: |
+          aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | \
+          docker login --username AWS --password-stdin 813389018368.dkr.ecr.us-east-1.amazonaws.com
       
-      # - name: Pull Docker image
-      #   run: docker pull 813389018368.dkr.ecr.us-east-1.amazonaws.com/hmis-app:0.0.1
+      - name: Pull Docker image
+        run: docker pull 813389018368.dkr.ecr.us-east-1.amazonaws.com/hixgate-uat:latest
   
       - name: Authenticate Snyk
         env:
@@ -50,8 +50,8 @@ jobs:
       - name: config test
         run: snyk config set disableSuggestions=true
 
-      # - name: Run Snyk Container Test (if using Docker)
-      #   run: snyk container test 813389018368.dkr.ecr.us-east-1.amazonaws.com/hmis-app:0.0.1 --file=./Dockerfile
+      - name: Run Snyk Container Test (if using Docker)
+        run: snyk container test 813389018368.dkr.ecr.us-east-1.amazonaws.com/hixgate-uat:latest --file=./Dockerfile
 
       # - name: Run Snyk Infrastructure as Code Test (if applicable)
       #   run: snyk iac test
