@@ -2,9 +2,9 @@ name: Snyk CI/CD Scan
 
 on:
   push:
-    branches: [ "uat" ]
+    branches: [ "afyalink-uat" ]
   pull_request:
-    branches: [ "uat" ]
+    branches: [ "afyalink-uat" ]
 
 jobs:
   security:
