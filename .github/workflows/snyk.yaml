@@ -17,7 +17,7 @@ jobs:
         uses: actions/setup-node@v2
         with:
           node-version: '14'
-
+        
       - name: Install Snyk
         run: npm install -g snyk
 
@@ -41,6 +41,9 @@ jobs:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: snyk auth $SNYK_TOKEN
 
+      - name: NPM Install
+        run: npm install
+        
       - name: Run Snyk Dependency Vulnerability Test
         run: snyk test
 
