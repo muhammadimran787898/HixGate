@@ -27,8 +27,9 @@ const DataFetcher = ({ children }) => {
   const { selectedOrganizationAtom } = facilityAtoms
   const { reloadOrganizationsAtom } = dataLoadingAtoms
   const { loggedInUserDetailsAtom } = userDetailsAtoms
+
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
-    facilityAtoms
+    useGlobalData()
 
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
 
@@ -40,8 +41,6 @@ const DataFetcher = ({ children }) => {
   const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
 
   const { fetchAllTickets, pageSize } = useTicketsFetcher()
-
-  useGlobalData()
 
   const {
     organizations,

@@ -16,7 +16,7 @@ import {
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
 
-import { getCookie } from '@src/utils/CookieUtils'
+import { getCookie, setCookie } from '@src/utils/CookieUtils'
 
 import { extractLoginError, extractResponseError, extractUserError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
