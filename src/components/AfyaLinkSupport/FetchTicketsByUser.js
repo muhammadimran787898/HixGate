@@ -1,7 +1,8 @@
 import React, { useEffect, useCallback, useState } from 'react'
 import { useAtom } from 'jotai'
 import axios from 'axios'
-import { getCookie } from '@src/components/Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 import { ticketAtoms } from '@src/state/atoms/index'
 
 export const useFetchTicketsPerUser = () => {

@@ -25,7 +25,8 @@ import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import 'tailwindcss/tailwind.css'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
-import { getCookie } from './Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 

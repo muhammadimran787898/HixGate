@@ -16,7 +16,7 @@ import {
 import { MessageCircle, MessageSquare } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
-import { getCookie } from '../Cookies'
+import { getCookie } from '@src/utils/CookieUtils'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import LandingPageHeader from '../LandingPageHeader/LandingPageHeader'
 import ForumTicketCard from './ForumTicketCard'
