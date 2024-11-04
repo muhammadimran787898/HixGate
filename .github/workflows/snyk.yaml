@@ -30,7 +30,7 @@ jobs:
       
       - name: Login to Amazon ECR
         run: |
-          aws ecr get-login-password --region ${{ secrets.AWS_REGION }} | \
+          aws ecr get-login-password --region us-east-1 | \
           docker login --username AWS --password-stdin 813389018368.dkr.ecr.us-east-1.amazonaws.com
       
       - name: Pull Docker image
