@@ -42,6 +42,13 @@ const App = () => {
     setColorMode('light')
   }, [])
 
+  // useEffect(() => {
+  //   if (import.meta.env.VITE_MODE === 'development') {
+  //     const { mountStoreDevtools } = require('jotai-devtools')
+  //     mountStoreDevtools()
+  //   }
+  // }, [])
+
   const userToken = () => {
     return `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
   }
