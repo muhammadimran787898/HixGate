@@ -104,7 +104,7 @@ const App = () => {
                     />
                     <Route path="*" name="Home" element={<DefaultLayout />} />
                   </Routes>
-                  <DevTools />
+                  {import.meta.env.VITE_MODE === 'development' && <DevTools />}
                 </UserProvider>
               </Suspense>
             </BrowserRouter>
