@@ -4,6 +4,7 @@ import axios from 'axios'
 
 import { getCookie } from '@src/utils/CookieUtils'
 import { ticketAtoms } from '@src/state/atoms/index'
+import { getTicketsByUser } from '@src/api/ticketApi'
 
 export const useFetchTicketsPerUser = () => {
   const { allTicketsByUserAtom } = ticketAtoms

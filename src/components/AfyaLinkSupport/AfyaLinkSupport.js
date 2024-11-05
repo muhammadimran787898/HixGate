@@ -36,7 +36,8 @@ import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { authAtoms } from '@src/state/atoms/index'
-import { allTicketsAtom, allTicketsByUserAtom } from '../atoms/Atoms'
+import { allTicketsByUserAtom } from '../atoms/Atoms'
+// import { allTicketsAtom, allTicketsByUserAtom } from '../atoms/Atoms'
 
 const AfyaLinkSupport = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
