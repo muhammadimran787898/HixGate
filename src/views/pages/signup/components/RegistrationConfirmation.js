@@ -1,15 +1,13 @@
-import '../'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
-import UndrawConfirmed from '../assets/undraw/undraw_confirmed_re_sef7.svg'
+import { useNavigate, Link } from 'react-router-dom'
+import { toastNotification } from '@src/utils/ToastNotifications'
+import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.svg'
 import axios from 'axios'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import CopyToClipboard from 'react-copy-to-clipboard'
+import maskData from '@src/components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
-import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
@@ -89,9 +87,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       systems: data.systems,
     }
 
-    // console.log(newUserData)
     try {
-      // console.log('trying')
       setIsLoading(true)
       const response = await fetcher(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
@@ -103,7 +99,6 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')
-      // console.log('end of trying')
     } catch (error) {
       const duplicateError = extractUserError(error)
       console.log(duplicateError)
@@ -352,8 +347,10 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
         <CCardFooter className="text-center pt-4 border-transparent bg-gray-100">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>

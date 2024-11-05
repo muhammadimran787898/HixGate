@@ -1,7 +1,5 @@
-/* eslint-disable react/prop-types */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
-import { toastNotification } from '../utils/ToastNotifications'
 import {
   CCard,
   CCardBody,
@@ -18,13 +16,15 @@ import {
   CFormCheck,
   CSpinner,
 } from '@coreui/react'
+import { Link } from 'react-router-dom'
 import 'tailwindcss/tailwind.css'
-import { cilCheckCircle, cilWarning } from '@coreui/icons'
+import { cilWarning } from '@coreui/icons'
 import { useForm } from 'react-hook-form'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import { extractUserError } from '../utils/ExractErrors'
+import { extractUserError } from '@src/utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
+// import { fetcher } from '@src/lib/fetcher'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -38,7 +38,7 @@ const crFetchClientAuth = `Basic ${encodedCredentials}`
 
 const fetcher = async (url, method = 'GET', body = null) => {
   try {
-    const isClientRegistry = url.includes('client-registry')
+    const isClientRegifstry = url.includes('client-registry')
 
     const headers = {
       'Content-Type': 'application/json',
@@ -70,13 +70,12 @@ const IdentityVerification = ({
 }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
-  const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToLogin, setProceedToLogin] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
-  const [url, setUrl] = useState(null)
+  // const [url, setUrl] = useState(null)
   const navigate = useNavigate()
 
   const handleOptionChange = (option) => {
@@ -157,7 +156,9 @@ const IdentityVerification = ({
     setSignupError('')
   }, [])
 
-  const handleProceedForOrganization = (data) => {}
+  const handleProceedForOrganization = (data) => {
+    console.log(data)
+  }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
       <CCard className="w-full max-w-xl border-transparent bg-gray-100 py-4" color="light">
@@ -299,9 +300,11 @@ const IdentityVerification = ({
         </CCardBody>
         <CCardFooter className="text-center border-transparent bg-gray-100">
           <p className="text-gray-600">
-            Already have an account?{' '}
-            <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-              Sign In
+            Already have an account?
+            <span className="text-blue-600 cursor-pointer">
+              <Link to="/login" className="mx-2 text-base">
+                Sign In
+              </Link>
             </span>
           </p>
         </CCardFooter>
@@ -310,7 +313,7 @@ const IdentityVerification = ({
   )
 }
 
-export default IdentityVerification
+export default React.memo(IdentityVerification)
 
 // PHONE NUMBER INPUT
 {

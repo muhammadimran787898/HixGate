@@ -22,6 +22,7 @@ const allTicketsAtom = atom([])
 const allTicketsByUserAtom = atom([])
 const loggedInUserDetailsAtom = atom({})
 const currentTicketPageAtom = atom(1)
+const allBoardingPassesAtom = atom([])
 
 export {
   currentUserDetailsAtom,
@@ -42,4 +43,5 @@ export {
   allTicketsByUserAtom,
   loggedInUserDetailsAtom,
   currentTicketPageAtom,
+  allBoardingPassesAtom,
 }

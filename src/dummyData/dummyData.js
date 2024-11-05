@@ -215,8 +215,6 @@ const dataImportOptions = [
 const defaultAppOptions = applicationOptions[0].options
 const defaultDataImportOptions = dataImportOptions[1].options
 
-
-
 export {
   applicationOptions,
   defaultAppOptions,
