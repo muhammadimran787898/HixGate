@@ -26,7 +26,8 @@ import { cilInfo } from '@coreui/icons'
 import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
-import { getCookie } from '../Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import { useCreateNewTicket } from './CreateNewTicket'
 import { useFetchTicketsPerUser } from './FetchTicketsByUser'
@@ -34,6 +35,7 @@ import RenderTicketDetails from './RenderTicketDetails'
 import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { authAtoms } from '@src/state/atoms/index'
 import { allTicketsAtom, allTicketsByUserAtom } from '../atoms/Atoms'
 
 const AfyaLinkSupport = () => {
@@ -44,6 +46,7 @@ const AfyaLinkSupport = () => {
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const userEmail = getCookie('loggedInUserEmail')
+  const { loggedInUsername } = authAtoms
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
   const { createNewTicket, submitStatus, isLoading: isCreatingTicket } = useCreateNewTicket()
   const navigate = useNavigate()

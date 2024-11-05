@@ -2,14 +2,13 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useAtomValue, useSetAtom } from 'jotai'
-import { isLoggedInAtom, loggedInUserAtom } from '../../../atoms'
-import { atom } from 'jotai'
+import { isLoggedInAtom, loggedInUserAtom } from '@src/state/atoms/authAtoms'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 
-import PasswordToggleButton from './PasswordToggleButton'
+import PasswordToggleButton from '../../../components/PasswordToggleButton'
 
 const LoginForm = () => {
   const [loginError, setLoginError] = useState('')

@@ -27,7 +27,7 @@ const Confirmation = ({ setCurrentStep, currentStep }) => {
             <h2 className="mb-4">Facility Onboarding Successfully Completed!</h2>
             <p className="mb-5">
               You will now be redirected to the credentials page where you can make authorization
-              requests for your faciliy's systems.
+              requests for your faciliy&aposs systems.
             </p>
             <CRow className="justify-content-center">
               <CCol xs={12} sm={6} md={4} className="mb-3">

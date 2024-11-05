@@ -1,5 +1,8 @@
 import React from 'react'
-import { AppContent, AppSidebar, AppFooter, AppHeader } from '../components/index'
+import AppContent from './component/AppContent'
+import AppSidebar from './component/AppSidebar'
+import AppFooter from './component/AppFooter'
+import AppHeader from './component/AppHeader'
 import Protected from '../Protected'
 
 const DefaultLayout = () => {

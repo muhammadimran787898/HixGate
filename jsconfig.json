@@ -10,6 +10,6 @@
     "moduleResolution": "node",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "src/state"],
   "exclude": ["node_modules", "build"]
 }

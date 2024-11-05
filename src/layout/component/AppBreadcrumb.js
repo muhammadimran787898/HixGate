@@ -1,11 +1,12 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 
-import routes from '../routes'
+import routes from '../../routes'
 
 import { CBreadcrumb, CBreadcrumbItem } from '@coreui/react'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
-import { getCookie } from './Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 
 const AppBreadcrumb = () => {
   const currentLocation = useLocation().pathname

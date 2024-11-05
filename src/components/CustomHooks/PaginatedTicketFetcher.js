@@ -1,10 +1,11 @@
 import { useState, useCallback } from 'react'
 import { useAtom } from 'jotai'
 import axios from 'axios'
-import { allTicketsAtom } from '@src/components/atoms/Atoms'
+import { ticketAtoms } from '@src/state/atoms/ticketAtoms'
 import { getAllTickets } from '@src/api/ticketApi'
 
 export const useTicketsFetcher = () => {
+  const { allTicketsAtom } = ticketAtoms
   const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)

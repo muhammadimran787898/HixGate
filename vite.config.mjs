@@ -29,7 +29,13 @@ export default defineConfig(() => {
         },
       },
     },
-    plugins: [react()],
+    plugins: [
+      react({
+        babel: {
+          presets: ['jotai/babel/preset'],
+        },
+      }),
+    ],
     resolve: {
       alias: [
         {

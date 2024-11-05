@@ -1,12 +1,14 @@
 import useSWR, { mutate } from 'swr'
 import { useAtom } from 'jotai'
-import { globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
+import { createBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
+import { facilityAtoms } from '@src/state/atoms/index'
 import { createBoardingPass, editBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
 
 const fetcher = () => getBoardingPasses().then((res) => res.data)
 
 export const useBoardingPasses = () => {
-  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
+  const { allBoardingPassesAtom } = facilityAtoms
+  const [allBoardingPasses, setAllBoardingPasses] = useAtom(allBoardingPassesAtom)
 
   const { data, error, isLoading } = useSWR('boardingPasses', fetcher, {
     revalidateOnFocus: false,

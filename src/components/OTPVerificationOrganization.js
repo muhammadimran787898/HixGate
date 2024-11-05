@@ -7,7 +7,7 @@ import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError } from '../utils/ExractErrors'
 import axios from 'axios'
 import { useAtom } from 'jotai'
-import { facilityCodeAtom, facilityDataAtom } from './atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import TimeoutCountdown from './TimeoutCountdown'
@@ -19,6 +19,7 @@ const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }) => {
+  const { facilityCodeAtom, facilityDataAtom } = facilityAtoms
   const [facilityCode] = useAtom(facilityCodeAtom)
   const [, setFacilityData] = useAtom(facilityDataAtom)
   const [isVerified, setIsVerified] = useState(false)
@@ -146,12 +147,12 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         <h2 className="text-xl font-bold">OTP Verification</h2>
         {resendOtp ? (
           <p className="mb-2 text-gray-600">
-            Click below to Resend OTP to the registered organization's official phone number
+            Click below to Resend OTP to the registered organization&apos;s official phone number
           </p>
         ) : (
           <p className="text-gray-600">
-            The One-Time Password (OTP) was sent to the registered organization's official phone
-            number for verification.
+            The One-Time Password (OTP) was sent to the registered organization&apos;s official
+            phone number for verification.
           </p>
         )}
       </div>
@@ -234,7 +235,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                 </div>
                 <div className="mt-3 text-center w-full">
                   <p>
-                    Haven't received <span className="font-bold">OTP</span>
+                    Haven&apos;t received <span className="font-bold">OTP</span>
                   </p>
                   <TimeoutCountdown
                     initialMinutes={1}

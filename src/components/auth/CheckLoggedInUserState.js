@@ -1,6 +1,10 @@
 import React from 'react'
 
+import { getCookie } from '@src/utils/CookieUtils'
+import { authAtoms } from '@src/state/atoms/index'
+
 const useLoginState = () => {
+  const { loggedInUsername } = authAtoms
   const [username, setUsername] = useAtom(loggedInUsername)
   const [loginState, setLoginState] = useAtom(isLoggedIn)
 

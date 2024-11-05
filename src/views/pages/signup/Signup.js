@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react'
-import { getCookie } from '@src/components/Cookies'
+
 import RegisterStep from './components/registerStep'
 import { useNavigate, Link } from 'react-router-dom'
+
+import { getCookie } from '@src/utils/CookieUtils'
 
 const SignupForm = () => {
   const navigate = useNavigate()

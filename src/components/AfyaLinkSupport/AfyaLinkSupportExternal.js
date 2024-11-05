@@ -34,9 +34,9 @@ const AfyaLinkSupportExternal = () => {
                   />
                   <h1 className="text-[#176BB0] mb-4 display-5">Need Assistance?</h1>
                   <p className="lead mb-5">
-                    Our dedicated support team is here to help you with any questions or concerns
+                    {`Our dedicated support team is here to help you with any questions or concerns
                     you may have. We're committed to ensuring your experience with AfyaLink is
-                    smooth and effective.
+                    smooth and effective.`}
                   </p>
                   <CButton
                     // color="primary"
