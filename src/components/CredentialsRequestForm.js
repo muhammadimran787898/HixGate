@@ -49,6 +49,8 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
   const createBoardingPass = useCreateBoardingPass()
   const [hasGeneratedKeys, setHasGeneratedKeys] = useState(false)
+  const [shouldClearGeneratedKeys, setShouldClearGeneratedKeys] = useState(false)
+  const [generatedKeyData, setGeneratedKeyData] = useState(null)
 
   const {
     control,
@@ -121,6 +123,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   }
   const watchSystemInstalled = watch('system_installed')
 
+  const handleKeysGenerated = (keys) => {
+    setHasGeneratedKeys(true)
+    setGeneratedKeyData(keys) // Store the generated keys
+    if (keys?.client_public_key) {
+      setValue('public_key', keys.client_public_key)
+    }
+  }
+
   useEffect(() => {
     if (watchSystemInstalled === 'false') {
       setValue('base_url', 'baseurl.com')
@@ -130,10 +140,55 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 
   const watchRequestCertificates = watch('generate_client_keys')
 
-  React.useEffect(() => {
+  // useEffect(() => {
+  //   if (watchRequestCertificates && hasGeneratedKeys) {
+  //     // Clear the generated public key
+  //     setValue('public_key', '')
+  //     // Reset generated keys state
+  //     setHasGeneratedKeys(false)
+  //     setIsPrivateKeyCopied(false)
+  //     setShouldClearGeneratedKeys(true)
+  //     setGeneratedKeyData(null)
+  //   } else {
+  //     setValue('public_key', '')
+  //     setShouldClearGeneratedKeys(false)
+  //   }
+  // }, [watchRequestCertificates, setValue, hasGeneratedKeys])
+
+  // useEffect(() => {
+  //   if (!watchRequestCertificates && hasGeneratedKeys) {
+  //     // This will update the form field when keys are generated
+  //     setValue('public_key', generatedPublicKey)
+  //   }
+  // }, [hasGeneratedKeys, watchRequestCertificates, setValue])
+
+  useEffect(() => {
     if (watchRequestCertificates) {
+      // Only clear if switching to manual key input
+      setValue('public_key', '')
+      setHasGeneratedKeys(false)
+      setIsPrivateKeyCopied(false)
+      setShouldClearGeneratedKeys(true)
+      setGeneratedKeyData(null)
+    } else {
+      // Don't clear the public key when NOT requesting certificates
+      setShouldClearGeneratedKeys(false)
     }
-  }, [watchRequestCertificates, setValue])
+  }, [watchRequestCertificates])
+
+  const isSubmitDisabled = () => {
+    if (watchRequestCertificates) {
+      // If using own public key, button should never be disabled
+      return false
+    }
+
+    // If keys were generated but private key not copied, disable button
+    if (hasGeneratedKeys && !isPrivateKeyCopied) {
+      return true
+    }
+
+    return false
+  }
 
   const validateAllUrls = (value) => {
     if (!value) return 'URL is required'
@@ -378,7 +433,12 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                         label="I have my own public key to provide"
                         {...field}
                         checked={field.value}
-                        onChange={(e) => field.onChange(e.target.checked)}
+                        onChange={(e) => {
+                          field.onChange(e.target.checked)
+                          if (e.target.checked) {
+                            setShouldClearGeneratedKeys(true)
+                          }
+                        }}
                       />
                     </>
                   )}
@@ -416,7 +476,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <GenerateClientKeys
                   register={register}
                   onPrivateKeyCopied={setIsPrivateKeyCopied}
-                  onKeysGenerated={setHasGeneratedKeys}
+                  onKeysGenerated={handleKeysGenerated}
+                  shouldClear={shouldClearGeneratedKeys}
+                  setValue={setValue}
                 />
               )}
             </div>
@@ -441,9 +503,9 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         color="primary"
         className="w-full py-2"
         style={{ backgroundColor: '#176BB1' }}
-        disabled={hasGeneratedKeys && !isPrivateKeyCopied}
+        disabled={isSubmitDisabled()}
       >
-        {hasGeneratedKeys && !isPrivateKeyCopied ? (
+        {hasGeneratedKeys && !isPrivateKeyCopied && !watchRequestCertificates ? (
           <div className="flex items-center justify-center">
             <AlertTriangle className="w-4 h-4 mr-2" />
             Copy Private Key to Enable Submit

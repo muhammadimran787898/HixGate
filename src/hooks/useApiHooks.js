@@ -57,7 +57,7 @@ export const useFetchPrivateKey = (boardingpassname, shouldFetch = false) => {
 
 export const useGenerateClientKeys = (generateNow = false) => {
   const { data, error, isLoading } = useSWR(
-    generateNow && `${ENDPOINTS.HIXGATE_GENERATE_CLIENT_KEYS_LOCAL}`,
+    generateNow && `${ENDPOINTS.HIXGATE_GENERATE_CLIENT_KEYS}`,
     fetcher,
     swrOptions,
   )

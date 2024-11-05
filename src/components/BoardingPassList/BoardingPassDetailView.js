@@ -112,7 +112,6 @@ const BoardingPassDetails = () => {
     }
   }, [id, userBoardingPasses])
 
-  console.log(pass)
 
   useEffect(() => {
     if (pass) {
@@ -165,11 +164,14 @@ const BoardingPassDetails = () => {
     toastNotification('Copied to clipboard!', 'success')
   }
   const onSubmit = async (data) => {
-    console.log(data)
     const requestData = {
       ...data,
       name: pass.name,
     }
+    const active_auth =
+      import.meta.env.VITE_MODE == 'development'
+        ? `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
+        : `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
     try {
       setLoading(true)
       const response = await axios.put(
@@ -178,8 +180,7 @@ const BoardingPassDetails = () => {
         requestData,
         {
           headers: {
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
+            Authorization: active_auth,
             // Authorization: `Bearer ${await generateJWT()}`,
           },
         },
@@ -350,7 +351,7 @@ const BoardingPassDetails = () => {
               />
             )}
 
-            {pass && <PrivateKeyReveal boardingPassName={pass.name} />}
+            {/* {pass && <PrivateKeyReveal boardingPassName={pass.name} />} */}
 
             <p className="text-gray-700 flex items-start mb-3">
               <Calendar className="mr-2 text-[#176BB1] mt-1" size={18} />
