@@ -22,6 +22,9 @@ axiosInstance.interceptors.request.use(
       case AuthType.ADMIN:
         config.headers.Authorization = `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
         break
+      case AuthType.ADMIN_DEVELOP:
+        ;`token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
+        break
 
       case AuthType.BASIC:
         const encodedCredentials = btoa(

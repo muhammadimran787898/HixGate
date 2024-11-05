@@ -14,6 +14,9 @@ const ENDPOINTS = {
 
   FETCH_SYSTEMS: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
 
+  // FETCH_SYSTEMS_Old: `${API_BASE_URL}/hiecastle/hixgate-fetch-systems`,
+  // FETCH_SYSTEMS: `${API_BASE_URL}/hixgate-fetch-systems`,
+
   HIXGATE_SEND_OTP: `${API_BASE_URL}/hiecastle/hixgate-send-otp`,
   HIXGATE_VALIDATE_OTP: `${API_BASE_URL}/hiecastle/hixgate-validate-otp`,
   TIBERBU_SEND_OTP: `${API_BASE_URL}/clientregistry/tiberbu-send-otp`,

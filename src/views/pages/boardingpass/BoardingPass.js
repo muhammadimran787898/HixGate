@@ -48,7 +48,7 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [newCredsIsLoading, setNewCredsIsLoading] = useState(false)
-  const { systems, isLoading: systemsLoading } = useSystems()
+  const { fetchData, systems, isLoading: isSystemsLoading, isError } = useSystems()
   // console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
@@ -89,6 +89,7 @@ const BoardingPass = () => {
 
   const handleRequestNewAuth = () => {
     setNewCredsIsLoading(true)
+    fetchData()
     setNewCredsIsLoading(false)
     setShowRequestForm(true)
   }

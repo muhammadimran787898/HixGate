@@ -3,4 +3,5 @@ export const AuthType = {
   ADMIN: 'admin',
   BASIC: 'basic',
   SUPPORT: 'support',
+  ADMIN_DEVELOP: 'develop',
 }
