@@ -7,9 +7,6 @@ const DataFetcher = ({ children }) => {
   const { isLoadingAtom } = lodingAtoms
   const setBoardingPasses = useSetAtom(boardingPassesAtom)
   const setIsLoading = useSetAtom(isLoadingAtom)
-
- 
-
   return children
 }
 

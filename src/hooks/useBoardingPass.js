@@ -1,6 +1,5 @@
 import useSWR, { mutate } from 'swr'
 import { useAtom } from 'jotai'
-import { createBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
 import { facilityAtoms } from '@src/state/atoms/index'
 import { createBoardingPass, editBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
 
@@ -36,8 +35,6 @@ export const updateBoardingPass = (id, data) => {
 }
 
 export const useCreateBoardingPass = () => {
-  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
-
   const createPass = async (data) => {
     try {
       const response = await createBoardingPass(data)
@@ -52,8 +49,6 @@ export const useCreateBoardingPass = () => {
 }
 
 export const useEditBoardingPass = () => {
-  const [allBoardingPasses, setAllBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
-
   const editPass = async (id, data) => {
     try {
       const response = await editBoardingPass(id, data)

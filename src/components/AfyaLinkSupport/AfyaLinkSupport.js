@@ -35,13 +35,11 @@ import RenderTicketDetails from './RenderTicketDetails'
 import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { authAtoms } from '@src/state/atoms/index'
-import { allTicketsByUserAtom } from '../atoms/Atoms'
-// import { allTicketsAtom, allTicketsByUserAtom } from '../atoms/Atoms'
+import { authAtoms, ticketAtoms } from '@src/state/atoms/index'
 
 const AfyaLinkSupport = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
-  const [allTicketsByUser, setAllTicketsByUser] = useAtom(allTicketsByUserAtom)
+  const { allTicketsByUser, setAllTicketsByUser, allTicketsAtom } = ticketAtoms
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [showNewTicketModal, setShowNewTicketModal] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)

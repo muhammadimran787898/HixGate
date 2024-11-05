@@ -351,8 +351,9 @@ const BoardingPassDetails = () => {
                         readLessText="Read less"
                         readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
                         readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                        children={pass.public_key}
-                      />
+                      >
+                        {pass.public_key}
+                      </ReadMoreReadLess>
                     ) : (
                       <div>No public key available.</div>
                     )}
@@ -379,8 +380,9 @@ const BoardingPassDetails = () => {
                         readLessText="Read less"
                         readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
                         readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                        children={pass.private_key}
-                      />
+                      >
+                        {pass.private_key}
+                      </ReadMoreReadLess>
                     ) : (
                       <div>No private key available.</div>
                     )}
