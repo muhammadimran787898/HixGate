@@ -177,7 +177,7 @@ const BoardingPassDetails = () => {
     } catch (error) {
       console.error('Failed to edit boarding passes:', error)
       const errorMessage = extractUserError(error)
-      toastNotification('Failed to edit boarding passes', 'error')
+      toastNotification(errorMessage, 'error')
     } finally {
       setLoading(false)
       setIsEditing(false)
@@ -341,15 +341,18 @@ const BoardingPassDetails = () => {
                   />
                 ) : (
                   <div className="block mt-1 break-all text-md">
-                    <ReadMoreReadLess
-                      charLimit={200}
-                      readMoreText={'See more'}
-                      readLessText={'See less'}
-                      readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                      readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                    >
-                      {pass.public_key}
-                    </ReadMoreReadLess>
+                    {pass && pass.public_key ? (
+                      <ReadMoreReadLess
+                        charLimit={200}
+                        readMoreText="Read more"
+                        readLessText="Read less"
+                        readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
+                        readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
+                        children={pass.public_key}
+                      />
+                    ) : (
+                      <div>No public key available.</div>
+                    )}
                   </div>
                 )}
               </div>
@@ -366,15 +369,18 @@ const BoardingPassDetails = () => {
                   />
                 ) : (
                   <div className="block mt-1 break-all">
-                    <ReadMoreReadLess
-                      charLimit={200}
-                      readMoreText={'Read more'}
-                      readLessText={'Read less'}
-                      readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                      readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
-                    >
-                      {pass.private_key}
-                    </ReadMoreReadLess>
+                    {pass && pass.private_key ? (
+                      <ReadMoreReadLess
+                        charLimit={200}
+                        readMoreText="Read more"
+                        readLessText="Read less"
+                        readMoreClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
+                        readLessClassName="text-[#176BB1] hover:text-[#145d9e] underline cursor-pointer"
+                        children={pass.private_key}
+                      />
+                    ) : (
+                      <div>No private key available.</div>
+                    )}
                   </div>
                 )}
               </div>

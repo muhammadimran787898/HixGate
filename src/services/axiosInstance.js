@@ -3,7 +3,6 @@ import { AuthType } from './authTypes'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { extractApiError } from '@src/utils/ExractErrors'
-import { toastNotification } from '@src/utils/ToastNotifications'
 
 const axiosInstance = axios.create({
   baseURL: ENDPOINTS.API_BASE_URL,
@@ -23,7 +22,7 @@ axiosInstance.interceptors.request.use(
         config.headers.Authorization = `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
         break
       case AuthType.ADMIN_DEVELOP:
-        ;`token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
+        config.headers.Authorization = `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
         break
 
       case AuthType.BASIC:
@@ -59,15 +58,12 @@ axiosInstance.interceptors.response.use(
     if (response) {
       if (response.status === 401) {
         console.error('Authorization Error:', error)
-        toastNotification('Unauthorized access - please check your credentials.', 'error')
       } else {
         const errorMessage = extractApiError(error)
         console.error('API Error:', errorMessage)
-        toastNotification('API Error:' + errorMessage, 'error')
       }
     } else {
       console.error('Network or Unexpected Error:', error)
-      toastNotification('A network error occurred. Please try again.', 'error')
     }
 
     return Promise.reject(error)

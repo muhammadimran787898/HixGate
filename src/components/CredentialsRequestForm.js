@@ -106,7 +106,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     } catch (error) {
       console.error('Failed to create boarding passes:', error)
       const errorMessage = extractUserError(error)
-      toastNotification('Failed to create boarding passes', 'error')
+      toastNotification(errorMessage, 'error')
     } finally {
       setIsLoading(false)
     }
