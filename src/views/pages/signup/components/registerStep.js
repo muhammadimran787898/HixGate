@@ -34,7 +34,7 @@ export default function RegisterStep() {
   }, [])
 
   const nextStep = () => {
-    setStep(step + 3)
+    setStep(step + 1)
   }
 
   const prevStep = () => {
