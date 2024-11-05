@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import IdentityVerificationPassword from './IdentityVerificationPassword'
 import OTPVerificationPassword from './OTPVerificationPassword'
 import ResetPasswordPage from './ResetPasswordPage'
@@ -6,7 +6,6 @@ import RedirectToAfyangu from '@src/components/RedirectToAfyangu'
 
 export default function ForgotStep() {
   const [forgotPasswordError, setForgotPasswordError] = useState('')
-
   const [userDataFromCR, setUserDataFromCR] = useState({
     first_name: '',
     middle_name: '',
@@ -19,6 +18,7 @@ export default function ForgotStep() {
     birth_date: '',
   })
   const [step, setStep] = useState(0)
+
   useEffect(() => {
     const handleBeforeUnload = () => {
       setStep(0)
@@ -39,7 +39,7 @@ export default function ForgotStep() {
     }
   }, [step])
 
-  const renderStep = useMemo(() => {
+  const renderStep = () => {
     switch (step) {
       case 0:
         return (
@@ -79,7 +79,7 @@ export default function ForgotStep() {
       default:
         return null
     }
-  }, [step, forgotPasswordError, userDataFromCR, setStep, nextStep, prevStep])
+  }
 
   return <div>{renderStep()}</div>
 }

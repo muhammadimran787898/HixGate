@@ -216,7 +216,7 @@ const LoginPage = () => {
 
                 {/* "Forgot Password?" section */}
                 <p className=" mt-2 mb-4 text-center text-sm text-gray-700">
-                  <Link to="/forgotpassword" className="text-blue-600">
+                  <Link to="/forgot-password" className="text-blue-600">
                     Forgot Password?
                   </Link>
                 </p>

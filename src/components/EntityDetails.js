@@ -1,19 +1,9 @@
 import React, { useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import axios from 'axios'
-import {
-  CButton,
-  CFormInput,
-  CFormLabel,
-  CFormTextarea,
-  CSpinner,
-  CFormSelect,
-  CAlert,
-} from '@coreui/react'
-import { industries } from '../dummyData/dummyData'
-import { fetcher } from './CustomFetcher'
+import { CButton, CFormInput, CFormLabel, CFormTextarea, CSpinner, CAlert } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
-import { extractUserError, extractResponseError } from '../utils/ExractErrors'
+import { extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { facilityDataAtom } from './atoms/Atoms'
 import maskData from './DataMasking'
