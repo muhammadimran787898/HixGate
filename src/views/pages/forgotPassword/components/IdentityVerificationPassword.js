@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
 import {
@@ -61,6 +62,7 @@ const IdentityVerificationPassword = ({
 }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
+  // eslint-disable-next-line no-unused-vars
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)

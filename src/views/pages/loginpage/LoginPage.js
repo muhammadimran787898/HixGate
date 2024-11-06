@@ -4,21 +4,13 @@ import { useNavigate, Link } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import {} from '@src/state/atoms/index'
 
-import {
-  CCard,
-  CCallout,
-  CCardBody,
-  CCardFooter,
-  CCardHeader,
-  CSpinner,
-  CButton,
-} from '@coreui/react'
+import { CCallout, CCardFooter, CSpinner } from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
 
 import { getCookie, setCookie } from '@src/utils/CookieUtils'
 
-import { extractLoginError, extractResponseError, extractUserError } from '@src/utils/ExractErrors'
+import { extractLoginError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import { authAtoms } from '@src/state/atoms/authAtoms'
@@ -26,7 +18,7 @@ import PasswordToggleButton from '@src/components/PasswordToggleButton'
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState('')
-  const { loggedInUseremail, loggedInUsername, currentUserEmailAtom } = authAtoms
+  const { currentUserEmailAtom } = authAtoms
 
   const {
     register,
@@ -39,7 +31,7 @@ const LoginPage = () => {
   const setCurrentUserEmail = useSetAtom(currentUserEmailAtom)
 
   // ------------------------- USING FRAPPE AUTH -------------------------
-  const { isValidating, login } = useFrappeAuth()
+  const { login } = useFrappeAuth()
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
@@ -52,7 +44,7 @@ const LoginPage = () => {
   const loginHandler = (data) => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
-      .then((res) => {
+      .then(() => {
         setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
         setCookie('loggedInUserEmail', data.username, 15 / 60)
         navigate('/control-tower')
@@ -67,10 +59,6 @@ const LoginPage = () => {
         setIsLoading(false)
         reset()
       })
-  }
-
-  const handleForgotPassword = () => {
-    navigate('/forgot-password')
   }
 
   const [showPassword, setShowPassword] = useState(false)
