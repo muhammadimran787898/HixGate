@@ -19,7 +19,14 @@ import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
 import LoginSection from './components/auth/LoginSection'
 import { ENDPOINTS } from './api/apiConfig'
 
-import { DevTools } from 'jotai-devtools'
+let DevTools
+if (import.meta.env.VITE_MODE === 'development') {
+  DevTools = React.lazy(() =>
+    import('jotai-devtools').then((module) => ({ default: module.DevTools })),
+  )
+}
+
+// import { DevTools } from 'jotai-devtools'
 import { Provider as JotaiProvider } from 'jotai'
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -106,7 +113,11 @@ const App = () => {
                     />
                     <Route path="*" name="Home" element={<DefaultLayout />} />
                   </Routes>
-                  <DevTools />
+                  {import.meta.env.VITE_MODE === 'development' && DevTools && (
+                    <Suspense fallback={null}>
+                      <DevTools />
+                    </Suspense>
+                  )}
                 </UserProvider>
               </Suspense>
             </BrowserRouter>
