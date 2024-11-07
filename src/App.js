@@ -15,6 +15,7 @@ import 'swagger-ui-react/swagger-ui.css'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
 import { DevTools } from 'jotai-devtools'
 import { Provider as JotaiProvider } from 'jotai'
+import { ENDPOINTS } from './api/apiConfig'
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
