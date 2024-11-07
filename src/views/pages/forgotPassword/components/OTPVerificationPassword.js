@@ -21,6 +21,7 @@ import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
 import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { useOTP } from '@src/hooks/useOTP'
+import { validateHixgateOTP } from '@src/api/otpApi'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -45,7 +46,7 @@ const OTPVerificationPassword = ({
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const { sendTiberbuOtp, validateTiberbuOtp, isLoading: otpLoading, otpError: error } = useOTP()
+  const { sendHixgateOtp, validateTiberbuOtp, isLoading: otpLoading, otpError: error } = useOTP()
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -73,14 +74,14 @@ const OTPVerificationPassword = ({
     }
 
     try {
-      const response = await sendTiberbuOtp(data)
+      const response = await sendHixgateOtp(data)
       // console.log('Response:', response)
       toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
       setResendOtp(false)
     } catch (error) {
-      console.error('Error fetching data:', error, otpError)
+      console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
       setForgotPasswordError(errorMessage)
     } finally {
@@ -96,7 +97,7 @@ const OTPVerificationPassword = ({
       otp: otp,
     }
     try {
-      const response = await validateTiberbuOtp(otpVerificationData)
+      const response = await validateHixgateOTP(otpVerificationData)
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         onNext()
@@ -223,7 +224,7 @@ const OTPVerificationPassword = ({
                         Haven&apos;t received <span className="font-bold">OTP</span>
                       </p>
                       <TimeoutCountdown
-                        initialMinutes={1}
+                        initialMinutes={3}
                         textBeforeCountdownClock="Resend in "
                         onExpire={handleExpire}
                       />

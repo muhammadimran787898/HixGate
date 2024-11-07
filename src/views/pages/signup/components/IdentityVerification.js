@@ -43,7 +43,7 @@ const IdentityVerification = ({
 
   const navigate = useNavigate()
 
-  const { triggerCheckIdentity, isCheckingIdentity, checkIdentityData, checkIdentityError } =
+  const { checkIdentityMutation, isCheckingIdentity, checkIdentityData, checkIdentityError } =
     useCheckIdentity()
 
   const { triggerFetchClientData, isFetchingClientData, fetchClientData, fetchClientDataError } =
@@ -62,7 +62,7 @@ const IdentityVerification = ({
     const { identification_type, identification_number } = formData
 
     try {
-      const verifyResponse = await triggerCheckIdentity(identification_number)
+      const verifyResponse = await checkIdentityMutation(identification_number)
       console.log('verify REsponse -----------', verifyResponse)
       if (verifyResponse.message.status === 'success') {
         setSignupError('An account with this ID already exists. Please proceed to log in.')

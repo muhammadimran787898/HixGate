@@ -1,3 +1,4 @@
+import { AuthType } from '@src/services/authTypes'
 import axiosInstance from '../services/axiosInstance'
 import { ENDPOINTS } from './apiConfig'
 
@@ -10,11 +11,11 @@ export const createBoardingPass = async (data) => {
   }
 }
 export const editBoardingPass = async (id, data) => {
+  const authType =
+    import.meta.env.VITE_MODE === 'development' ? AuthType.ADMIN_DEVELOP : AuthType.ADMIN
   try {
     const response = await axiosInstance.put(`${ENDPOINTS.EDIT_BOARDING_PASS}${id}`, data, {
-      headers: {
-        Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      },
+      authType,
     })
     return response
   } catch (error) {

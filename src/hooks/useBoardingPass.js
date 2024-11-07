@@ -2,6 +2,7 @@ import useSWR, { mutate } from 'swr'
 import { useAtom } from 'jotai'
 import { facilityAtoms } from '@src/state/atoms/index'
 import { createBoardingPass, editBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 const fetcher = () => getBoardingPasses().then((res) => res.data)
 

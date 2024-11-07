@@ -72,7 +72,7 @@ const ResetPasswordPage = ({ userDataFromCR, forgotPasswordError, setForgotPassw
 
     try {
       await triggerResetPassword(newUserData)
-      toastNotification('Password Reset Successful. Proceed to login', 'success')
+      // toastNotification('Password Reset Successful. Proceed to login', 'success')
       reset()
       setButtonLoading(false)
       navigate('/login')

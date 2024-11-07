@@ -109,6 +109,7 @@ const BoardingPassDetails = () => {
 
     if (userBoardingPasses.length > 0) {
       findBoardingPass()
+      console.log('userBoardingPasses', userBoardingPasses)
     } else {
       setLoading(false)
     }
@@ -130,7 +131,7 @@ const BoardingPassDetails = () => {
       try {
         let decryptedPass = 'Key not available'
         let decryptedSec = 'Secret not available'
-
+        console.log('pass.password', pass.password)
         if (pass.password && pass.password.trim() !== '') {
           decryptedPass = await decryptRSA(pass.password)
         }
@@ -138,7 +139,7 @@ const BoardingPassDetails = () => {
         if (pass.client_secret && pass.client_secret.trim() !== '') {
           decryptedSec = await decryptRSA(pass.client_secret)
         }
-
+        console.log('decryptedPass', decryptedPass)
         setDecryptedPassword(decryptedPass)
         setDecryptedSecret(decryptedSec)
       } catch (error) {
@@ -176,7 +177,6 @@ const BoardingPassDetails = () => {
 
       const response = await editPass(pass.name, requestData)
       setPass(response.data.data)
-      toastNotification('Changes saved successfully', 'success')
     } catch (error) {
       console.error('Failed to edit boarding passes:', error)
       const errorMessage = extractUserError(error)

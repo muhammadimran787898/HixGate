@@ -68,14 +68,9 @@ const IdentityVerificationPassword = ({
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToRegister, setProceedToRegister] = useState(false)
-  const {
-    trigger: checkIdentity,
-    data,
-    error,
-    isMutating: isLoading,
-  } = useCheckIdentityWithBasicAuth()
+  const { checkIdentityMutation } = useCheckIdentity()
   const navigate = useNavigate()
-
+  const [isLoading, setIsLoading] = useState()
   const handleOptionChange = (option) => {
     setSelectedOption(option)
     setValue('identification_type', option)
@@ -84,7 +79,7 @@ const IdentityVerificationPassword = ({
   const handleProceedForCitizen = async (formData) => {
     try {
       setIsLoading(true)
-      const response = await checkIdentity(formData.identification_number)
+      const response = await checkIdentityMutation(formData.identification_number)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)
