@@ -54,7 +54,7 @@ module.exports = {
       'error',
       {
         vars: 'all',
-        varsIgnorePattern: '^useState|useEffect|useReducer|useContext$',
+        varsIgnorePattern: '^(useState|useEffect|useReducer|useContext)',
       },
     ],
     // Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs

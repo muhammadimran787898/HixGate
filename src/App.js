@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useRef } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 import UserProvider from './components/UserContext'
@@ -30,8 +29,6 @@ const App = () => {
   // const { currentUser } = useFrappeAuth()
 
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
-  const storedTheme = useSelector((state) => state.theme)
-  const tawkMessengerRef = useRef()
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.href.split('?')[1])
