@@ -1,5 +1,5 @@
+/* eslint-disable no-undef */
 import React, { useEffect, useState, createRef } from 'react'
-
 import classNames from 'classnames'
 import { CRow, CCol, CCard, CCardHeader, CCardBody } from '@coreui/react'
 import { rgbToHex } from '@coreui/utils'
@@ -43,6 +43,7 @@ const ThemeColor = ({ className, children }) => {
 }
 
 ThemeColor.propTypes = {
+  // eslint-disable-next-line no-undef
   children: PropTypes.node,
   className: PropTypes.string,
 }

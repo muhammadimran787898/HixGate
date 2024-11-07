@@ -6,7 +6,6 @@ import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.
 import axios from 'axios'
 import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
-
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'

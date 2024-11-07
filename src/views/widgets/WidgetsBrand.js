@@ -173,9 +173,4 @@ const WidgetsBrand = (props) => {
   )
 }
 
-WidgetsBrand.propTypes = {
-  className: PropTypes.string,
-  withCharts: PropTypes.bool,
-}
-
 export default WidgetsBrand

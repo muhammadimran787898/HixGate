@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useRef } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 import UserProvider from './components/UserContext'
@@ -13,20 +12,8 @@ import Apps from './components/Apps'
 import DataFetcher from './utils/DataFetcher'
 import { GlobalDataProvider } from './GlobalDataContext'
 import 'swagger-ui-react/swagger-ui.css'
-import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
-import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
-import LoginSection from './components/auth/LoginSection'
-import { ENDPOINTS } from './api/apiConfig'
-
-let DevTools
-if (import.meta.env.VITE_MODE === 'development') {
-  DevTools = React.lazy(() =>
-    import('jotai-devtools').then((module) => ({ default: module.DevTools })),
-  )
-}
-
-// import { DevTools } from 'jotai-devtools'
+import { DevTools } from 'jotai-devtools'
 import { Provider as JotaiProvider } from 'jotai'
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -42,8 +29,6 @@ const App = () => {
   // const { currentUser } = useFrappeAuth()
 
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
-  const storedTheme = useSelector((state) => state.theme)
-  const tawkMessengerRef = useRef()
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.href.split('?')[1])
@@ -113,11 +98,7 @@ const App = () => {
                     />
                     <Route path="*" name="Home" element={<DefaultLayout />} />
                   </Routes>
-                  {import.meta.env.VITE_MODE === 'development' && DevTools && (
-                    <Suspense fallback={null}>
-                      <DevTools />
-                    </Suspense>
-                  )}
+                  {import.meta.env.VITE_MODE === 'development' && <DevTools />}
                 </UserProvider>
               </Suspense>
             </BrowserRouter>

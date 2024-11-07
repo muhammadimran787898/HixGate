@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import IdentityVerificationPassword from './IdentityVerificationPassword'
 import OTPVerificationPassword from './OTPVerificationPassword'
 import ResetPasswordPage from './ResetPasswordPage'
@@ -81,5 +81,5 @@ export default function ForgotStep() {
     }
   }, [step, forgotPasswordError, userDataFromCR, setStep, nextStep, prevStep])
 
-  return <div>{renderStep()}</div>
+  return <div>{renderStep}</div>
 }
