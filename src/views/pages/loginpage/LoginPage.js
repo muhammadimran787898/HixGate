@@ -1,8 +1,6 @@
-import '../../../Customcss.css'
-
 import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { loggedInUseremail, loggedInUsername } from '@src/components/atoms/Atoms'
 import { getCookie } from '@src/components/Cookies'
@@ -82,7 +80,7 @@ const LoginPage = () => {
         <div className="flex m-auto justify-evenly items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
-            className="hidden md:flex bg-black flex-wrap  h-full w-2/3 text-center text-white"
+            className="hidden md:flex bg-black flex-wrap  h-full w-2/3  text-center text-white"
             style={{
               backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
               backgroundRepeat: 'no-repeat',
@@ -91,14 +89,17 @@ const LoginPage = () => {
               opacity: 0.95,
             }}
           >
-            <div className="m-auto w-1/2 cursor-pointer" onClick={() => navigate('/')}>
-              <p className="text-6xl my-4 mx-4 uppercase font-bold leading-snug ">
-                <span className="text-blue-400">AFYALINK </span> API GATEWAY
-              </p>
-              <p className="text-xl m-4">
-                Accelerate Connectivity of your health facility to the digital superhighway with
-                Developer-First HIE APIs
-              </p>
+            <div className="m-auto  content-center w-1/2 cursor-pointer">
+              <Link to="/">
+                {' '}
+                <p className="text-6xl my-4  uppercase font-bold leading-snug ">
+                  <span className="text-blue-400">AFYALINK </span> API GATEWAY
+                </p>
+                <p className="text-xl m-4">
+                  Accelerate Connectivity of your health facility to the digital superhighway with
+                  Developer-First HIE APIs
+                </p>
+              </Link>
             </div>
           </div>
 
@@ -205,20 +206,19 @@ const LoginPage = () => {
               </div>
               <CCardFooter className="text-center mt-1 text-lg">
                 <p className="text-gray-600">
-                  Don't have an account?{' '}
-                  <span
-                    className="text-blue-600 cursor-pointer"
-                    onClick={() => navigate('/register')}
-                  >
-                    Sign up
+                  Don&apos;t have an account?
+                  <span className="text-blue-600 cursor-pointer">
+                    <Link to="/register" className="mx-2 text-base">
+                      Sign up
+                    </Link>
                   </span>
                 </p>
 
                 {/* "Forgot Password?" section */}
                 <p className=" mt-2 mb-4 text-center text-sm text-gray-700">
-                  <a href="#" className="text-blue-600" onClick={handleForgotPassword}>
+                  <Link to="/forgot-password" className="text-blue-600">
                     Forgot Password?
-                  </a>
+                  </Link>
                 </p>
               </CCardFooter>
             </div>

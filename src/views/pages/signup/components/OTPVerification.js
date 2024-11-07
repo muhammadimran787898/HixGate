@@ -1,7 +1,7 @@
-/* eslint-disable react/prop-types */
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
+import { toastNotification } from '@src/utils/ToastNotifications'
+import { Link } from 'react-router-dom'
 import {
   CCard,
   CCardBody,
@@ -18,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import TimeoutCountdown from './TimeoutCountdown'
+import maskData from '@src/components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
@@ -43,7 +43,7 @@ const fetcher = async (url, method = 'POST', body) => {
   return response.data
 }
 
-const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }) => {
+const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, setStep }) => {
   const phone = userDataFromCR.phoneNumber
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
@@ -58,6 +58,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [resendOtp, setResendOtp] = useState(false)
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -66,16 +67,19 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     }
   }, [])
 
-  const handleOtpInputChange = (index, value) => {
-    if (value && index < otpDigits.length - 1) {
-      inputRefs.current[index + 1].focus()
-    }
-    const newOtpDigits = [...otpDigits]
-    newOtpDigits[index] = value
-    setOtpDigits(newOtpDigits)
-  }
+  const handleOtpInputChange = useCallback(
+    (index, value) => {
+      if (value && index < otpDigits.length - 1) {
+        inputRefs.current[index + 1].focus()
+      }
+      const newOtpDigits = [...otpDigits]
+      newOtpDigits[index] = value
+      setOtpDigits(newOtpDigits)
+    },
+    [otpDigits],
+  )
 
-  const handleSendOtp = async () => {
+  const handleSendOtp = useCallback(async () => {
     setIsLoading(true)
     const data = {
       phone: userDataFromCR.phoneNumber,
@@ -102,9 +106,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
     } finally {
       setIsLoading(false)
     }
-  }
+  }, [userDataFromCR, setSignupError])
 
-  const handleVerifyOtp = async () => {
+  const handleVerifyOtp = useCallback(async () => {
     setIsLoading(true)
     const otp = otpDigits.join('')
     const otpVerificationData = {
@@ -122,6 +126,8 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       if (response.message.status == 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         onNext()
+
+        setResendOtp(3)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
@@ -132,12 +138,11 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
       setIsLoading(false)
     }
     // setOtpSent(false)
-  }
+  }, [otpDigits, otp_record, setSignupError, onNext])
 
-  const [resendOtp, setResendOtp] = useState(false)
-  const handleExpire = () => {
+  const handleExpire = useCallback(() => {
     setResendOtp(true)
-  }
+  }, [])
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
@@ -240,7 +245,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
                   </CButton>
                   <div className="mt-3 text-center w-full">
                     <p>
-                      Haven't received <span className="font-bold">OTP</span>
+                      Haven t received <span className="font-bold">OTP</span>
                     </p>
                     <TimeoutCountdown
                       initialMinutes={3}
@@ -286,8 +291,10 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
           <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
             <p className="text-gray-600">
               Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
+              <span className="text-blue-600 cursor-pointer">
+                <Link to="/login" className="mx-2 text-base">
+                  Sign In
+                </Link>
               </span>
             </p>
           </CCardFooter>
@@ -297,4 +304,4 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError }
   )
 }
 
-export default OTPVerification
+export default React.memo(OTPVerification)

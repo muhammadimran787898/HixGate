@@ -135,6 +135,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     setIsLoading(true)
     setApiError(null)
     try {
+      console.log('making call')
       const response = await axios.post(
         // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/api/method/healthpro.api.lib.send_otp`,
         `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/healthpro/healthpro-send-otp`,
@@ -148,7 +149,9 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
           },
         },
       )
-      // console.log(response)
+      console.log('after making call')
+
+      console.log(response)
       if (response.data.message && response.data.message.otp_record) {
         setNewOtp(response.data.message.otp_record)
         toastNotification('OTP sent successfully', 'success')
@@ -161,7 +164,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         setApiError(response.data.message.description)
       }
     } catch (error) {
-      // console.log(error)
+      console.log(error)
       const errorMessage = extractUserError(error)
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')

@@ -17,6 +17,15 @@ const AuthorizedAPIs = () => {
     }))
   }
 
+  const handleCopy = (card) => {
+    try {
+      navigator.clipboard.writeText(card.apiKey) // Copy to clipboard
+      toastNotification('Successfully copied to clipboard!', 'success') // Show success notification
+    } catch (error) {
+      toastNotification('Failed to copy to clipboard', 'error') // Show error notification in case of failure
+    }
+  }
+
   return (
     <CCol xs={12}>
       <CCard className="mb-4">
@@ -107,7 +116,8 @@ const AuthorizedAPIs = () => {
                         {showCredentials[index]
                           ? card.apiSecret
                           : card.apiSecret.substring(0, 3) + '...'}
-                        <CopyToClipboard text={card.apiSecret}>
+                        <CopyToClipboard text={card.apiSecret} />
+                        {/* <CopyToClipboard text={card.apiSecret}>
                           <CIcon
                             icon={cilCopy}
                             height={15}
@@ -116,7 +126,7 @@ const AuthorizedAPIs = () => {
                               toastNotification('Successfully copied to clipboard!', 'success')
                             }
                           />
-                        </CopyToClipboard>
+                        </CopyToClipboard> */}
                       </CCardText>
                       <CCardText className="text-left">
                         <strong>Licensed sub-entities :</strong> {card.subEntities.length}

@@ -1,7 +1,7 @@
-/* eslint-disable react/prop-types */
 import React, { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { toastNotification } from '../utils/ToastNotifications'
+import { useNavigate, Link } from 'react-router-dom'
+import { toastNotification } from '../../../../utils/ToastNotifications'
+
 import {
   CCard,
   CCardBody,
@@ -18,9 +18,9 @@ import axios from 'axios'
 import { useForm } from 'react-hook-form'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import 'tailwindcss/tailwind.css'
-import maskData from './DataMasking'
-import { extractUserError } from '../utils/ExractErrors'
-import TimeoutCountdown from './TimeoutCountdown'
+import maskData from '@src/components/DataMasking'
+import { extractUserError } from '@src/utils/ExractErrors'
+import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
@@ -163,7 +163,11 @@ const OTPVerificationPassword = ({
               />
             </div>
             <div>
-              {resendOtp ? <p className="text-blue-700 font-semibold">Resend code to this number</p> : <p className="text-blue-700 font-semibold">Send code to this number</p>}
+              {resendOtp ? (
+                <p className="text-blue-700 font-semibold">Resend code to this number</p>
+              ) : (
+                <p className="text-blue-700 font-semibold">Send code to this number</p>
+              )}
               <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
             <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
@@ -174,7 +178,7 @@ const OTPVerificationPassword = ({
           {/* OTP Input */}
           {otpSent ? (
             <form onSubmit={handleSubmit(handleVerifyOtp)}>
-              {!resendOtp ?
+              {!resendOtp ? (
                 <div>
                   <p className="text-gray-600">Please enter the OTP sent to your mobile number.</p>
                   <div className="flex justify-center mb-4">
@@ -197,15 +201,20 @@ const OTPVerificationPassword = ({
                     </CInputGroup>
                   </div>
                 </div>
-                : null}
+              ) : null}
 
               <div>
-                {resendOtp ?
+                {resendOtp ? (
                   <div>
                     <p className="mb-2 text-gray-600">
                       Click below to Resend OTP to your registered mobile number.
                     </p>
-                    <CButton type="button" onClick={handleSubmit(handleSendOtp)} color="primary" className="w-full py-2">
+                    <CButton
+                      type="button"
+                      onClick={handleSubmit(handleSendOtp)}
+                      color="primary"
+                      className="w-full py-2"
+                    >
                       {isLoading ? (
                         <>
                           <CSpinner
@@ -219,7 +228,7 @@ const OTPVerificationPassword = ({
                       )}
                     </CButton>
                   </div>
-                  :
+                ) : (
                   <div>
                     <CButton type="submit" color="primary" className="w-full py-2">
                       {isLoading ? (
@@ -235,14 +244,19 @@ const OTPVerificationPassword = ({
                       )}
                     </CButton>
 
-                    <div className='mt-3 text-center w-full'>
-                      <p>Haven't received <span className="font-bold">OTP</span></p>
-                      <TimeoutCountdown initialMinutes={1} textBeforeCountdownClock="Resend in " onExpire={handleExpire} />
+                    <div className="mt-3 text-center w-full">
+                      <p>
+                        Haven&apos;t received <span className="font-bold">OTP</span>
+                      </p>
+                      <TimeoutCountdown
+                        initialMinutes={1}
+                        textBeforeCountdownClock="Resend in "
+                        onExpire={handleExpire}
+                      />
                     </div>
                   </div>
-                }
+                )}
               </div>
-
 
               {forgotPasswordError && (
                 <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
@@ -255,8 +269,6 @@ const OTPVerificationPassword = ({
               <p className="mb-2 text-gray-600">
                 Click below to send OTP to your registered mobile number.
               </p>
-
-
 
               <CButton type="submit" color="primary" className="w-full py-2">
                 {isLoading ? (
@@ -282,8 +294,10 @@ const OTPVerificationPassword = ({
           <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
             <p className="text-gray-600">
               Already have an account?{' '}
-              <span className="text-blue-600 cursor-pointer" onClick={() => navigate('/login')}>
-                Sign In
+              <span className="text-blue-600 cursor-pointer">
+                <Link to="/login" className="mx-2 text-base">
+                  Sign In
+                </Link>
               </span>
             </p>
           </CCardFooter>
@@ -293,5 +307,4 @@ const OTPVerificationPassword = ({
   )
 }
 
-
-export default OTPVerificationPassword
+export default React.memo(OTPVerificationPassword)

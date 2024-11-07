@@ -1,8 +1,6 @@
-import '../../../Customcss.css'
-
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { CCallout } from '@coreui/react'
@@ -181,8 +179,10 @@ const SignupForm = () => {
             </form>
             <p className="mt-4 text-gray-500 dark:text-gray-400">
               Already have an account?
-              <span className="text-blue-500 cursor-pointer" onClick={() => setIsLogin(!isLogin)}>
-                Login
+              <span className="text-blue-500 cursor-pointer">
+                <Link to="/login" className="mx-2 text-base">
+                  Sign In
+                </Link>
               </span>
             </p>
           </div>
