@@ -22,7 +22,7 @@ export const useCheckIdentity = () => {
 }
 
 export const useFetchClientData = () => {
-  const fetchClientDataMutation = async (url, { arg }) => {
+  const fetchClientDataMutation = async (arg) => {
     try {
       const data = await fetchClientData(arg)
       return data.data
@@ -33,15 +33,7 @@ export const useFetchClientData = () => {
     }
   }
 
-  const { trigger, isMutating, data, error } = useSWRMutation(
-    'fetchClientData',
-    fetchClientDataMutation,
-  )
-
   return {
-    triggerFetchClientData: trigger,
-    isFetchingClientData: isMutating,
-    fetchClientData: data,
-    fetchClientDataError: error,
+    triggerFetchClientData: fetchClientDataMutation,
   }
 }

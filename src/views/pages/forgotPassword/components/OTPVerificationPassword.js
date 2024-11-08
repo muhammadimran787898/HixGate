@@ -21,7 +21,6 @@ import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
 import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { useOTP } from '@src/hooks/useOTP'
-import { validateHixgateOTP } from '@src/api/otpApi'
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
@@ -46,7 +45,7 @@ const OTPVerificationPassword = ({
   const [otpSent, setOtpSent] = useState(false)
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const { sendHixgateOtp, validateTiberbuOtp, isLoading: otpLoading, otpError: error } = useOTP()
+  const { sendHixgateOtp, validateHixgateOtp, isLoading: otpLoading, otpError: error } = useOTP()
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -97,9 +96,10 @@ const OTPVerificationPassword = ({
       otp: otp,
     }
     try {
-      const response = await validateHixgateOTP(otpVerificationData)
-      if (response.message.status == 'Valid') {
-        toastNotification('OTP Verification Successful', 'success')
+      const response = await validateHixgateOtp(otpVerificationData)
+      console.log('response  validateHixgateOTP', response)
+      if (response.message.status === 'Valid') {
+        // toastNotification('OTP Verification Successful', 'success')
         onNext()
       }
     } catch (error) {

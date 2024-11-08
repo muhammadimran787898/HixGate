@@ -40,15 +40,12 @@ const IdentityVerification = ({
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToLogin, setProceedToLogin] = useState(false)
-
+  const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
 
-  const { checkIdentityMutation, isCheckingIdentity, checkIdentityData, checkIdentityError } =
-    useCheckIdentity()
+  const { checkIdentityMutation } = useCheckIdentity()
 
-  const { triggerFetchClientData, isFetchingClientData, fetchClientData, fetchClientDataError } =
-    useFetchClientData()
-  const isLoading = isCheckingIdentity || isFetchingClientData
+  const { triggerFetchClientData } = useFetchClientData()
 
   const handleOptionChange = (option) => {
     setSelectedOption(option)
@@ -62,6 +59,7 @@ const IdentityVerification = ({
     const { identification_type, identification_number } = formData
 
     try {
+      setIsLoading(true)
       const verifyResponse = await checkIdentityMutation(identification_number)
       console.log('verify REsponse -----------', verifyResponse)
       if (verifyResponse.message.status === 'success') {
@@ -104,6 +102,7 @@ const IdentityVerification = ({
           birth_date: fullData.birth_date || '1990-01-01',
         }
         setUserDataFromCR(retrievedData)
+        setIsLoading(false)
         toastNotification('Successfully retrieved data', 'success') //
         onNext()
       }
