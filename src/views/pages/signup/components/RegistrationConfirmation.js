@@ -76,13 +76,11 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 
     try {
       await triggerRegisterUser(newUserData)
-      toastNotification('Registration Successful. Proceed to login', 'success')
       reset()
       navigate('/login')
     } catch (error) {
       console.error('Registration failed:', error)
     } finally {
-      setIsLoading(false)
     }
   }
 

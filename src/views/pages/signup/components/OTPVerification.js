@@ -100,7 +100,6 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
 
       // console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
-        toastNotification('OTP Verification Successful', 'success')
         onNext()
 
         setResendOtp(3)

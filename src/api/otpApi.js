@@ -13,7 +13,7 @@ export const sendHixgateOTP = async (data) => {
 export const validateHixgateOTP = async (data) => {
   try {
     const response = await axiosInstance.post(ENDPOINTS.HIXGATE_VALIDATE_OTP, data)
-    return response.data
+    return response
   } catch (error) {
     throw error
   }
