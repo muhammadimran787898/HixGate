@@ -1,19 +1,9 @@
 import React, { useState } from 'react'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import axios from 'axios'
-import {
-  CButton,
-  CFormInput,
-  CFormLabel,
-  CFormTextarea,
-  CSpinner,
-  CFormSelect,
-  CAlert,
-} from '@coreui/react'
-import { industries } from '../dummyData/dummyData'
-import { fetcher } from './CustomFetcher'
+import { CButton, CFormInput, CFormLabel, CFormTextarea, CSpinner, CAlert } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
-import { extractUserError, extractResponseError } from '../utils/ExractErrors'
+import { extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
 import { useRegisterClient } from '@src/hooks/useRegisterClient'
 
@@ -97,9 +87,14 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       }
     } catch (error) {
       console.error('Failed to submit faility details:', error)
-      let extractederror = extractResponseError(error)
-      setNewEntityError(extractederror)
-      toastNotification(extractederror, 'error')
+      if (error.includes('already exists')) {
+        setNewEntityError('This organization is already onboarded to a different account')
+        toastNotification('This organization is already onboarded to a different account', 'error')
+      } else {
+        let extractederror = extractResponseError(error)
+        setNewEntityError(extractederror)
+        toastNotification(extractederror, 'error')
+      }
     } finally {
       // setIsLoading(false)
     }

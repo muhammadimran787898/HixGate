@@ -22,9 +22,6 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
   // const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState(null)
 
-  const encodedCredentials = btoa(
-    `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-  )
   const { sendOtp, isLoading, error } = useOrganization()
 
   const onSubmit = async (data) => {
@@ -46,7 +43,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         setApiError(response.message.description)
       }
     } catch (error) {
-      // console.log(error)
+      console.log(error)
       const errorMessage = extractUserError(error)
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')

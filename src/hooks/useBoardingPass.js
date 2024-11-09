@@ -1,4 +1,5 @@
 import useSWR, { mutate } from 'swr'
+import { useState } from 'react'
 import { useAtom } from 'jotai'
 import { facilityAtoms } from '@src/state/atoms/index'
 import { createBoardingPass, editBoardingPass, getBoardingPasses } from '../api/boardingPassApi'
@@ -35,18 +36,37 @@ export const updateBoardingPass = (id, data) => {
   })
 }
 
+// export const useCreateBoardingPass = () => {
+//   const createPass = async (data) => {
+//     try {
+//       const response = await createBoardingPass(data)
+//       await mutate('boardingPasses')
+//       return response
+//     } catch (error) {
+//       throw error
+//     }
+//   }
+
+//   return createPass
+// }
+
 export const useCreateBoardingPass = () => {
+  const [isLoading, setIsLoading] = useState(false)
+
   const createPass = async (data) => {
     try {
+      setIsLoading(true)
       const response = await createBoardingPass(data)
       await mutate('boardingPasses')
       return response
     } catch (error) {
       throw error
+    } finally {
+      setIsLoading(false) // Make sure loader is turned off even if there's an error
     }
   }
 
-  return createPass
+  return { createPass, isLoading } // Return both the function and loading state
 }
 
 export const useEditBoardingPass = () => {

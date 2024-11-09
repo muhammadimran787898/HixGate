@@ -66,11 +66,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
   }, [facilityError])
 
-  // if (facilityError) {
-  //   console.error('Facility Data Not Found:', facilityError)
-  //   const errorMessage = extractUserError(facilityError)
-  //   setError('Facility Data', { type: 'manual', message: errorMessage })
-  // }
+
 
   const handleOtpInputChange = (index, value) => {
     if (value && index < otpDigits.length - 1) {
@@ -128,7 +124,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         setApiError(response.message.description)
       }
     } catch (error) {
-      // console.log(error)
+      console.log(error)
       const errorMessage = extractUserError(error)
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')
@@ -253,63 +249,3 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 }
 
 export default OTPVerificationOrganization
-// const handleVerifyOtp = async () => {
-//   const otp = otpDigits.join('')
-//   const otpVerificationData = {
-//     otp_record: otp_record,
-//     otp: otp,
-//   }
-
-//   try {
-//     const response = await axios.post(
-//       `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.validate_otp`,
-//       otpVerificationData,
-//       {
-//         headers: {
-//           Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
-//         },
-//       },
-//     )
-
-//     console.log('OTP Verify Response:', response)
-
-//     if (response.data.message && response.data.message.status === 'Valid') {
-//       toastNotification('OTP Verification Successful', 'success')
-//       setCurrentStep(currentStep + 1)
-//     } else {
-//       const errorMessage = response.data.message.error_message || 'Invalid OTP'
-//       setError('otp', { type: 'manual', message: errorMessage })
-//     }
-//   } catch (error) {
-//     console.error('Failed to verify OTP:', error)
-//     const errorMessage = extractUserError(error)
-//     setError('otp', { type: 'manual', message: errorMessage })
-//   }
-// }
-
-// const fetch_facility_details = async () => {
-//   try {
-//     const response = await axios.get(
-//       `${import.meta.env.VITE_FRAPPE_HEALTHPRO_BASE_URL}/api/method/healthpro.api.lib.fetch_organization?facility_code=${facilityCode}`,
-//       {
-//         headers: {
-//           Authorization: `token ${import.meta.env.VITE_FRAPPE_ADMIN_API_KEY}:${import.meta.env.VITE_FRAPPE_ADMIN_API_SECRET}`,
-//         },
-//       },
-//     )
-
-//     console.log('OTP Verify Response:', response.message)
-
-//     if (response.data.message) {
-//       toastNotification('OTP Verification Successful', 'success')
-//       setCurrentStep(currentStep + 1)
-//     } else {
-//       const errorMessage = response.data.message.error_message || 'Invalid Response'
-//       setError('Facility Data', { type: 'manual', message: errorMessage })
-//     }
-//   } catch (error) {
-//     console.error('Facility Data Not Found:', error)
-//     const errorMessage = extractUserError(error)
-//     setError('Facility Data', { type: 'manual', message: errorMessage })
-//   }
-// }

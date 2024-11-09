@@ -275,7 +275,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 
             {signupError && (
               <div
-                className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+                className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-1 rounded relative my-1"
                 role="alert"
               >
                 <div className="flex items-center">
@@ -285,7 +285,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
               </div>
             )}
 
-            <CCallout className="bg-blue-300 w-full p-2 py-2 text-center text-sm border-0">
+            <CCallout className="bg-blue-300 w-full px-2 text-center text-sm border-0">
               Please confirm your email address and mobile number. Your account validation will be
               done through your submitted email.
             </CCallout>

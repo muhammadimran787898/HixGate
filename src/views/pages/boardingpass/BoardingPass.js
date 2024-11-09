@@ -23,10 +23,6 @@ import { facilityAtoms } from '@src/state/atoms/index'
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
 import { useSystems } from '@src/hooks/useSystems'
 
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
-
 const BoardingPass = () => {
   const { globalUserBoardingPassesAtom, globalOrganizationsAtom, selectedOrganizationAtom } =
     facilityAtoms
@@ -149,10 +145,6 @@ const BoardingPass = () => {
   const [organization, setOrganization] = useState('Michelle Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
-
-  // useEffect(() => {
-  //   fetchUserOrganizations()
-  // }, [showRequestForm])
 
   return (
     <>
@@ -350,7 +342,7 @@ const BoardingPass = () => {
           alignment="center"
         >
           <CModalHeader closeButton className="font-bold">
-            Request New Credentials
+            Request New Production Credentials
           </CModalHeader>
           <CModalBody className=" ">
             <RequestCredentialsForm
