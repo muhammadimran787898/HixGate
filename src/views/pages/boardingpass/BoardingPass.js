@@ -18,20 +18,14 @@ import {
 import { toastNotification } from '../../../utils/ToastNotifications'
 import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
 import { cardsData } from '../../../dummyData/dummyData'
-import { decryptRSA } from '@src/utils/Decrypt'
-import {
-  globalUserBoardingPassesAtom,
-  globalOrganizationsAtom,
-  selectedOrganizationAtom,
-} from '@src/components/atoms/Atoms'
+import { facilityAtoms } from '@src/state/atoms/index'
 
 import BoardingPassListView from '@src/components/BoardingPassList/BoardingPassListView'
-
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
+import { useSystems } from '@src/hooks/useSystems'
 
 const BoardingPass = () => {
+  const { globalUserBoardingPassesAtom, globalOrganizationsAtom, selectedOrganizationAtom } =
+    facilityAtoms
   const [showCredentials, setShowCredentials] = useState({})
   const [decryptedPasswords, setDecryptedPasswords] = useState({})
   const [selectedCard, setSelectedCard] = useState(null)
@@ -47,8 +41,7 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [newCredsIsLoading, setNewCredsIsLoading] = useState(false)
-  const [systems, setSystems] = useState([])
-
+  const { fetchData, systems, isLoading: isSystemsLoading, isError } = useSystems()
   // console.log(userBoardingPasses)
 
   const uniqueOrganizations = Array.isArray(userOrganizations)
@@ -89,12 +82,9 @@ const BoardingPass = () => {
 
   const handleRequestNewAuth = () => {
     setNewCredsIsLoading(true)
-    fetchSystems().then(() => {
-      setNewCredsIsLoading(false)
-      setShowRequestForm(true)
-    })
-
-    // setShowPrerequisitesChecklist(true)
+    fetchData()
+    setNewCredsIsLoading(false)
+    setShowRequestForm(true)
   }
 
   const handleCloseRequestForm = () => {
@@ -152,36 +142,9 @@ const BoardingPass = () => {
     return 'bg-white dark:bg-gray-700'
   }
 
-  const fetchSystems = async () => {
-    try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`,
-            Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-          },
-        },
-      )
-
-      // console.log(response.data.message)
-
-      if (response.data.message) {
-        setSystems(response.data.message)
-      }
-    } catch (error) {
-      console.error('Failed to fetch systems:', error)
-    }
-  }
-
   const [organization, setOrganization] = useState('Michelle Hospital')
 
   const encodedOrganization = encodeURIComponent(organization)
-
-  // useEffect(() => {
-  //   fetchUserOrganizations()
-  // }, [showRequestForm])
 
   return (
     <>
@@ -379,7 +342,7 @@ const BoardingPass = () => {
           alignment="center"
         >
           <CModalHeader closeButton className="font-bold">
-            Request New Credentials
+            Request New Production Credentials
           </CModalHeader>
           <CModalBody className=" ">
             <RequestCredentialsForm

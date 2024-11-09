@@ -3,8 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
-import routes from '../routes'
-import DataFetcher from '../utils/DataFetcher'
+import routes from '@src/routes'
 
 const AppContent = () => {
   return (

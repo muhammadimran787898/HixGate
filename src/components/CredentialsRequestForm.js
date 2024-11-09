@@ -1,9 +1,8 @@
-import React, { useMemo, useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import Multiselect from './Multiselect'
-import { InfoIcon } from 'lucide-react'
-import axios from 'axios'
-import { extractResponseError, extractUserError } from '@src/utils/ExractErrors'
+import { CSpinner } from '@coreui/react'
+import { InfoIcon, AlertTriangle } from 'lucide-react'
+import { extractUserError } from '@src/utils/ExractErrors'
 import validator from 'validator'
 import {
   CForm,
@@ -16,67 +15,60 @@ import {
   CFormSelect,
   CFormFeedback,
   CFormCheck,
-  CAlert,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
-import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
-import { getCookie } from './Cookies'
-import { generateJWT } from '@src/utils/JWTGenerator'
+import { getCookie } from '@src/utils/CookieUtils'
 import { useGlobalData } from '@src/GlobalDataContext'
-import { ENDPOINTS } from '@src/api/apiConfig'
 import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
+import GenerateClientKeys from './BoardingPassList/GenerateClientKeys'
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
+  const [isPrivateKeyCopied, setIsPrivateKeyCopied] = useState(false)
   const { setUserBoardingPasses, userBoardingPasses, setBoardingPassCounts, boardingPassCounts } =
     useGlobalData()
-  const [isLoading, setIsLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
-  const createBoardingPass = useCreateBoardingPass()
+  const { createPass: createBoardingPass, isLoading: isCreatingBoardingPass } =
+    useCreateBoardingPass()
+  const [hasGeneratedKeys, setHasGeneratedKeys] = useState(false)
+  const [shouldClearGeneratedKeys, setShouldClearGeneratedKeys] = useState(false)
+  const [generatedKeyData, setGeneratedKeyData] = useState(null)
 
   const {
     control,
     handleSubmit,
     watch,
     setValue,
+    register,
     formState: { errors },
   } = useForm({
     defaultValues: {
       applications: defaultAppOptions || [],
       requestCertificates: false,
+      generate_client_keys: false,
     },
   })
-
-  // const createNewBoardingPass = async (newBoardingPassData) => {
-  //   const editedNewBoardingPassData = {
-  //     ...newBoardingPassData,
-  //     interoperability_layer:
-  //       newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
-  //     consumer_group: 'Standard',
-  //   }
-  //   console.log(editedNewBoardingPassData)
-  //   try {
-  //     setIsLoading(true)
-  //     const response = await createBoardingPass(editedNewBoardingPassData)
-  //     const newBoardingPass = response.data.message.slice(-1)[0]
-  //     setUserBoardingPasses([...userBoardingPasses, newBoardingPass])
-  //     setBoardingPassCounts(() => boardingPassCounts + 1)
-  //     toastNotification(
-  //       `You have successfully created Boarding Pass #${newBoardingPass.pass_id.toUpperCase()}`,
-  //       'success',
-  //     )
-  //     setShowRequestForm(false)
-  //   } catch (error) {
-  //     console.error('Failed to create boarding passes:', error)
-  //     const errorMessage = extractUserError(error)
-  //     toastNotification(errorMessage, 'error')
-  //   } finally {
-  //     setIsLoading(false)
-  //   }
-  // }
+  const handleSystemApplicationDetails = async (data) => {
+    if (hasGeneratedKeys && !isPrivateKeyCopied && watchRequestCertificates === false) {
+      e.preventDefault()
+      toastNotification(
+        "Please copy your private key before submitting. You won't be able to see it again.",
+        'warning',
+      )
+      return
+    }
+    const formattedData = {
+      ...data,
+      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
+      generate_client_keys: data.generate_client_keys ? 'Yes' : 'No',
+      applications: data.applications.map((app) => app.value),
+      hie_developer: getCookie('loggedInUserEmail'),
+      authorization_type: data.environment_type || 'P',
+      callback_url: data.callback_url || data.base_url,
+    }
+    // console.log(formattedData)
+    createNewBoardingPass(formattedData)
+  }
 
   const createNewBoardingPass = async (newBoardingPassData) => {
     const editedNewBoardingPassData = {
@@ -87,7 +79,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     }
 
     try {
-      setIsLoading(true)
       const response = await createBoardingPass(editedNewBoardingPassData)
 
       // Add null check to safely access response data
@@ -108,42 +99,56 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       const errorMessage = extractUserError(error)
       toastNotification(errorMessage, 'error')
     } finally {
-      setIsLoading(false)
     }
   }
   const watchSystemInstalled = watch('system_installed')
 
+  const handleKeysGenerated = (keys) => {
+    setHasGeneratedKeys(true)
+    setGeneratedKeyData(keys) // Store the generated keys
+    if (keys?.client_public_key) {
+      setValue('public_key', keys.client_public_key)
+    }
+  }
+
   useEffect(() => {
     if (watchSystemInstalled === 'false') {
-      setValue('base_url', 'example.com')
-      setValue('callback_url', 'example.com')
-      setValue('validate_url', 'example.com')
-      setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      setValue('base_url', 'baseurl.com')
+      setValue('callback_url', 'callbackurl.com')
     }
   }, [watchSystemInstalled, setValue])
 
-  const watchRequestCertificates = watch('has_requested_certificates')
+  const watchRequestCertificates = watch('generate_client_keys')
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (watchRequestCertificates) {
-      setValue('public_key', 'PUBLIC KEY')
-      setValue('private_key', 'SIGNED CERTIFICATE')
+      // Only clear if switching to manual key input
+      setValue('public_key', '')
+      setHasGeneratedKeys(false)
+      setIsPrivateKeyCopied(false)
+      setShouldClearGeneratedKeys(true)
+      setGeneratedKeyData(null)
+    } else {
+      // Don't clear the public key when NOT requesting certificates
+      setShouldClearGeneratedKeys(false)
     }
-  }, [watchRequestCertificates, setValue])
+  }, [watchRequestCertificates])
 
-  const handleSystemApplicationDetails = async (data) => {
-    const formattedData = {
-      ...data,
-      system_installed: data.system_installed === 'true' ? 'Yes' : 'No',
-      applications: data.applications.map((app) => app.value),
-      hie_developer: getCookie('loggedInUserEmail'),
-      authorization_type: data.environment_type || 'P',
+  const isSubmitDisabled = () => {
+    if (watchRequestCertificates) {
+      // If using own public key, button should never be disabled
+      return false
     }
-    createNewBoardingPass(formattedData)
+
+    // If keys were generated but private key not copied, disable button
+    if (hasGeneratedKeys && !isPrivateKeyCopied) {
+      return true
+    }
+
+    return false
   }
 
-  const validateUrl = (value) => {
+  const validateAllUrls = (value) => {
     if (!value) return 'URL is required'
     const urlToValidate = value.startsWith('https://') ? value.slice(8) : value
     if (validator.isURL(urlToValidate) || urlToValidate.startsWith('/')) {
@@ -151,6 +156,16 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     }
     return 'Enter a valid domain or URL'
   }
+  const validateCallbackUrl = (value) => {
+    if (value) {
+      const urlToValidate = value.startsWith('https://') ? value.slice(8) : value
+      if (validator.isURL(urlToValidate) || urlToValidate.startsWith('/')) {
+        return true
+      }
+      return 'Enter a valid domain or URL'
+    }
+  }
+
   return (
     <CForm onSubmit={handleSubmit(handleSystemApplicationDetails)}>
       <div className="my-2 mt-2 text-left">
@@ -162,32 +177,36 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             <Controller
               name="environment_type"
               control={control}
-              defaultValue=""
-              rules={{ required: 'Environment type is required' }}
-              render={({ field }) => (
-                <CFormSelect id="environment_type" {...field}>
-                  <option value="">Select environment type</option>
-                  <option value="U">UAT</option>
-                  <option value="P">PROD</option>
-                </CFormSelect>
-              )}
-            />
-            {errors.environment_type && (
-              <span className="text-red-500">{errors.environment_type.message}</span>
-            )}
-          </div> */}
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="environment_type">
-              Environment Type<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="environment_type"
-              control={control}
               defaultValue="P"
               render={({ field }) => (
                 <div className="form-control bg-gray-100 p-2 rounded">Production</div>
               )}
             />
+          </div> */}
+
+          <div className="w-full md:w-1/2 px-2 mb-4">
+            <CFormLabel htmlFor="organization">
+              Facility<span className="text-red-600 text-md">*</span>
+            </CFormLabel>
+            <Controller
+              name="organization"
+              control={control}
+              defaultValue=""
+              rules={{ required: 'Organization is required' }}
+              render={({ field }) => (
+                <CFormSelect id="organization" {...field}>
+                  <option value="">Select an organization</option>
+                  {organizations?.map((org, index) => (
+                    <option key={index} value={org}>
+                      {org}
+                    </option>
+                  ))}
+                </CFormSelect>
+              )}
+            />
+            {errors.organization && (
+              <span className="text-red-500">{errors.organization.message}</span>
+            )}
           </div>
 
           <div className="w-full md:w-1/2 px-2 mb-4">
@@ -217,30 +236,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         </div>
 
         <div className="flex flex-wrap -mx-2">
-          <div className="w-full md:w-1/2 px-2 mb-4">
-            <CFormLabel htmlFor="organization">
-              Facility<span className="text-red-600 text-md">*</span>
-            </CFormLabel>
-            <Controller
-              name="organization"
-              control={control}
-              defaultValue=""
-              rules={{ required: 'Organization is required' }}
-              render={({ field }) => (
-                <CFormSelect id="organization" {...field}>
-                  <option value="">Select an organization</option>
-                  {organizations?.map((org, index) => (
-                    <option key={index} value={org}>
-                      {org}
-                    </option>
-                  ))}
-                </CFormSelect>
-              )}
-            />
-            {errors.organization && (
-              <span className="text-red-500">{errors.organization.message}</span>
-            )}
-          </div>
           <div className="w-full md:w-1/2 px-2 mb-4">
             <CFormLabel htmlFor="package">
               Gateway<span className="text-red-600 text-md">*</span>
@@ -302,7 +297,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 <Controller
                   name="base_url"
                   control={control}
-                  rules={{ validate: validateUrl }}
+                  rules={{ validate: validateAllUrls }}
                   render={({ field, fieldState: { error } }) => (
                     <>
                       <CInputGroup>
@@ -320,21 +315,21 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                 />
               </div>
 
-              {/* Callback URL field */}
+              {/* Validate URL field */}
               <div className="w-full md:w-1/2 px-2 mb-4">
-                <CFormLabel htmlFor="callback_url">
-                  Callback URL<span className="text-red-600 text-md">*</span>
+                <CFormLabel htmlFor="system_url">
+                  Validate URL<span className="text-red-600 text-md">*</span>
                 </CFormLabel>
                 <Controller
-                  name="callback_url"
+                  name="validate_url"
                   control={control}
-                  rules={{ validate: validateUrl }}
+                  rules={{ validate: validateAllUrls }}
                   render={({ field, fieldState: { error } }) => (
                     <>
                       <CInputGroup>
                         <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
                         <CFormInput
-                          id="callback_url"
+                          id="validate_url"
                           {...field}
                           placeholder="example.com or /path"
                           invalid={!!error}
@@ -344,23 +339,25 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                     </>
                   )}
                 />
-                {errors.callback_url && (
-                  <span className="text-red-500">{errors.callback_url.message}</span>
+                {errors.system_url && (
+                  <span className="text-red-500">{errors.system_url.message}</span>
                 )}
               </div>
             </div>
-            <div className="mb-4">
-              <CFormLabel htmlFor="system_url">Validate URL</CFormLabel>
+
+            {/* Callback URL field */}
+            <div className="w-full mb-4">
+              <CFormLabel htmlFor="callback_url">Callback URL</CFormLabel>
               <Controller
-                name="validate_url"
+                name="callback_url"
                 control={control}
-                rules={{ validate: validateUrl }}
+                rules={{ validate: validateCallbackUrl }}
                 render={({ field, fieldState: { error } }) => (
                   <>
                     <CInputGroup>
                       <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
                       <CFormInput
-                        id="validate_url"
+                        id="callback_url"
                         {...field}
                         placeholder="example.com or /path"
                         invalid={!!error}
@@ -370,45 +367,46 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                   </>
                 )}
               />
-              {errors.system_url && (
-                <span className="text-red-500">{errors.system_url.message}</span>
+              {errors.callback_url && (
+                <span className="text-red-500">{errors.callback_url.message}</span>
               )}
             </div>
 
-            <div className="mb-4">
-              <Controller
-                name="has_requested_certificates"
-                control={control}
-                render={({ field }) => (
-                  <CFormCheck
-                    id="has_requested_certificates"
-                    label="Please issue me with a set of certificates"
-                    {...field}
-                    checked={field.value}
-                    onChange={(e) => field.onChange(e.target.checked)}
-                  />
-                )}
-              />
-            </div>
+            <div className="mb-6 border p-4 rounded-lg bg-gray-50">
+              <div className="mb-4">
+                <h4 className="text-lg font-medium mb-2">PKI Configuration</h4>
+                <p className="text-gray-600 mb-4">
+                  We need a public key to encrypt sensitive data that will be sent to your system.
+                  You can either provide your own public key or let us generate a temporary key pair
+                  for you.
+                </p>
 
-            {watchRequestCertificates && (
-              <CAlert color="info">
-                By selecting this option, you authorize us to securely generate and provide you with
-                the following cryptographic credentials which will be used for secure communication
-                and data exchange.
-                <ul className="list-disc pl-5 mt-2">
-                  <li>Public Key</li>
-                  <li>Private Key</li>
-                  <li>Digital Certificate</li>
-                </ul>
-              </CAlert>
-            )}
+                <Controller
+                  name="generate_client_keys"
+                  control={control}
+                  render={({ field }) => (
+                    <>
+                      <CFormCheck
+                        id="generate_client_keys"
+                        label="I have my own public key to provide"
+                        {...field}
+                        checked={field.value}
+                        onChange={(e) => {
+                          field.onChange(e.target.checked)
+                          if (e.target.checked) {
+                            setShouldClearGeneratedKeys(true)
+                          }
+                        }}
+                      />
+                    </>
+                  )}
+                />
+              </div>
 
-            {!watchRequestCertificates && (
-              <div className="flex flex-wrap -mx-2">
-                <div className="w-full md:w-1/2 px-2 mb-4">
+              {watchRequestCertificates ? (
+                <div className="w-full px-2 mb-4">
                   <CFormLabel htmlFor="public_key">
-                    Public Key<span className="text-red-600 text-md">*</span>
+                    Your Public Key<span className="text-red-600 text-md">*</span>
                   </CFormLabel>
                   <Controller
                     name="public_key"
@@ -420,51 +418,30 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
                           id="public_key"
                           {...field}
                           rows="8"
-                          placeholder="Enter public key"
+                          placeholder="Paste your public key here (PEM format)"
+                          className="font-mono text-sm"
                         />
                         {error && <span className="text-red-500">{error.message}</span>}
                       </>
                     )}
                   />
+                  <p className="text-sm text-gray-500 mt-2">
+                    Please provide your public key in PEM format. This key will be used to encrypt
+                    data sent to your system.
+                  </p>
                 </div>
-
-                <div className="w-full md:w-1/2 px-2 mb-4">
-                  <CFormLabel htmlFor="private_key">
-                    Signed Certificate<span className="text-red-600 text-md">*</span>
-                  </CFormLabel>
-                  <Controller
-                    name="private_key"
-                    control={control}
-                    rules={{ required: 'Signed Certificate is required' }}
-                    render={({ field, fieldState: { error } }) => (
-                      <>
-                        <CFormTextarea
-                          id="private_key"
-                          {...field}
-                          rows="8"
-                          placeholder="Enter Signed Certificate"
-                        />
-                        {error && <span className="text-red-500">{error.message}</span>}
-                      </>
-                    )}
-                  />
-                </div>
-              </div>
-            )}
+              ) : (
+                <GenerateClientKeys
+                  register={register}
+                  onPrivateKeyCopied={setIsPrivateKeyCopied}
+                  onKeysGenerated={handleKeysGenerated}
+                  shouldClear={shouldClearGeneratedKeys}
+                  setValue={setValue}
+                />
+              )}
+            </div>
           </>
         )}
-
-        {/* Products field */}
-        {/* <div className="w-full px-2 mb-4">
-          <CFormLabel htmlFor="products">
-            Products<span className="text-red-600 text-md">*</span>
-          </CFormLabel>
-          <Multiselect
-            options={applicationOptions}
-            control={control}
-            defaultSelectValue={defaultAppOptions}
-          />
-        </div> */}
       </div>
 
       {isSystemInstalled === false && (
@@ -484,8 +461,23 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         color="primary"
         className="w-full py-2"
         style={{ backgroundColor: '#176BB1' }}
+        disabled={isSubmitDisabled() || isCreatingBoardingPass} // Add isLoading to disabled condition
       >
-        {isSystemInstalled === false ? 'Request System Deployment' : 'Submit Authorization Request'}
+        {isCreatingBoardingPass ? (
+          <div className="flex items-center justify-center">
+            <CSpinner size="sm" className="mr-2" />
+            Creating...
+          </div>
+        ) : hasGeneratedKeys && !isPrivateKeyCopied && !watchRequestCertificates ? (
+          <div className="flex items-center justify-center">
+            <AlertTriangle className="w-4 h-4 mr-2" />
+            Copy Private Key to Enable Submit
+          </div>
+        ) : isSystemInstalled === false ? (
+          'Request System Deployment'
+        ) : (
+          'Submit Authorization Request'
+        )}
       </CButton>
     </CForm>
   )

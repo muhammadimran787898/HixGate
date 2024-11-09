@@ -15,7 +15,7 @@ export default function RegisterStep() {
     phoneNumber: '+254700562291',
     gender: 'Female',
     identification_type: 'National ID',
-    identification_number: '12345678',
+    identification_number: '12345678001',
     birth_date: '1995-02-05',
     system: 'samantha system',
     organization: 'samantha org',

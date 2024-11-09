@@ -35,6 +35,7 @@ import {
 } from '@coreui/icons'
 
 import SwaggerUI from 'swagger-ui-react'
+import { ENDPOINTS } from '@src/api/apiConfig'
 
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
@@ -89,10 +90,6 @@ const Docs = () => {
       ))}
     </ul>
   )
-
-  const apidocumentationurl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/docs.json`
-
-  const specUrl = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/documentation/kenyahie.json`
 
   return (
     <CContainer className="mt-1 mb-5">
@@ -235,7 +232,7 @@ const Docs = () => {
                               Create Test Boarding Pass
                             </a>
                             <S3FileDownloader
-                              apiDocumentationUrl={apidocumentationurl}
+                              apiDocumentationUrl={ENDPOINTS.API_DOCUMENTATION_URL}
                               fileName="Kenya_Digital_Superhighway_Postman_Collection.json"
                             />
                           </span>
@@ -251,7 +248,7 @@ const Docs = () => {
                       >
                         <div className="h-full overflow-auto">
                           <div>
-                            <SwaggerUI url={specUrl} />
+                            <SwaggerUI url={ENDPOINTS.SPEC_URL} />
                           </div>
                         </div>
                       </div>

@@ -14,8 +14,8 @@ import {
 import CIcon from '@coreui/icons-react'
 import { cilMenu, cilMoon, cilSun, cilContrast } from '@coreui/icons'
 
-import { AppBreadcrumb } from './index'
-import { AppHeaderDropdown } from './header/index'
+import AppBreadcrumb from './AppBreadcrumb'
+import AppHeaderDropdown from './AppHeaderDropdown'
 
 const AppHeader = () => {
   const headerRef = useRef()

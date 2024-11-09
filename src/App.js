@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useRef } from 'react'
 import { FrappeProvider } from 'frappe-react-sdk'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import TawkMessengerReact from '@tawk.to/tawk-messenger-react'
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 import UserProvider from './components/UserContext'
@@ -13,11 +12,10 @@ import Apps from './components/Apps'
 import DataFetcher from './utils/DataFetcher'
 import { GlobalDataProvider } from './GlobalDataContext'
 import 'swagger-ui-react/swagger-ui.css'
-import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
-import AfyaLinkSupportExternal from './components/AfyaLinkSupport/AfyaLinkSupportExternal'
 import AfyaLinkForum from './components/AfyaLinkSupport/AfyaLinkForum'
-import LoginSection from './components/auth/LoginSection'
-
+import { DevTools } from 'jotai-devtools'
+import { Provider as JotaiProvider } from 'jotai'
+import { ENDPOINTS } from './api/apiConfig'
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
@@ -32,8 +30,6 @@ const App = () => {
   // const { currentUser } = useFrappeAuth()
 
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
-  const storedTheme = useSelector((state) => state.theme)
-  const tawkMessengerRef = useRef()
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.href.split('?')[1])
@@ -41,12 +37,19 @@ const App = () => {
     setColorMode('light')
   }, [])
 
+  // useEffect(() => {
+  //   if (import.meta.env.VITE_MODE === 'development') {
+  //     const { mountStoreDevtools } = require('jotai-devtools')
+  //     mountStoreDevtools()
+  //   }
+  // }, [])
+
   const userToken = () => {
     return `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
   }
 
   const frappeConfig = {
-    url: `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct`,
+    url: `${ENDPOINTS.HIECASTLE_DIRECT}`,
     tokenParams: {
       // useToken: true,
       token: userToken(),
@@ -56,51 +59,54 @@ const App = () => {
   }
 
   return (
-    <FrappeProvider {...frappeConfig}>
-      <GlobalDataProvider>
-        <DataFetcher>
-          <BrowserRouter basename="/">
-            <Suspense
-              fallback={
-                <div className="pt-3 text-center">
-                  <CSpinner color="primary" variant="grow" />
-                </div>
-              }
-            >
-              <UserProvider>
-                {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
-                <ToastContainer
-                  position="top-right"
-                  autoClose={3000}
-                  hideProgressBar={false}
-                  newestOnTop={true}
-                  closeOnClick
-                  rtl={false}
-                  draggable
-                  pauseOnHover
-                  theme="colored"
-                />
-                <Routes>
-                  <Route path="/404" name="Page 404" element={<Page404 />} />
-                  <Route path="/apps" name="apps" element={<Apps />} />
-                  <Route path="/" name="home" element={<LandingPage />} />
-                  <Route path="/500" name="Page 500" element={<Page500 />} />
-                  <Route path="/login" name="Login Page" element={<LoginPage />} />
-                  <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
-                  <Route path="/register" name="Signup Page" element={<Signup />} />
-                  <Route
-                    path="/forgot-password"
-                    name="Forgot Password Page"
-                    element={<ForgotPassword />}
+    <JotaiProvider>
+      <FrappeProvider {...frappeConfig}>
+        <GlobalDataProvider>
+          <DataFetcher>
+            <BrowserRouter basename="/">
+              <Suspense
+                fallback={
+                  <div className="pt-3 text-center">
+                    <CSpinner color="primary" variant="grow" />
+                  </div>
+                }
+              >
+                <UserProvider>
+                  {/* <TawkMessengerReact propertyId={tawkto_property_id} widgetId={tawkto_widget_id} /> */}
+                  <ToastContainer
+                    position="top-right"
+                    autoClose={3000}
+                    hideProgressBar={false}
+                    newestOnTop={true}
+                    closeOnClick
+                    rtl={false}
+                    draggable
+                    pauseOnHover
+                    theme="colored"
                   />
-                  <Route path="*" name="Home" element={<DefaultLayout />} />
-                </Routes>
-              </UserProvider>
-            </Suspense>
-          </BrowserRouter>
-        </DataFetcher>
-      </GlobalDataProvider>
-    </FrappeProvider>
+                  <Routes>
+                    <Route path="/404" name="Page 404" element={<Page404 />} />
+                    <Route path="/apps" name="apps" element={<Apps />} />
+                    <Route path="/" name="home" element={<LandingPage />} />
+                    <Route path="/500" name="Page 500" element={<Page500 />} />
+                    <Route path="/login" name="Login Page" element={<LoginPage />} />
+                    <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
+                    <Route path="/register" name="Signup Page" element={<Signup />} />
+                    <Route
+                      path="/forgot-password"
+                      name="Forgot Password Page"
+                      element={<ForgotPassword />}
+                    />
+                    <Route path="*" name="Home" element={<DefaultLayout />} />
+                  </Routes>
+                  {import.meta.env.VITE_MODE === 'development' && <DevTools />}
+                </UserProvider>
+              </Suspense>
+            </BrowserRouter>
+          </DataFetcher>
+        </GlobalDataProvider>
+      </FrappeProvider>
+    </JotaiProvider>
   )
 }
 

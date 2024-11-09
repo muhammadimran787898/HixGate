@@ -3,8 +3,10 @@ import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { useFrappeAuth } from 'frappe-react-sdk'
-import { loggedInUseremail, loggedInUsername, isLoggedInAtom } from '@src/components/atoms/Atoms'
-import { getCookie } from '@src/components/Cookies'
+import { authAtoms } from '@src/state/atoms/'
+
+import { getCookie, setCookie } from '@src/utils/CookieUtils'
+
 import {
   CCard,
   CCallout,
@@ -16,17 +18,18 @@ import {
 } from '@coreui/react'
 import UndrawLogin from '@src/assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
-import { setCookie } from '@src/components/Cookies'
 import { extractLoginError, extractResponseError, extractUserError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
-import { currentUserEmailAtom } from '@src/components/atoms/Atoms'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import PasswordToggleButton from '../PasswordToggleButton'
 
 const LoginSection = ({ setShowLoginModal }) => {
   const [loginError, setLoginError] = useState('')
+  const { currentUserEmailAtom } = authAtoms
+  const { loggedInUseremail, loggedInUsername, isLoggedInAtom } = authAtoms
   const setIsLoggedIn = useSetAtom(isLoggedInAtom)
+
   const {
     register,
     handleSubmit,

@@ -134,4 +134,24 @@ function extractDuplicateError(errorObject) {
   }
 }
 
-export { extractUserError, extractResponseError, extractLoginError, extractDuplicateError }
+const extractApiError = (error) => {
+  if (error.response) {
+    if (error.response.status === 401) {
+      return 'Unauthorized access - please check your basic auth credentials.'
+    }
+    return (
+      error.response.data.message || `An error occurred with status code ${error.response.status}`
+    )
+  } else if (error.request) {
+    return 'Network error - please check your connection or try again later.'
+  }
+  return 'An unexpected error occurred. Please try again.'
+}
+
+export {
+  extractUserError,
+  extractResponseError,
+  extractLoginError,
+  extractDuplicateError,
+  extractApiError,
+}

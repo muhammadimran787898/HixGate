@@ -37,14 +37,17 @@
 import React, { useEffect } from 'react'
 import { createContext, useContext } from 'react'
 import { useAtom, atom } from 'jotai'
-import { currentUserDetailsAtom } from './atoms/Atoms'
-import { getCookie } from './Cookies'
+import { userDetailsAtoms } from '@src/state/atoms/index'
+
+import { getCookie } from '@src/utils/CookieUtils'
 import { useFrappeAuth } from 'frappe-react-sdk'
 
 const UserContext = createContext()
 
 const UserProvider = ({ children }) => {
   const { currentUser } = useFrappeAuth()
+
+  const { currentUserDetailsAtom } = userDetailsAtoms
   const [currentUserDetails, setCurrentUserDetails] = useAtom(currentUserDetailsAtom)
 
   useEffect(() => {

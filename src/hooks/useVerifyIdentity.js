@@ -1,0 +1,39 @@
+import useSWRMutation from 'swr/mutation'
+
+import { checkIdentity, fetchClientData } from '../api/identityServiceApi'
+import { extractUserError } from '../utils/ExractErrors'
+import { toastNotification } from '@src/utils/ToastNotifications'
+
+export const useCheckIdentity = () => {
+  const checkIdentityMutation = async (arg) => {
+    try {
+      const data = await checkIdentity(arg)
+      return data.data
+    } catch (error) {
+      const errorMessage = extractUserError(error)
+      toastNotification('Identity Check Failed', 'error')
+      throw error
+    }
+  }
+
+  return {
+    checkIdentityMutation,
+  }
+}
+
+export const useFetchClientData = () => {
+  const fetchClientDataMutation = async (arg) => {
+    try {
+      const data = await fetchClientData(arg)
+      return data.data
+    } catch (error) {
+      const errorMessage = extractUserError(error)
+      toastNotification('Fetch Client Data Failed', 'error')
+      throw error
+    }
+  }
+
+  return {
+    triggerFetchClientData: fetchClientDataMutation,
+  }
+}
