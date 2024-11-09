@@ -16,7 +16,7 @@ import {
 } from '@coreui/react'
 import { Rocket, Key, Code, Server, Zap, Copy, FileText, Settings, CheckCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { decryptRSA } from '@src/utils/Decrypt'
+import { useEncryptedValue } from '@src/hooks/useDecrypt'
 import { toastNotification } from '@src/utils/ToastNotifications'
 
 const ProcessOverview = () => {
@@ -69,8 +69,9 @@ const ProcessOverview = () => {
 const QuickStartGuide = ({ UATpass }) => {
   const [showCredentials, setShowCredentials] = useState(false)
   const [passData, setPassData] = useState(UATpass)
-  const [decrypting, setDecrypting] = useState(false)
-  const [decryptedPassword, setDecryptedPassword] = useState(null)
+  const { decrypt: decryptPassword, isDecrypting: isDecryptingPassword } = useEncryptedValue(
+    UATpass?.password,
+  )
 
   useEffect(() => {
     if (UATpass) {
@@ -84,9 +85,19 @@ const QuickStartGuide = ({ UATpass }) => {
     }
   }, [passData])
 
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text)
-    toastNotification('Copied to clipboard!', 'success')
+  const copyToClipboard = async (text, isEncrypted = false) => {
+    if (isEncrypted) {
+      try {
+        const decryptedText = await decryptPassword()
+        await navigator.clipboard.writeText(decryptedText)
+        toastNotification('Copied to clipboard!', 'success')
+      } catch (error) {
+        toastNotification('Failed to copy: ' + error.message, 'error')
+      }
+    } else {
+      await navigator.clipboard.writeText(text)
+      toastNotification('Copied to clipboard!', 'success')
+    }
   }
 
   // const handleShowCredentials = async () => {
@@ -124,6 +135,7 @@ const QuickStartGuide = ({ UATpass }) => {
   //   }
   //   setShowCredentials(!showCredentials)
   // }
+
   return (
     <>
       <CCard className="mt-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
@@ -225,14 +237,6 @@ const QuickStartGuide = ({ UATpass }) => {
                     process
                   </p>
                   <ProcessOverview />
-                  {/* <p className="mt-4 mb-6">
-                    The process of obtaining production credentials involves applying for test
-                    credentials, configuring your platform according to our guidelines, and
-                    submitting your integration for certification. Our team will review your
-                    application and guide you through any necessary adjustments before granting
-                    production access.
-                  </p> */}
-
                   <div className="flex justify-center">
                     <Link to="/facility-onboarding">
                       <CButton
@@ -261,7 +265,7 @@ const QuickStartGuide = ({ UATpass }) => {
               <label className="block text-sm font-medium text-gray-700">Username</label>
               <div className="mt-1 flex rounded-md shadow-sm">
                 <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
-                  Test User
+                  User
                 </span>
                 <input
                   type="text"
@@ -289,11 +293,15 @@ const QuickStartGuide = ({ UATpass }) => {
                 />
                 <button
                   type="button"
-                  // onClick={() => copyToClipboard(UATpass.password)}
-                  onClick={() => copyToClipboard(UATpass?.password)}
+                  onClick={() => copyToClipboard(UATpass?.password, true)}
+                  disabled={isDecryptingPassword}
                   className="ml-2 inline-flex items-center px-2.5 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#176BB1]"
                 >
-                  <Copy size={16} />
+                  {isDecryptingPassword ? (
+                    <span className="animate-spin">⌛</span>
+                  ) : (
+                    <Copy size={16} />
+                  )}
                 </button>
               </div>
             </div>

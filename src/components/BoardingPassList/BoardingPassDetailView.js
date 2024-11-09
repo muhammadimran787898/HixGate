@@ -111,12 +111,11 @@ const BoardingPassDetails = () => {
 
     if (userBoardingPasses.length > 0) {
       findBoardingPass()
-      console.log('userBoardingPasses', userBoardingPasses)
+      // console.log('userBoardingPasses', userBoardingPasses)
     } else {
       setLoading(false)
     }
   }, [id, userBoardingPasses])
-
 
   useEffect(() => {
     if (pass) {
