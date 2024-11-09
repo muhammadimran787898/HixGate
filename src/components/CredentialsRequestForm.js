@@ -66,7 +66,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       authorization_type: data.environment_type || 'P',
       callback_url: data.callback_url || data.base_url,
     }
-    console.log(formattedData)
+    // console.log(formattedData)
     createNewBoardingPass(formattedData)
   }
 

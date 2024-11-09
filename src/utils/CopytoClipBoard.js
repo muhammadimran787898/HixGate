@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 // Assuming you have a toastNotification function to show notifications
 const toastNotification = (message, type) => {
   // Implement your notification logic here (e.g., toast popups)
-  console.log(`${type}: ${message}`)
+  // console.log(`${type}: ${message}`)
 }
 
 const CopyToClipboard = ({ text }) => {

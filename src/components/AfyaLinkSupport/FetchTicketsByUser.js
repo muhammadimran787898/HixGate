@@ -15,21 +15,8 @@ export const useFetchTicketsPerUser = () => {
   const fetchTicketsByUser = useCallback(async () => {
     setIsLoading(true)
     try {
-      // const response = await axios.get(
-      //   `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
-      //   {
-      //     params: {
-      //       fields: '["*"]',
-      //       filters: JSON.stringify([['raised_by', '=', userEmail]]),
-      //     },
-      //     headers: {
-      //       Authorization: `token ${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_KEY}:${import.meta.env.VITE_GLOBAL_HELPDESK_SITE_SECRET}`,
-      //     },
-      //   },
-      // )
-
       const response = await getTicketsByUser(userEmail)
-      console.log('response', response)
+      // console.log('response', response)
       setAllTicketsByUser(response || [])
       return response
     } catch (error) {

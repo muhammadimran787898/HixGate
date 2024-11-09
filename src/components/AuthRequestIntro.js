@@ -112,7 +112,7 @@ const AuthRequestIntro = ({ currentStep, setCurrentStep }) => {
         ticket_type: 'HIE UAT CREDENTIALS',
       })
 
-      console.log('Ticket created:', response)
+      // console.log('Ticket created:', response)
       setSubmitStatus({ type: 'success', message: 'Ticket created successfully!' })
       mutate()
       reset()

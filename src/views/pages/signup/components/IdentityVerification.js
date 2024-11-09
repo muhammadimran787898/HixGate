@@ -61,7 +61,7 @@ const IdentityVerification = ({
     try {
       setIsLoading(true)
       const verifyResponse = await checkIdentityMutation(identification_number)
-      console.log('verify REsponse -----------', verifyResponse)
+      // console.log('verify REsponse -----------', verifyResponse)
       if (verifyResponse.message.status === 'success') {
         setSignupError('An account with this ID already exists. Please proceed to log in.')
         setProceedToLogin(true)
@@ -118,7 +118,7 @@ const IdentityVerification = ({
   }, [])
 
   const handleProceedForOrganization = (data) => {
-    console.log(data)
+    // console.log(data)
   }
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">

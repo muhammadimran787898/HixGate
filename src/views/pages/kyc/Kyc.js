@@ -98,7 +98,7 @@ const Kyc = () => {
     const url = `${import.meta.env.VITE_FRAPPE_SERVER_BASE_URL}${EXTERNAL_URLS.API_DEACTIVATE_USER}`
     try {
       const response = await fetcher(url, token, testingData)
-      console.log('Response:', response)
+      // console.log('Response:', response)
     } catch (error) {
       console.error('Error:', error)
     }

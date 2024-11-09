@@ -77,13 +77,10 @@ const AfyaLinkSupport = () => {
     }
 
     const createdTicket = await createNewTicket(newTicketData)
-    console.log('createdTicket', createdTicket)
     if (createdTicket) {
-      console.log('createdTicket', createdTicket)
+      // console.log('createdTicket', createdTicket)
       await fetchTicketsByUser()
-      console.log('Modal state before closing:', showNewTicketModal)
       setShowNewTicketModal(false)
-      console.log('Modal state after closing:', showNewTicketModal)
       reset()
     }
   }

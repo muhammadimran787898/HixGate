@@ -31,7 +31,7 @@ const Login = () => {
   const { isValidating, isLoading, login, error, getUserCookie } = useFrappeAuth()
 
   const onSubmit = (data) => {
-    console.log(data)
+    // console.log(data)
     setCustomError('')
 
     // ----- LOGIN LOGIC --------
