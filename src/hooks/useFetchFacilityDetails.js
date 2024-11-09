@@ -4,9 +4,11 @@ import { useEffect } from 'react'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { fetchFacilityDetails } from '@src/api/organizationApi'
 import { extractUserError } from '@src/utils/ExractErrors'
+import { facilityAtoms } from '@src/state/atoms'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 export const useFetchFacilityDetails = (facilityCode, isVerified) => {
-  const [, setFacilityData] = useAtom(facilityDataAtom)
+  const [, setFacilityData] = useAtom(facilityAtoms.facilityDataAtom)
 
   const { data, error, isLoading } = useSWR(
     isVerified && facilityCode

@@ -13,7 +13,7 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   async (config) => {
-    const { authType } = config
+    const { authType, jwtMode } = config
 
     delete config.headers.Authorization
 
@@ -21,6 +21,7 @@ axiosInstance.interceptors.request.use(
       case AuthType.ADMIN:
         config.headers.Authorization = `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
         break
+
       case AuthType.ADMIN_DEVELOP:
         config.headers.Authorization = `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
         break
@@ -38,7 +39,7 @@ axiosInstance.interceptors.request.use(
 
       case AuthType.JWT:
       default:
-        const token = await generateJWT()
+        const token = await generateJWT(jwtMode)
         if (token) {
           config.headers.Authorization = `Bearer ${token}`
         }

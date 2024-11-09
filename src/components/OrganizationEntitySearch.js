@@ -33,17 +33,17 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
 
     try {
       const response = await sendOtp(data.facilityCode)
-      // console.log(response)
-      if (response.data.message && response.data.message.otp_record) {
-        // console.log(response)
-        setOTPRecord(response.data.message.otp_record)
+      console.log(response)
+      if (response.message && response.message.otp_record) {
+        console.log(response)
+        setOTPRecord(response.message.otp_record)
         setFacilityCode(data.facilityCode)
         toastNotification('OTP sent successfully', 'success')
         setCurrentStep(currentStep + 1)
       }
-      if (response.data.message && response.data.message.status === 'error') {
-        toastNotification(response.data.message.description, 'success')
-        setApiError(response.data.message.description)
+      if (response.message && response.message.status === 'error') {
+        toastNotification(response.message.description, 'success')
+        setApiError(response.message.description)
       }
     } catch (error) {
       // console.log(error)

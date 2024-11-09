@@ -15,6 +15,7 @@ import { fetcher } from './CustomFetcher'
 import { toastNotification } from '../utils/ToastNotifications'
 import { extractUserError, extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
+import { useRegisterClient } from '@src/hooks/useRegisterClient'
 
 import maskData from './DataMasking'
 
@@ -89,8 +90,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     try {
       const response = await updateEntityDetails(updatedFacilityData)
 
-      // console.log('API Response:', response)
-      if (response.status === 200) {
+      console.log('API Response:', response)
+      if (response.message === 0) {
         setCurrentStep(currentStep + 1)
         setSelectedOrganization(true)
       }
@@ -100,7 +101,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       setNewEntityError(extractederror)
       toastNotification(extractederror, 'error')
     } finally {
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 

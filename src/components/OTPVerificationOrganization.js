@@ -82,7 +82,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
   }
 
   const handleVerifyOtp = async () => {
-    setIsLoading(true)
+    // setIsLoading(true)
     const otp = otpDigits.join('')
     const otpVerificationData = {
       otp_record: newOtp ? newOtp : otp_record,
@@ -90,42 +90,42 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
 
     try {
-      const response = await verifyOtp(currentOtpRecord, otp)
-      if (response.data.message && response.data.message.status === 'Valid') {
+      const response = await verifyOtp(otp_record, otp)
+      if (response.message && response.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         setIsVerified(true)
-        setIsLoading(false)
+        // setIsLoading(false)
       } else {
-        const errorMessage = response.data.message.error_message || 'Invalid OTP'
+        const errorMessage = response.message || 'Invalid OTP'
         setError('otp', { type: 'manual', message: errorMessage })
-        setIsLoading(false)
+        // setIsLoading(false)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
       setError('otp', { type: 'manual', message: errorMessage })
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 
   const isLoading = isSendingOtp || isVerifyingOtp || isFetchingFacility
 
   const handleSendOtp = async () => {
-    setIsLoading(true)
+    // setIsLoading(true)
     setApiError(null)
     try {
       const response = await sendOtp(facilityCode)
       // console.log(response)
-      if (response.data.message && response.data.message.otp_record) {
-        setNewOtp(response.data.message.otp_record)
+      if (response.message && response.message.otp_record) {
+        setNewOtp(response.message.otp_record)
         toastNotification('OTP sent successfully', 'success')
-        setIsLoading(false)
+        // setIsLoading(false)
         setResendOtp(false)
         // console.log('otp rest,', response.data.message.otp_record)
       }
-      if (response.data.message && response.data.message.status === 'error') {
-        toastNotification(response.data.message.description, 'danger')
-        setApiError(response.data.message.description)
+      if (response.message && response.message.status === 'error') {
+        toastNotification(response.message.description, 'danger')
+        setApiError(response.message.description)
       }
     } catch (error) {
       // console.log(error)
@@ -133,7 +133,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
       setApiError(errorMessage)
       toastNotification(errorMessage, 'error')
     } finally {
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 
