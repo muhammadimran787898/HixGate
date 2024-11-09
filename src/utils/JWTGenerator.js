@@ -1,7 +1,9 @@
 import * as jose from 'jose'
 
-export async function generateJWT() {
-  const isDevelopment = import.meta.env.VITE_MODE === 'development'
+export async function generateJWT(mode = 'auto') {
+  const isDevelopment =
+    mode === 'auto' ? import.meta.env.VITE_MODE === 'development' : mode === 'development'
+  // const isDevelopment = env || import.meta.env.VITE_MODE === 'development'
 
   const key = isDevelopment
     ? import.meta.env.VITE_HIXGATE_CONSUMER_KEY_UAT

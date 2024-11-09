@@ -34,17 +34,17 @@ import BuildingBlue from '@src/assets/images/Featured icon.svg'
 import BuildingGreen from '@src/assets/images/Featured icon (1).svg'
 import Pending from '@src/assets/images/Featured icon (2).svg'
 import Authorization from '@src/assets/images/Featured icon (3).svg'
-import { globalOrganizationsAtom, globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
-
-import { getCookie } from '@src/components/Cookies'
-import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
+import { facilityAtoms } from '@src/state/atoms/index'
 import { useAtom } from 'jotai'
 import QuickStartGuide from '@src/components/QuickStartGuide'
+
+import { getCookie } from '@src/utils/CookieUtils'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 const Dashboard = () => {
+  const { globalOrganizationsAtom, globalUserBoardingPassesAtom } = facilityAtoms
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const currentUserEmail = getCookie('loggedInUserEmail')

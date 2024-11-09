@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useState } from 'react'
 import CIcon from '@coreui/icons-react'
 import {
@@ -26,6 +26,7 @@ import { fetcher } from '@src/components/CustomFetcher'
 import { useNavigate, Link } from 'react-router-dom'
 import { extractUserError } from '@src/utils/ExractErrors'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import { useCheckIdentity } from '@src/hooks/useVerifyIdentity'
 
 const CR_BASE_URL = import.meta.env.VITE_CR_BASE_URL
 const CLOUD_PROXY_BASE_URL = import.meta.env.UAT_PROXY_BASE_URL
@@ -62,27 +63,23 @@ const IdentityVerificationPassword = ({
 }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
+  // eslint-disable-next-line no-unused-vars
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
   const [proceedToRegister, setProceedToRegister] = useState(false)
-
-  const [url, setUrl] = useState(null)
+  const { checkIdentityMutation } = useCheckIdentity()
   const navigate = useNavigate()
-
+  const [isLoading, setIsLoading] = useState()
   const handleOptionChange = (option) => {
     setSelectedOption(option)
     setValue('identification_type', option)
   }
 
   const handleProceedForCitizen = async (formData) => {
-    const url = `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=${formData.identification_number}`
-
     try {
       setIsLoading(true)
-      const response = await fetcher(url, 'GET')
-      // console.log('Fetched data:', response)
+      const response = await checkIdentityMutation(formData.identification_number)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)

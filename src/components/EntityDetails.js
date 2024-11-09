@@ -5,10 +5,12 @@ import { CButton, CFormInput, CFormLabel, CFormTextarea, CSpinner, CAlert } from
 import { toastNotification } from '../utils/ToastNotifications'
 import { extractResponseError } from '../utils/ExractErrors'
 import { useAtom } from 'jotai'
-import { facilityDataAtom } from './atoms/Atoms'
+import { useRegisterClient } from '@src/hooks/useRegisterClient'
+
 import maskData from './DataMasking'
-import { getCookie } from './Cookies'
-import { reloadOrganizationsAtom } from './atoms/Atoms'
+
+import { getCookie } from '@src/utils/CookieUtils'
+import { facilityAtoms, dataLoadingAtoms } from '@src/state/atoms/index'
 import { generateJWT } from '@src/utils/JWTGenerator'
 
 const encodedCredentials = btoa(
@@ -16,14 +18,16 @@ const encodedCredentials = btoa(
 )
 
 const EntityDetails = ({ currentStep, setCurrentStep }) => {
+  const { facilityDataAtom } = facilityAtoms
+  const { reloadOrganizationsAtom } = dataLoadingAtoms
   const [facilityDataResponse] = useAtom(facilityDataAtom)
   const facilityData = facilityDataResponse.message[0]
   const maskedFacilityData = maskData(facilityData)
   const [selectedOrganization, setSelectedOrganization] = useAtom(reloadOrganizationsAtom)
 
-  const [isLoading, setIsLoading] = useState(false)
   const [newEntityError, setNewEntityError] = useState(null)
   // console.log(maskedFacilityData)
+
   const {
     register,
     handleSubmit,
@@ -42,10 +46,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     setSelectedIndustry(selectedValue)
     setValue('industry', selectedValue)
   }
-
+  const { updateEntityDetails, isLoading, error } = useRegisterClient()
   const onSubmit = async (data) => {
-    setIsLoading(true)
-
     // console.log('Form data:', facilityData)
     let contact_phone = data.contact_telephone
     let telephone_no = facilityData.telephone_no
@@ -76,32 +78,25 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     // console.log(updatedFacilityData)
 
     try {
-      const response = await axios.post(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.create_client`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-register-client`,
-        updatedFacilityData,
-        {
-          headers: {
-            // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-            // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-            // Authorization: `Basic ${encodedCredentials}`,
-            Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
+      const response = await updateEntityDetails(updatedFacilityData)
 
-      // console.log('API Response:', response)
-      if (response.status === 200) {
+      console.log('API Response:', response)
+      if (response.message === 0) {
         setCurrentStep(currentStep + 1)
         setSelectedOrganization(true)
       }
     } catch (error) {
       console.error('Failed to submit faility details:', error)
-      let extractederror = extractResponseError(error)
-      setNewEntityError(extractederror)
-      toastNotification(extractederror, 'error')
+      if (error.includes('already exists')) {
+        setNewEntityError('This organization is already onboarded to a different account')
+        toastNotification('This organization is already onboarded to a different account', 'error')
+      } else {
+        let extractederror = extractResponseError(error)
+        setNewEntityError(extractederror)
+        toastNotification(extractederror, 'error')
+      }
     } finally {
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 

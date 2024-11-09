@@ -1,6 +1,4 @@
 import React, { useEffect, useRef } from 'react'
-import PropTypes from 'prop-types'
-
 import {
   CRow,
   CCol,
@@ -386,11 +384,6 @@ const WidgetsDropdown = (props) => {
       </CCol>
     </CRow>
   )
-}
-
-WidgetsDropdown.propTypes = {
-  className: PropTypes.string,
-  withCharts: PropTypes.bool,
 }
 
 export default WidgetsDropdown

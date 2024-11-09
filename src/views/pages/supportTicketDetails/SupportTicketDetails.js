@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useAtom, useAtomValue } from 'jotai'
-import { allTicketsByUserAtom } from '@src/components/atoms/Atoms'
+import { ticketAtoms } from '@src/state/atoms/index'
 import RenderTicketDetails from '@src/components/AfyaLinkSupport/RenderTicketDetails'
 import { CCard, CCardBody, CSpinner } from '@coreui/react'
 import { useFetchTicketsPerUser } from '@src/components/AfyaLinkSupport/FetchTicketsByUser'
 
 const SupportTicketDetails = () => {
   const { id } = useParams()
+  const { allTicketsByUserAtom } = ticketAtoms
   const { allTicketsByUser, isLoading: isLoadingTickets } = useFetchTicketsPerUser()
   const [foundTicket, setFoundTicket] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -26,7 +27,7 @@ const SupportTicketDetails = () => {
     }
   }, [id, allTicketsByUser])
 
-  if (isLoading) {
+  if (isLoading || isLoadingTickets) {
     return (
       <CCard>
         <CCardBody className="text-center p-6">

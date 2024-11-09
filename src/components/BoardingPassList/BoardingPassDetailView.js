@@ -36,13 +36,15 @@ import {
   XCircle,
   X,
 } from 'lucide-react'
-import { globalUserBoardingPassesAtom } from '@src/components/atoms/Atoms'
+
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import CIcon from '@coreui/icons-react'
 import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
+import { useEditBoardingPass } from '@src/hooks/useBoardingPass'
+import { facilityAtoms } from '@src/state/atoms/index'
 import PublicKeyDisplay from './PublicKeyDisplay'
 
 const encodedCredentials = btoa(
@@ -51,6 +53,8 @@ const encodedCredentials = btoa(
 
 const BoardingPassDetails = () => {
   const { id } = useParams()
+
+  const { globalUserBoardingPassesAtom } = facilityAtoms
   const [pass, setPass] = useState(null)
   const [loading, setLoading] = useState(true)
   const [userBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
@@ -107,11 +111,11 @@ const BoardingPassDetails = () => {
 
     if (userBoardingPasses.length > 0) {
       findBoardingPass()
+      // console.log('userBoardingPasses', userBoardingPasses)
     } else {
       setLoading(false)
     }
   }, [id, userBoardingPasses])
-
 
   useEffect(() => {
     if (pass) {
@@ -129,7 +133,6 @@ const BoardingPassDetails = () => {
       try {
         let decryptedPass = 'Key not available'
         let decryptedSec = 'Secret not available'
-
         if (pass.password && pass.password.trim() !== '') {
           decryptedPass = await decryptRSA(pass.password)
         }
@@ -137,7 +140,6 @@ const BoardingPassDetails = () => {
         if (pass.client_secret && pass.client_secret.trim() !== '') {
           decryptedSec = await decryptRSA(pass.client_secret)
         }
-
         setDecryptedPassword(decryptedPass)
         setDecryptedSecret(decryptedSec)
       } catch (error) {
@@ -163,6 +165,8 @@ const BoardingPassDetails = () => {
     navigator.clipboard.writeText(text)
     toastNotification('Copied to clipboard!', 'success')
   }
+
+  const { editPass } = useEditBoardingPass()
   const onSubmit = async (data) => {
     const requestData = {
       ...data,
@@ -174,20 +178,9 @@ const BoardingPassDetails = () => {
         : `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`
     try {
       setLoading(true)
-      const response = await axios.put(
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/${pass.name}`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-update-boarding-pass`,
-        requestData,
-        {
-          headers: {
-            Authorization: active_auth,
-            // Authorization: `Bearer ${await generateJWT()}`,
-          },
-        },
-      )
-      // console.log(response)
+
+      const response = await editPass(pass.name, requestData)
       setPass(response.data.data)
-      toastNotification('Changes saved successfully', 'success')
     } catch (error) {
       console.error('Failed to edit boarding passes:', error)
       const errorMessage = extractUserError(error)

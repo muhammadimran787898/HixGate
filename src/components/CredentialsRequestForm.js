@@ -1,18 +1,8 @@
-import React, { useMemo, useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import Multiselect from './Multiselect'
-import {
-  Info,
-  Key,
-  InfoIcon,
-  Shield,
-  Calendar,
-  AlertCircle,
-  Loader,
-  AlertTriangle,
-} from 'lucide-react'
-import axios from 'axios'
-import { extractResponseError, extractUserError } from '@src/utils/ExractErrors'
+import { CSpinner } from '@coreui/react'
+import { InfoIcon, AlertTriangle } from 'lucide-react'
+import { extractUserError } from '@src/utils/ExractErrors'
 import validator from 'validator'
 import {
   CForm,
@@ -25,29 +15,21 @@ import {
   CFormSelect,
   CFormFeedback,
   CFormCheck,
-  CAlert,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
-import { applicationOptions, cardsData } from '../dummyData/dummyData'
 import { defaultAppOptions } from '../dummyData/dummyData'
-import { getCookie } from './Cookies'
-import { generateJWT } from '@src/utils/JWTGenerator'
+import { getCookie } from '@src/utils/CookieUtils'
 import { useGlobalData } from '@src/GlobalDataContext'
-import { ENDPOINTS } from '@src/api/apiConfig'
 import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
 import GenerateClientKeys from './BoardingPassList/GenerateClientKeys'
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
 
 const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
   const [isPrivateKeyCopied, setIsPrivateKeyCopied] = useState(false)
   const { setUserBoardingPasses, userBoardingPasses, setBoardingPassCounts, boardingPassCounts } =
     useGlobalData()
-  const [isLoading, setIsLoading] = useState(false)
-  const [loading, setLoading] = useState(false)
   const [isSystemInstalled, setIsSystemInstalled] = useState(null)
-  const createBoardingPass = useCreateBoardingPass()
+  const { createPass: createBoardingPass, isLoading: isCreatingBoardingPass } =
+    useCreateBoardingPass()
   const [hasGeneratedKeys, setHasGeneratedKeys] = useState(false)
   const [shouldClearGeneratedKeys, setShouldClearGeneratedKeys] = useState(false)
   const [generatedKeyData, setGeneratedKeyData] = useState(null)
@@ -84,7 +66,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       authorization_type: data.environment_type || 'P',
       callback_url: data.callback_url || data.base_url,
     }
-    console.log(formattedData)
+    // console.log(formattedData)
     createNewBoardingPass(formattedData)
   }
 
@@ -97,7 +79,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
     }
 
     try {
-      setIsLoading(true)
       const response = await createBoardingPass(editedNewBoardingPassData)
 
       // Add null check to safely access response data
@@ -118,7 +99,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       const errorMessage = extractUserError(error)
       toastNotification(errorMessage, 'error')
     } finally {
-      setIsLoading(false)
     }
   }
   const watchSystemInstalled = watch('system_installed')
@@ -139,28 +119,6 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
   }, [watchSystemInstalled, setValue])
 
   const watchRequestCertificates = watch('generate_client_keys')
-
-  // useEffect(() => {
-  //   if (watchRequestCertificates && hasGeneratedKeys) {
-  //     // Clear the generated public key
-  //     setValue('public_key', '')
-  //     // Reset generated keys state
-  //     setHasGeneratedKeys(false)
-  //     setIsPrivateKeyCopied(false)
-  //     setShouldClearGeneratedKeys(true)
-  //     setGeneratedKeyData(null)
-  //   } else {
-  //     setValue('public_key', '')
-  //     setShouldClearGeneratedKeys(false)
-  //   }
-  // }, [watchRequestCertificates, setValue, hasGeneratedKeys])
-
-  // useEffect(() => {
-  //   if (!watchRequestCertificates && hasGeneratedKeys) {
-  //     // This will update the form field when keys are generated
-  //     setValue('public_key', generatedPublicKey)
-  //   }
-  // }, [hasGeneratedKeys, watchRequestCertificates, setValue])
 
   useEffect(() => {
     if (watchRequestCertificates) {
@@ -503,9 +461,14 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         color="primary"
         className="w-full py-2"
         style={{ backgroundColor: '#176BB1' }}
-        disabled={isSubmitDisabled()}
+        disabled={isSubmitDisabled() || isCreatingBoardingPass} // Add isLoading to disabled condition
       >
-        {hasGeneratedKeys && !isPrivateKeyCopied && !watchRequestCertificates ? (
+        {isCreatingBoardingPass ? (
+          <div className="flex items-center justify-center">
+            <CSpinner size="sm" className="mr-2" />
+            Creating...
+          </div>
+        ) : hasGeneratedKeys && !isPrivateKeyCopied && !watchRequestCertificates ? (
           <div className="flex items-center justify-center">
             <AlertTriangle className="w-4 h-4 mr-2" />
             Copy Private Key to Enable Submit

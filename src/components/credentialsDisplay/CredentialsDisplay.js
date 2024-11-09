@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { CCard, CCardBody, CCardHeader, CButton, CRow, CCol, CTooltip, CAlert } from '@coreui/react'
-import { Eye, EyeOff, Copy, ExternalLink, Key, User } from 'lucide-react'
+import { Eye, EyeOff, Copy, ExternalLink, Key, User,IdCard } from 'lucide-react'
 
 const CredentialsDisplay = ({
   pass,
@@ -87,6 +87,7 @@ const CredentialsDisplay = ({
 
         <div className="mt-4 mx-4">
           <h5 className="mb-3 text-[#176BB1] fw-bold">Authentication Credentials</h5>
+          <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
           <CredentialItem label="Username" value={pass.username} icon={User} />
           <CredentialItem
             label="Password"

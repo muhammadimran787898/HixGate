@@ -6,35 +6,15 @@ import UndrawConfirmed from '../../../../assets/undraw/undraw_confirmed_re_sef7.
 import axios from 'axios'
 import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
-
 import { CCard, CCardBody, CCardHeader, CForm, CCardFooter, CSpinner, CButton } from '@coreui/react'
 import { CCallout } from '@coreui/react'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 import CIcon from '@coreui/icons-react'
 import { cilWarning, cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
-import { generateJWT } from '@src/utils/JWTGenerator'
 
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
-
-const fetcher = async (url, method = 'POST', body) => {
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      // Authorization: `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`,
-      // Authorization: `Basic ${encodedCredentials}`,
-      Authorization: `Bearer ${await generateJWT()}`,
-    },
-  })
-  return response.data
-}
+import { useRegisterUser } from '@src/hooks/useRegisterUser'
 
 const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError }) => {
-  const [isLoading, setIsLoading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -46,6 +26,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
   const [signupMessage, setSignupMessage] = useState('')
 
   // ------------------------- USING FRAPPE AUTH -------------------------
+  const { triggerRegisterUser, isLoading, registerUserError } = useRegisterUser()
 
   const maskedUserData = maskData(userDataFromCR)
 
@@ -59,6 +40,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
       setValue(key, maskedUserData[key])
     })
   }, [setValue])
+
+  useEffect(() => {
+    if (registerUserError) {
+      setSignupError(extractUserError(registerUserError))
+    }
+  }, [registerUserError, setSignupError])
 
   const signupHandler = async (data) => {
     // console.log('Signup Data: ', data)
@@ -88,25 +75,12 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
     }
 
     try {
-      setIsLoading(true)
-      const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.register_user`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-user-registration`,
-        'POST',
-        newUserData,
-      )
-      // console.log('Success Response:', response)
-      toastNotification('Registration Successful. Proceed to login', 'success')
+      await triggerRegisterUser(newUserData)
       reset()
       navigate('/login')
     } catch (error) {
-      const duplicateError = extractUserError(error)
-      console.log(duplicateError)
-      const errorMessage = extractUserError(error)
-      setSignupError(errorMessage)
-      console.error('Error response:', error)
+      console.error('Registration failed:', error)
     } finally {
-      setIsLoading(false)
     }
   }
 
@@ -301,7 +275,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
 
             {signupError && (
               <div
-                className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-1"
+                className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-1 rounded relative my-1"
                 role="alert"
               >
                 <div className="flex items-center">
@@ -311,7 +285,7 @@ const RegistrationConfirmation = ({ userDataFromCR, signupError, setSignupError 
               </div>
             )}
 
-            <CCallout className="bg-blue-300 w-full p-2 py-2 text-center text-sm border-0">
+            <CCallout className="bg-blue-300 w-full px-2 text-center text-sm border-0">
               Please confirm your email address and mobile number. Your account validation will be
               done through your submitted email.
             </CCallout>

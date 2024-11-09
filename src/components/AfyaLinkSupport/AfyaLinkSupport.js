@@ -26,7 +26,8 @@ import { cilInfo } from '@coreui/icons'
 import { useAtom } from 'jotai'
 import { useForm } from 'react-hook-form'
 import { useFrappeCreateDoc, useFrappeGetDocList } from 'frappe-react-sdk'
-import { getCookie } from '../Cookies'
+
+import { getCookie } from '@src/utils/CookieUtils'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import { useCreateNewTicket } from './CreateNewTicket'
 import { useFetchTicketsPerUser } from './FetchTicketsByUser'
@@ -34,19 +35,23 @@ import RenderTicketDetails from './RenderTicketDetails'
 import { getStatusColor } from '@src/utils/GetStatusColor'
 import { Tag } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { authAtoms, ticketAtoms } from '@src/state/atoms/index'
 
 const AfyaLinkSupport = () => {
   const [selectedTicket, setSelectedTicket] = useState(null)
+  const { allTicketsByUser, setAllTicketsByUser, allTicketsAtom } = ticketAtoms
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [showNewTicketModal, setShowNewTicketModal] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
+  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
   const userEmail = getCookie('loggedInUserEmail')
+  const { loggedInUsername } = authAtoms
   const userName = capitalizeFirstLetter(getCookie('loggedInUsername'))
   const { createNewTicket, submitStatus, isLoading: isCreatingTicket } = useCreateNewTicket()
   const navigate = useNavigate()
   const {
     fetchTicketsByUser,
-    allTicketsByUser,
+    allTicketsByUser: allTicketsfromFetch,
     isLoading: isFetchingTickets,
   } = useFetchTicketsPerUser()
 
@@ -73,7 +78,8 @@ const AfyaLinkSupport = () => {
 
     const createdTicket = await createNewTicket(newTicketData)
     if (createdTicket) {
-      fetchTicketsByUser()
+      // console.log('createdTicket', createdTicket)
+      await fetchTicketsByUser()
       setShowNewTicketModal(false)
       reset()
     }
@@ -159,8 +165,8 @@ const AfyaLinkSupport = () => {
                 </CTableRow>
               </CTableHead>
               <CTableBody>
-                {allTicketsByUser && allTicketsByUser.length > 0 ? (
-                  allTicketsByUser.map((ticket, index) => (
+                {allTicketsfromFetch && allTicketsfromFetch.length > 0 ? (
+                  allTicketsfromFetch.map((ticket, index) => (
                     <CTableRow
                       key={index}
                       className="cursor-pointer transition-all duration-300 hover:bg-gray-200"
