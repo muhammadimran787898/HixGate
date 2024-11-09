@@ -7,16 +7,15 @@ const ENDPOINTS = {
   DEACTIVATE_USER: `${FRAPPE_BASE_URL}/api/method/hie_castle.hie_castle.api.user.deactivate_user`,
   AFYA_YANGU_REGISTRATION: `https://afyayangu.go.ke/#/registration`,
   FETCH_CURRENT_USER_DETAILS: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?email=`,
-
-
   FETCH_USER_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-boarding-pass?email=`,
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   EDIT_BOARDING_PASS: `${API_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/`,
+  FETCH_HIE_CASTLE_SETTINGS: `${API_BASE_URL}/hiecastle/hixgate-fetch-castle-settings`,
+  // FETCH_HIE_CASTLE_SETTINGS: `http://hiecastle.com/api/method/hie_castle.hie_castle.api.doctype_apis.get_hie_settings`,
 
   FETCH_SYSTEMS: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_systems`,
 
-  // FETCH_SYSTEMS_Old: `${API_BASE_URL}/hiecastle/hixgate-fetch-systems`,
-  // FETCH_SYSTEMS: `${API_BASE_URL}/hixgate-fetch-systems`,
+  // FETCH_SYSTEMS: `${API_BASE_URL}/hiecastle/hixgate-fetch-systems`,
 
   HIXGATE_SEND_OTP: `${API_BASE_URL}/hiecastle/hixgate-send-otp`,
   HIXGATE_VALIDATE_OTP: `${API_BASE_URL}/hiecastle/hixgate-validate-otp`,
@@ -36,7 +35,6 @@ const ENDPOINTS = {
   ADD_COMMENT: `${API_BASE_URL}/helpdesk/api/resource/Communication`,
   TICKET_URL: `${API_BASE_URL}/helpdesk/api/resource/HD%20Ticket`,
 
-  // RESET_PASSWORD: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
   RESET_PASSWORD: `${API_BASE_URL}/hiecastle/hixgate-reset-password`,
   REGISTER_USER: `${API_BASE_URL}/hiecastle/hixgate-user-registration`,
 
@@ -52,6 +50,7 @@ const ENDPOINTS = {
   FETCH_CURRENT_USER_DETAILS_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.user.find_hie_developer?email=`,
   HIXGATE_FETCH_FACILITIES_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_facilities_by_user?email=`,
   HIXGATE_GENERATE_CLIENT_KEYS_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/identity_auth.identity_auth.doctype.identity_auth_settings.identity_auth_settings.generate_client_keys_no_agent`,
+  RESET_PASSWORD_DIRECT: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
 }
 
 export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }

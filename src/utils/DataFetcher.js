@@ -9,12 +9,14 @@ import {
   facilityAtoms,
   ticketAtoms,
   dataLoadingAtoms,
+  settingsAtoms,
 } from '@src/state/atoms/index'
 
 import {
   useFetchUserOrganizations,
   useFetchBoardingPassesByUser,
   useFetchCurrentUserDetails,
+  useFetchCastleSettings,
 } from '../hooks/useApiHooks'
 
 const encodedCredentials = btoa(
@@ -27,20 +29,15 @@ const DataFetcher = ({ children }) => {
   const { selectedOrganizationAtom } = facilityAtoms
   const { reloadOrganizationsAtom } = dataLoadingAtoms
   const { loggedInUserDetailsAtom } = userDetailsAtoms
+  const { generalSettingsAtom } = settingsAtoms
 
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
     useGlobalData()
 
   const [currentUserEmail, setCurrentUserEmail] = useAtom(currentUserEmailAtom)
 
-  const selectedOrganization = useAtomValue(selectedOrganizationAtom)
-  const reloadOrganization = useAtomValue(reloadOrganizationsAtom)
-  const [allTickets, setAllTickets] = useAtom(allTicketsAtom)
-
-  const currentTicketPage = useAtomValue(currentTicketPageAtom)
   const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
-
-  const { fetchAllTickets, pageSize } = useTicketsFetcher()
+  const [castleSettings, setCastleSettings] = useAtom(generalSettingsAtom)
 
   const {
     organizations,
@@ -57,6 +54,9 @@ const DataFetcher = ({ children }) => {
     isLoading: userDetailsLoading,
     isError: userDetailsError,
   } = useFetchCurrentUserDetails(currentUserEmail)
+  const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
+
+  // console.log(settings)
 
   useEffect(() => {
     if (currentUserEmail) {
@@ -75,9 +75,13 @@ const DataFetcher = ({ children }) => {
         setLoggedInUserDetails(userDetails)
       }
 
+      if (!settingsError && settings) {
+        setCastleSettings(settings)
+      }
+
       setIsLoading(false)
     }
-  }, [currentUserEmail, orgLoading, passLoading, userDetailsLoading])
+  }, [currentUserEmail, orgLoading, passLoading, userDetailsLoading, settingsLoading])
 
   const updateBoardingPassCounts = (boardingPasses) => {
     const passes = Array.isArray(boardingPasses) ? boardingPasses : []
