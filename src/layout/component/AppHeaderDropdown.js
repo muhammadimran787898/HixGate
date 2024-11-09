@@ -12,10 +12,12 @@ import CIcon from '@coreui/icons-react'
 
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
-import { eraseCookie, getCookie } from '../Cookies'
+
+import { getCookie, eraseCookie } from '@src/utils/CookieUtils'
 
 const AppHeaderDropdown = () => {
   const { logout } = useFrappeAuth()
+
   const navigate = useNavigate()
   const currentUserDisplayName = decodeURIComponent(getCookie('loggedInUsername'))
   // const currentUserDisplayName = decodeURIComponent(getCookie('full_name'))

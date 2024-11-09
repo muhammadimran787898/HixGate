@@ -1,11 +1,13 @@
 // export const baseURL = `${process.env.PUBLIC_API_ADDRESS}`
 
+import { generateJWT } from '@src/utils/JWTGenerator'
+
 export const fetcher = async (url, options) => {
   const { method = 'GET', data, token, formData } = options || {}
   const reqOptions = {
     method,
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${await generateJWT()}`,
       'Content-Type': 'application/json',
     },
     cache: 'no-store',

@@ -1,0 +1,42 @@
+import { sendOTP, verifyOTP } from '@src/api/organizationApi'
+import { extractUserError } from '@src/utils/ExractErrors'
+import { useState } from 'react'
+
+export const useOrganization = () => {
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  const sendOtp = async (facilityCode) => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const response = await sendOTP(facilityCode)
+      return response
+    } catch (err) {
+      const errorMessage = extractUserError(err)
+      setError(errorMessage)
+      toastNotification(errorMessage, 'error')
+      throw err
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const verifyOtp = async (otpRecord, otp) => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const response = await verifyOTP(otpRecord, otp)
+      return response
+    } catch (err) {
+      const errorMessage = extractUserError(err)
+      setError(errorMessage)
+      toastNotification(errorMessage, 'error')
+      throw err
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  return { sendOtp, verifyOtp, isLoading, error }
+}

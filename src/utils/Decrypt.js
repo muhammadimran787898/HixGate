@@ -65,56 +65,7 @@ function pemToArrayBuffer(pem) {
   return base64ToArrayBuffer(b64)
 }
 
-// export async function decryptRSA(encryptedBase64) {
-//   try {
-//     console.log('Starting decryption process')
-//     console.log('Encrypted base64:', encryptedBase64)
 
-//     const encryptedBuffer = base64ToArrayBuffer(encryptedBase64)
-//     console.log('Encrypted buffer:', encryptedBuffer)
-
-//     const privateKeyPEM = import.meta.env.VITE_PRIVATE_KEY_PEM
-//     if (!privateKeyPEM) {
-//       throw new Error('Private key not found in environment variables')
-//     }
-//     console.log('Private key PEM found')
-
-//     const privateKeyDER = pemToArrayBuffer(privateKeyPEM)
-//     console.log('Private key converted to DER')
-
-//     const privateKey = await subtle.importKey(
-//       'pkcs8',
-//       privateKeyDER,
-//       {
-//         name: 'RSA-OAEP',
-//         hash: 'SHA-256',
-//       },
-//       false,
-//       ['decrypt'],
-//     )
-//     console.log('Private key imported successfully')
-
-//     const decryptedBuffer = await subtle.decrypt(
-//       {
-//         name: 'RSA-OAEP',
-//       },
-//       privateKey,
-//       encryptedBuffer,
-//     )
-//     console.log('Decryption operation completed')
-
-//     const decryptedText = new TextDecoder().decode(decryptedBuffer)
-//     console.log('Decrypted text:', decryptedText)
-
-//     return decryptedText
-//   } catch (error) {
-//     console.error('Decryption error:', error)
-//     console.error('Error details:', error.message)
-//     console.error('Error stack:', error.stack)
-//     return null
-//   }
-// }
-// Example usage:
 const encryptedBase64 =
   'c4SbxH6lqvanz/DRxqSiudtMqH/0KySxrAPGJ1hN+Vy2Gq1fx/xJ6HNp8YfscAO1dWtrCu0gvj2ffuBEcvVPhCpIr+2koFpMQONT4EWcDR1r8iVQClHFyfX96gRSJ6ryQl0K421ErhM71RMOPh9CxPcaNsA8kZ0iNBqIkHrY7YEpWretahLWHlokkj2EVr3qabHRTJktN8AXzWifEh46TQ7Ar41mR81pzNVntvyqZEA3igzj2hIgTxy8nlqS1cOg72AYvACeFmhYYeZ/eY49/sKom7ebxysUCYgazb/GPaqjkRlCgryyKP2JaGsJl4t1stNWCHr+lSTLYXaoQxmFAA=='
 const privateKeyPEM = `-----BEGIN PRIVATE KEY-----

@@ -22,26 +22,11 @@ import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
 import TimeoutCountdown from '@src/components/TimeoutCountdown'
 import { generateJWT } from '@src/utils/JWTGenerator'
+import { useOTP } from '@src/hooks/useOTP'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
-
-const fetcher = async (url, method = 'POST', body) => {
-  // const credentials = btoa('hixgate:ERfgrtghH45UHhtyjuykjfhderergtr')
-  const response = await axios({
-    method,
-    url,
-    data: body,
-    headers: {
-      'Content-Type': 'application/json',
-      // Authorization: `token ${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_PROD_HIECASTLE_ADMIN_SECRET}`,
-      // Authorization: `Basic ${encodedCredentials}`,
-      Authorization: `Bearer ${await generateJWT()}`,
-    },
-  })
-  return response.data
-}
 
 const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, setStep }) => {
   const phone = userDataFromCR.phoneNumber
@@ -59,6 +44,7 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [resendOtp, setResendOtp] = useState(false)
+  const { sendHixgateOtp, validateHixgateOtp, isLoading: otpLoading, otpError: error } = useOTP()
 
   // Focus the first input when the form loads
   useEffect(() => {
@@ -87,15 +73,9 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
     }
 
     try {
-      const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-send-otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-send-otp`,
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle-direct/hie_castle.hie_castle.api.doctype_apis.send_otp`,
-        'POST',
-        data,
-      )
-      // console.log('Response:', response)
+      const response = await sendHixgateOtp(data)
       toastNotification('OTP Sent successfully', 'success')
+      console.log('otp response', response)
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
       setResendOtp(false)
@@ -116,15 +96,10 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
       otp: otp,
     }
     try {
-      const response = await fetcher(
-        // `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/clientregistry/tiberbu-validate-otp`,
-        `${import.meta.env.VITE_PROD_PROXY_BASE_URL}/hiecastle/hixgate-validate-otp`,
-        'POST',
-        otpVerificationData,
-      )
+      const response = await validateHixgateOtp(otpVerificationData)
+
       // console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
-        toastNotification('OTP Verification Successful', 'success')
         onNext()
 
         setResendOtp(3)

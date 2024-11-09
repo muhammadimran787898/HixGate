@@ -15,7 +15,7 @@ const ProdRequestIntro = ({ currentStep, setCurrentStep }) => {
 
         <p className="mb-4">
           This process will onboard an organization or facility onto our platform. You will need the
-          organization's unique <strong>Registration Number</strong> to complete the onboarding.
+          {`organization's`} unique <strong>Registration Number</strong> to complete the onboarding.
         </p>
 
         <p className="mb-4">
