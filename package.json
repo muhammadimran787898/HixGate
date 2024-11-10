@@ -61,6 +61,7 @@
     "react-scripts": "^5.0.1",
     "react-select": "^5.8.0",
     "react-stepper-horizontal": "^1.0.11",
+    "react-syntax-highlighter": "^15.6.1",
     "react-toastify": "^10.0.5",
     "react-use-wizard": "^2.3.0",
     "redux": "5.0.1",

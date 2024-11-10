@@ -75,6 +75,7 @@ const Support = React.lazy(() => import('./views/pages/support/Support'))
 const SupportTicketDetails = React.lazy(
   () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
 )
+const FAQs = React.lazy(() => import('./views/pages/faqs/FAQs'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -137,6 +138,7 @@ const routes = [
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
+  { path: '/faqs', name: 'FAQs', element: FAQs },
 ]
 
 export default routes
