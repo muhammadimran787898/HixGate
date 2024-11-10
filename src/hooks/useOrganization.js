@@ -1,6 +1,7 @@
 import { sendOTP, verifyOTP } from '@src/api/organizationApi'
 import { extractUserError } from '@src/utils/ExractErrors'
 import { useState } from 'react'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 export const useOrganization = () => {
   const [isLoading, setIsLoading] = useState(false)

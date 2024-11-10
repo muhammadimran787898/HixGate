@@ -26,6 +26,10 @@ axiosInstance.interceptors.request.use(
         config.headers.Authorization = `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
         break
 
+      case AuthType.ADMIN_DEVELOP_LOCAL:
+        config.headers.Authorization = `token ${import.meta.env.VITE_LOCAL_HIECASTLE_KEY}:${import.meta.env.VITE_LOCAL_HIECASTLE_SECRET}`
+        break
+
       case AuthType.BASIC:
         const encodedCredentials = btoa(
           `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,

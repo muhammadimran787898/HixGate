@@ -13,11 +13,12 @@ import {
   CTooltip,
 } from '@coreui/react'
 import { cilLockLocked, cilLockUnlocked, cilCopy, cilExternalLink } from '@coreui/icons'
-import { useAtom } from 'jotai'
+import { useAtom, useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { formatDate, calculateDaysRemaining, calculateExpiryDate } from '@src/utils/FormatDate'
 import { extractUserError } from '@src/utils/ExractErrors'
 import PrivateKeyReveal from './PrivateKeyReveal'
+import { settingsAtoms } from '@src/state/atoms/index'
 import {
   Ticket,
   User,
@@ -53,6 +54,10 @@ const encodedCredentials = btoa(
 
 const BoardingPassDetails = () => {
   const { id } = useParams()
+  const { generalSettingsAtom } = settingsAtoms
+  const generalSettings = useAtomValue(generalSettingsAtom)
+  const UATBaseUrl = generalSettings?.uat_interoperability_base_url
+  const PRODBaseUrl = generalSettings?.production_interoperability_base_url
 
   const { globalUserBoardingPassesAtom } = facilityAtoms
   const [pass, setPass] = useState(null)
@@ -65,6 +70,7 @@ const BoardingPassDetails = () => {
   const [isEditing, setIsEditing] = useState(false)
   const [baseURL, setBaseURL] = useState('')
   const { register, handleSubmit, setValue } = useForm()
+
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -155,9 +161,9 @@ const BoardingPassDetails = () => {
 
   const baseURLSetter = (currentPass) => {
     if (currentPass.authorization_type === 'P') {
-      setBaseURL(import.meta.env.VITE_IL_PROD_BASE_URL)
+      setBaseURL(PRODBaseUrl)
     } else {
-      setBaseURL(import.meta.env.VITE_IL_UAT_BASE_URL)
+      setBaseURL(UATBaseUrl)
     }
   }
 

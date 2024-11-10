@@ -5,6 +5,7 @@ import { dataLoadingAtoms } from './loadingAtoms'
 import { facilityAtoms } from './facilityAtoms'
 import { authAtoms } from './authAtoms'
 import { userDetailsAtoms } from './userAtoms'
+import { settingsAtoms } from './generalAtoms'
 
 export {
   uiAtoms,
@@ -14,4 +15,5 @@ export {
   facilityAtoms,
   authAtoms,
   userDetailsAtoms,
+  settingsAtoms,
 }
