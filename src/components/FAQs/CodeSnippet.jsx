@@ -44,7 +44,7 @@ const CodeSnippet = ({ snippets }) => {
               borderRadius: 0,
               background: '#1e1e1e',
               padding: '1rem',
-              paddingRight: '3.5rem', // Make space for copy button
+              paddingRight: '3.5rem',
               maxHeight: '20rem',
             }}
             showLineNumbers={true}
@@ -54,7 +54,7 @@ const CodeSnippet = ({ snippets }) => {
         </div>
 
         <button
-          className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white bg-[#2d2d2d] rounded group flex items-center gap-2 z-10 shadow-md"
+          className="absolute top-0 right-0 p-2 text-gray-400 hover:text-white bg-[#2d2d2d] rounded-bl group flex items-center gap-2 z-10"
           onClick={handleCopy}
         >
           {copied ? (
