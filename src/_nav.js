@@ -10,6 +10,7 @@ import {
   cilChart,
   cilCheck,
 } from '@coreui/icons'
+import { HelpCircle, Headphones } from 'lucide-react'
 import { CNavItem, CNavTitle } from '@coreui/react'
 
 const iconStyles = {
@@ -73,7 +74,7 @@ const _nav = [
     component: CNavItem,
     name: 'Support',
     to: '/support',
-    icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
+    icon: <CIcon icon={cilContact} customClassName="nav-icon" style={iconStyles} />,
   },
   // {
   //   component: CNavItem,
