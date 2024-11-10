@@ -1,8 +1,10 @@
 import useSWR from 'swr'
 import axiosInstance from '@src/services/axiosInstance'
 import { ENDPOINTS } from '@src/api/apiConfig'
-
-const fetcher = (url) => axiosInstance.get(url).then((res) => res.data)
+import { AuthType } from '@src/services/authTypes'
+// const fetcher = (url) => axiosInstance.get(url).then((res) => res.data)
+const fetcher = (url, authType) =>
+  axiosInstance.get(url, authType ? { authType } : undefined).then((res) => res.data)
 
 const swrOptions = {
   revalidateOnFocus: false,
@@ -66,6 +68,27 @@ export const useGenerateClientKeys = (generateNow = false) => {
 
   return {
     keys: data?.message.data || '',
+    status: data?.message?.status || '',
+    isLoading,
+    isError: error || data?.message?.status === 'error',
+  }
+}
+
+export const useFetchCastleSettings = () => {
+  const { data, error, isLoading } = useSWR(
+    `${ENDPOINTS.FETCH_HIE_CASTLE_SETTINGS}`,
+    fetcher,
+    swrOptions,
+    AuthType.ADMIN_DEVELOP_LOCAL,
+  )
+  // const { data, error, isLoading } = useSWR(
+  //   [`${ENDPOINTS.FETCH_HIE_CASTLE_SETTINGS}`, AuthType.ADMIN_DEVELOP_LOCAL],
+  //   ([url, authType]) => fetcher(url, authType),
+  //   swrOptions,
+  // )
+
+  return {
+    settings: data?.message.data || {},
     status: data?.message?.status || '',
     isLoading,
     isError: error || data?.message?.status === 'error',
