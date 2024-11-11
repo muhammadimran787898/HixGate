@@ -71,6 +71,27 @@ const BoardingPassDetails = () => {
   const [baseURL, setBaseURL] = useState('')
   const { register, handleSubmit, setValue } = useForm()
 
+  const uatPrivateKey = `-----BEGIN CERTIFICATE-----
+MIIDXTCCAkWgAwIBAgIJANUE+RrD9PNuMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+BAYTAkNOMQswCQYDVQQIDAJCRzELMAkGA1UEBwwCQkgxEjAQBgNVBAoMCU15Q29t
+cGFueTEUMBIGA1UEAwwLZXhhbXBsZS5jb20wHhcNMjMwOTE3MDY1NzEzWhcNMjQw
+OTE2MDY1NzEzWjBFMQswCQYDVQQGEwJDTjELMAkGA1UECAwCQkcxCzAJBgNVBAcM
+AkJIMRIwEAYDVQQKDAlNeUNvbXBhbnkxFDASBgNVBAMMC2V4YW1wbGUuY29tMIIB
+IjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtAhG0UpRuRfQlj56aGmPEB4A
+lE/JkxTWWpJha6zhC4JXrFeyF9hMept43hcTCai+dDl9oai/ndhXor5ciLlcvDOj
+tV3ymsjrPeF3DdS1vq7+VRNp5CjdLSPBtmdNnax3RkLwvGuOkOhNzBn6CdHrwwQe
+3SuHE5qBQDd0p77nXNDqGcvMByELpBLztbq7aiT1cT7vYBXbD3gv5ABK6UHoOmUV
+FqWacvPhJoz9JrUvUKp6PcaDvYhrlzLwyQmUtHlKTKhQ3LsIrsI4nlPTfsSVjQAs
+nZxVp2fP+AA3Z11wrq2Op/UflRxiJEPjT/6AE+J+n6XE2GH3J5TUtKH9GHJ7MwID
+AQABo1AwTjAdBgNVHQ4EFgQUyx+JuW6WwM4FbiRSQGe5Th58DoMwHwYDVR0jBBgw
+FoAUyx+JuW6WwM4FbiRSQGe5Th58DoMwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0B
+AQsFAAOCAQEAEDxTSCYUXLJn4VWzRaVD/yZVC4BlGP9iYaOBr45dD69IXl/4Y30R
+zqazLSA6YAXWBOJfCdphXGpF9e5xbw9Gi3fsHndLO2AkcE7SHUEUTykGhVz+PPQT
+EY6G5mZfjKnpQupz8VbKoFbLt94gPn1TxRwrn0A2toLTze2InTw7PAvbXfzGMdA5
+zpXpx5efqA7/j9z7C7G6K7c7DofAySPS3RPi8WnLgPvCVOzH9IKCexyC6D4WwF1H
+C1tXZaFfRiV9KhZnBkxtRHa2bKcmuUVknkK90TuxkHb9PAdFgH3fF9lC8Zh9OR4O
+kwjxUE9LR1UO/Amtdb2EhdZZN2jtDETrJg==
+-----END CERTIFICATE-----`
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -107,6 +128,7 @@ const BoardingPassDetails = () => {
     }
   }
 
+  console.log(pass)
   useEffect(() => {
     const findBoardingPass = () => {
       const foundPass = userBoardingPasses.find((p) => p.name === id)
@@ -350,7 +372,17 @@ const BoardingPassDetails = () => {
               />
             )}
 
-            {/* {pass && <PrivateKeyReveal boardingPassName={pass.name} />} */}
+            {pass && pass.authorization_type === 'U' && (
+              <PrivateKeyReveal privateKey={uatPrivateKey} boardingPassName={pass.name || ''} />
+            )}
+
+            {pass && pass.authorization_type === 'P' && pass.public_key_hie && (
+              <PublicKeyDisplay
+                title={'HIE Public Key'}
+                publicKey={pass.public_key_hie}
+                register={register}
+              />
+            )}
 
             <p className="text-gray-700 flex items-start mb-3">
               <Calendar className="mr-2 text-[#176BB1] mt-1" size={18} />
