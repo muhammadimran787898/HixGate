@@ -3,16 +3,14 @@ import {
   CForm,
   CFormLabel,
   CFormInput,
-  CAlert,
   CButton,
   CCard,
   CCardHeader,
   CCardBody,
-  CCardFooter,
 } from '@coreui/react'
 import { useForm } from 'react-hook-form'
 import { cilPencil } from '@coreui/icons'
-import _nav from '../../../_nav'
+
 import CIcon from '@coreui/icons-react'
 const ProfilePage = () => {
   const [isReadOnly, setIsReadOnly] = useState(true)

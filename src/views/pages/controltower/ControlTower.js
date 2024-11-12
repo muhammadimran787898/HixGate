@@ -107,7 +107,7 @@ const Dashboard = () => {
               color: 'bg-[#176BB1]',
             },
             {
-              title: 'Certified Systems',
+              title: 'Certification',
               value: stats.certifiedSystems,
               icon: BuildingGreen,
               color: 'bg-green-500',
