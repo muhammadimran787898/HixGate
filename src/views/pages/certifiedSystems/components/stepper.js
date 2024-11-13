@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import { Stepper, Step } from 'react-form-stepper'
 import Requirementsandstandards from './Requirementsandstandards'
 import Uploaddocumentation from './Uploaddocumentation'
-import Penetrationtest from './penetrationtest'
-import Gapsandprovidingaworkplan from './gapsandprovidingaworkplan'
-import Interoperabilitytest from './interoperabilitytest'
+import Penetrationtest from './Penetrationtest'
+import Gapsandprovidingaworkplan from './Gapsandprovidingaworkplan'
+import Interoperabilitytest from './Interoperabilitytest'
 import Certificationanduatcredentials from './Gapsandprovidingaworkplan'
 
 const steps = [
