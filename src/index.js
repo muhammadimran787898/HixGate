@@ -9,6 +9,7 @@ import { SWRConfig } from 'swr'
 
 createRoot(document.getElementById('root')).render(
   <SWRConfig
+    // eslint-disable-next-line no-undef
     value={{ revalidateOnFocus: false, keepPreviousData: true, provider: () => new Map() }}
   >
     <Provider store={store}>

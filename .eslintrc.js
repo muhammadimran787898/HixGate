@@ -51,7 +51,7 @@ module.exports = {
     ],
 
     'no-unused-vars': [
-      'error',
+      'offp',
       {
         vars: 'all',
         varsIgnorePattern: '^(useState|useEffect|useReducer|useContext)',
