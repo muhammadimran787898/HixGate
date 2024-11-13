@@ -135,7 +135,7 @@ const routes = [
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
-  { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
+  { path: '/certification', name: 'Certification', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useFrappeGetDocList, useFrappeCreateDoc } from 'frappe-react-sdk'
-import _nav from '../../../_nav'
+
 import {
   CCol,
   CCard,
@@ -15,10 +15,6 @@ import {
   CForm,
   CFormInput,
   CFormLabel,
-  CFormTextarea,
-  CFormSelect,
-  CInputGroup,
-  CInputGroupText,
   CFormCheck,
 } from '@coreui/react'
 import { useForm } from 'react-hook-form'
@@ -28,7 +24,6 @@ import RequestCredentialsForm from '../../../components/CredentialsRequestForm'
 
 const Kyc = () => {
   const [activeTab, setActiveTab] = useState(1)
-  const [selectedIndustry, setSelectedIndustry] = useState('')
 
   // ------------------------- CRUD USING REACT FRAPPE SDK---------------------
   const { data, error, isLoading } = useFrappeGetDocList('HIE Client', {
@@ -109,10 +104,6 @@ const Kyc = () => {
   const handleFetchOrganizationDetails = () => {
     setAcitveGrp(3)
     // console.log('Fetch data')
-  }
-
-  const handleSystemApplicationDetails = () => {
-    // console.log('details')
   }
 
   return (

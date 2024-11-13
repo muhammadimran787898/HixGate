@@ -6,8 +6,6 @@ import {
   CModalHeader,
   CAlert,
   CButton,
-  CRow,
-  CCol,
   CCard,
   CCardHeader,
 } from '@coreui/react'
@@ -15,11 +13,13 @@ import React, { useState } from 'react'
 import { cilLibraryAdd, cilInfo, cilX } from '@coreui/icons'
 import PrerequisitesChecklist from '@src/components/PrerequisitesChecklist'
 import CertifiedSystemInfoCard from '@src/components/SystemCertifications/CertifiedSystemInfoCard'
+import StepIndicator from './components/stepper'
 
 const CertifiedSystems = () => {
   const [showPrerequisitesChecklist, setShowPrerequisitesChecklist] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
   const [systemCertifiedData, setSystemCertifiedData] = useState(null)
+
   const [certifiedSystems, setCertifiedSystems] = useState([
     {
       applications: [
@@ -105,6 +105,7 @@ const CertifiedSystems = () => {
               />
             )}
           </div>
+
           <div className="text-white">
             <button
               className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
@@ -114,6 +115,10 @@ const CertifiedSystems = () => {
             </button>
           </div>
         </CCardHeader>
+
+        <div className="p-6">
+          <StepIndicator />
+        </div>
 
         <CCardBody className="">
           {certifiedSystems.length < 1 ? (
