@@ -18,7 +18,7 @@ import { Rocket, Key, Code, Server, Zap, Copy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEncryptedValue } from '@src/hooks/useDecrypt'
 import { toastNotification } from '@src/utils/ToastNotifications'
-import ProcessOverview from './processOverview'
+import ProcessOverview from './ProcessOverview'
 
 const QuickStartGuide = ({ UATpass }) => {
   const [showCredentials, setShowCredentials] = useState(false)
