@@ -49,12 +49,10 @@ jobs:
          docker build --no-cache -t hix-gate .
          echo "Build image complete"
          docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
-         docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
 
      - name: Push image to ECR
        run: |
          docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
-         docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
 
      - name: Push tag
        run: |
