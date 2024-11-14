@@ -156,6 +156,7 @@ See [the Releases section of our project](https://github.com/coreui/coreui-free-
 
 * <https://twitter.com/lukaszholeczek>
 * <https://github.com/mrholek>
+* 
 
 **Andrzej Kopański**
 
