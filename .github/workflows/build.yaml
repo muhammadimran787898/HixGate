@@ -1,57 +1,63 @@
 name: Build and Push to ECR
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+ push:
+   branches:
+     - main
+ workflow_dispatch:
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
+ build:
+   runs-on: ubuntu-latest
+   permissions:
+     contents: write
+   steps:
+     - name: Checkout code
+       uses: actions/checkout@v3
+       with:
+         fetch-depth: 0
 
-      - name: Generate version
-        id: version
-        run: |
-          PREV_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
-          MAJOR=$(echo $PREV_VERSION | cut -d. -f1)
-          MINOR=$(echo $PREV_VERSION | cut -d. -f2)
-          PATCH=$(echo $PREV_VERSION | cut -d. -f3)
-          NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
-          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
-          git tag $NEW_VERSION
+     - name: Generate version
+       id: version
+       run: |
+         PREV_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+         MAJOR=$(echo $PREV_VERSION | cut -d. -f1)
+         MINOR=$(echo $PREV_VERSION | cut -d. -f2)
+         PATCH=$(echo $PREV_VERSION | cut -d. -f3)
+         NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
+         echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+         git tag $NEW_VERSION
 
-      - name: Clean up Docker cache
-        run: |
-          docker image prune -af
-          docker builder prune -af
+     - name: Clean up Docker cache
+       run: |
+         docker image prune -af
+         docker builder prune -af
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v2
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
+     - name: Configure AWS credentials
+       uses: aws-actions/configure-aws-credentials@v2
+       with:
+         aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+         aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+         aws-region: us-east-1
 
-      - name: Login to Amazon ECR
-        id: login-ecr
-        run: |
-          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 813389018368.dkr.ecr.us-east-1.amazonaws.com
+     - name: Login to Amazon ECR
+       id: login-ecr
+       run: |
+         aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 813389018368.dkr.ecr.us-east-1.amazonaws.com
 
-      - name: Build Docker image to ECR
-        run: |
-          docker build --no-cache -t hix-gate .
-          echo "Build image complete"
-          docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
-          docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
+     - name: Build Docker image to ECR
+       run: |
+         docker build --no-cache -t hix-gate .
+         echo "Build image complete"
+         docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
+         docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
 
-      - name: Push image to ECR
-        run: |
-          docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
-          docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
+     - name: Push image to ECR
+       run: |
+         docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
+         docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
 
-      - name: Push tag
-        run: git push origin ${{ steps.version.outputs.version }}
+     - name: Push tag
+       run: |
+         git config --global user.email "github-actions@github.com"
+         git config --global user.name "GitHub Actions"
+         git push origin ${{ steps.version.outputs.version }}
