@@ -1,18 +1,28 @@
 name: Build and Push to ECR
-
 on:
   push:
     branches:
       - main
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Generate version
+        id: version
+        run: |
+          PREV_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "0.0.0")
+          MAJOR=$(echo $PREV_VERSION | cut -d. -f1)
+          MINOR=$(echo $PREV_VERSION | cut -d. -f2)
+          PATCH=$(echo $PREV_VERSION | cut -d. -f3)
+          NEW_VERSION="$MAJOR.$MINOR.$((PATCH + 1))"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          git tag $NEW_VERSION
 
       - name: Clean up Docker cache
         run: |
@@ -35,8 +45,13 @@ jobs:
         run: |
           docker build --no-cache -t hix-gate .
           echo "Build image complete"
+          docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
           docker tag hix-gate:latest 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
 
       - name: Push image to ECR
         run: |
+          docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:${{ steps.version.outputs.version }}
           docker push 813389018368.dkr.ecr.us-east-1.amazonaws.com/hix-gate:latest
+
+      - name: Push tag
+        run: git push origin ${{ steps.version.outputs.version }}
