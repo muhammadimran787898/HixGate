@@ -25,6 +25,7 @@ const StepIndicator = () => {
         connectorStyleConfig={{
           activeColor: '#176BB1',
           completedColor: '#3b82f6',
+
           size: 2,
         }}
         styleConfig={{
