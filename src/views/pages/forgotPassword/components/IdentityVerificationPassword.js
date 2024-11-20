@@ -63,12 +63,12 @@ const IdentityVerificationPassword = ({
 }) => {
   const { register, handleSubmit, setValue } = useForm()
   const [selectedOption, setSelectedOption] = useState('National ID')
-  // eslint-disable-next-line no-unused-vars
   const [isTermsChecked, setIsTermsChecked] = useState(false)
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToRegister, setProceedToRegister] = useState(false)
-  const { checkIdentityMutation } = useCheckIdentity()
+
+  const [url, setUrl] = useState(null)
   const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState()
   const handleOptionChange = (option) => {
@@ -79,7 +79,8 @@ const IdentityVerificationPassword = ({
   const handleProceedForCitizen = async (formData) => {
     try {
       setIsLoading(true)
-      const response = await checkIdentityMutation(formData.identification_number)
+      const response = await fetcher(url, 'GET')
+      // console.log('Fetched data:', response)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
         setProceedToRegister(true)

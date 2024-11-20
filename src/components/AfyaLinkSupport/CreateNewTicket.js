@@ -1,5 +1,4 @@
 import { useState } from 'react'
-
 import { useAtom, useAtomValue } from 'jotai'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { userDetailsAtoms, ticketAtoms } from '@src/state/atoms/index'
