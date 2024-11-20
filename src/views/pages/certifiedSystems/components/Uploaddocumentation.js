@@ -1,6 +1,7 @@
 import React from 'react'
 import { CButton } from '@coreui/react'
 import ImageUpload from './imageUploader'
+import FileUpload from '@src/components/commons/FileUpload'
 
 const Uploaddocumentation = ({ setCurrentStep, currentStep }) => {
   const handleProceed = () => {
@@ -95,7 +96,15 @@ const Uploaddocumentation = ({ setCurrentStep, currentStep }) => {
               </div>
             </div>
           </div>
-          <ImageUpload />
+          <FileUpload
+            fieldname="work"
+            doctype="doc_type"
+            docname="doc_name"
+            label="Click to upload"
+            description="PDF, DOCX, DOC or TXT (max. 5 MB)"
+            accept=".pdf,.doc,.docx"
+            multiple={false}
+          />
           <div className="flex flex-col mt-8 w-full max-md:max-w-full">
             <div className="w-full text-base font-medium text-gray-900 max-md:max-w-full">
               Upload System Architecture Document
