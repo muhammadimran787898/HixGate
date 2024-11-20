@@ -93,12 +93,13 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
       </div>
       <div className="flex flex-wrap  items-center">
         <div className="flex flex-wrap gap-2 items-start self-stretch my-auto min-w-[240px] w-[758px] max-md:max-w-full">
-          <div className="flex justify-center items-center pt-0.5 w-4">
-            <CFormCheck
-              className="flex self-stretch my-auto w-4 h-4 bg-white text-[#176BB1] rounded border  border-solid min-h-[16px]"
-              id="flexCheckDefault"
+          <div className="flex justify-center items-center pt-0.5  w-4">
+            <input
+              type="checkbox"
+              className="flex self-stretch w-6 h-6  accent-[#176BB1]  rounded border  border-solid min-h-[16px]"
               checked={checked}
               onClick={handleCheckboxChange}
+              id="flexCheckDefault"
             />
           </div>
           <div className="flex flex-col flex-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
@@ -113,8 +114,8 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
         </div>
         <div className="overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
           <CButton
-            color="primary w-full"
-            className="px-4"
+            color="primary"
+            className="px-4 "
             onClick={handleProceed}
             disabled={!checked}
             style={{ backgroundColor: '#176BB1', border: '0px' }}
