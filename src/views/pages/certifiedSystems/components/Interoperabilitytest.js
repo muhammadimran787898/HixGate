@@ -47,68 +47,75 @@ const Interoperatibility = ({ setCurrentStep, currentStep }) => {
             interoperability issues are resolved to meet the certification requirements.
           </p>
         </div>
-        <h2 className="text-lg font-semibold leading-7 text-left">Summary of Findings</h2>
+        <h2 className="text-lg font-semibold leading-7 text-left mt-4">Summary of Findings</h2>
         <p className="text-sm font-normal leading-5 text-left mt-1">
           The interoperability test has been completed to assess the compatibility of your system
           with the Health Information Exchange (HIE). The following results outline the system’s
           performance in terms of data exchange and integration.
         </p>
         <h2 className="text-lg font-semibold leading-7 text-left mt-4">Test Results</h2>
-        <h4 className="font-bold text-base mt-4">Data Exchange Accuracy</h4>
+        <h4 className="text-base mt-4">Data Exchange Accuracy</h4>
         <ul className="list-disc ml-6 mt-4">
-          <li className="mb-6">
-            <p className="ml-4 mt-2">
-              <span className="font-semibold">Result:</span> Pass
+          <li>
+            <p className="ml-4">
+              <span className="text-base">Result:</span> Pass
             </p>
+          </li>
+          <li>
             <p className="ml-4 mt-1">
-              <span className="font-semibold">Description:</span> Data was exchanged accurately
-              between the system and the HIE. No discrepancies were found in the transmitted
-              information.
+              <span className="text-base">Description:</span> Data was exchanged accurately between
+              the system and the HIE. No discrepancies were found in the transmitted information.
             </p>
           </li>
         </ul>
-        <h4 className="font-bold text-base">Communication Protocol Compliance</h4>
+        <h4 className="text-base mt-4">Communication Protocol Compliance</h4>
         <ul className="list-disc ml-6 mb-6 mt-4">
-          <li className="mb-6">
+          <li>
             <p className="ml-4 mt-2">
-              <span className="font-semibold">Result:</span> Pass
+              <span className="text-base">Result:</span> Pass
             </p>
+          </li>
+          <li>
             <p className="ml-4 mt-1">
-              <span className="font-semibold">Description:</span> The system adhered to the required
+              <span className="text-base">Description:</span> The system adhered to the required
               communication protocols, including HL7 and FHIR standards, ensuring proper data
               exchange.
             </p>
           </li>
         </ul>
-        <h4 className="font-bold text-base">Integration with HIE Interfaces</h4>
+        <h4 className=" text-base mt-4">Integration with HIE Interfaces</h4>
         <ul className="list-disc ml-6 mb-6 mt-4">
-          <li className="mb-6">
+          <li>
             <p className="ml-4 mt-2">
-              <span className="font-semibold">Result:</span> Pass
+              <span className="font-normal">Result:</span> Pass
             </p>
+          </li>
+          <li>
             <p className="ml-4 mt-1">
-              <span className="font-semibold">Description:</span> The system adhered to the required
+              <span className="text-base">Description:</span> The system adhered to the required
               communication protocols, including HL7 and FHIR standards, ensuring proper data
               exchange.
             </p>
           </li>
         </ul>
 
-        <h2 className="text-lg font-semibold leading-7 text-left">Next Steps</h2>
-        <h4 className="font-bold text-base">Upload Final Test Results</h4>
-        <p className="text-sm font-normal leading-5 text-left mt-1">
+        <h2 className=" font-semibold leading-7 text-left mb-4">Next Steps</h2>
+
+        <h4 className=" text-base">Upload Final Test Results</h4>
+        <p className="font-normal">
           Ensure you upload these final test results to complete the certification process.
         </p>
-        <h4 className="font-bold text-base">Review Compliance</h4>
-        <p className="text-sm font-normal leading-5 text-left mt-1">
+
+        <p className="mt-4 mb-4">Upload Final Test Results Button</p>
+
+        <h4 className="text-base">Review Compliance</h4>
+        <p className="font-normal ">
           Review the results and ensure all aspects of the system are aligned with HIE requirements
           for ongoing compliance
         </p>
 
         <div className="mt-8">
-          <h4 className="text-lg font-normal leading-7 text-left mb-3">
-            Upload Final Test Results:
-          </h4>
+          <h4 className="font-semibold leading-7 text-left mb-2">Upload Final Test Results:</h4>
           <FileUpload
             fieldname="work"
             doctype="doc_type"

@@ -14,11 +14,11 @@ const Certificate = ({ setCurrentStep, currentStep }) => {
         </span>
       </h2>
 
-      <p className="text-sm font-normal leading-5 text-left mt-1">
+      <p className="text-sm font-normal ">
         Wait for Certification and UAT Credentials After DHA Review
       </p>
 
-      <div className="bg-gray-50 rounded-xl p-4 mt-4">
+      <div className="bg-gray-50 rounded-xl p-3 mt-4">
         <p className="text-base font-medium leading-6 text-left ">
           You have completed all required steps, and your application is now under review by the
           DHA.
@@ -27,28 +27,24 @@ const Certificate = ({ setCurrentStep, currentStep }) => {
 
       <div className="mt-8">
         <h3 className="text-lg font-semibold leading-7 text-left ">Key Actions</h3>
-        <ul className="list-none mt-3 space-y-4">
+        <ul className="list-none  mt-3 space-y-4">
           <li>
-            <div className="text-base font-bold leading-6 t">1. Await Notification:</div>
-            <p className="text-base font-normal leading-6  mt-2 ml-5">
+            <div className="text-base">Await Notification:</div>
+            <p className="text-base font-normal  ">
               Once the review is complete, you will receive a notification regarding the status of
               your certification and UAT credentials.
             </p>
           </li>
-          <li>
-            <div className="text-base font-bold leading-6 ">
-              2. Navigate to Certification Section:
-            </div>
-            <p className="text-base font-normal leading-6  mt-2 ml-5">
+          <li className="mt-3">
+            <div className="text-base ">Navigate to Certification Section:</div>
+            <p className="text-base">
               After receiving the notification, go to the “Certification” section to access your
               certification details and UAT credentials.
             </p>
           </li>
-          <li>
-            <div className="text-base font-bold leading-6 text-gray-700">
-              3. Receive Credentials:
-            </div>
-            <p className="text-base font-normal leading-6  mt-2 ml-5">
+          <li className="mt-3">
+            <div className="text-base ">Receive Credentials:</div>
+            <p className="text-base">
               If the review is successful, the system will grant certification and provide the UAT
               credentials needed for final testing.
             </p>
@@ -58,22 +54,22 @@ const Certificate = ({ setCurrentStep, currentStep }) => {
 
       <div className="mt-8">
         <h3 className="text-lg font-semibold leading-7 text-left ">Next Steps</h3>
-        <ul className="list-none mt-3 space-y-4">
+        <ol className="list-none mt-3 " start={1}>
           <li>
-            <div className="text-base font-bold leading-6 t">1. Monitor Notifications:</div>
-            <p className="text-base font-normal leading-6  mt-2 ml-5">
+            <div className="text-base ">1. Monitor Notifications:</div>
+            <p className="text-base ml-4">
               Keep an eye on your notifications for updates regarding certification and UAT
               credentials.
             </p>
           </li>
           <li>
-            <div className="text-base font-bold leading-6 ">2. Prepare for UAT:</div>
-            <p className="text-base font-normal leading-6  mt-2 ml-5">
+            <div className="text-base ">2. Prepare for UAT:</div>
+            <p className="text-base ml-4">
               Once credentials are received, use them to access the UAT environment and perform
               final testing as required.
             </p>
           </li>
-        </ul>
+        </ol>
       </div>
     </div>
   )
