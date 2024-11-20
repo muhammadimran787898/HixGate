@@ -31,7 +31,7 @@ export const useOTP = () => {
     setIsLoading(true)
     try {
       const response = await validateHixgateOTP(data)
-      if (response.message.status === 'Valid') {
+      if (response.data.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
       }
       return response.data
@@ -47,7 +47,7 @@ export const useOTP = () => {
     setIsLoading(true)
     try {
       const response = await sendTiberbuOTP(data)
-      return response
+      return response.data
     } catch (error) {
       throw error
     } finally {
@@ -59,7 +59,7 @@ export const useOTP = () => {
     setIsLoading(true)
     try {
       const response = await validateTiberbuOTP(data)
-      return response
+      return response.data
     } catch (error) {
       setError(error)
       throw error
