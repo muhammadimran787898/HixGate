@@ -1,17 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import axios from 'axios'
 import { useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import {
-  CCard,
-  CCardBody,
-  CSpinner,
-  CButton,
-  CCardHeader,
-  CRow,
-  CCol,
-  CTooltip,
-} from '@coreui/react'
+import { CCard, CCardBody, CSpinner, CButton } from '@coreui/react'
 import { cilLockLocked, cilLockUnlocked, cilCopy, cilExternalLink } from '@coreui/icons'
 import { useAtom, useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
@@ -40,9 +30,6 @@ import {
 
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
-import ReadMoreReadLess from 'react-read-more-read-less'
-import { generateJWT } from '@src/utils/JWTGenerator'
-import CIcon from '@coreui/icons-react'
 import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
 import { useEditBoardingPass } from '@src/hooks/useBoardingPass'
 import { facilityAtoms } from '@src/state/atoms/index'

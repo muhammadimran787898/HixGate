@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
 import { cilInfo } from '@coreui/icons'
-import axios from 'axios'
 import { useAtom } from 'jotai'
 
 import {
