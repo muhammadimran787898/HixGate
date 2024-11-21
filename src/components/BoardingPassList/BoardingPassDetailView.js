@@ -71,6 +71,7 @@ const BoardingPassDetails = () => {
   const [baseURL, setBaseURL] = useState('')
   const { register, handleSubmit, setValue } = useForm()
 
+  const uatPrivateKey = import.meta.env.VITE_CONSORTIUM_AGENT_PRIVATE_KEY
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -107,6 +108,7 @@ const BoardingPassDetails = () => {
     }
   }
 
+  console.log(pass)
   useEffect(() => {
     const findBoardingPass = () => {
       const foundPass = userBoardingPasses.find((p) => p.name === id)
@@ -350,7 +352,17 @@ const BoardingPassDetails = () => {
               />
             )}
 
-            {/* {pass && <PrivateKeyReveal boardingPassName={pass.name} />} */}
+            {pass && pass.authorization_type === 'U' && (
+              <PrivateKeyReveal privateKey={uatPrivateKey} boardingPassName={pass.name || ''} />
+            )}
+
+            {pass && pass.authorization_type === 'P' && pass.public_key_hie && (
+              <PublicKeyDisplay
+                title={'HIE Public Key'}
+                publicKey={pass.public_key_hie}
+                register={register}
+              />
+            )}
 
             <p className="text-gray-700 flex items-start mb-3">
               <Calendar className="mr-2 text-[#176BB1] mt-1" size={18} />

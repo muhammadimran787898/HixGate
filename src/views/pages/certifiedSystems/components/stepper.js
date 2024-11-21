@@ -2,10 +2,10 @@ import React, { useState } from 'react'
 import { Stepper, Step } from 'react-form-stepper'
 import Requirementsandstandards from './Requirementsandstandards'
 import Uploaddocumentation from './Uploaddocumentation'
-import Penetrationtest from './Penetrationtest'
-import Gapsandprovidingaworkplan from './Gapsandprovidingaworkplan'
-import Interoperabilitytest from './Interoperabilitytest'
-import Certificationanduatcredentials from './Gapsandprovidingaworkplan'
+import Penetrationtest from './penetrationtest'
+import Gapsandprovidingaworkplan from './gapsandprovidingaworkplan'
+import Interoperabilitytest from './interoperabilitytest'
+import Certificationanduatcredentials from './Certificationanduatcredentials'
 
 const steps = [
   { id: 1, name: 'Requirements and Standards' },
@@ -21,10 +21,12 @@ const StepIndicator = () => {
   return (
     <div className=" w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
       <Stepper
+        orientation="vertical"
         activeStep={currentStep}
         connectorStyleConfig={{
           activeColor: '#176BB1',
           completedColor: '#3b82f6',
+
           size: 2,
         }}
         styleConfig={{
@@ -41,6 +43,9 @@ const StepIndicator = () => {
             style={{
               backgroundColor: index === 5 && currentStep !== 5 && '#f2d268',
               marginTop: -5,
+            }}
+            onClick={() => {
+              setCurrentStep(step.id)
             }}
           />
         ))}
