@@ -17,7 +17,8 @@ import { useAtom, useAtomValue } from 'jotai'
 import { decryptRSA } from '@src/utils/Decrypt'
 import { formatDate, calculateDaysRemaining, calculateExpiryDate } from '@src/utils/FormatDate'
 import { extractUserError } from '@src/utils/ExractErrors'
-import PrivateKeyReveal from './PrivateKeyReveal'
+import PrivateKeyReveal from '@src/views/pages/boardingpass/components/PrivateKeyReveal'
+
 import { settingsAtoms } from '@src/state/atoms/index'
 import {
   Ticket,
@@ -40,13 +41,11 @@ import {
 
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
-import ReadMoreReadLess from 'react-read-more-read-less'
-import { generateJWT } from '@src/utils/JWTGenerator'
-import CIcon from '@coreui/icons-react'
-import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
+
+import CredentialsDisplay from '@src/views/pages/boardingpass/components/CredentialsDisplay'
 import { useEditBoardingPass } from '@src/hooks/useBoardingPass'
 import { facilityAtoms } from '@src/state/atoms/index'
-import PublicKeyDisplay from './PublicKeyDisplay'
+import PublicKeyDisplay from '@src/views/pages/boardingpass/components/PublicKeyDisplay'
 
 const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,

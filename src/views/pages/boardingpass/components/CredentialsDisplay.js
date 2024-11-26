@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
-import { CCard, CCardBody, CCardHeader, CButton, CRow, CCol, CTooltip, CAlert } from '@coreui/react'
-import { Eye, EyeOff, Copy, ExternalLink, Key, User,IdCard } from 'lucide-react'
+import React from 'react'
+import { CCard, CCardBody, CCardHeader, CButton, CTooltip, CAlert } from '@coreui/react'
+import { Eye, EyeOff, Copy, ExternalLink, Key, User, IdCard } from 'lucide-react'
 
 const CredentialsDisplay = ({
   pass,
