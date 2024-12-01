@@ -42,6 +42,10 @@ const IdentityVerification = ({
   const [proceedToLogin, setProceedToLogin] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const navigate = useNavigate()
+  const cr_agent =
+    import.meta.env.VITE_MODE === 'development'
+      ? import.meta.env.VITE_CR_AGENT_UAT
+      : import.meta.env.VITE_CR_AGENT_PROD
 
   const { checkIdentityMutation } = useCheckIdentity()
 
@@ -72,16 +76,26 @@ const IdentityVerification = ({
         const payloadCR = {
           identification_type,
           identification_number,
+          agent: cr_agent,
         }
-        const fetchResponse = await triggerFetchClientData(payloadCR)
+        const response = await triggerFetchClientData(payloadCR)
 
-        if (fetchResponse.message.total === 0) {
-          setSignupError('Sorry, this user does not exist.')
-          setStep(4)
+        // if (fetchResponse.message.total && fetchResponse.message.total === 0) {
+        //   setSignupError('Sorry, this user does not exist.')
+        //   setStep(4)
+        //   return
+        // }
+        // Handle case where no data was found
+        if (!response.status) {
+          if (response.data.message.total === 0) {
+            setSignupError('Sorry, this user does not exist.')
+            setStep(4)
+            return
+          }
+          setSignupError('Unable to retrieve user data')
           return
         }
-
-        const fullData = fetchResponse.message.result[0]
+        const fullData = response.data
 
         if (!fullData.phone) {
           setShowhowUpdateDetailsRedirect(true)

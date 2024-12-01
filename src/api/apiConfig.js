@@ -24,6 +24,7 @@ const ENDPOINTS = {
 
   CHECK_IDENTITY_IDENTIFICATION: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=`,
   CHECK_IN_CLIENT_REGISTERY: `${API_BASE_URL}/clientregistry/client-registry/fetch-client?payload=`,
+  CHECK_IN_CLIENT_REGISTRY_V3: `${API_BASE_URL}/clientregistry/v3/client-registry/fetch-client?`,
 
   HIECASTLE_DIRECT: `${API_BASE_URL}/hiecastle-direct`,
   HIXGATE_REGISTER_CLIENT: `${API_BASE_URL}/hiecastle/hixgate-register-client`,
