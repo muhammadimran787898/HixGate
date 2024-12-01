@@ -57,7 +57,11 @@ const CredentialsDisplay = ({
           <CCol md={6}>
             <h5 className="mb-3 text-[#176BB1] fw-bold">Token Authentication</h5>
             <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
-            <CredentialItem label="Key" value={pass.client_id || 'Key not available'} icon={User} />
+            <CredentialItem
+              label="Consumer Key"
+              value={pass.client_id || 'Key not available'}
+              icon={User}
+            />
             <CredentialItem
               label="Secret"
               value={
