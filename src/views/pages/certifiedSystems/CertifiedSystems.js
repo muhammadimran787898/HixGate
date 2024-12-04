@@ -134,7 +134,7 @@ const CertifiedSystems = () => {
             </CCardBody>
           ) : null}
 
-          {certifiedSystems.length > 0 && (
+          {/* {certifiedSystems.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {certifiedSystems.map((system, index) => (
                 <div key={index}>
@@ -148,7 +148,7 @@ const CertifiedSystems = () => {
                 </div>
               ))}
             </div>
-          )}
+          )} */}
 
           {/* Prerequisites Checklist Modal */}
           <CModal

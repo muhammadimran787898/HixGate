@@ -39,7 +39,7 @@ export default function Certification() {
                         : 'left-1/2  bg-[#176bb1] text-white !rounded-l-none'
                     }`}
                   >
-                    {selected ? 'Pedding' : 'Approved'}
+                    {selected ? 'Pending' : 'Approved'}
                   </span>
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function Certification() {
               <div className="self-stretch text-[#0f1728] text-lg font-semibold leading-7">
                 Approved System Certificates
               </div>
-              <div className="self-stretch text-[#475466] text-sm font-normal font-['Inter'] leading-tight">
+              <div className="self-stretch text-[#475466] text-sm font-normal  leading-tight">
                 View all approved certifications for your systems. Click on a certificate to see
                 detailed information.
               </div>

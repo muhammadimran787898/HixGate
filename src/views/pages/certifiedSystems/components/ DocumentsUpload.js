@@ -69,7 +69,15 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
 
           <DocumentStatusTable />
 
-          <div className="flex justify-end overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+          <div className="flex justify-between overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+            <CButton
+              color="primary w-auto"
+              className="px-4"
+              onClick={() => setCurrentStep(currentStep - 1)}
+              style={{ backgroundColor: '#176BB1', border: '0px' }}
+            >
+              Back
+            </CButton>
             <CButton
               color="primary w-auto"
               className="px-4"

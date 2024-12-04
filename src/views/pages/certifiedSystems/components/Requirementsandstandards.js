@@ -154,7 +154,7 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
               onClick={handleCheckboxChange}
             />
           </div>
-          <div className="flex flex-col flex-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
+          <div className="flex flex-col flex-1 space-y-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
             <div className="font-medium text-slate-700 max-md:max-w-full">
               Acknowledgment of Requirements
             </div>
@@ -166,8 +166,8 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
         </div>
         <div className="overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
           <CButton
-            color={`  w-full`}
-            className="px-4"
+            color={`w-full`}
+            className="px-4 text-white"
             onClick={handleProceed}
             disabled={!checked}
             style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}

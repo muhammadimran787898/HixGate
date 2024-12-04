@@ -14,7 +14,7 @@ const steps = [
 ]
 
 const StepIndicator = () => {
-  const [currentStep, setCurrentStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(0)
   return (
     <div className=" w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
       <Stepper

@@ -32,7 +32,7 @@ const AnimatedToggle = () => {
                 : 'left-1/2 -ml-1  bg-[#176bb1] text-white'
             }`}
           >
-            {selected ? 'Pedding' : 'Approved'}
+            {selected ? 'Pending' : 'Approved'}
           </span>
         </div>
       </div>

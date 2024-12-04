@@ -13,12 +13,12 @@ const Card = () => {
             <div className="flex-col justify-start items-start gap-[3px] inline-flex">
               <div className="w-[194px] justify-start items-start gap-[7.54px] inline-flex">
                 <div className="grow shrink basis-0 h-[23px] justify-start items-center gap-[11.30px] flex">
-                  <div className="grow shrink basis-0 text-[#0f1728] text-[15.07px] font-semibold font-['Inter'] leading-snug">
+                  <div className="grow shrink basis-0 text-[#0f1728] text-[15.07px] font-semibold  leading-snug">
                     Lab Management System
                   </div>
                 </div>
               </div>
-              <div className="w-[85px] text-[#475466] text-[13.19px] font-normal font-['Inter'] leading-[18.84px]">
+              <div className="w-[85px] text-[#475466] text-[13.19px] font-normal  leading-[18.84px]">
                 Purchased
               </div>
             </div>
@@ -33,7 +33,7 @@ const Card = () => {
           <div className="self-stretch px-[22.61px] justify-end items-center gap-[15.07px] inline-flex pt-[15.07px]">
             <div className="grow shrink basis-0 h-[19px] justify-end items-center gap-[11.30px] flex">
               <div className="justify-center items-center gap-[7.54px] flex">
-                <div className="text-[#2c7be5] text-[13.19px] font-semibold font-['Inter'] leading-[18.84px]">
+                <div className="text-[#2c7be5] text-[13.19px] font-semibold  leading-[18.84px]">
                   <Link to="/certificationDetail/:id">Open</Link>
                 </div>
               </div>

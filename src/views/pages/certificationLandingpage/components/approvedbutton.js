@@ -12,7 +12,7 @@ const Approvedbutton = () => {
       >
         <path fill="currentColor" d="m10.5 16.2l-4-4l1.4-1.4l2.6 2.6l5.6-5.6l1.4 1.4l-7 7Z" />
       </svg>
-      <div className="text-center text-[#057647]  text-xs font-medium font-['Inter'] leading-[18px]">
+      <div className="text-center text-[#057647]  text-xs font-medium  leading-[18px]">
         Approved
       </div>
     </div>
