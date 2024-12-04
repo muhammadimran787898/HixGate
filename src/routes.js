@@ -1,6 +1,4 @@
 import React from 'react'
-import Protected from './Protected'
-import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -71,6 +69,8 @@ const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
+const Certification = React.lazy(() => import('./views/pages/certificationLandingpage/index'))
+const DetailPage = React.lazy(() => import('./views/pages/certificationLandingpage/DetailPage'))
 const Support = React.lazy(() => import('./views/pages/support/Support'))
 const SupportTicketDetails = React.lazy(
   () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
@@ -136,7 +136,10 @@ const routes = [
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
-  { path: '/certification', name: 'Certification', element: CertifiedSystems },
+  { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
+  { path: '/certification', name: 'Certification', element: Certification },
+  { path: '/certificationDetail/:id', name: 'Certification Details', element: DetailPage },
+
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },
