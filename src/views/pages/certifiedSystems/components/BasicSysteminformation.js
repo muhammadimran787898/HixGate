@@ -16,6 +16,7 @@ import {
   CNavLink,
   CFormSelect,
 } from '@coreui/react'
+import imagetoBase64 from '@src/utils/imagetoBase64'
 
 const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
   const [image, setimage] = useState()
@@ -34,11 +35,11 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
     console.log('Form Data:', data)
   }
 
-  const handleImageUpload = (event) => {
-    console.log(event.target.files[0], 'lon')
-    const file = event.target.files[0]
-
-    setimage(file)
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0]
+    const data = await imagetoBase64(file)
+    console.log('data', data)
+    setimage(data)
   }
 
   return (
@@ -58,31 +59,50 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
             </div>
           </div>
         </div>
-        <img src={image} />
-        <form className="grid grid-cols-1 gap-2 text-left">
+
+        <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-2 text-left">
           <div className="flex justify-start items-start flex-col  mt-5 ">
             <label
               htmlFor="image-upload"
               className="flex flex-col justify-center  px-6 py-4 w-full bg-white rounded-xl  cursor-pointer"
             >
               Upload Logo
-              <div className="w-24 h-24 relative rounded-[200px]">
-                <div className="w-24 h-24 left-0 top-0 absolute bg-[#f2f3f6] rounded-[200px] shadow border-4 border-white justify-center items-center inline-flex">
-                  <div className="w-24 h-24 relative opacity-10 rounded-[200px]  border border-[#0f1728]">
-                    <img src={image} />
+              <div className="w-24 h-24 relative rounded-full">
+                <div className="left-0 top-0 absolute bg-[#f2f3f6] rounded-full shadow border-4 border-white justify-center items-center inline-flex">
+                  <div className="w-24 h-24 relative  rounded-full  border border-[#0f1728]">
+                    <input
+                      id="image-upload"
+                      type="file"
+                      accept="jpeg,jpg,png"
+                      className="hidden "
+                      {...register('logo', { required: true, onChange: handleImageUpload })}
+                    />
+                    {image ? (
+                      <img
+                        src={image}
+                        alt="Completion Illustration"
+                        className="w-24 h-24 relative  rounded-full "
+                      />
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        className="left-10 top-10 absolute    rounded-full z-50 text-[#686a6b]"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M3 21q-.825 0-1.412-.587T1 19V7q0-.825.588-1.412T3 5h3.15L7.4 3.65q.275-.3.663-.475T8.875 3H13q.425 0 .713.288T14 4t-.288.713T13 5H8.875L7.05 7H3v12h16v-8q0-.425.288-.712T20 10t.713.288T21 11v8q0 .825-.587 1.413T19 21zM19 5h-1q-.425 0-.712-.288T17 4t.288-.712T18 3h1V2q0-.425.288-.712T20 1t.713.288T21 2v1h1q.425 0 .713.288T23 4t-.288.713T22 5h-1v1q0 .425-.288.713T20 7t-.712-.288T19 6zm-8 12.5q1.875 0 3.188-1.312T15.5 13t-1.312-3.187T11 8.5T7.813 9.813T6.5 13t1.313 3.188T11 17.5m0-2q-1.05 0-1.775-.725T8.5 13t.725-1.775T11 10.5t1.775.725T13.5 13t-.725 1.775T11 15.5"
+                        />
+                      </svg>
+                    )}
                   </div>
                 </div>
-                <input
-                  id="image-upload"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="hidden "
-                  {...register('logo', { required: true })}
-                />
+
                 <div className="w-6 h-6 left-[70px] top-[70px] absolute bg-white rounded-xl border border-[#cfd4dc] justify-center items-center inline-flex">
                   <div className="p-1 rounded-xl justify-center items-center inline-flex">
-                    <div className="w-4 h-4 relative">
+                    <div className="w-4 h-4 relative z-50">
                       {image !== null ? (
                         <svg
                           className="text-red-500"
@@ -233,7 +253,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
             <CButton
               color="primary w-auto"
               className="px-4"
-              onClick={handleProceed}
+              // onClick={handleProceed}
               style={{ backgroundColor: '#176BB1', border: '0px' }}
             >
               Next
