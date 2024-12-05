@@ -1,19 +1,16 @@
 import React, { useState } from 'react'
 import { Stepper, Step } from 'react-form-stepper'
 import Requirementsandstandards from './Requirementsandstandards'
-import Uploaddocumentation from './Uploaddocumentation'
-import Penetrationtest from './penetrationtest'
-import Gapsandprovidingaworkplan from './gapsandprovidingaworkplan'
-import Interoperabilitytest from './interoperabilitytest'
+import DocumentsUpload from './ DocumentsUpload'
+import BasicSysteminformation from './BasicSysteminformation'
+import Gapsandprovidingaworkplan from './Gapsandprovidingaworkplan'
+import Interoperabilitytest from './Interoperabilitytest'
 import Certificationanduatcredentials from './Certificationanduatcredentials'
 
 const steps = [
   { id: 1, name: 'Requirements and Standards' },
-  { id: 2, name: 'Uploading Documentation' },
-  { id: 3, name: 'Penetration Test' },
-  { id: 4, name: 'Gaps and Providing a Work-Plan' },
-  { id: 5, name: 'Interoperability Test' },
-  { id: 6, name: 'Certification and UAT Credentials' },
+  { id: 2, name: 'Basic System Information' },
+  { id: 3, name: 'Uploading Documentation' },
 ]
 
 const StepIndicator = () => {
@@ -55,22 +52,10 @@ const StepIndicator = () => {
           <Requirementsandstandards setCurrentStep={setCurrentStep} currentStep={currentStep} />
         )}
         {currentStep === 1 && (
-          <Uploaddocumentation setCurrentStep={setCurrentStep} currentStep={currentStep} />
+          <BasicSysteminformation setCurrentStep={setCurrentStep} currentStep={currentStep} />
         )}
         {currentStep === 2 && (
-          <Penetrationtest setCurrentStep={setCurrentStep} currentStep={currentStep} />
-        )}
-        {currentStep === 3 && (
-          <Gapsandprovidingaworkplan setCurrentStep={setCurrentStep} currentStep={currentStep} />
-        )}
-        {currentStep === 4 && (
-          <Interoperabilitytest setCurrentStep={setCurrentStep} currentStep={currentStep} />
-        )}
-        {currentStep === 5 && (
-          <Certificationanduatcredentials
-            setCurrentStep={setCurrentStep}
-            currentStep={currentStep}
-          />
+          <DocumentsUpload setCurrentStep={setCurrentStep} currentStep={currentStep} />
         )}
       </div>
     </div>
