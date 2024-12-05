@@ -1,12 +1,5 @@
 import React from 'react'
 
-const ViewCertification = React.lazy(
-  () => import('./views/pages/certifiedSystems/ViewCertification'),
-)
-const EKYCUpload = React.lazy(
-  () => import('./views/pages/certifiedSystems/FeedBack/UploadDocuments/EKYCUpload'),
-)
-
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Typography = React.lazy(() => import('./views/theme/typography/Typography'))
