@@ -2,6 +2,13 @@ import React from 'react'
 import Protected from './Protected'
 import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
+const ViewCertification = React.lazy(
+  () => import('./views/pages/certifiedSystems/ViewCertification'),
+)
+const EKYCUpload = React.lazy(
+  () => import('./views/pages/certifiedSystems/FeedBack/UploadDocuments/EKYCUpload'),
+)
+
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Typography = React.lazy(() => import('./views/theme/typography/Typography'))
@@ -137,6 +144,8 @@ const routes = [
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certification', name: 'Certification', element: CertifiedSystems },
+  { path: '/certification/view', name: 'Certification', element: ViewCertification },
+  { path: '/certification/rr', name: 'Certification', element: EKYCUpload },
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },

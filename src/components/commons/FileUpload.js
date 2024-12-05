@@ -270,7 +270,6 @@ const FileUpload = ({
         )
       })}
 
-      {/* Show already existing file uploaded */}
       {uploadedFiles.map((file) => {
         if (!file || !file.name || !file.path) return null
         const isHovered = hoveredFileName === file.name
