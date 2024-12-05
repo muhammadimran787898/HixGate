@@ -1,3 +1,26 @@
+.logo {
+  width: 200px;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    width: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo {
+    width: 120px;
+  }
+
+  .dashboardLink {
+    display: block;
+    padding: 0.5rem 1rem;
+    text-align: center;
+  }
+}
+
 .dashboardLink::after {
   content: '';
   position: absolute;
