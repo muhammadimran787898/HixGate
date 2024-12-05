@@ -62,7 +62,6 @@
 // export default useFileUpload
 
 import { useState } from 'react'
-import { default as axios } from '@src/services/axiosInstance'
 
 const useFileUpload = () => {
   const [error, setError] = useState(null)
