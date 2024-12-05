@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Stepper, Step } from 'react-form-stepper'
 import Requirementsandstandards from './Requirementsandstandards'
-import DocumentsUpload from './ DocumentsUpload'
+import DocumentsUpload from './UploadDocuments/ DocumentsUpload'
 import BasicSysteminformation from './BasicSysteminformation'
 import Gapsandprovidingaworkplan from './Gapsandprovidingaworkplan'
 import Interoperabilitytest from './Interoperabilitytest'

@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
+
 import { CButton, CTable, CTableHead, CTableRow, CTableHeaderCell, CTableBody } from '@coreui/react'
 import { CloudDownload, Plus } from 'lucide-react'
 import UploadedDocument from './UploadedDocument'
@@ -7,8 +8,11 @@ import useFileUpload from '@src/hooks/useFileUpload'
 import dayjs from 'dayjs'
 
 import { toastNotification } from '@src/utils/ToastNotifications'
+const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
+  const handleProceed = () => {
+    setCurrentStep(currentStep + 1)
+  }
 
-const EKYCUpload = () => {
   const [modalVisible, setModalVisible] = useState(false)
   const [uploadedDocuments, setUploadedDocuments] = useState([])
   const { uploadFile, deleteFile } = useFileUpload()
@@ -235,4 +239,4 @@ const EKYCUpload = () => {
   )
 }
 
-export default EKYCUpload
+export default DocumentsUpload

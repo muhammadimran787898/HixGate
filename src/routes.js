@@ -70,7 +70,9 @@ const BoardingPassApplications = React.lazy(
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
 const Certification = React.lazy(() => import('./views/pages/certificationLandingpage/index'))
-const DetailPage = React.lazy(() => import('./views/pages/certificationLandingpage/DetailPage'))
+const ViewCertification = React.lazy(
+  () => import('./views/pages/certifiedSystems/ViewCertification'),
+)
 const Support = React.lazy(() => import('./views/pages/support/Support'))
 const SupportTicketDetails = React.lazy(
   () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
@@ -138,7 +140,7 @@ const routes = [
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
   { path: '/certification', name: 'Certification', element: Certification },
-  { path: '/certificationDetail/:id', name: 'Certification Details', element: DetailPage },
+  { path: '/certificationDetail/:id', name: 'Certification Details', element: ViewCertification },
 
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },

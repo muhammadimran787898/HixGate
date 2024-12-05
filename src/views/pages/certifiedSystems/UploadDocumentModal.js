@@ -86,9 +86,6 @@ const UploadDocumentModal = ({ visible, onClose, availableSystems, onUpload }) =
     <CModal visible={visible} onClose={onClose}>
       <CModalHeader>
         <CModalTitle>Upload Documentation</CModalTitle>
-        <CButton color="secondary" onClick={onClose}>
-          <CIcon icon={cilX} />
-        </CButton>
       </CModalHeader>
       <CModalBody>
         <form id="uploadForm" onSubmit={handleSubmit}>
