@@ -1,5 +1,5 @@
-import React from 'react'
-import { CCard, CCardBody, CCardHeader, CButton, CTooltip, CAlert } from '@coreui/react'
+import React, { useState } from 'react'
+import { CCard, CCardBody, CCardHeader, CButton, CRow, CCol, CTooltip, CAlert } from '@coreui/react'
 import { Eye, EyeOff, Copy, ExternalLink, Key, User, IdCard } from 'lucide-react'
 
 const CredentialsDisplay = ({
@@ -19,7 +19,7 @@ const CredentialsDisplay = ({
       </div>
       <div className="d-flex align-items-center">
         <span className={`font-monospace ${showCredentials ? 'text-dark' : 'text-secondary'}`}>
-          {showCredentials ? value : '••••••••••••'}
+          {showCredentials ? value : '****************************'}
         </span>
         {canCopy && showCredentials && (
           <CTooltip content="Copy to clipboard">
@@ -53,23 +53,11 @@ const CredentialsDisplay = ({
           </a>
         </CAlert>
 
-        {/* <CRow className="mt-4 mx-4">
+        <CRow className="mt-4 mx-4">
           <CCol md={6}>
-            <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
-            <CredentialItem label="Username" value={pass.username} icon={User} />
-            <CredentialItem
-              label="Password"
-              value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
-              icon={Key}
-            />
-          </CCol>
-          <CCol md={6}>
-            <h5 className="mb-3 text-[#176BB1] fw-bold">JWT Authentication</h5>
-            <CredentialItem
-              label="Consumer Key"
-              value={pass.client_id || 'Key not available'}
-              icon={User}
-            />
+            <h5 className="mb-3 text-[#176BB1] fw-bold">Token Authentication</h5>
+            <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
+            <CredentialItem label="Key" value={pass.client_id || 'Key not available'} icon={User} />
             <CredentialItem
               label="Secret"
               value={
@@ -83,9 +71,18 @@ const CredentialsDisplay = ({
               icon={Key}
             />
           </CCol>
-        </CRow> */}
+          <CCol md={6}>
+            <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
+            <CredentialItem label="Username" value={pass.username} icon={User} />
+            <CredentialItem
+              label="Password"
+              value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
+              icon={Key}
+            />
+          </CCol>
+        </CRow>
 
-        <div className="mt-4 mx-4">
+        {/* <div className="mt-4 mx-4">
           <h5 className="mb-3 text-[#176BB1] fw-bold">Authentication Credentials</h5>
           <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
           <CredentialItem label="Username" value={pass.username} icon={User} />
@@ -94,14 +91,21 @@ const CredentialsDisplay = ({
             value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
             icon={Key}
           />
+          <CredentialItem label="Key" value={pass.client_id || 'Key not available'} icon={User} />
           <CredentialItem
-            label="Consumer Key"
-            value={pass.client_id || 'Key not available'}
-            icon={User}
+            label="Secret"
+            value={
+              showCredentials
+                ? decryptedSecret === 'Secret not available'
+                  ? decryptedSecret
+                  : decryptedSecret || 'Decrypting...'
+                : '••••••••••••'
+            }
+            icon={Key}
           />
           {import.meta.env.VITE_ALLOW_SELF_TOKEN_GENERATION === 'true' ? (
             <CredentialItem
-              label="Consumer Secret"
+              label="Secret"
               value={
                 showCredentials
                   ? decryptedSecret === 'Secret not available'
@@ -112,7 +116,7 @@ const CredentialsDisplay = ({
               icon={Key}
             />
           ) : null}
-        </div>
+        </div> */}
 
         <CButton
           className="mt-4 w-100 d-flex align-items-center justify-content-center"
