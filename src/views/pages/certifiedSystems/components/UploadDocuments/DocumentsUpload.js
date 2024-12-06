@@ -167,7 +167,7 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
   }, [])
 
   return (
-    <div className="p-4 max-w-4xl mx-auto">
+    <div className="p-4 ">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div>
           <h3 className="text-xl font-semibold">Documents Upload (eKYC)</h3>
@@ -176,8 +176,7 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
           </p>
         </div>
         <CButton
-          color="secondary"
-          className="flex items-center"
+          className="flex items-center bg-transparent border-gray-400 hover:border-gray-400 rounded"
           onClick={() => {
             window.open('/path-to-template/template.pdf', '_blank')
           }}
@@ -199,10 +198,15 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
       </div>
 
       <div className="flex justify-end mt-4">
-        <CButton color="primary" className="flex items-center" onClick={handleOpenModal}>
-          <Plus className="mr-2" />
-          Add Document
-        </CButton>
+        <div className="text-white">
+          <button
+            className="flex ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+            onClick={handleOpenModal}
+          >
+            <Plus className="mr-2" />
+            Add Document
+          </button>
+        </div>
       </div>
 
       <div className="mt-6">
@@ -215,18 +219,41 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
             </CTableRow>
           </CTableHead>
           <CTableBody>
-            {uploadedDocuments.map((doc) => (
-              <UploadedDocument
-                key={doc.systemType}
-                doc={doc}
-                onDownload={handleDownload}
-                onDelete={handleDelete}
-                onRetry={handleRetry}
-                onCancel={handleCancelUpload}
-              />
-            ))}
+            {uploadedDocuments.length > 0 ? (
+              uploadedDocuments.map((doc) => (
+                <UploadedDocument
+                  key={doc.systemType}
+                  doc={doc}
+                  onDownload={handleDownload}
+                  onDelete={deleteFile}
+                  onRetry={handleRetry}
+                  onCancel={handleCancelUpload}
+                />
+              ))
+            ) : (
+              <div className=""> No Documents Uploaded</div>
+            )}
           </CTableBody>
         </CTable>
+      </div>
+
+      <div className="flex justify-between overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+        <CButton
+          color="primary w-auto"
+          className="px-4"
+          onClick={() => setCurrentStep(currentStep - 1)}
+          style={{ backgroundColor: '#176BB1', border: '0px' }}
+        >
+          Back
+        </CButton>
+        <CButton
+          color="primary w-auto"
+          className="px-4"
+          onClick={null}
+          style={{ backgroundColor: '#176BB1', border: '0px' }}
+        >
+          Finish
+        </CButton>
       </div>
 
       <UploadDocumentModal

@@ -354,7 +354,7 @@ const ViewCertification = () => {
   }, [])
 
   return (
-    <div className="p-4 max-w-4xl mx-auto">
+    <div className="p-4  ">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
           <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">
