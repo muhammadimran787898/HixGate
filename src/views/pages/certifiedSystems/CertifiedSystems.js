@@ -96,7 +96,7 @@ const CertifiedSystems = () => {
       <CCard className="mb-4 ">
         <CCardHeader className="flex items-center justify-between">
           <div className="flex items-center">
-            <strong className="text-lg">Your Certified Systems</strong>
+            <strong className="text-lg">Request System certificate</strong>
             {!showInfoAlert && (
               <CIcon
                 icon={cilInfo}
@@ -106,14 +106,14 @@ const CertifiedSystems = () => {
             )}
           </div>
 
-          <div className="text-white">
+          {/* <div className="text-white">
             <button
               className="ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
               onClick={handleObtainSystemCertificate}
             >
               New Certificate
             </button>
-          </div>
+          </div> */}
         </CCardHeader>
 
         <div className="p-6">

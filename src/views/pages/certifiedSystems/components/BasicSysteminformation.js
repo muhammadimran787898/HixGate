@@ -20,6 +20,7 @@ import imagetoBase64 from '@src/utils/imagetoBase64'
 import axiosInstance from '@src/services/axiosInstance'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { AuthType } from '@src/services/authTypes'
+import ImageUpload from './UploadDocuments/ImageUpload'
 
 const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
   const [image, setimage] = useState()
@@ -51,23 +52,231 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
   return (
     <>
       <div className="space-y-4">
-        <div className="flex flex-col max-w-[979px] ">
-          <div className="flex flex-col w-full max-md:max-w-full">
-            <div className="flex gap-4 w-full max-md:max-w-full">
-              <div className="flex flex-col flex-1 shrink justify-center w-full pb-4  basis-0 min-w-[240px] max-md:max-w-full">
-                <div className="text-lg font-semibold leading-loose text-gray-900 max-md:max-w-full">
-                  Basic System Information
-                </div>
-                <div className="mt-1 text-sm leading-none text-slate-600 max-md:max-w-full">
-                  Provide the essential details of the system for certification review and approval.
-                </div>
-              </div>
-            </div>
-          </div>
+       
+        <div className="text-lg font-semibold leading-loose text-gray-900 max-md:max-w-full">
+          Basic System Information
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-2 text-left">
-          <div className="flex justify-start items-start flex-col border-t border-[#eaecf0] ">
+          <div className="">
+            <ImageUpload image={image} handleImageUpload={handleImageUpload} register={register} />
+          </div>
+
+          <div className="flex flex-col w-full space-y-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="">
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                  System Name<span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter System Name"
+                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-300 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  {...register('systemName', { required: true })}
+                />
+                {errors.systemName && (
+                  <p className="text-red-500 text-sm">system Name is required</p>
+                )}
+              </div>
+              <div>
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                  Current version number <span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Current version number"
+                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  {...register('currentversion', { required: true })}
+                />
+
+                {errors.currentversion && (
+                  <p className="text-red-500 text-sm">current version is required</p>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                  System Type <span className="text-red-500">*</span>
+                </label>
+
+                <CFormSelect
+                  className="block w-full px-3 py-3 mb-3  text-black text-10 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  aria-label="Large select example"
+                  {...register('apllicationType', { required: true })}
+                >
+                  <option value="1">HIMS</option>
+                </CFormSelect>
+
+                {errors.apllicationType && (
+                  <p className="text-red-500 text-sm">apllication Type is required</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                  System Source <span className="text-red-500">*</span>
+                </label>
+                <CFormSelect
+                  className="block w-full px-3 py-3 mb-3  text-black text-10 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  aria-label="Large select example"
+                  {...register('systemSource', { required: true })}
+                >
+                  <option value="">Select System Source</option>
+                  <option value="1">Custom software</option>
+                  <option value="2">Open source</option>
+                  <option value="3">Proprietary</option>
+                  <option value="4">Commercial</option>
+                  <option value="5">Licensed</option>
+                </CFormSelect>
+
+                {errors.systemSource && (
+                  <p className="text-red-500 text-sm">system Source is required</p>
+                )}
+              </div>
+            </div>
+            {['3', '5'].includes(watch('systemSource')) && (
+              <div className="flex flex-col w-full space-y-4 mt-4">
+                {/* Vendor Name */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                    Vendor Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Name"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorName', { required: true })}
+                  />
+                  {errors.vendorName && (
+                    <p className="text-red-500 text-sm">Vendor Name is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Email */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                    Vendor Email <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="Enter Vendor Email"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorEmail', { required: true })}
+                  />
+                  {errors.vendorEmail && (
+                    <p className="text-red-500 text-sm">Vendor Email is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Contact */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                    Vendor Contact <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Contact"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorContact', { required: true })}
+                  />
+                  {errors.vendorContact && (
+                    <p className="text-red-500 text-sm">Vendor Contact is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Website */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                    Vendor Website <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Website"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorWebsite', { required: true })}
+                  />
+                  {errors.vendorWebsite && (
+                    <p className="text-red-500 text-sm">Vendor Website is required</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                Manufacturer/vendor name <span className="text-red-500">*</span>
+              </label>
+
+              <input
+                type="text"
+                placeholder="Manufacturer/vendor name"
+                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('vendorname', { required: true })}
+              />
+              {errors.vendorname && <p className="text-red-500 text-sm">vendorname is required</p>}
+            </div>
+            <div>
+              <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                Vendor contact information<span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Vendor contact information"
+                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('vendorcontact', { required: true })}
+              />
+
+              {errors.vendorcontact && (
+                <p className="text-red-500 text-sm">vendor contact is required</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
+                Vendor website<span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Vendor website"
+                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                {...register('vendorwebsite', { required: true })}
+              />
+              {errors.vendorwebsite && (
+                <p className="text-red-500 text-sm">vendor website is required</p>
+              )}
+            </div>
+          </div>
+          <div className="flex justify-between overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+            <CButton
+              color="primary w-auto"
+              className="px-4"
+              onClick={() => setCurrentStep(currentStep - 1)}
+              style={{ backgroundColor: '#176BB1', border: '0px' }}
+            >
+              Back
+            </CButton>
+            <CButton
+              color="primary w-auto"
+              className="px-4"
+              onClick={handleProceed}
+              style={{ backgroundColor: '#176BB1', border: '0px' }}
+            >
+              Next
+            </CButton>
+          </div>
+        </form>
+      </div>
+    </>
+  )
+}
+
+export default BasicSysteminformation
+
+{
+  /* <div className="flex justify-start items-start flex-col border-t border-[#eaecf0] ">
             <label
               htmlFor="image-upload"
               className="flex flex-col justify-center pt-2 pb-4 w-full bg-white rounded-xl  cursor-pointer"
@@ -141,217 +350,5 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
                 </div>
               </div>
             </label>
-          </div>
-
-          <div className="flex flex-col w-full space-y-4">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div className="">
-                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  System Name<span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="Enter System Name"
-                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  {...register('systemName', { required: true })}
-                />
-                {errors.systemName && (
-                  <p className="text-red-500 text-sm">system Name is required</p>
-                )}
-              </div>
-              <div>
-                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  Current version number <span className="text-red-500">*</span>
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="Current version number"
-                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  {...register('currentversion', { required: true })}
-                />
-
-                {errors.currentversion && (
-                  <p className="text-red-500 text-sm">current version is required</p>
-                )}
-              </div>
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <div>
-                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  Software / Application type dropdown <span className="text-red-500">*</span>
-                </label>
-
-                <CFormSelect
-                  className="block w-full px-3 py-3 mb-3  text-black text-10 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  aria-label="Large select example"
-                  {...register('apllicationType', { required: true })}
-                >
-                  <option value="1">HIMS</option>
-                </CFormSelect>
-
-                {errors.apllicationType && (
-                  <p className="text-red-500 text-sm">apllication Type is required</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  System Source <span className="text-red-500">*</span>
-                </label>
-                <CFormSelect
-                  className="block w-full px-3 py-3 mb-3  text-black text-10 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                  aria-label="Large select example"
-                  {...register('systemSource', { required: true })}
-                >
-                  <option value="">Select System Source</option>
-                  <option value="1">Custom software</option>
-                  <option value="2">Open source</option>
-                  <option value="3">Proprietary</option>
-                  <option value="4">Commercial</option>
-                  <option value="5">Licensed</option>
-                </CFormSelect>
-
-                {errors.systemSource && (
-                  <p className="text-red-500 text-sm">system Source is required</p>
-                )}
-              </div>
-            </div>
-            {['3', '5'].includes(watch('systemSource')) && (
-              <div className="flex flex-col w-full space-y-4 mt-4">
-                {/* Vendor Name */}
-                <div>
-                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                    Vendor Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter Vendor Name"
-                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('vendorName', { required: true })}
-                  />
-                  {errors.vendorName && (
-                    <p className="text-red-500 text-sm">Vendor Name is required</p>
-                  )}
-                </div>
-
-                {/* Vendor Email */}
-                <div>
-                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                    Vendor Email <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="Enter Vendor Email"
-                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('vendorEmail', { required: true })}
-                  />
-                  {errors.vendorEmail && (
-                    <p className="text-red-500 text-sm">Vendor Email is required</p>
-                  )}
-                </div>
-
-                {/* Vendor Contact */}
-                <div>
-                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                    Vendor Contact <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter Vendor Contact"
-                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('vendorContact', { required: true })}
-                  />
-                  {errors.vendorContact && (
-                    <p className="text-red-500 text-sm">Vendor Contact is required</p>
-                  )}
-                </div>
-
-                {/* Vendor Website */}
-                <div>
-                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                    Vendor Website <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter Vendor Website"
-                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                    {...register('vendorWebsite', { required: true })}
-                  />
-                  {errors.vendorWebsite && (
-                    <p className="text-red-500 text-sm">Vendor Website is required</p>
-                  )}
-                </div>
-              </div>
-            )}
-
-            <div>
-              <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Manufacturer/vendor name <span className="text-red-500">*</span>
-              </label>
-
-              <input
-                type="text"
-                placeholder="Manufacturer/vendor name"
-                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('vendorname', { required: true })}
-              />
-              {errors.vendorname && <p className="text-red-500 text-sm">vendorname is required</p>}
-            </div>
-            <div>
-              <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Vendor contact information<span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="Vendor contact information"
-                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('vendorcontact', { required: true })}
-              />
-
-              {errors.vendorcontact && (
-                <p className="text-red-500 text-sm">vendor contact is required</p>
-              )}
-            </div>
-
-            <div>
-              <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Vendor website<span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="Vendor website"
-                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('vendorwebsite', { required: true })}
-              />
-              {errors.vendorwebsite && (
-                <p className="text-red-500 text-sm">vendor website is required</p>
-              )}
-            </div>
-          </div>
-          <div className="flex justify-between overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
-            <CButton
-              color="primary w-auto"
-              className="px-4"
-              onClick={() => setCurrentStep(currentStep - 1)}
-              style={{ backgroundColor: '#176BB1', border: '0px' }}
-            >
-              Back
-            </CButton>
-            <CButton
-              color="primary w-auto"
-              className="px-4"
-              onClick={handleProceed}
-              style={{ backgroundColor: '#176BB1', border: '0px' }}
-            >
-              Next
-            </CButton>
-          </div>
-        </form>
-      </div>
-    </>
-  )
+          </div> */
 }
-
-export default BasicSysteminformation

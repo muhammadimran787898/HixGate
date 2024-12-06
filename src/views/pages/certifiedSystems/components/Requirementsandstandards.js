@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import {} from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilLibraryAdd, cilInfo, cilX, cilCloudDownload } from '@coreui/icons'
+import { ClipboardCheck } from 'lucide-react';
 import {
   CCardBody,
   CModal,
@@ -26,7 +27,7 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
   }
   return (
     <>
-      <div className="flex flex-col max-w-[979px]">
+      <div className="flex flex-col max-w-full m-auto">
         <div className="h-[52px] flex-col justify-start items-start gap-5 inline-flex">
           <div className="self-stretch justify-start items-start gap-4 inline-flex">
             <div className="grow shrink basis-0 self-stretch flex-col justify-center items-start gap-1 inline-flex">
@@ -50,11 +51,16 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
           </div>
         </div>
         <div className="flex flex-col mt-8 w-full text-base max-md:max-w-full">
-          <div className="p-4 w-full font-medium leading-6 bg-gray-50 rounded-lg text-slate-700 max-md:max-w-full">
-            To ensure your system meets all necessary criteria, please carefully review the specific
-            requirements and standards set by the Health Information Exchange (HIE). These include
-            data privacy policies, security protocols, and interoperability standards required for
-            certification.
+          <div className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <ClipboardCheck className="w-5 h-5 text-[#176BB1]" />
+            </div>
+            <p className="text-[#176BB1] text-sm leading-relaxed">
+              <strong>To ensure your system meets all necessary criteria</strong>, please carefully
+              review the specific requirements and standards set by the Health Information Exchange
+              (HIE). These include data privacy policies, security protocols, and interoperability
+              standards required for certification.
+            </p>
           </div>
           <div className="flex flex-col mt-8 w-full max-md:max-w-full">
             <div className="font-medium text-gray-900 max-md:max-w-full">
@@ -141,31 +147,31 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
           </CButton>
         </CAlert>
       )}
-      <div className="flex flex-wrap  items-center">
-        <div className="flex flex-wrap gap-2 items-start self-stretch my-auto min-w-[240px] w-[758px] max-md:max-w-full">
-          <div className="flex justify-center items-center pt-0.5 w-4">
-            <CFormCheck
-              className="flex self-stretch my-auto w-4 h-4 bg-white text-[#176BB1] rounded border  border-solid min-h-[16px]"
-              id="flexCheckDefault"
-              checked={checked}
-              onClick={handleCheckboxChange}
-              style={{ backgroundColor: checked ? '#176BB1' : '', border: '1px solid #cfd4dc' }}
-            />
-          </div>
-          <div className="flex flex-col flex-1 space-y-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
-            <div className="font-medium text-slate-700 max-md:max-w-full">
-              Acknowledgment of Requirements
+      <div className="flex justify-between xl:flex-nowrap flex-wrap">
+        <div className="flex flex-wrap items-center mt-4">
+          <div className="flex gap-2 items-center my-auto">
+            <div className="w-4">
+              <CFormCheck
+                className="w-4 h-4 bg-white text-[#176BB1] rounded border border-solid min-h-[16px]"
+                id="flexCheckDefault"
+                checked={checked}
+                onClick={handleCheckboxChange}
+                style={{
+                  backgroundColor: checked ? '#176BB1' : '',
+                  border: '1px solid #cfd4dc',
+                }}
+              />
             </div>
-            <div className="text-slate-600 max-md:max-w-full">
+            <div className="text-slate-600 max-md:max-w-full leading-normal">
               I acknowledge that I have reviewed and understand the specified requirements and
               standards for certification.
             </div>
           </div>
         </div>
-        <div className="overflow-hidden ml-6 self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+        <div className="overflow-hidden flex ml-6 self-stretch py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
           <CButton
             color={`w-full`}
-            className="px-4 text-white"
+            className="px-4 text-white ml-auto"
             onClick={handleProceed}
             disabled={!checked}
             style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}
@@ -179,3 +185,17 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
 }
 
 export default Requirementsandstandards
+
+{
+  /* <div className="overflow-hidden ml-6 self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+          <CButton
+            color={`w-full`}
+            className="px-4 text-white"
+            onClick={handleProceed}
+            disabled={!checked}
+            style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}
+          >
+            Next
+          </CButton>
+        </div> */
+}

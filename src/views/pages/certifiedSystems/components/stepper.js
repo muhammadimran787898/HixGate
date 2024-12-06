@@ -17,7 +17,7 @@ const StepIndicator = () => {
   const [currentStep, setCurrentStep] = useState(0)
   return (
     <>
-      <div className="w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
+      <div className="w-full sm:w-5/6 md:w-5/6 lg:w-5/6 xl:w-5/6 mx-auto mt-2">
         <Stepper
           orientation="vertical"
           activeStep={currentStep}
@@ -49,7 +49,7 @@ const StepIndicator = () => {
           ))}
         </Stepper>
       </div>
-      <div className="p-4 mt-2">
+      <div className="p-2 mt-2 w-5/6 m-auto">
         {currentStep === 0 && (
           <Requirementsandstandards setCurrentStep={setCurrentStep} currentStep={currentStep} />
         )}
