@@ -32,14 +32,18 @@ const ReplyForm = ({ onSend, placeholder = 'Send a message', autoFocus = false }
       <CButton className="absolute bottom-2 right-16">
         <Ellipsis />
       </CButton>
-      <CButton
-        color="primary"
-        className="absolute bottom-2 right-2"
-        onClick={handleSend}
-        disabled={message.trim() === ''}
-      >
-        Send
-      </CButton>
+
+      <div className="text-white absolute bottom-2 right-2">
+        <CButton
+          color="primary"
+          style={{ backgroundColor: '#176BB1', border: '0px' }}
+          form="uploadForm"
+          onClick={handleSend}
+          disabled={message.trim() === ''}
+        >
+          Send
+        </CButton>
+      </div>
     </div>
   )
 }

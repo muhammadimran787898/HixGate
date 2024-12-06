@@ -46,6 +46,8 @@ const ENDPOINTS = {
   FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,
   HIXGATE_GENERATE_CLIENT_KEYS: `${API_BASE_URL}/hiecastle/hixgate-generate-keys`,
 
+  HIXGATE_CREATE_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-create-system`,
+
   // DIRECT OR LOCAL
   FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.doctype.boarding_pass.boarding_pass.fetch_private_key?boarding_pass_name=`,
   FETCH_USER_BOARDING_PASS_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,

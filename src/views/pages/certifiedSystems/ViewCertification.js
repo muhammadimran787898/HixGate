@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
 import axios from 'axios'
-import { toast, ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 import ClockSvgIcon from '../../../assets/images/clock.svg'
-import { ArrowDownToLine, Edit, Link, Phone, RotateCw, Trash2 } from 'lucide-react'
+import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
 import { FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileImage, FaFileAlt } from 'react-icons/fa'
@@ -146,10 +145,10 @@ const ViewCertification = () => {
       setDocuments((prevDocs) =>
         prevDocs.filter((doc) => !(doc.type === type && doc.filename === filename)),
       )
-      toast.success('Document deleted successfully.')
+      toastNotification('Document deleted successfully', 'success')
     } catch (err) {
       console.error(err)
-      toast.error('Failed to delete the document.')
+      toastNotification('Failed to delete the document', 'error')
     }
   }
 
@@ -174,17 +173,17 @@ const ViewCertification = () => {
 
     try {
       await saveChanges(payload)
-      toast.success('Form submitted successfully.')
+      toastNotification('Form submitted successfully', 'success')
       setIsEditing(false)
     } catch (err) {
       console.error(err)
-      toast.error('Failed to submit the form.')
+      toastNotification('Failed to submit the form', 'error')
     }
   }
 
   const handleModalUpload = (type, file) => {
     if (uploads[type] || documents.find((doc) => doc.type === type)) {
-      toast.warning(`A file for "${type}" is already being uploaded or exists.`)
+      toastNotification(`A file for "${type}" is already being uploaded or exists.`, 'warning')
       return
     }
 
@@ -243,7 +242,7 @@ const ViewCertification = () => {
             ...prevDocs,
             { ...uploadedFile, filename: file.name, type: type },
           ])
-          toast.success(`File "${file.name}" uploaded successfully.`)
+          toastNotification(`File "${file.name}" uploaded successfully.`, 'success')
 
           setUploads((prevUploads) => {
             const updatedUploads = { ...prevUploads }
@@ -293,7 +292,7 @@ const ViewCertification = () => {
 
       uploadTimers.current[type] = failureTimer
 
-      toast.error(`Failed to upload file "${file.name}".`)
+      toastNotification(`Failed to upload file "${file.name}".`, 'error')
     }
   }
 
@@ -344,7 +343,7 @@ const ViewCertification = () => {
       return updatedUploads
     })
 
-    toast.info(`Upload for "${type}" has been canceled.`)
+    toastNotification(`Upload for "${type}" has been canceled.`, 'info')
   }
 
   useEffect(() => {
@@ -353,8 +352,12 @@ const ViewCertification = () => {
     }
   }, [])
 
+  const handleModalVisibile = () => {
+    setModalVisible(true)
+  }
+
   return (
-    <div className="p-4 max-w-4xl mx-auto">
+    <div className="p-4  ">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
           <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">
@@ -430,7 +433,6 @@ const ViewCertification = () => {
                 onChange={handleImageChange}
                 className="hidden"
                 disabled={!isEditing}
-                // Optionally register with react-hook-form if needed
               />
             </div>
 
@@ -542,14 +544,18 @@ const ViewCertification = () => {
 
         <div className="mt-8">
           <LabelInput label="Documentation">
-            <CButton
-              color="secondary"
-              onClick={() => setModalVisible(true)}
-              className="flex items-center"
-              disabled={availableDocumentTypes.length === 0 || !isEditing}
-            >
-              Upload Document
-            </CButton>
+            <div className="text-center">
+              <CButton
+                color="primary"
+                onClick={() => setModalVisible(true)}
+                className="flex items-center"
+                style={{ backgroundColor: '#176BB1', border: '0px' }}
+                disabled={availableDocumentTypes.length === 0 || !isEditing}
+              >
+                <Plus className="mr-2" /> Upload Document
+              </CButton>
+            </div>
+
             {/* Ongoing documents uploading */}
             {Object.keys(uploads).length > 0 && (
               <div className="mt-4 flex flex-col space-y-4">
@@ -679,16 +685,20 @@ const ViewCertification = () => {
 
         <div className="flex justify-end mt-6">
           {isEditing && (
-            <CButton type="submit" color="primary">
-              Save Changes
-            </CButton>
+            <div className="text-white">
+              <button
+                type="submit"
+                className="  px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+              >
+                Save Changes
+              </button>
+            </div>
           )}
         </div>
       </form>
 
       <hr className="my-2" />
       <CertificationFeedback />
-      <ToastContainer />
     </div>
   )
 }
