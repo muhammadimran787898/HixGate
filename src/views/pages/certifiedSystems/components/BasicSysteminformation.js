@@ -17,6 +17,9 @@ import {
   CFormSelect,
 } from '@coreui/react'
 import imagetoBase64 from '@src/utils/imagetoBase64'
+import axiosInstance from '@src/services/axiosInstance'
+import { ENDPOINTS } from '@src/api/apiConfig'
+import { AuthType } from '@src/services/authTypes'
 
 const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
   const [image, setimage] = useState()
@@ -31,8 +34,10 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
     setCurrentStep(currentStep + 1)
   }
 
+  // const data = axiosInstance.get(ENDPOINTS.HIXGATE_CREATE_SYSTEM)
+
   const onSubmit = (data) => {
-    console.log('Form Data:', data)
+    console.log('Form Data:', data3)
   }
 
   const handleImageUpload = async (e) => {
@@ -161,7 +166,6 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
                   aria-label="Large select example"
                   {...register('apllicationType', { required: true })}
                 >
-                  <option className="">Select System Source</option>
                   <option value="1">HIMS</option>
                 </CFormSelect>
 
@@ -239,7 +243,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
               </label>
               <input
                 type="text"
-                placeholder="Current version number*"
+                placeholder="Current version number"
                 className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('currentversion', { required: true })}
               />
