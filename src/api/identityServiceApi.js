@@ -6,9 +6,13 @@ export const checkIdentity = (identificationNumber) => {
   return axiosInstance.get(`${ENDPOINTS.CHECK_IDENTITY_IDENTIFICATION}${identificationNumber}`)
 }
 
+// export const fetchClientData = (payload) => {
+//   const formattedPayload = encodeURIComponent(JSON.stringify(payload))
+//   return axiosInstance.get(`${ENDPOINTS.CHECK_IN_CLIENT_REGISTERY}${formattedPayload}`)
+// }
+
 export const fetchClientData = (payload) => {
-  const formattedPayload = encodeURIComponent(JSON.stringify(payload))
-  return axiosInstance.get(`${ENDPOINTS.CHECK_IN_CLIENT_REGISTERY}${formattedPayload}`)
+  return axiosInstance.get(ENDPOINTS.CHECK_IN_CLIENT_REGISTRY_V3, { params: payload })
 }
 
 export const checkIdentityWithBasicAuth = (identificationNumber) => {
