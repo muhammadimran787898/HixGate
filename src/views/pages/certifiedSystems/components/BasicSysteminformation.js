@@ -143,22 +143,43 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
           </div>
 
           <div className="flex flex-col w-full space-y-4">
-            <div className="">
-              <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                System Name
-              </label>
-              <input
-                type="text"
-                placeholder="Enter System Name"
-                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('systemName', { required: true })}
-              />
-              {errors.systemName && <p className="text-red-500 text-sm">system Name is required</p>}
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="">
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                  System Name<span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter System Name"
+                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  {...register('systemName', { required: true })}
+                />
+                {errors.systemName && (
+                  <p className="text-red-500 text-sm">system Name is required</p>
+                )}
+              </div>
+              <div>
+                <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                  Current version number <span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Current version number"
+                  className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  {...register('currentversion', { required: true })}
+                />
+
+                {errors.currentversion && (
+                  <p className="text-red-500 text-sm">current version is required</p>
+                )}
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
                 <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  Software / Application type dropdown
+                  Software / Application type dropdown <span className="text-red-500">*</span>
                 </label>
 
                 <CFormSelect
@@ -176,7 +197,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
 
               <div>
                 <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                  System Source*
+                  System Source <span className="text-red-500">*</span>
                 </label>
                 <CFormSelect
                   className="block w-full px-3 py-3 mb-3  text-black text-10 placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
@@ -197,8 +218,9 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
 
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Manufacturer/vendor name
+                Manufacturer/vendor name <span className="text-red-500">*</span>
               </label>
+
               <input
                 type="text"
                 placeholder="Manufacturer/vendor name"
@@ -209,7 +231,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
             </div>
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Vendor contact information
+                Vendor contact information<span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -225,7 +247,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
 
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Vendor website
+                Vendor website<span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -235,21 +257,6 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
               />
               {errors.vendorwebsite && (
                 <p className="text-red-500 text-sm">vendor website is required</p>
-              )}
-            </div>
-            <div>
-              <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
-                Current version number
-              </label>
-              <input
-                type="text"
-                placeholder="Current version number"
-                className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-                {...register('currentversion', { required: true })}
-              />
-
-              {errors.currentversion && (
-                <p className="text-red-500 text-sm">current version is required</p>
               )}
             </div>
           </div>

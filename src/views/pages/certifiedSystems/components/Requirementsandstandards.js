@@ -152,6 +152,7 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
               id="flexCheckDefault"
               checked={checked}
               onClick={handleCheckboxChange}
+              style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}
             />
           </div>
           <div className="flex flex-col flex-1 space-y-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
