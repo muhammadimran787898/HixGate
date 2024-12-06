@@ -26,6 +26,7 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
   const {
     register,
     handleSubmit,
+    watch,
     reset,
     formState: { errors },
   } = useForm()
@@ -204,10 +205,12 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
                   aria-label="Large select example"
                   {...register('systemSource', { required: true })}
                 >
-                  <option className="">Select System Source</option>
+                  <option value="">Select System Source</option>
                   <option value="1">Custom software</option>
                   <option value="2">Open source</option>
                   <option value="3">Proprietary</option>
+                  <option value="4">Commercial</option>
+                  <option value="5">Licensed</option>
                 </CFormSelect>
 
                 {errors.systemSource && (
@@ -215,6 +218,73 @@ const BasicSysteminformation = ({ setCurrentStep, currentStep }) => {
                 )}
               </div>
             </div>
+            {['3', '5'].includes(watch('systemSource')) && (
+              <div className="flex flex-col w-full space-y-4 mt-4">
+                {/* Vendor Name */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                    Vendor Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Name"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorName', { required: true })}
+                  />
+                  {errors.vendorName && (
+                    <p className="text-red-500 text-sm">Vendor Name is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Email */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                    Vendor Email <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="Enter Vendor Email"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorEmail', { required: true })}
+                  />
+                  {errors.vendorEmail && (
+                    <p className="text-red-500 text-sm">Vendor Email is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Contact */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                    Vendor Contact <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Contact"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorContact', { required: true })}
+                  />
+                  {errors.vendorContact && (
+                    <p className="text-red-500 text-sm">Vendor Contact is required</p>
+                  )}
+                </div>
+
+                {/* Vendor Website */}
+                <div>
+                  <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">
+                    Vendor Website <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter Vendor Website"
+                    className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    {...register('vendorWebsite', { required: true })}
+                  />
+                  {errors.vendorWebsite && (
+                    <p className="text-red-500 text-sm">Vendor Website is required</p>
+                  )}
+                </div>
+              </div>
+            )}
 
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-200">

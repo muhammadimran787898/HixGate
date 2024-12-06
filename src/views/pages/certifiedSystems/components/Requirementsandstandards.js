@@ -152,7 +152,7 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
               id="flexCheckDefault"
               checked={checked}
               onClick={handleCheckboxChange}
-              style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}
+              style={{ backgroundColor: checked ? '#176BB1' : '', border: '1px solid #cfd4dc' }}
             />
           </div>
           <div className="flex flex-col flex-1 space-y-1 shrink text-sm leading-none basis-0 min-w-[240px] max-md:max-w-full">
@@ -165,7 +165,7 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
             </div>
           </div>
         </div>
-        <div className="overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
+        <div className="overflow-hidden ml-6 self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
           <CButton
             color={`w-full`}
             className="px-4 text-white"
