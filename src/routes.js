@@ -1,5 +1,12 @@
 import React from 'react'
 
+const ViewCertification = React.lazy(
+  () => import('./views/pages/certifiedSystems/ViewCertification'),
+)
+const EKYCUpload = React.lazy(
+  () => import('./views/pages/certifiedSystems/FeedBack/UploadDocuments/EKYCUpload'),
+)
+
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
 const Typography = React.lazy(() => import('./views/theme/typography/Typography'))
@@ -136,10 +143,9 @@ const routes = [
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
-  { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
-  { path: '/certification', name: 'Certification', element: Certification },
-  { path: '/certificationDetail/:id', name: 'Certification Details', element: DetailPage },
-
+  { path: '/certification', name: 'Certification', element: CertifiedSystems },
+  { path: '/certification/view', name: 'Certification', element: ViewCertification },
+  { path: '/certification/rr', name: 'Certification', element: EKYCUpload },
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },
