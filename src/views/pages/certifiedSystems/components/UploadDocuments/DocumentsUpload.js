@@ -231,7 +231,11 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
                 />
               ))
             ) : (
-              <div className=""> No Documents Uploaded</div>
+              <tr>
+                <td colSpan="3" className="text-center text-gray-500 py-4">
+                  No Documents Uploaded
+                </td>
+              </tr>
             )}
           </CTableBody>
         </CTable>
