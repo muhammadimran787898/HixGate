@@ -8,6 +8,8 @@ import useFileUpload from '@src/hooks/useFileUpload'
 import dayjs from 'dayjs'
 
 import { toastNotification } from '@src/utils/ToastNotifications'
+import { cilCloudDownload } from '@coreui/icons'
+import CIcon from '@coreui/icons-react'
 const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
   const handleProceed = () => {
     setCurrentStep(currentStep + 1)
@@ -181,7 +183,7 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
             window.open('/path-to-template/template.pdf', '_blank')
           }}
         >
-          <CloudDownload className="mr-2" />
+          <CIcon icon={cilCloudDownload} size="sm" className="mr-1" />
           Download Template
         </CButton>
       </div>
@@ -198,14 +200,15 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
       </div>
 
       <div className="flex justify-end mt-4">
-        <div className="text-white">
-          <button
-            className="flex ml-3 px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+        <div className="text-center">
+          <CButton
+            color="primary"
             onClick={handleOpenModal}
+            className="flex items-center"
+            style={{ backgroundColor: '#176BB1', border: '0px' }}
           >
-            <Plus className="mr-2" />
-            Add Document
-          </button>
+            <Plus className="mr-2" /> Add Document
+          </CButton>
         </div>
       </div>
 
@@ -225,7 +228,7 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
                   key={doc.systemType}
                   doc={doc}
                   onDownload={handleDownload}
-                  onDelete={deleteFile}
+                  onDelete={handleDelete}
                   onRetry={handleRetry}
                   onCancel={handleCancelUpload}
                 />

@@ -143,15 +143,17 @@ const UploadDocumentModal = ({ visible, onClose, availableSystems, onUpload }) =
           Cancel
         </CButton>
 
-        <CButton
-          color="secondary"
-          className={`bg-[#176BB1] !important rounded border-1 border-[#176BB1] hover:bg-[#176BB1] text-white`}
-          type="submit"
-          form="uploadForm"
-          disabled={!selectedSystem || !selectedFile}
-        >
-          Submit
-        </CButton>
+        <div className="text-center">
+          <CButton
+            color="primary"
+            style={{ backgroundColor: '#176BB1', border: '0px' }}
+            type="submit"
+            form="uploadForm"
+            disabled={!selectedSystem || !selectedFile}
+          >
+            Submit
+          </CButton>
+        </div>
       </CModalFooter>
     </CModal>
   )
