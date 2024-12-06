@@ -1,5 +1,5 @@
 import React from 'react'
-import { Key, Shield, Lock, RefreshCw, KeyRound } from 'lucide-react'
+import { Key, Shield, Lock, RefreshCw, KeyRound, BadgePlus } from 'lucide-react'
 import CodeSnippet from './CodeSnippet'
 import { codeSnippets } from './CodeSnippets'
 
@@ -20,7 +20,7 @@ export const faqData = [
         <p className="mt-2 mb-2">
           These credentials will be used to{' '}
           <strong>
-            generate a JWT token which will be used to authenticate all other API requests requests
+            generate a token which will be used to authenticate all other API requests requests
           </strong>
         </p>
       </div>
@@ -28,14 +28,14 @@ export const faqData = [
   },
   {
     id: 2,
-    question: 'How do I generate a JWT token?',
+    question: 'How do I generate a token?',
     icon: KeyRound,
     iconClassName: 'text-[#0047AB]',
     answer: (
       <div className="space-y-2">
-        <p>To generate a JWT token:</p>
+        <p>To generate a token:</p>
         <p>
-          1. Make a call to the <strong>Generate JWT Token</strong> API
+          1. Make a call to the <strong>Generate Token</strong> API
         </p>
         <p>
           2. Use the username and password <strong>(Basic Auth)</strong> to authenticate this
@@ -55,16 +55,39 @@ export const faqData = [
   },
   {
     id: 3,
-    question: 'How do I use the JWT token in API requests?',
+    question: 'Can I generate my own token?',
+    icon: BadgePlus,
+    iconClassName: 'text-[#0047AB]',
+    answer: (
+      <div className="space-y-2">
+        <p>
+          Yes. You can generate your own authentication token with the Key and Secret provided in
+          the credentials
+        </p>
+        <br />
+        <p>1. Below is a code snippet that demonstrates how to generate your token </p>
+        <p>
+          2.Replace the <code className="bg-gray-100 px-1 rounded">key</code> and{' '}
+          <code className="bg-gray-100 px-1 rounded">secret</code> values with those provided to you{' '}
+        </p>
+        <p>3. Use the generated token in the Authorization header for your API requests</p>
+
+        <CodeSnippet snippets={codeSnippets.selfGenerateJWTToken} />
+      </div>
+    ),
+  },
+  {
+    id: 4,
+    question: 'How do I use the token in API requests?',
     icon: RefreshCw,
     iconClassName: 'text-[#0047AB]',
     answer: (
       <div className="space-y-2">
-        <p>To use your JWT token:</p>
+        <p>To use your token:</p>
         <p>1. Add it to the Authorization header</p>
         <p>2. Include it in all API requests</p>
         <p>
-          3. Remember the token expires every 20 seconds, so you may need to generate a new token
+          3. Remember this token expires every 20 seconds, so you may need to generate a new token
           for every API request
         </p>
         <CodeSnippet snippets={codeSnippets.usingJWTTokenSnippets} />
@@ -72,7 +95,7 @@ export const faqData = [
     ),
   },
   {
-    id: 4,
+    id: 5,
     question: 'How do I decrypt API response data?',
     icon: Lock,
     iconClassName: 'text-[#0047AB]',
@@ -87,7 +110,7 @@ export const faqData = [
     ),
   },
   {
-    id: 5,
+    id: 6,
     question: 'How do I generate an encrypted PIN?',
     icon: Shield,
     iconClassName: 'text-[#0047AB]',

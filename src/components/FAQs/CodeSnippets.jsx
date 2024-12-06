@@ -139,4 +139,21 @@ token = response.json()["token"]`,
     cURL: `curl -X GET "{base_url}/v1/facility-search?facility_code=FACILITY_CODE_HERE" \\
     -H "Authorization: Bearer TOKEN_HERE"`,
   },
+  selfGenerateJWTToken: {
+    python: `import jwt
+import datetime
+
+key = "your-key-here"
+secret = "your-secret-here"
+now = datetime.datetime.utcnow()
+
+payload = {
+    "key": key,
+    "iat": now,
+    "exp": now + datetime.timedelta(seconds=20)
+}
+
+token = jwt.encode(payload, secret, algorithm="HS256")
+print(f"Generated JWT: {token}")`,
+  },
 }
