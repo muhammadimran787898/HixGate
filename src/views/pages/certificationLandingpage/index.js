@@ -1,7 +1,20 @@
 import React, { useState } from 'react'
-import Card from './components/card'
+import Card from './components/SystemCard'
+import SystemCard from './components/systemcard'
 import AnimatedToggle from './components/switchbutton'
 import { Link } from 'react-router-dom'
+import CIcon from '@coreui/icons-react'
+import { cilNotes } from '@coreui/icons'
+
+const systems = [
+  {
+    icon: cilNotes,
+    title: 'Lab Management System',
+    status: 'Purchased',
+    approved: true,
+    iconBg: 'bg-indigo-600',
+  },
+]
 
 export default function Certification() {
   const [selected, setSelected] = useState(true)
@@ -81,7 +94,20 @@ export default function Certification() {
           </div>
         </div>
 
-        {selected ? <Card /> : null}
+        {selected ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {systems.map((system, index) => (
+              <SystemCard
+                key={index}
+                title={system.title}
+                status={system.status}
+                type={system.type}
+                approved={system.approved}
+                icon={system.icon}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
     </>
   )
