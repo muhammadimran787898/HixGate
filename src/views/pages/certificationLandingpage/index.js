@@ -1,10 +1,8 @@
 import React, { useState } from 'react'
-import Card from './components/SystemCard'
-import SystemCard from './components/systemcard'
-import AnimatedToggle from './components/switchbutton'
+import SystemCard from './components/SystemCard'
 import { Link } from 'react-router-dom'
-import CIcon from '@coreui/icons-react'
 import { cilNotes } from '@coreui/icons'
+import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
 
 const systems = [
   {
@@ -18,6 +16,10 @@ const systems = [
 
 export default function Certification() {
   const [selected, setSelected] = useState(true)
+  const { isLoading, error, certifiedSystems } = useCertificationSystems()
+
+  if (isLoading) return <p>Loading...</p>
+  if (error) return <p>Error: {error.message}</p>
 
   return (
     <>
@@ -80,6 +82,7 @@ export default function Certification() {
             </Link>
           </div>
         </div>
+
         <div className="flex-col justify-start items-start gap-5 inline-flex">
           <div className="justify-start items-start gap-4 inline-flex">
             <div className="grow shrink basis-0 self-stretch flex-col justify-center items-start gap-1 inline-flex">
@@ -93,6 +96,8 @@ export default function Certification() {
             </div>
           </div>
         </div>
+
+        {certifiedSystems}
 
         {selected ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
