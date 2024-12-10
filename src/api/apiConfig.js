@@ -47,7 +47,7 @@ const ENDPOINTS = {
   HIXGATE_GENERATE_CLIENT_KEYS: `${API_BASE_URL}/hiecastle/hixgate-generate-keys`,
 
   HIXGATE_CREATE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-create-system`,
-  HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-system?owned_by=`,
+  HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-systems?owned_by=`,
   HIXGATE_FETCH_SINGLE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-system?name=`,
   HIXGATE_DELETE_CERITIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-delete-system?name=`,
   HIXGATE_UPDATE_CERITIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-update-system?name=`,
