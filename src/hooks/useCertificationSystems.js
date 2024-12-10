@@ -5,7 +5,7 @@ import {
   createCertificationSystemAPI,
   updateCertificationSystemAPI,
   deleteCertificationSystemAPI,
-} from '../api/certificationSystemsAPI'
+} from '@src/api/certificationSystemApi'
 import { toastNotification } from '@src/utils/ToastNotifications'
 
 export const useCertificationSystems = () => {
