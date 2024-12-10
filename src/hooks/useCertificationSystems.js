@@ -19,6 +19,7 @@ export const useCertificationSystems = () => {
     try {
       const response = await fetchAllCertifiedSystemsAPI()
       setCertifiedSystems(response.data)
+      console.log(response.data)
       return response.data
     } catch (err) {
       console.error('Error fetching all certified systems:', err)
@@ -35,6 +36,7 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await fetchSingleCertifiedSystemAPI(systemName)
+      setCertifiedSystems(response?.data?.message?.data)
       return response.data
     } catch (err) {
       console.error(`Error fetching certified system "${systemName}":`, err)

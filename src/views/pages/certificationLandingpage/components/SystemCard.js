@@ -4,7 +4,7 @@ import ApprovedButton from './approvedbutton'
 import { Link } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
 
-const SystemCard = ({ title, status, approved, icon }) => {
+const SystemCard = ({ title, status, icon }) => {
   return (
     <>
       <div className="w-[416px] max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
@@ -22,7 +22,7 @@ const SystemCard = ({ title, status, approved, icon }) => {
           </div>
         </div>
         <div className="flex justify-end my-4 mr-4 ">
-          {approved ? <ApprovedButton /> : <PendingButton />}
+          {status === 1 ? <ApprovedButton /> : <PendingButton />}
         </div>
         <div className=" border-t border-gray-200">
           <div className="flex justify-end mx-3 p-4">

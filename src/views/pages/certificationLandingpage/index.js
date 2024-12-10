@@ -1,12 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import SystemCard from './components/SystemCard'
-import { Link } from 'react-router-dom'
+import { json, Link } from 'react-router-dom'
 import { cilNotes } from '@coreui/icons'
 import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
 
-import useSWR from 'swr'
-
-const systems = [
+const data = [
   {
     icon: cilNotes,
     title: 'Lab Management System',
@@ -18,15 +16,23 @@ const systems = [
 
 export default function Certification() {
   const [selected, setSelected] = useState(true)
-  const { isLoading, error, certifiedSystems } = useCertificationSystems()
-  // const fetcher = () => fetchAllCertifiedSystemsAPI().then((res) => res.data)
+  const {
+    isLoading,
+    error,
+    certifiedSystems,
+    fetchAllCertifiedSystems,
+    fetchSingleCertifiedSystem,
+  } = useCertificationSystems()
 
-  // const { data, error, isLoading, mutate } = useSWR('fetchAllCertifiedSystems', fetcher, {
-  //   revalidateOnFocus: true, // Automatically refetch data on window focus
-  //   shouldRetryOnError: true, // Retry fetching data on errors
-  // })
+  const fetchSystem = async () => {
+    await fetchSingleCertifiedSystem('System A')
+  }
 
-  console.log(certifiedSystems)
+  useEffect(() => {
+    fetchSystem()
+  }, [])
+
+  const dataArray = Object.entries(certifiedSystems)
 
   if (isLoading) return <p>Loading...</p>
   if (error) return <p>Error: {error.message}</p>
@@ -106,19 +112,17 @@ export default function Certification() {
             </div>
           </div>
         </div>
-
-        {data}
+        {console.log(certifiedSystems, data, 'data')}
 
         {selected ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {systems.map((system, index) => (
+            {dataArray.map(([key, value], index) => (
               <SystemCard
                 key={index}
-                title={system.title}
-                status={system.status}
-                type={system.type}
-                approved={system.approved}
-                icon={system.icon}
+                title={data.doctype || 'N/A'} // Example: data.doctype for title
+                status={data.docstatus || 'N/A'} // Example: data.docstatus for status
+                approved={data.approved || 'N/A'} // Example: data.approved for approved
+                icon={data.system_logo || 'default-icon.png'} // Default fallback icon
               />
             ))}
           </div>

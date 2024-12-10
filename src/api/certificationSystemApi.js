@@ -4,6 +4,9 @@ import { getCookie } from '@src/utils/CookieUtils'
 
 export const fetchAllCertifiedSystemsAPI = () => {
   const loggedInUserEmail = getCookie('loggedInUserEmail')
+
+  console.log('loggedInUserEmail', loggedInUserEmail)
+
   return axiosInstance.get(
     `${ENDPOINTS.HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM}${loggedInUserEmail}`,
   )
