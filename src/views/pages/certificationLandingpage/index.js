@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { cilNotes } from '@coreui/icons'
 import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
 
+import useSWR from 'swr'
+
 const systems = [
   {
     icon: cilNotes,
@@ -17,6 +19,14 @@ const systems = [
 export default function Certification() {
   const [selected, setSelected] = useState(true)
   const { isLoading, error, certifiedSystems } = useCertificationSystems()
+  // const fetcher = () => fetchAllCertifiedSystemsAPI().then((res) => res.data)
+
+  // const { data, error, isLoading, mutate } = useSWR('fetchAllCertifiedSystems', fetcher, {
+  //   revalidateOnFocus: true, // Automatically refetch data on window focus
+  //   shouldRetryOnError: true, // Retry fetching data on errors
+  // })
+
+  console.log(certifiedSystems)
 
   if (isLoading) return <p>Loading...</p>
   if (error) return <p>Error: {error.message}</p>
@@ -97,7 +107,7 @@ export default function Certification() {
           </div>
         </div>
 
-        {certifiedSystems}
+        {data}
 
         {selected ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
