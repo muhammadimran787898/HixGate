@@ -35,6 +35,7 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await fetchSingleCertifiedSystemAPI(systemName)
+      setCertifiedSystems(response.data)
       return response.data
     } catch (err) {
       console.error(`Error fetching certified system "${systemName}":`, err)
@@ -51,8 +52,25 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await createCertificationSystemAPI(data)
-      setCertifiedSystems((prev) => [...prev, response.data])
-      toastNotification('Certification system created successfully!', 'success')
+      console.log(response)
+      console.log(response.data.message.status_code)
+      if (response.data.message.status_code == 400) {
+        console.log(response)
+        console.log(response.data)
+        let parsedMessages = JSON.parse(response.data._server_messages).map((item) =>
+          JSON.parse(item),
+        )
+
+        // Step 2: Extract the error messages
+        let errorMessages = parsedMessages.map((obj) => obj.message)
+        errorMessages.forEach((msg, index) => {
+          toastNotification(msg, 'error')
+        })
+        setError(JSON.parse(response.data._server_messages[0]))
+      } else {
+        setCertifiedSystems((prev) => [...prev, response.data])
+        toastNotification('Certification system created successfully!', 'success')
+      }
       return response.data
     } catch (err) {
       console.error('Error creating certification system:', err)

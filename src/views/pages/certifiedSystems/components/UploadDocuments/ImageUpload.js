@@ -1,7 +1,7 @@
 import React from 'react'
 import { Camera, X, Plus } from 'lucide-react'
 
-const ImageUpload = ({ register, handleImageUpload, image }) => {
+const ImageUpload = ({ register, handleImageUpload, image, handleImageRemove }) => {
   return (
     <div className="w-full max-w-xl my-2">
       <label
@@ -25,7 +25,10 @@ const ImageUpload = ({ register, handleImageUpload, image }) => {
             type="button"
             className={`absolute bottom-0 right-0 p-2 rounded-full bg-white shadow-md border border-gray-200 
               hover:bg-gray-50 transition-colors duration-200 ${image ? 'text-red-500 hover:text-red-600' : 'text-blue-500 hover:text-blue-600'}`}
-            onClick={() => image && setImage(null)}
+            onClick={(e) => {
+              e.stopPropagation()
+              image ? handleImageRemove() : document.getElementById('image-upload').click()
+            }}
           >
             {image ? <X className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
           </button>
@@ -43,7 +46,7 @@ const ImageUpload = ({ register, handleImageUpload, image }) => {
           type="file"
           accept="image/jpeg,image/jpg,image/png"
           className="hidden"
-          {...register('logo', { required: true, onChange: handleImageUpload })}
+          {...register('system_logo', { required: true, onChange: handleImageUpload })}
         />
       </label>
     </div>

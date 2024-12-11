@@ -11,7 +11,7 @@ const ENDPOINTS = {
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   EDIT_BOARDING_PASS: `${API_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/`,
   FETCH_HIE_CASTLE_SETTINGS: `${API_BASE_URL}/hiecastle/hixgate-fetch-castle-settings`,
-  FILE_UPLOAD: `http://hiecastle.com/api/method/upload_file`,
+  FILE_UPLOAD: `${API_BASE_URL}/hiecastle/hixgate-file-upload`,
   FILE_UPLOAD_CUSTOM: `http://hiecastle.com/api/method/hie_castle.hie_castle.doctype.hie_compliant_system.hie_compliant_system.upload_hie_documents`,
   // FETCH_HIE_CASTLE_SETTINGS: `http://hiecastle.com/api/method/hie_castle.hie_castle.api.doctype_apis.get_hie_settings`,
 

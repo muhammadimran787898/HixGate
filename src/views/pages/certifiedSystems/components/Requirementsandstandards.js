@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import {} from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilLibraryAdd, cilInfo, cilX, cilCloudDownload } from '@coreui/icons'
-import { ClipboardCheck } from 'lucide-react';
+import { ClipboardCheck } from 'lucide-react'
 import {
   CCardBody,
   CModal,
@@ -14,13 +14,18 @@ import {
   CCard,
   CCardHeader,
 } from '@coreui/react'
+import { useFormContext, useWatch } from 'react-hook-form'
 
 const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext()
   const [checked, setchecked] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
-  const handleProceed = () => {
-    setCurrentStep(currentStep + 1)
-  }
+
+  // const { register, formState: { errors } } = useFormContext()
+  const watch = useWatch()
 
   const handleCheckboxChange = () => {
     setchecked((pre) => !pre)
@@ -153,12 +158,11 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
             <div className="w-4">
               <CFormCheck
                 className="w-4 h-4 bg-white text-[#176BB1] rounded border border-solid min-h-[16px]"
-                id="flexCheckDefault"
-                checked={checked}
-                onClick={handleCheckboxChange}
+                id="acknowledgment_of_requirements"
+                {...register('acknowledgment_of_requirements')}
                 style={{
-                  backgroundColor: checked ? '#176BB1' : '',
-                  border: '1px solid #cfd4dc',
+                  backgroundColor: checked ? '#176BB1' : '#cfd4dc',
+                  border: checked ? '1px solid #176BB1' : '1px solid #cfd4dc',
                 }}
               />
             </div>
@@ -168,17 +172,10 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
             </div>
           </div>
         </div>
-        <div className="overflow-hidden flex ml-6 self-stretch py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
-          <CButton
-            color={`w-full`}
-            className="px-4 text-white ml-auto"
-            onClick={handleProceed}
-            disabled={!checked}
-            style={{ backgroundColor: checked ? '#176BB1' : '#cfd4dc', border: '0px' }}
-          >
-            Next
-          </CButton>
-        </div>
+
+        {errors.acknowledgment_of_requirements && (
+          <p className="text-red-500 text-sm">You must acknowledge the requirements.</p>
+        )}
       </div>
     </>
   )
