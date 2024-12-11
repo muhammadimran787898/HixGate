@@ -4,7 +4,8 @@ import ApprovedButton from './approvedbutton'
 import { Link } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
 
-const SystemCard = ({ title, status, icon }) => {
+const SystemCard = ({ title, status, source, icon, name }) => {
+  console.log(name, 'g')
   return (
     <>
       <div className="w-[416px] max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
@@ -16,7 +17,7 @@ const SystemCard = ({ title, status, icon }) => {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-                <p className="text-sm text-gray-500">{status}</p>
+                <p className="text-sm text-gray-500 ">{source}</p>
               </div>
             </div>
           </div>
@@ -26,7 +27,7 @@ const SystemCard = ({ title, status, icon }) => {
         </div>
         <div className=" border-t border-gray-200">
           <div className="flex justify-end mx-3 p-4">
-            <Link to="/certificationDetail/:id">
+            <Link to={`/certificationDetail/${name}`}>
               <button className="text-blue-600 hover:text-blue-800 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
                 Open
               </button>

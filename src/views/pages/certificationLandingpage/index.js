@@ -1,45 +1,37 @@
 import React, { useState, useEffect } from 'react'
 import SystemCard from './components/SystemCard'
-import { json, Link } from 'react-router-dom'
-import { cilNotes } from '@coreui/icons'
-import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
+import { Link } from 'react-router-dom'
+import { getCookie } from '@src/utils/CookieUtils'
+import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
+import { useFetchCertificationSystem } from './components/fetcher.js'
+import { useGlobalData } from '@src/GlobalDataContext'
+import { useAtom, useSetAtom, atom } from 'jotai'
+// import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
 
-const data = [
-  {
-    icon: cilNotes,
-    title: 'Lab Management System',
-    status: 'Purchased',
-    approved: true,
-    iconBg: 'bg-indigo-600',
-  },
-]
-
+export const systemCrtificationAtom = atom([])
 export default function Certification() {
   const [selected, setSelected] = useState(true)
-  const {
-    isLoading,
-    error,
-    certifiedSystems,
-    fetchAllCertifiedSystems,
-    fetchSingleCertifiedSystem,
-  } = useCertificationSystems()
+  const loggedInUserEmail = getCookie('loggedInUserEmail')
+  const { setcertificationcount } = useGlobalData()
 
-  const fetchSystem = async () => {
-    await fetchSingleCertifiedSystem('System A')
-  }
+  const setSystemCertification = useSetAtom(systemCrtificationAtom) // Setter for the atom
+  const [certificationData] = useAtom(systemCrtificationAtom) // Getter for the atom
+  const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
+
+  const totalCount = certificationSystem.length
+  setcertificationcount(totalCount)
 
   useEffect(() => {
-    fetchSystem()
-  }, [])
-
-  const dataArray = Object.entries(certifiedSystems)
-
-  if (isLoading) return <p>Loading...</p>
-  if (error) return <p>Error: {error.message}</p>
+    if (!isError && certificationSystem && certificationSystem.length > 0) {
+      console.log('Fetched Data:', certificationSystem)
+      setSystemCertification(certificationSystem) // Update the atom
+    }
+  }, [certificationSystem, isError, setSystemCertification])
 
   return (
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
+        <pre>{JSON.stringify(certificationData, null, 2)}</pre>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
           <div className="">
             <div className="w-1/3 max-w-sm flex flex-col  text-center ">
@@ -112,17 +104,17 @@ export default function Certification() {
             </div>
           </div>
         </div>
-        {console.log(certifiedSystems, data, 'data')}
 
         {selected ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {dataArray.map(([key, value], index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {certificationSystem?.map((data, index) => (
               <SystemCard
                 key={index}
-                title={data.doctype || 'N/A'} // Example: data.doctype for title
-                status={data.docstatus || 'N/A'} // Example: data.docstatus for status
-                approved={data.approved || 'N/A'} // Example: data.approved for approved
-                icon={data.system_logo || 'default-icon.png'} // Default fallback icon
+                name={data.name}
+                title={data.system_name}
+                source={data.system_source} // Example: data.description for description
+                status={data.docstatus} // Example: data.docstatus for status
+                icon={data.system_logo} // Default fallback icon
               />
             ))}
           </div>

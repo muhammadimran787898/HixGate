@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
 import axios from 'axios'
 import { toastNotification } from '@src/utils/ToastNotifications'
-
+import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
 import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
@@ -13,6 +13,10 @@ import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
 import useFetchSystemsData from '@src/hooks/useFetchSystemsData' // Ensure this hook is correctly implemented
+import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
+// import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
+import { useAtom } from 'jotai'
+import { systemCrtificationAtom } from './../certificationLandingpage/index'
 
 const LabelInput = ({ label, children }) => {
   return (
@@ -60,7 +64,21 @@ const getFileIcon = (fileName) => {
 }
 
 const ViewCertification = () => {
+  const [isEditing, setIsEditing] = useState(false)
+  const [systemImage, setSystemImage] = useState(null)
+  const [documents, setDocuments] = useState([])
+  const [modalVisible, setModalVisible] = useState(false)
+  const [uploads, setUploads] = useState({})
   const { data, saveChanges } = useFetchSystemsData()
+  const { systemName } = useParams()
+
+  const [singlecertificate] = useAtom(systemCrtificationAtom)
+
+  const selectedCertificate = singlecertificate.find((cert) => cert.name === systemName)
+  {
+    console.log(singlecertificate, systemName, selectedCertificate.name, 'data')
+  }
+
   const {
     register,
     handleSubmit,
@@ -82,12 +100,6 @@ const ViewCertification = () => {
       acknowledgment_of_requirements: false,
     },
   })
-
-  const [isEditing, setIsEditing] = useState(false)
-  const [systemImage, setSystemImage] = useState(null)
-  const [documents, setDocuments] = useState([])
-  const [modalVisible, setModalVisible] = useState(false)
-  const [uploads, setUploads] = useState({})
 
   const documentTypes = ['security_protocols', 'data_flow_diagrams', 'system_architecture']
 
@@ -358,6 +370,7 @@ const ViewCertification = () => {
 
   return (
     <div className="p-4  ">
+      <pre>{JSON.stringify(selectedCertificate, null, 2)}</pre>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
           <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">

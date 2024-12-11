@@ -140,7 +140,11 @@ const routes = [
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
   { path: '/certification', name: 'Certification', element: Certification },
-  { path: '/certificationDetail/:id', name: 'Certification Details', element: ViewCertification },
+  {
+    path: '/certificationDetail/:systemName',
+    name: 'Certification Details',
+    element: ViewCertification,
+  },
 
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
