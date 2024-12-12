@@ -1,67 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
-import axios from 'axios'
+import { CButton, CBadge, CFormInput, CFormSelect } from '@coreui/react'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
 import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
-import { FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileImage, FaFileAlt } from 'react-icons/fa'
+
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
-import useFetchSystemsData from '@src/hooks/useFetchSystemsData' // Ensure this hook is correctly implemented
+import useFetchSystemsData from '@src/hooks/useFetchSystemsData'
 import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
 // import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
 import { useAtom } from 'jotai'
 import { systemCrtificationAtom } from './../certificationLandingpage/index'
-
-const LabelInput = ({ label, children }) => {
-  return (
-    <div className="flex flex-col md:flex-row items-start mb-4">
-      <CFormLabel className="w-full md:w-1/3 text-left mb-2 md:mb-0 font-bold">{label}</CFormLabel>
-      <div className="w-full md:w-2/3">{children}</div>
-    </div>
-  )
-}
-
-const InputWithIcon = ({ icon: IconComponent, disabled, ...props }) => {
-  return (
-    <div className="relative">
-      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <IconComponent className="w-5 h-5 text-gray-400" />
-      </div>
-      <CFormInput className="pl-10" disabled={disabled} {...props} />
-    </div>
-  )
-}
-
-const getFileIcon = (fileName) => {
-  if (!fileName) {
-    return <FaFileAlt size={40} className="w-10 h-10 object-contain" color="#7f8c8d" />
-  }
-  const ext = fileName.split('.').pop().toLowerCase()
-  switch (ext) {
-    case 'pdf':
-      return <FaFilePdf size={40} className="w-10 h-10 object-contain" color="#e74c3c" />
-    case 'doc':
-    case 'docx':
-      return <FaFileWord size={40} className="w-10 h-10 object-contain" color="#2980b9" />
-    case 'ppt':
-    case 'pptx':
-      return <FaFilePowerpoint size={40} className="w-10 h-10 object-contain" color="#d35400" />
-    case 'jpg':
-    case 'jpeg':
-    case 'png':
-    case 'gif':
-    case 'svg':
-      return <FaFileImage size={40} className="w-10 h-10 object-contain" color="#16a085" />
-    default:
-      return <FaFileAlt size={40} className="w-10 h-10 object-contain" color="#7f8c8d" />
-  }
-}
+import { LabelInput, InputWithIcon, getFileIcon } from './helper'
 
 const ViewCertification = () => {
   const [isEditing, setIsEditing] = useState(false)
@@ -69,14 +24,14 @@ const ViewCertification = () => {
   const [documents, setDocuments] = useState([])
   const [modalVisible, setModalVisible] = useState(false)
   const [uploads, setUploads] = useState({})
-  const { data, saveChanges } = useFetchSystemsData()
+  const { saveChanges } = useFetchSystemsData()
   const { systemName } = useParams()
 
   const [singlecertificate] = useAtom(systemCrtificationAtom)
 
-  const selectedCertificate = singlecertificate.find((cert) => cert.name === systemName)
+  const data = singlecertificate.find((cert) => cert.name === systemName)
   {
-    console.log(singlecertificate, systemName, selectedCertificate.name, 'data')
+    console.log(singlecertificate, systemName, 'data')
   }
 
   const {
@@ -364,13 +319,8 @@ const ViewCertification = () => {
     }
   }, [])
 
-  const handleModalVisibile = () => {
-    setModalVisible(true)
-  }
-
   return (
     <div className="p-4  ">
-      <pre>{JSON.stringify(selectedCertificate, null, 2)}</pre>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
           <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">

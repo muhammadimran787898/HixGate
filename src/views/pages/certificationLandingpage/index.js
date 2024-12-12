@@ -31,7 +31,6 @@ export default function Certification() {
   return (
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
-        <pre>{JSON.stringify(certificationData, null, 2)}</pre>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
           <div className="">
             <div className="w-1/3 max-w-sm flex flex-col  text-center ">
