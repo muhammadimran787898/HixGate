@@ -1,5 +1,6 @@
 import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
 import { FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileImage, FaFileAlt } from 'react-icons/fa'
+import React, { forwardRef } from 'react'
 import CIcon from '@coreui/icons-react'
 export const LabelInput = ({ label, children }) => {
   return (
@@ -10,16 +11,16 @@ export const LabelInput = ({ label, children }) => {
   )
 }
 
-export const InputWithIcon = ({ icon: IconComponent, disabled, ...props }) => {
+export const InputWithIcon = forwardRef(({ icon: IconComponent, disabled, ...props }, ref) => {
   return (
     <div className="relative">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
         <IconComponent className="w-5 h-5 text-gray-400" />
       </div>
-      <CFormInput className="pl-10" disabled={disabled} {...props} />
+      <CFormInput className="pl-10" disabled={disabled} ref={ref} {...props} />
     </div>
   )
-}
+})
 
 export const getFileIcon = (fileName) => {
   if (!fileName) {

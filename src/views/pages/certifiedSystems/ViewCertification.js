@@ -492,13 +492,14 @@ const ViewCertification = () => {
             {...register('phone', { required: true })}
             disabled={!isEditing}
           />
+
           {errors.phone && <span className="text-red-500 text-sm">This field is required</span>}
         </LabelInput>
 
         <LabelInput label="Website">
           <InputWithIcon
             icon={Link}
-            type="url"
+            type="text"
             placeholder="Enter website URL"
             {...register('website', { required: true })}
             disabled={!isEditing}
