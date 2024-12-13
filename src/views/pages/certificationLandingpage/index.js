@@ -42,7 +42,7 @@ export default function Certification() {
                       className="w-full flex justify-center  text-gray-400 cursor-pointer mx-2"
                     >
                       <div className="w-2.5 h-2.5 relative">
-                        <div className="w-2 h-2 -left-2 top-2 absolute bg-[#17b169] rounded-full" />
+                        <div className="w-2 h-2 -left-2 top-2 absolute bg-yellow-400 rounded-full" />
                       </div>
                       <button>Pending</button>
                     </div>
@@ -50,6 +50,10 @@ export default function Certification() {
                       onClick={() => setSelected(!selected)}
                       className="w-full flex justify-center  text-gray-400 cursor-pointer"
                     >
+                      <div className="w-2.5 h-2.5 relative">
+                        <div className="w-2 h-2 -left-2 top-2 absolute bg-[#17b169] rounded-full" />
+                      </div>
+
                       <button>Approved</button>
                     </div>
                   </div>
