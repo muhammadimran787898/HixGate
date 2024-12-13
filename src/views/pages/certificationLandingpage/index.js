@@ -28,46 +28,55 @@ export default function Certification() {
     }
   }, [certificationSystem, isError, setSystemCertification])
 
+  const filteredData = certificationSystem.filter((data) => {
+    if (selected) {
+      return data.status === 0
+    } else {
+      return data.status === 1
+    }
+  })
+
   return (
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
-          <div className="">
-            <div className="w-1/3 max-w-sm flex flex-col  text-center ">
-              <div className="flex flex-col justify-start">
-                <div className="relative w-full rounded-md border h-10 bg-gray-200">
-                  <div className="relative w-auto h-full flex items-center ">
-                    <div
-                      onClick={() => setSelected(!selected)}
-                      className="w-full flex justify-center  text-gray-400 cursor-pointer mx-2"
-                    >
-                      <div className="w-2.5 h-2.5 relative">
-                        <div className="w-2 h-2 -left-2 top-2 absolute bg-yellow-400 rounded-full" />
-                      </div>
-                      <button>Pending</button>
+          <div className="w-full max-w-md  flex  flex-col text-center">
+            <div className="flex flex-col justify-start">
+              <div className="relative w-full rounded-md border h-10 bg-gray-200">
+                <div className="relative w-full h-full flex flex-wrap items-center">
+                  {/* Pending Button */}
+                  <div
+                    onClick={() => setSelected(!selected)}
+                    className="w-1/2 flex justify-center items-center text-gray-400 cursor-pointer"
+                  >
+                    <div className="w-2.5 h-2.5 relative">
+                      <div className="w-2 h-2 -left-2 top-0.5 absolute bg-yellow-400 rounded-full" />
                     </div>
-                    <div
-                      onClick={() => setSelected(!selected)}
-                      className="w-full flex justify-center  text-gray-400 cursor-pointer"
-                    >
-                      <div className="w-2.5 h-2.5 relative">
-                        <div className="w-2 h-2 -left-2 top-2 absolute bg-[#17b169] rounded-full" />
-                      </div>
-
-                      <button>Approved</button>
-                    </div>
+                    <span className="ml-2">Pending</span>
                   </div>
 
-                  <span
-                    className={`shadow text-sm flex items-center justify-center w-1/2 rounded h-full transition duration-150 ease-linear top-0 absolute ${
-                      selected
-                        ? ' text-black font-semibold bg-white !rounded-r-none '
-                        : 'left-1/2  bg-[#176bb1] text-white !rounded-l-none'
-                    }`}
+                  {/* Approved Button */}
+                  <div
+                    onClick={() => setSelected(!selected)}
+                    className="w-1/2 flex justify-center items-center text-gray-400 cursor-pointer"
                   >
-                    {selected ? 'Pending' : 'Approved'}
-                  </span>
+                    <div className="w-2.5 h-2.5 relative">
+                      <div className="w-2 h-2 -left-2 top-0.5 absolute bg-[#17b169] rounded-full" />
+                    </div>
+                    <span className="ml-2">Approved</span>
+                  </div>
                 </div>
+
+                {/* Selection Indicator */}
+                <span
+                  className={`shadow text-sm flex items-center justify-center w-1/2 rounded h-full transition duration-150 ease-linear top-0 absolute ${
+                    selected
+                      ? 'bg-[#176bb1] text-white font-semibold !rounded-r-none'
+                      : 'left-1/2 bg-[#176bb1] text-white font-semibold !rounded-l-none'
+                  }`}
+                >
+                  {selected ? 'Pending' : 'Approved'}
+                </span>
               </div>
             </div>
           </div>

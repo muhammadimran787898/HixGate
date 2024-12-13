@@ -31,7 +31,7 @@ const ViewCertification = () => {
 
   const data = singlecertificate.find((cert) => cert.name === systemName)
   {
-    console.log(singlecertificate, systemName, 'data')
+    console.log(singlecertificate, systemName, data, 'data')
   }
 
   const {
@@ -72,7 +72,7 @@ const ViewCertification = () => {
         system_name: data.system_name || '',
         version_number: data.version_number || '',
         type_of_application: data.type_of_application || '',
-        system_type: data.system_type || '',
+        system_type: data.system_source || '',
         vendor_name: data.vendor_name || '',
         vendor_phone_number: data.vendor_phone_number || '',
         vendor_email: data.vendor_email || '',
@@ -328,7 +328,7 @@ const ViewCertification = () => {
             <span className="text-[#B54708]">Pending</span>
           </CBadge>
           <div>
-            <h2 className="text-2xl font-semibold">HMIS</h2>
+            <h2 className="text-2xl font-semibold">{data.system_name}</h2>
             <p className="text-gray-600">
               Comprehensive information and documentation for the selected certification.
             </p>
@@ -428,6 +428,7 @@ const ViewCertification = () => {
           <Controller
             control={control}
             name="system_type"
+            defaultValue={data.system_type || ''}
             rules={{ required: true }}
             render={({ field }) => (
               <CFormSelect {...field} disabled={!isEditing}>
