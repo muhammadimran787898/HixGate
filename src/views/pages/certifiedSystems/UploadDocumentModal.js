@@ -106,7 +106,7 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
             required
           >
             <option value="">-- Select Document Type --</option>
-            {availableDocumentTypes.map((docType) => (
+            {availableDocumentTypes?.map((docType) => (
               <option key={docType} value={docType}>
                 {docType}
               </option>

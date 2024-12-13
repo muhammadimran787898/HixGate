@@ -118,9 +118,9 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
             >
               <option value="">Select System Source</option>
               <option value="Custom software">Custom software</option>
-              <option value="Open source">Open source</option>
-              <option value="Commercial">Commercial</option>
-              <option value="licensed software">Licensed</option>
+              <option value="Open Source Software">Open source Software</option>
+              <option value="Commercial Software">Commercial Software</option>
+              <option value="licensed software">Licensed Software</option>
             </CFormSelect>
 
             {errors.system_source && (
