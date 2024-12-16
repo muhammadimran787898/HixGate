@@ -7,16 +7,16 @@ import { useFetchCertificationSystem } from './components/fetcher.js'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useAtom, useSetAtom, atom } from 'jotai'
 
-// import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
+// import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
 
-export const systemCrtificationAtom = atom([])
+export const systemCertificationAtom = atom([])
 export default function Certification() {
   const [selected, setSelected] = useState(true)
   const loggedInUserEmail = getCookie('loggedInUserEmail')
   const { setcertificationcount } = useGlobalData()
 
-  const setSystemCertification = useSetAtom(systemCrtificationAtom) // Setter for the atom
-  const [certificationData] = useAtom(systemCrtificationAtom) // Getter for the atom
+  const setSystemCertification = useSetAtom(systemCertificationAtom) // Setter for the atom
+  const [certificationData] = useAtom(systemCertificationAtom) // Getter for the atom
   const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
 
   const totalCount = certificationSystem.length

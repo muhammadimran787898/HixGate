@@ -6,16 +6,18 @@ import ClockSvgIcon from '../../../assets/images/clock.svg'
 import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
+import { getCookie } from '@src/utils/CookieUtils'
 
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
 import useFetchSystemsData from '@src/hooks/useFetchSystemsData'
-import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
-// import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
-import { useAtom } from 'jotai'
-import { systemCrtificationAtom } from './../certificationLandingpage/index'
+import { useFetchCertificationSystem } from './../certificationLandingpage/components/fetcher.js'
+// import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
+import { systemCertificationAtom } from './../certificationLandingpage/index'
+import { useAtom, useSetAtom } from 'jotai'
+
 import { LabelInput, InputWithIcon, getFileIcon } from './helper'
 
 const ViewCertification = () => {
@@ -26,8 +28,11 @@ const ViewCertification = () => {
   const [uploads, setUploads] = useState({})
   const { saveChanges } = useFetchSystemsData()
   const { systemName } = useParams()
+  const loggedInUserEmail = getCookie('loggedInUserEmail')
+  const [singlecertificate] = useAtom(systemCertificationAtom)
+  const setSystemCertification = useSetAtom(systemCertificationAtom)
 
-  const [singlecertificate] = useAtom(systemCrtificationAtom)
+  const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
 
   const data = singlecertificate.find((cert) => cert.name === systemName)
   {
@@ -65,6 +70,13 @@ const ViewCertification = () => {
   const uploadTimers = useRef({})
 
   const systemType = watch('system_type')
+
+  useEffect(() => {
+    if (!isError && certificationSystem && certificationSystem.length > 0) {
+      console.log('Fetched Data:', certificationSystem)
+      setSystemCertification(certificationSystem) // Update the atom
+    }
+  }, [certificationSystem, isError, setSystemCertification, systemName])
 
   useEffect(() => {
     if (data) {
