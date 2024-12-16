@@ -3,6 +3,7 @@ import { fileUploaderAPI } from '@src/api/uploadFilesApi'
 
 const useFileUpload = () => {
   const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(false)
 
   const uploadFile = async (file_type, file, onProgress) => {
     const formData = new FormData()
@@ -33,15 +34,31 @@ const useFileUpload = () => {
     }
   }
 
+  const uploadMultipleFiles = async (filesToUpload) => {
+    setLoading(true)
+    setError(null)
+    try {
+      const uploadPromises = filesToUpload.map(({ fileType, file }) => uploadFile(fileType, file))
+      const results = await Promise.all(uploadPromises)
+      setLoading(false)
+      return results
+    } catch (err) {
+      setLoading(false)
+      throw err
+    }
+  }
+
   const deleteFile = async (filePath) => {
     // Handle file deletion if needed
   }
 
   return {
     uploadFile,
+    uploadMultipleFiles,
     deleteFile,
     error,
     setError,
+    loading,
   }
 }
 
