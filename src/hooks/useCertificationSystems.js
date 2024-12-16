@@ -6,7 +6,6 @@ import {
   updateCertificationSystemAPI,
   deleteCertificationSystemAPI,
 } from '@src/api/certificationSystemApi'
-} from '@src/api/certificationSystemApi'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useSetAtom } from 'jotai'
 
