@@ -49,8 +49,8 @@ const ENDPOINTS = {
   HIXGATE_CREATE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-create-system`,
   HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-systems?owned_by=`,
   HIXGATE_FETCH_SINGLE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-system?name=`,
-  HIXGATE_DELETE_CERITIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-delete-system?name=`,
-  HIXGATE_UPDATE_CERITIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-update-system?name=`,
+  HIXGATE_DELETE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-delete-system?name=`,
+  HIXGATE_UPDATE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-update-system?name=`,
 
   // DIRECT OR LOCAL
   FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.doctype.boarding_pass.boarding_pass.fetch_private_key?boarding_pass_name=`,
