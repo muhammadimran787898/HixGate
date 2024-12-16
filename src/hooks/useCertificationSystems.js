@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import useSWR, { mutate } from 'swr'
 import {
   fetchAllCertifiedSystemsAPI,
   fetchSingleCertifiedSystemAPI,
@@ -7,13 +8,41 @@ import {
   deleteCertificationSystemAPI,
 } from '@src/api/certificationSystemApi'
 import { toastNotification } from '@src/utils/ToastNotifications'
-import { useSetAtom } from 'jotai'
+import { useAtom } from 'jotai'
+import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
+
+const { systemCertificationAtom } = AllsystemcertificationAtom
+
+const fetcher = async () => {
+  const response = await fetchAllCertifiedSystemsAPI()
+  return response?.data?.message?.data
+}
 
 export const useCertificationSystems = () => {
-  const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
-  const [certifiedSystems, setCertifiedSystems] = useState([])
-  const setSystemCertification = useSetAtom(systemCrtificationAtom)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
+
+  const {
+    data,
+    error: swrError,
+    isValidating,
+  } = useSWR('certifiedSystems', fetcher, {
+    revalidateOnFocus: true,
+    revalidateOnReconnect: true,
+    refreshInterval: 0,
+  })
+
+  useEffect(() => {
+    if (data) {
+      setCertifiedSystems(data)
+    }
+    if (swrError) {
+      setError(swrError)
+      toastNotification('Failed to fetch certified systems.', 'error')
+    }
+  }, [data, swrError, setCertifiedSystems])
 
   const fetchAllCertifiedSystems = async () => {
     setIsLoading(true)
@@ -21,7 +50,7 @@ export const useCertificationSystems = () => {
     try {
       const response = await fetchAllCertifiedSystemsAPI()
       setCertifiedSystems(response?.data?.message?.data)
-      setSystemCertification(response?.data?.message?.data)
+      mutate('certifiedSystems', response?.data?.message?.data, false)
       return response.data
     } catch (err) {
       console.error('Error fetching all certified systems:', err)
@@ -34,19 +63,15 @@ export const useCertificationSystems = () => {
   }
 
   const fetchSingleCertifiedSystem = async (systemName) => {
-    setIsLoading(true)
     setError(null)
     try {
       const response = await fetchSingleCertifiedSystemAPI(systemName)
-      setCertifiedSystems(response?.data?.message?.data)
       return response.data
     } catch (err) {
       console.error(`Error fetching certified system "${systemName}":`, err)
       setError(err)
       toastNotification(`Failed to fetch certified system "${systemName}".`, 'error')
       throw err
-    } finally {
-      setIsLoading(false)
     }
   }
 
@@ -55,23 +80,19 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await createCertificationSystemAPI(data)
-      console.log(response)
-      console.log(response.data.message.status_code)
-      if (response.data.message.status_code == 400) {
-        console.log(response)
-        console.log(response.data)
-        let parsedMessages = JSON.parse(response.data._server_messages).map((item) =>
+      if (response.data.message.status_code === 400) {
+        const parsedMessages = JSON.parse(response.data._server_messages).map((item) =>
           JSON.parse(item),
         )
-
-        // Step 2: Extract the error messages
-        let errorMessages = parsedMessages.map((obj) => obj.message)
-        errorMessages.forEach((msg, index) => {
+        const errorMessages = parsedMessages.map((obj) => obj.message)
+        errorMessages.forEach((msg) => {
           toastNotification(msg, 'error')
         })
         setError(JSON.parse(response.data._server_messages[0]))
       } else {
-        setCertifiedSystems((prev) => [...prev, response.data])
+        const updatedSystems = [...(certifiedSystems || []), response.data]
+        setCertifiedSystems(updatedSystems)
+        mutate('certifiedSystems', updatedSystems, false)
         toastNotification('Certification system created successfully!', 'success')
       }
       return response.data
@@ -90,9 +111,11 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await updateCertificationSystemAPI(data)
-      setCertifiedSystems((prev) =>
-        prev.map((system) => (system.name === data.name ? response.data : system)),
+      const updatedSystems = certifiedSystems.map((system) =>
+        system.name === data.name ? response.data : system,
       )
+      setCertifiedSystems(updatedSystems)
+      mutate('certifiedSystems', updatedSystems, false)
       toastNotification('Certification system updated successfully!', 'success')
       return response.data
     } catch (err) {
@@ -110,7 +133,9 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       await deleteCertificationSystemAPI(systemName)
-      setCertifiedSystems((prev) => prev.filter((system) => system.name !== systemName))
+      const updatedSystems = certifiedSystems.filter((system) => system.name !== systemName)
+      setCertifiedSystems(updatedSystems)
+      mutate('certifiedSystems', updatedSystems, false)
       toastNotification('Certification system deleted successfully!', 'success')
     } catch (err) {
       console.error(`Error deleting certification system "${systemName}":`, err)
@@ -123,9 +148,9 @@ export const useCertificationSystems = () => {
   }
 
   return {
-    isLoading,
-    error,
     certifiedSystems,
+    isLoading: isLoading || isValidating,
+    error,
     fetchAllCertifiedSystems,
     fetchSingleCertifiedSystem,
     createCertificationSystem,

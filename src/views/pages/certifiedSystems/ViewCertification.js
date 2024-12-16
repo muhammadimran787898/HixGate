@@ -7,18 +7,17 @@ import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'luci
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
 import { getCookie } from '@src/utils/CookieUtils'
-
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
 import useFetchSystemsData from '@src/hooks/useFetchSystemsData'
-import { useFetchCertificationSystem } from './../certificationLandingpage/components/fetcher.js'
-// import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
-import { systemCertificationAtom } from './../certificationLandingpage/index'
-import { useAtom, useSetAtom } from 'jotai'
-
+import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
+import { useAtom } from 'jotai'
+import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
 import { LabelInput, InputWithIcon, getFileIcon } from './helper'
+
+const { systemCertificationAtom } = AllsystemcertificationAtom
 
 const ViewCertification = () => {
   const [isEditing, setIsEditing] = useState(false)
@@ -29,15 +28,22 @@ const ViewCertification = () => {
   const { saveChanges } = useFetchSystemsData()
   const { systemName } = useParams()
   const loggedInUserEmail = getCookie('loggedInUserEmail')
-  const [singlecertificate] = useAtom(systemCertificationAtom)
-  const setSystemCertification = useSetAtom(systemCertificationAtom)
 
-  const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
+  // Access and set the Jotai atom
+  const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
 
-  const data = singlecertificate.find((cert) => cert.name === systemName)
-  {
-    console.log(singlecertificate, systemName, data, 'data')
-  }
+  const {
+    certifiedSystems: fetchedSystems,
+    isLoading,
+    isError,
+    fetchAllCertifiedSystems,
+  } = useCertificationSystems()
+
+  // Find the specific certification data based on systemName
+  const data = certifiedSystems.find((cert) => cert.name === systemName)
+
+  // Debugging: Log the data
+  console.log(certifiedSystems, systemName, data, 'data')
 
   const {
     register,
@@ -71,13 +77,15 @@ const ViewCertification = () => {
 
   const systemType = watch('system_type')
 
+  // Synchronize SWR data with Jotai atom
   useEffect(() => {
-    if (!isError && certificationSystem && certificationSystem.length > 0) {
-      console.log('Fetched Data:', certificationSystem)
-      setSystemCertification(certificationSystem) // Update the atom
+    if (!isError && fetchedSystems && fetchedSystems.length > 0) {
+      console.log('Fetched Data:', fetchedSystems)
+      setCertifiedSystems(fetchedSystems) // Update the atom
     }
-  }, [certificationSystem, isError, setSystemCertification, systemName])
+  }, [fetchedSystems, isError, setCertifiedSystems])
 
+  // Populate form fields and state based on fetched data
   useEffect(() => {
     if (data) {
       reset({
@@ -98,6 +106,8 @@ const ViewCertification = () => {
           file: null,
           preview: data.system_logo, // Assuming this is a URL
         })
+      } else {
+        setSystemImage(null)
       }
       if (Array.isArray(data.documents)) {
         setDocuments(data.documents)
@@ -107,6 +117,7 @@ const ViewCertification = () => {
     }
   }, [data, reset])
 
+  // Handle Image Change
   const handleImageChange = (e) => {
     if (e.target.files && e.target.files[0]) {
       const imageURL = URL.createObjectURL(e.target.files[0])
@@ -117,6 +128,7 @@ const ViewCertification = () => {
     }
   }
 
+  // Handle Delete Document
   const handleDeleteDocument = async (type, filename) => {
     try {
       await deleteFile(filename)
@@ -131,6 +143,7 @@ const ViewCertification = () => {
     }
   }
 
+  // Handle Form Submission
   const onSubmit = async (formData) => {
     // Map formData to the required structure
     const payload = {
@@ -160,6 +173,7 @@ const ViewCertification = () => {
     }
   }
 
+  // Handle Modal Upload
   const handleModalUpload = (type, file) => {
     if (uploads[type] || documents.find((doc) => doc.type === type)) {
       toastNotification(`A file for "${type}" is already being uploaded or exists.`, 'warning')
@@ -203,6 +217,7 @@ const ViewCertification = () => {
     uploadTimers.current[type] = initialTimer
   }
 
+  // Perform Upload
   const performUpload = async (type, file) => {
     try {
       const uploadedFile = await uploadFile('documentation', 'HMIS', type, file, (progress) => {
@@ -275,6 +290,7 @@ const ViewCertification = () => {
     }
   }
 
+  // Handle Retry Upload
   const handleRetryUpload = (type) => {
     const upload = uploads[type]
     if (!upload) return
@@ -331,8 +347,41 @@ const ViewCertification = () => {
     }
   }, [])
 
+  const handleEditToggle = () => {
+    if (isEditing) {
+      // Cancel editing
+      setIsEditing(false)
+      reset()
+      if (data.system_logo) {
+        setSystemImage({
+          file: null,
+          preview: data.system_logo,
+        })
+      } else {
+        setSystemImage(null)
+      }
+      setDocuments(data.documents || [])
+      setUploads({})
+    } else {
+      setIsEditing(true)
+    }
+  }
+
+  if (isLoading) {
+    return <div>Loading certification systems...</div>
+  }
+
+  if (isError) {
+    return <div>Error loading certification systems.</div>
+  }
+
+  if (!data) {
+    return <div>Certification system not found.</div>
+  }
+
   return (
-    <div className="p-4  ">
+    <div className="p-4">
+      {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
           <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">
@@ -346,28 +395,7 @@ const ViewCertification = () => {
             </p>
           </div>
         </div>
-        <CButton
-          className="mt-4 md:mt-0 flex items-center border"
-          onClick={() => {
-            if (isEditing) {
-              // Cancel editing
-              setIsEditing(false)
-              reset()
-              if (data.system_logo) {
-                setSystemImage({
-                  file: null,
-                  preview: data.system_logo,
-                })
-              } else {
-                setSystemImage(null)
-              }
-              setDocuments(data.documents || [])
-              setUploads({})
-            } else {
-              setIsEditing(true)
-            }
-          }}
-        >
+        <CButton className="mt-4 md:mt-0 flex items-center border" onClick={handleEditToggle}>
           {isEditing ? (
             <>
               <span className="ml-2">Cancel</span>
@@ -424,6 +452,7 @@ const ViewCertification = () => {
           </div>
         </LabelInput>
         <hr className="my-4 border-gray-500" />
+
         <LabelInput label="System Source">
           <CFormInput
             type="text"
@@ -440,7 +469,7 @@ const ViewCertification = () => {
           <Controller
             control={control}
             name="system_type"
-            defaultValue={data.system_type || ''}
+            defaultValue={data.system_source || ''}
             rules={{ required: true }}
             render={({ field }) => (
               <CFormSelect {...field} disabled={!isEditing}>
@@ -456,6 +485,7 @@ const ViewCertification = () => {
           )}
         </LabelInput>
 
+        {/* Conditional Fields Based on System Type */}
         {systemType === 'Licensed Software' && (
           <>
             <LabelInput label="Vendor Name">
@@ -496,6 +526,7 @@ const ViewCertification = () => {
           </>
         )}
 
+        {/* Phone Field */}
         <LabelInput label="Phone">
           <InputWithIcon
             icon={Phone}
@@ -508,6 +539,7 @@ const ViewCertification = () => {
           {errors.phone && <span className="text-red-500 text-sm">This field is required</span>}
         </LabelInput>
 
+        {/* Website Field */}
         <LabelInput label="Website">
           <InputWithIcon
             icon={Link}
@@ -519,6 +551,7 @@ const ViewCertification = () => {
           {errors.website && <span className="text-red-500 text-sm">This field is required</span>}
         </LabelInput>
 
+        {/* Documentation Upload Section */}
         <div className="mt-8">
           <LabelInput label="Documentation">
             <div className="text-center">
@@ -653,6 +686,7 @@ const ViewCertification = () => {
           </LabelInput>
         </div>
 
+        {/* Upload Document Modal */}
         <UploadDocumentModal
           visible={modalVisible}
           onClose={() => setModalVisible(false)}
@@ -660,12 +694,13 @@ const ViewCertification = () => {
           onUpload={handleModalUpload}
         />
 
+        {/* Save Changes Button */}
         <div className="flex justify-end mt-6">
           {isEditing && (
             <div className="text-white">
               <button
                 type="submit"
-                className="  px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] !important transition-all duration-300 ease-in-out"
+                className="px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] transition-all duration-300 ease-in-out"
               >
                 Save Changes
               </button>
