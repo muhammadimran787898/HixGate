@@ -6,7 +6,6 @@ import ClockSvgIcon from '../../../assets/images/clock.svg'
 import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
-import { getCookie } from '@src/utils/CookieUtils'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
@@ -16,7 +15,6 @@ import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
 import { useAtom } from 'jotai'
 import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
 import { LabelInput, InputWithIcon, getFileIcon } from './helper'
-
 const { systemCertificationAtom } = AllsystemcertificationAtom
 
 const ViewCertification = () => {
@@ -27,7 +25,6 @@ const ViewCertification = () => {
   const [uploads, setUploads] = useState({})
   const { saveChanges } = useFetchSystemsData()
   const { systemName } = useParams()
-  const loggedInUserEmail = getCookie('loggedInUserEmail')
 
   // Access and set the Jotai atom
   const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
@@ -37,6 +34,7 @@ const ViewCertification = () => {
     isLoading,
     isError,
     fetchAllCertifiedSystems,
+    updateCertificationSystem,
   } = useCertificationSystems()
 
   // Find the specific certification data based on systemName
@@ -163,8 +161,11 @@ const ViewCertification = () => {
       systemImage: systemImage ? systemImage.file : null,
     }
 
+    console.log(formData, 'formdata')
+
     try {
       await saveChanges(payload)
+      updateCertificationSystem(systemName, payload)
       toastNotification('Form submitted successfully', 'success')
       setIsEditing(false)
     } catch (err) {

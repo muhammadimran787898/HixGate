@@ -106,13 +106,13 @@ export const useCertificationSystems = () => {
     }
   }
 
-  const updateCertificationSystem = async (data) => {
+  const updateCertificationSystem = async (data, name) => {
     setIsLoading(true)
     setError(null)
     try {
-      const response = await updateCertificationSystemAPI(data)
+      const response = await updateCertificationSystemAPI(data, name)
       const updatedSystems = certifiedSystems.map((system) =>
-        system.name === data.name ? response.data : system,
+        name === data.name ? response.data : system,
       )
       setCertifiedSystems(updatedSystems)
       mutate('certifiedSystems', updatedSystems, false)

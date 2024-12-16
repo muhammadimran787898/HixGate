@@ -14,7 +14,7 @@ export const fetchSingleCertifiedSystemAPI = (systemName) => {
   return axiosInstance.get(`${ENDPOINTS.HIXGATE_FETCH_SINGLE_CERTIFICATION_SYSTEM}${systemName}`)
 }
 
-export const createCertificationSystemAPI = (data) => {
+export const createCertificationSystemAPI = (data, name) => {
   return axiosInstance.post(`${ENDPOINTS.HIXGATE_CREATE_CERTIFICATION_SYSTEM}`, data)
 }
 

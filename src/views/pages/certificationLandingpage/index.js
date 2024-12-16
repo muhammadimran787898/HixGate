@@ -6,6 +6,7 @@ import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
 import { useFetchCertificationSystem } from './components/fetcher.js'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useAtom, useSetAtom, atom } from 'jotai'
+import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
 
 // import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
 
@@ -43,7 +44,7 @@ export default function Certification() {
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
-          <div className="w-1/2 max-w-md  flex  flex-col text-center">
+          <div className="w-full max-w-md  flex  flex-col text-center">
             <div className="flex flex-col justify-start">
               <div className="relative w-full rounded-md border h-10 bg-gray-200">
                 <div className="relative w-full h-full flex flex-wrap items-center">
