@@ -6,6 +6,7 @@ import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
 import { useFetchCertificationSystem } from './components/fetcher.js'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useAtom, useSetAtom, atom } from 'jotai'
+
 // import { systemCertificationAtom as systemCrtificationAtom } from '@src/state/atoms/systemCertification'
 
 export const systemCrtificationAtom = atom([])
@@ -28,13 +29,7 @@ export default function Certification() {
     }
   }, [certificationSystem, isError, setSystemCertification])
 
-  const filteredData = certificationSystem.filter((data) => {
-    if (selected) {
-      return data.status === 0
-    } else {
-      return data.status === 1
-    }
-  })
+  const filteredData = certificationSystem.filter((item) => item.docstatus == selected)
 
   return (
     <>
@@ -46,7 +41,7 @@ export default function Certification() {
                 <div className="relative w-full h-full flex flex-wrap items-center">
                   {/* Pending Button */}
                   <div
-                    onClick={() => setSelected(!selected)}
+                    onClick={() => setSelected(false)}
                     className="w-1/2 flex justify-center items-center text-gray-400 cursor-pointer"
                   >
                     <div className="w-2.5 h-2.5 relative">
@@ -57,7 +52,7 @@ export default function Certification() {
 
                   {/* Approved Button */}
                   <div
-                    onClick={() => setSelected(!selected)}
+                    onClick={() => setSelected(true)}
                     className="w-1/2 flex justify-center items-center text-gray-400 cursor-pointer"
                   >
                     <div className="w-2.5 h-2.5 relative">
@@ -70,18 +65,16 @@ export default function Certification() {
                 {/* Selection Indicator */}
                 <span
                   className={`shadow text-sm flex items-center justify-center w-1/2 rounded h-full transition duration-150 ease-linear top-0 absolute ${
-                    selected
+                    selected === false
                       ? 'bg-[#176bb1] text-white font-semibold !rounded-r-none'
                       : 'left-1/2 bg-[#176bb1] text-white font-semibold !rounded-l-none'
                   }`}
                 >
-                  {selected ? 'Pending' : 'Approved'}
+                  {selected == false ? 'Pending' : 'Approved'}
                 </span>
               </div>
             </div>
           </div>
-
-          {/* Certify New System Button */}
           <div className="justify-self-center sm:justify-self-end">
             <Link to="/certification-system">
               <button className="h-10 px-4 py-2.5 bg-[#0270bd] rounded-lg shadow border border-[#cfd4dc] flex justify-center items-center gap-2">
@@ -117,20 +110,18 @@ export default function Certification() {
           </div>
         </div>
 
-        {selected ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {certificationSystem?.map((data, index) => (
-              <SystemCard
-                key={index}
-                name={data.name}
-                title={data.system_name}
-                source={data.system_source} // Example: data.description for description
-                status={data.docstatus} // Example: data.docstatus for status
-                icon={data.system_logo} // Default fallback icon
-              />
-            ))}
-          </div>
-        ) : null}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {filteredData?.map((data, index) => (
+            <SystemCard
+              key={index}
+              name={data.name}
+              title={data.system_name}
+              source={data.system_source} // Example: data.description for description
+              status={data.docstatus} // Example: data.docstatus for status
+              icon={data.system_logo} // Default fallback icon
+            />
+          ))}
+        </div>
       </div>
     </>
   )

@@ -25,3 +25,19 @@ export const useFetchCertificationSystem = (email) => {
     isError: error,
   }
 }
+
+export const useSingleCertificationSystem = (name) => {
+  const { data, error, isLoading } = useSWR(
+    `${ENDPOINTS.HIXGATE_FETCH_SINGLE_CERTIFICATION_SYSTEM}${name}`,
+    fetcher,
+    swrOptions,
+  )
+
+  // const cleanedData = data?.message?.data ? removeNullValues(data.message.data) : []
+
+  return {
+    singlecertificate: data?.message?.data || [],
+    isLoading,
+    isError: error,
+  }
+}
