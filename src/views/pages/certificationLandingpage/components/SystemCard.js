@@ -3,12 +3,20 @@ import PendingButton from './pendignbutton'
 import ApprovedButton from './approvedbutton'
 import { Link } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
+import { Trash2 } from 'lucide-react'
 
-const SystemCard = ({ title, status, source, icon, name }) => {
+const SystemCard = ({ title, status, source, icon, name, onDelete }) => {
   console.log(name, 'g')
   return (
     <>
-      <div className="w-[416px] max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="group relative w-[416px] max-w-md bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
+        <button
+          onClick={() => onDelete(name)}
+          className="hidden group-hover:block absolute top-2 right-2 text-red-500 cursor-pointer"
+          aria-label={`Delete ${title}`}
+        >
+          <Trash2 size={20} />
+        </button>
         <div className="p-6 flex mr-8 ">
           <div className="flex justify-between items-start">
             <div className="flex items-center gap-2">

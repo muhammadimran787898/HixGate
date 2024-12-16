@@ -18,7 +18,7 @@ export default function Certification() {
   const setSystemCertification = useSetAtom(systemCertificationAtom) // Setter for the atom
   const [certificationData] = useAtom(systemCertificationAtom) // Getter for the atom
   const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
-
+  const { deleteCertificationSystem } = useCertificationSystems()
   const totalCount = certificationSystem.length
   setcertificationcount(totalCount)
 
@@ -31,6 +31,14 @@ export default function Certification() {
 
   const filteredData = certificationSystem.filter((item) => item.docstatus == selected)
 
+  const handleDelete = async (systemName) => {
+    try {
+      await deleteCertificationSystem(systemName)
+      toastNotification(`Certification system "${systemName}" deleted successfully!`, 'success')
+    } catch (error) {
+      console.error('Delete failed:', error)
+    }
+  }
   return (
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
@@ -119,6 +127,7 @@ export default function Certification() {
               source={data.system_source} // Example: data.description for description
               status={data.docstatus} // Example: data.docstatus for status
               icon={data.system_logo} // Default fallback icon
+              onDelete={handleDelete}
             />
           ))}
         </div>
