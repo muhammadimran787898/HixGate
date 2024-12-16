@@ -6,19 +6,23 @@ import {
   updateCertificationSystemAPI,
   deleteCertificationSystemAPI,
 } from '@src/api/certificationSystemApi'
+} from '@src/api/certificationSystemApi'
 import { toastNotification } from '@src/utils/ToastNotifications'
+import { useSetAtom } from 'jotai'
 
 export const useCertificationSystems = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [certifiedSystems, setCertifiedSystems] = useState([])
+  const setSystemCertification = useSetAtom(systemCrtificationAtom)
 
   const fetchAllCertifiedSystems = async () => {
     setIsLoading(true)
     setError(null)
     try {
       const response = await fetchAllCertifiedSystemsAPI()
-      setCertifiedSystems(response.data)
+      setCertifiedSystems(response?.data?.message?.data)
+      setSystemCertification(response?.data?.message?.data)
       return response.data
     } catch (err) {
       console.error('Error fetching all certified systems:', err)
@@ -35,7 +39,7 @@ export const useCertificationSystems = () => {
     setError(null)
     try {
       const response = await fetchSingleCertifiedSystemAPI(systemName)
-      setCertifiedSystems(response.data)
+      setCertifiedSystems(response?.data?.message?.data)
       return response.data
     } catch (err) {
       console.error(`Error fetching certified system "${systemName}":`, err)

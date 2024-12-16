@@ -9,6 +9,7 @@ import Authorization from '@src/assets/images/Featured icon (3).svg'
 import { facilityAtoms } from '@src/state/atoms/index'
 import { useAtom } from 'jotai'
 import QuickStartGuide from './components/QuickStartGuide'
+import { useGlobalData } from '@src/GlobalDataContext'
 
 import { getCookie } from '@src/utils/CookieUtils'
 
@@ -22,6 +23,7 @@ const Dashboard = () => {
   const currentUserEmail = getCookie('loggedInUserEmail')
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
   const [showCredentials, setShowCredentials] = useState(false)
+  const { certificationcount } = useGlobalData()
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text)
@@ -55,7 +57,7 @@ const Dashboard = () => {
 
   const stats = {
     organizations: 0,
-    certifiedSystems: 0,
+    certifiedSystems: certificationcount,
     pendingRequests: 0,
     completeRequests: 0,
   }
@@ -80,7 +82,7 @@ const Dashboard = () => {
             },
             {
               title: 'Certification',
-              value: stats.certifiedSystems,
+              value: stats.certifiedSystems ?? 0,
               icon: BuildingGreen,
               color: 'bg-green-500',
             },

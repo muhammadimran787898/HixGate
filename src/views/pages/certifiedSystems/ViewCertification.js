@@ -1,66 +1,44 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
-import axios from 'axios'
+import { CButton, CBadge, CFormInput, CFormSelect } from '@coreui/react'
 import { toastNotification } from '@src/utils/ToastNotifications'
-
+import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
 import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
-import { FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileImage, FaFileAlt } from 'react-icons/fa'
+import { getCookie } from '@src/utils/CookieUtils'
+
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
-import useFetchSystemsData from '@src/hooks/useFetchSystemsData' // Ensure this hook is correctly implemented
+import useFetchSystemsData from '@src/hooks/useFetchSystemsData'
+import { useFetchCertificationSystem } from './../certificationLandingpage/components/fetcher.js'
+// import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
+import { systemCertificationAtom } from './../certificationLandingpage/index'
+import { useAtom, useSetAtom } from 'jotai'
 
-const LabelInput = ({ label, children }) => {
-  return (
-    <div className="flex flex-col md:flex-row items-start mb-4">
-      <CFormLabel className="w-full md:w-1/3 text-left mb-2 md:mb-0 font-bold">{label}</CFormLabel>
-      <div className="w-full md:w-2/3">{children}</div>
-    </div>
-  )
-}
-
-const InputWithIcon = ({ icon: IconComponent, disabled, ...props }) => {
-  return (
-    <div className="relative">
-      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <IconComponent className="w-5 h-5 text-gray-400" />
-      </div>
-      <CFormInput className="pl-10" disabled={disabled} {...props} />
-    </div>
-  )
-}
-
-const getFileIcon = (fileName) => {
-  if (!fileName) {
-    return <FaFileAlt size={40} className="w-10 h-10 object-contain" color="#7f8c8d" />
-  }
-  const ext = fileName.split('.').pop().toLowerCase()
-  switch (ext) {
-    case 'pdf':
-      return <FaFilePdf size={40} className="w-10 h-10 object-contain" color="#e74c3c" />
-    case 'doc':
-    case 'docx':
-      return <FaFileWord size={40} className="w-10 h-10 object-contain" color="#2980b9" />
-    case 'ppt':
-    case 'pptx':
-      return <FaFilePowerpoint size={40} className="w-10 h-10 object-contain" color="#d35400" />
-    case 'jpg':
-    case 'jpeg':
-    case 'png':
-    case 'gif':
-    case 'svg':
-      return <FaFileImage size={40} className="w-10 h-10 object-contain" color="#16a085" />
-    default:
-      return <FaFileAlt size={40} className="w-10 h-10 object-contain" color="#7f8c8d" />
-  }
-}
+import { LabelInput, InputWithIcon, getFileIcon } from './helper'
 
 const ViewCertification = () => {
-  const { data, saveChanges } = useFetchSystemsData()
+  const [isEditing, setIsEditing] = useState(false)
+  const [systemImage, setSystemImage] = useState(null)
+  const [documents, setDocuments] = useState([])
+  const [modalVisible, setModalVisible] = useState(false)
+  const [uploads, setUploads] = useState({})
+  const { saveChanges } = useFetchSystemsData()
+  const { systemName } = useParams()
+  const loggedInUserEmail = getCookie('loggedInUserEmail')
+  const [singlecertificate] = useAtom(systemCertificationAtom)
+  const setSystemCertification = useSetAtom(systemCertificationAtom)
+
+  const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
+
+  const data = singlecertificate.find((cert) => cert.name === systemName)
+  {
+    console.log(singlecertificate, systemName, data, 'data')
+  }
+
   const {
     register,
     handleSubmit,
@@ -83,12 +61,6 @@ const ViewCertification = () => {
     },
   })
 
-  const [isEditing, setIsEditing] = useState(false)
-  const [systemImage, setSystemImage] = useState(null)
-  const [documents, setDocuments] = useState([])
-  const [modalVisible, setModalVisible] = useState(false)
-  const [uploads, setUploads] = useState({})
-
   const documentTypes = ['security_protocols', 'data_flow_diagrams', 'system_architecture']
 
   const uploadedDocuments = Array.isArray(documents) ? documents.map((doc) => doc.type) : []
@@ -100,12 +72,19 @@ const ViewCertification = () => {
   const systemType = watch('system_type')
 
   useEffect(() => {
+    if (!isError && certificationSystem && certificationSystem.length > 0) {
+      console.log('Fetched Data:', certificationSystem)
+      setSystemCertification(certificationSystem) // Update the atom
+    }
+  }, [certificationSystem, isError, setSystemCertification, systemName])
+
+  useEffect(() => {
     if (data) {
       reset({
         system_name: data.system_name || '',
         version_number: data.version_number || '',
         type_of_application: data.type_of_application || '',
-        system_type: data.system_type || '',
+        system_type: data.system_source || '',
         vendor_name: data.vendor_name || '',
         vendor_phone_number: data.vendor_phone_number || '',
         vendor_email: data.vendor_email || '',
@@ -352,10 +331,6 @@ const ViewCertification = () => {
     }
   }, [])
 
-  const handleModalVisibile = () => {
-    setModalVisible(true)
-  }
-
   return (
     <div className="p-4  ">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
@@ -365,7 +340,7 @@ const ViewCertification = () => {
             <span className="text-[#B54708]">Pending</span>
           </CBadge>
           <div>
-            <h2 className="text-2xl font-semibold">HMIS</h2>
+            <h2 className="text-2xl font-semibold">{data.system_name}</h2>
             <p className="text-gray-600">
               Comprehensive information and documentation for the selected certification.
             </p>
@@ -465,6 +440,7 @@ const ViewCertification = () => {
           <Controller
             control={control}
             name="system_type"
+            defaultValue={data.system_type || ''}
             rules={{ required: true }}
             render={({ field }) => (
               <CFormSelect {...field} disabled={!isEditing}>
@@ -528,13 +504,14 @@ const ViewCertification = () => {
             {...register('phone', { required: true })}
             disabled={!isEditing}
           />
+
           {errors.phone && <span className="text-red-500 text-sm">This field is required</span>}
         </LabelInput>
 
         <LabelInput label="Website">
           <InputWithIcon
             icon={Link}
-            type="url"
+            type="text"
             placeholder="Enter website URL"
             {...register('website', { required: true })}
             disabled={!isEditing}

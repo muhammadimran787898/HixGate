@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Pendignbutton = () => {
+const PendingButton = () => {
   return (
     <div className="h-[21.85px] pl-[5.78px] pr-[7.71px] py-[1.93px] mix-blend-multiply bg-[#fff9eb] rounded-2xl !border border-[#facf58] justify-start items-center gap-[3.85px] inline-flex">
       <svg
@@ -20,4 +20,4 @@ const Pendignbutton = () => {
   )
 }
 
-export default Pendignbutton
+export default PendingButton
