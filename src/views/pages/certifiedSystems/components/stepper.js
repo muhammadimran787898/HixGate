@@ -26,6 +26,8 @@ const steps = [
   { id: 2, name: 'Uploading Documentation' },
 ]
 
+const requiredDocuments = ['System Architecture', 'Data Flow Diagrams', 'Security Protocols']
+
 const StepIndicator = () => {
   const methods = useForm({
     defaultValues: {
@@ -39,8 +41,10 @@ const StepIndicator = () => {
       vendor_phone_number: '',
       vendor_website: '',
       system_logo: '',
+      system_logo_preview: '',
     },
-    mode: 'onBlur',
+    mode: 'onChange',
+    reValidateMode: 'onChange',
   })
 
   const { handleSubmit, reset, watch, getValues } = methods
@@ -48,21 +52,46 @@ const StepIndicator = () => {
   const [uploadedDocuments, setUploadedDocuments] = useState([])
   const [showSuccessModal, setShowSuccessModal] = useState(false)
 
-  const { createCertificationSystem, isLoading, error } = useCertificationSystems()
-  const { uploadFile } = useFileUpload()
+  const {
+    createCertificationSystem,
+    isLoading: creatingSystemLoading,
+    error,
+  } = useCertificationSystems()
+  const { uploadMultipleFiles, loading: uploadingDocs } = useFileUpload()
   const navigate = useNavigate()
 
   const acknowledged = watch('acknowledgment_of_requirements')
+  const systemName = watch('system_name')
+  const typeOfApp = watch('type_of_application')
+  const systemSource = watch('system_source')
+  const systemLogo = watch('system_logo')
+
+  const showVendorFields =
+    systemSource === 'licensed software' || systemSource === 'Commercial software'
+  const vendorName = watch('vendor_name')
+  const vendorEmail = watch('vendor_email')
+  const vendorPhone = watch('vendor_phone_number')
+
+  const isValidVendorPhone = (phone) => {
+    const phoneRegex = /^\+254[0-9]{9}$/
+    return phoneRegex.test(phone)
+  }
+
+  const vendorFieldsComplete =
+    !showVendorFields || (vendorName && vendorEmail && isValidVendorPhone(vendorPhone))
+
+  const stepOneValid = systemName && typeOfApp && systemSource && systemLogo && vendorFieldsComplete
+
+  const allRequiredDocsUploaded = requiredDocuments.every((reqDoc) =>
+    uploadedDocuments.some((doc) => doc.document_type === reqDoc && doc.status === 'success'),
+  )
+
+  // local simulation
+  const anyDocUploading = uploadedDocuments.some((doc) => doc.status === 'uploading')
 
   const onSubmit = async (data) => {
     if (currentStep === steps.length - 1) {
-      // Validate required documents
-      const requiredDocumentTypes = [
-        'System Architecture',
-        'Data Flow Diagrams',
-        'Security Protocols',
-      ]
-      const missingDocuments = requiredDocumentTypes.filter(
+      const missingDocuments = requiredDocuments.filter(
         (type) =>
           !uploadedDocuments.some((doc) => doc.document_type === type && doc.status === 'success'),
       )
@@ -76,22 +105,18 @@ const StepIndicator = () => {
       }
 
       try {
-        const documentsToUpload = uploadedDocuments.filter(
-          (doc) => doc.file && doc.file instanceof File,
-        )
+        const documentsToUpload = uploadedDocuments
+          .filter((doc) => doc.file && doc.file instanceof File)
+          .map((doc) => ({
+            fileType: doc.document_type === 'Other' ? 'Other' : doc.document_type,
+            file: doc.file,
+          }))
 
-        const uploadPromises = documentsToUpload.map((doc) => {
-          const fileType = doc.document_type === 'Other' ? 'Other' : doc.document_type
-          return uploadFile(fileType, doc.file, () => {})
-        })
+        const uploadResults = await uploadMultipleFiles(documentsToUpload)
 
-        const uploadResults = await Promise.all(uploadPromises)
-
-        const updatedUploadedDocuments = uploadedDocuments.map((doc, index) => {
-          const uploadResult = documentsToUpload.includes(doc)
-            ? uploadResults[documentsToUpload.indexOf(doc)]
-            : null
-
+        const updatedUploadedDocuments = uploadedDocuments.map((doc) => {
+          const uploadResultIndex = documentsToUpload.findIndex((f) => f.file === doc.file)
+          const uploadResult = uploadResultIndex !== -1 ? uploadResults[uploadResultIndex] : null
           return uploadResult ? { ...doc, file_url: uploadResult.fileUrl } : doc
         })
 
@@ -99,8 +124,12 @@ const StepIndicator = () => {
 
         let systemLogoUrl = ''
         if (data.system_logo && data.system_logo instanceof File) {
-          const logoUploadResult = await uploadFile('system_logo', data.system_logo, () => {})
-          systemLogoUrl = logoUploadResult.fileUrl
+          const logoUploadResult = await uploadMultipleFiles([
+            { fileType: 'system_logo', file: data.system_logo },
+          ])
+          systemLogoUrl = logoUploadResult[0].fileUrl
+        } else if (typeof data.system_logo === 'string') {
+          systemLogoUrl = data.system_logo
         }
 
         const documentsArray = updatedUploadedDocuments.map((doc) => ({
@@ -112,7 +141,13 @@ const StepIndicator = () => {
 
         const finalValues = getValues()
 
-        const transformedData = {
+        const {
+          system_logo_preview,
+          data_flow_diagrams,
+          security_protocols,
+          system_architecture,
+          ...payload
+        } = {
           ...finalValues,
           acknowledgment_of_requirements: finalValues.acknowledgment_of_requirements ? '1' : '0',
           system_logo: systemLogoUrl,
@@ -120,12 +155,13 @@ const StepIndicator = () => {
           owned_by: getCookie('loggedInUserEmail'),
         }
 
-        await createCertificationSystem(transformedData)
+        await createCertificationSystem(payload)
         toastNotification('Certification system created successfully!', 'success')
+
         reset()
         setUploadedDocuments([])
         setCurrentStep(currentStep + 1)
-        setShowSuccessModal(true) // Show the success modal
+        setShowSuccessModal(true)
       } catch (err) {
         console.error('Failed to create certification system:', err)
         toastNotification('Failed to create certification system and uploading of files', 'error')
@@ -139,6 +175,22 @@ const StepIndicator = () => {
 
   const handleBack = () => {
     setCurrentStep((prev) => prev - 1)
+  }
+
+  const isNextDisabled = () => {
+    if (currentStep === 0 && !acknowledged) return true
+    if (currentStep === 1 && !stepOneValid) return true
+    return false
+  }
+
+  const isFinishDisabled = () => {
+    if (
+      currentStep === 2 &&
+      (!allRequiredDocsUploaded || anyDocUploading || uploadingDocs || creatingSystemLoading)
+    ) {
+      return true
+    }
+    return false
   }
 
   useEffect(() => {
@@ -174,17 +226,11 @@ const StepIndicator = () => {
               key={step.id}
               label={step.name}
               className="flex items-center justify-center !w-10 !h-10"
-              onClick={() => {
-                setCurrentStep(step.id)
-              }}
+              onClick={() => setCurrentStep(step.id)}
             />
           ))}
         </Stepper>
       </div>
-
-      {isLoading && (
-        <CSpinner size="sm" variant="grow" style={{ width: '1.5rem', height: '1.5rem' }} />
-      )}
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="p-2 mt-2 w-5/6 m-auto">
@@ -223,7 +269,7 @@ const StepIndicator = () => {
                 className="px-4"
                 onClick={handleNext}
                 style={{ backgroundColor: '#176BB1', border: '0px' }}
-                disabled={currentStep === 0 && !acknowledged}
+                disabled={isNextDisabled()}
               >
                 Next
               </CButton>
@@ -234,9 +280,9 @@ const StepIndicator = () => {
                 className="px-4 flex items-center justify-center"
                 type="submit"
                 style={{ backgroundColor: '#176BB1', border: '0px' }}
-                disabled={isLoading}
+                disabled={isFinishDisabled()}
               >
-                {isLoading && (
+                {(creatingSystemLoading || uploadingDocs) && (
                   <CSpinner
                     size="sm"
                     variant="grow"

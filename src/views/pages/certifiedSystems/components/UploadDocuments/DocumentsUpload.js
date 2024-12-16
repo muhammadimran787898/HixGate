@@ -1,10 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { CButton, CTable, CTableHead, CTableRow, CTableHeaderCell, CTableBody } from '@coreui/react'
+import {
+  CButton,
+  CTable,
+  CTableHead,
+  CTableRow,
+  CTableHeaderCell,
+  CTableBody,
+  CAlert,
+} from '@coreui/react'
 import { Plus } from 'lucide-react'
 import UploadedDocument from './UploadedDocument'
 import UploadDocumentModal from '../../UploadDocumentModal'
 import { toastNotification } from '@src/utils/ToastNotifications'
-import { cilCloudDownload } from '@coreui/icons'
+import { cilCloudDownload, cilX } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import { useFormContext } from 'react-hook-form'
 
@@ -189,16 +197,31 @@ const DocumentsUpload = ({ uploadedDocuments, setUploadedDocuments }) => {
         </CButton>
       </div>
 
-      <div className="bg-gray-100 p-4 rounded-md">
-        <h4 className="font-semibold mb-2">Required Documents</h4>
-        <ol className="list-decimal list-inside space-y-1">
-          {requiredDocuments.map((docType, index) => (
-            <li key={index} className="text-gray-700">
-              {docType} {`(One required)`}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <CAlert
+        color="danger"
+        variant="outline"
+        className="d-flex align-items-start gap-4 justify-items-center mb-2 position-relativ bg-[#fff7fd] "
+        // onClick={() => setShowInfoAlert(false)}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 17q.425 0 .713-.288T13 16v-4q0-.425-.288-.712T12 11t-.712.288T11 12v4q0 .425.288.713T12 17m0-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"
+          />
+        </svg>
+        <div className="fs-6 mx-1 ">
+          <h4 className="font-semibold mb-2">Required Documents</h4>
+          <ol className="list-decimal list-inside space-y-1">
+            {requiredDocuments.map((docType, index) => (
+              <li key={index} className="text-gray-700">
+                {docType}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </CAlert>
+
+      {/* <div className="bg-gray-100 p-4 rounded-md"></div> */}
 
       <div className="flex justify-end mt-4">
         <div className="text-center">

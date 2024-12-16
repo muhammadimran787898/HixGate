@@ -20,16 +20,14 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
   const {
     register,
     formState: { errors },
+    watch,
   } = useFormContext()
   const [checked, setchecked] = useState(false)
   const [showInfoAlert, setShowInfoAlert] = useState(true)
 
   // const { register, formState: { errors } } = useFormContext()
-  const watch = useWatch()
+  const acknowledged = watch('acknowledgment_of_requirements')
 
-  const handleCheckboxChange = () => {
-    setchecked((pre) => !pre)
-  }
   return (
     <>
       <div className="flex flex-col max-w-full m-auto">
@@ -159,9 +157,12 @@ const Requirementsandstandards = ({ setCurrentStep, currentStep }) => {
               <CFormCheck
                 className="w-4 h-4 bg-white text-[#176BB1] rounded border border-solid min-h-[16px]"
                 id="acknowledgment_of_requirements"
-                {...register('acknowledgment_of_requirements')}
+                checked={acknowledged}
+                {...register('acknowledgment_of_requirements', {
+                  required: true,
+                })}
                 style={{
-                  backgroundColor: checked ? '#176BB1' : '#cfd4dc',
+                  backgroundColor: acknowledged ? '#176BB1' : '#cfd4dc',
                   border: checked ? '1px solid #176BB1' : '1px solid #cfd4dc',
                 }}
               />

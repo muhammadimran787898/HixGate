@@ -73,9 +73,9 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
       return
     }
 
-    if (!description.trim()) {
-      setError('Please enter a description.')
-      toastNotification('Please enter a description.', 'error')
+    if (selectedDocumentType === 'Other' && !description.trim()) {
+      setError('Please enter a description for Other type.')
+      toastNotification('Please enter a description for Other type.', 'error')
       return
     }
 
@@ -84,6 +84,13 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
     }
 
     onClose()
+  }
+  const isSubmitDisabled = () => {
+    // If no document type or no file, disable
+    if (!selectedDocumentType || !selectedFile) return true
+    // If "Other" type selected, description must be entered
+    if (selectedDocumentType === 'Other' && !description.trim()) return true
+    return false
   }
 
   const handleFileSelected = (file) => {
@@ -139,14 +146,20 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
         )}
 
         <div className="mb-4">
-          <CFormLabel htmlFor="descriptionInput">Description</CFormLabel>
+          <CFormLabel htmlFor="descriptionInput">
+            Description{' '}
+            {selectedDocumentType === 'Other' && <span className="text-red-500">*</span>}
+          </CFormLabel>
           <CFormInput
             type="text"
             id="descriptionInput"
-            placeholder="Enter a brief description of the document"
+            placeholder={
+              selectedDocumentType === 'Other'
+                ? 'Enter a brief description of the document'
+                : 'Optional description'
+            }
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            required
           />
         </div>
 
@@ -167,7 +180,7 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
             color="primary"
             style={{ backgroundColor: '#176BB1', border: '0px' }}
             onClick={handleSubmit}
-            disabled={!selectedDocumentType || !selectedFile || !description.trim()}
+            disabled={isSubmitDisabled()}
           >
             Submit
           </CButton>
