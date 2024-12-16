@@ -1,4 +1,3 @@
-// src/components/BasicSystemInformation.jsx
 import React, { useState } from 'react'
 import { CButton, CFormSelect } from '@coreui/react'
 import { useFormContext } from 'react-hook-form'
@@ -13,25 +12,10 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
     formState: { errors },
     setValue,
   } = useFormContext()
-  const [image, setImage] = useState('')
-
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0]
-    if (file) {
-      // Create a preview URL
-      const previewURL = URL.createObjectURL(file)
-      setImage(previewURL)
-      setValue('system_logo', file)
-    }
-  }
-
-  const handleImageRemove = () => {
-    setImage('')
-    setValue('system_logo', null)
-  }
 
   const systemSource = watch('system_source')
-  const showVendorFields = systemSource === 'licensed software' || systemSource === 'Commercial'
+  const showVendorFields =
+    systemSource === 'licensed software' || systemSource === 'Commercial software'
 
   return (
     <div className="space-y-4">
@@ -40,12 +24,7 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
       </div>
 
       <div>
-        <ImageUpload
-          image={image}
-          handleImageUpload={handleImageUpload}
-          register={register}
-          handleImageRemove={handleImageRemove}
-        />
+        <ImageUpload register={register} setValue={setValue} />
       </div>
 
       <div className="flex flex-col w-full space-y-4">
@@ -68,14 +47,14 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
 
           <div>
             <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
-              Current version number <span className="text-red-500">*</span>
+              Current version number
             </label>
 
             <input
               type="text"
               placeholder="Current version number"
               className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
-              {...register('version_number', { required: 'Current version is required' })}
+              {...register('version_number')}
             />
 
             {errors.version_number && (
@@ -118,8 +97,8 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
             >
               <option value="">Select System Source</option>
               <option value="Custom software">Custom software</option>
-              <option value="Open Source Software">Open source Software</option>
-              <option value="Commercial Software">Commercial Software</option>
+              <option value="Open Source software">Open source Software</option>
+              <option value="Commercial software">Commercial Software</option>
               <option value="licensed software">Licensed Software</option>
             </CFormSelect>
 
@@ -170,16 +149,21 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
             </div>
 
             {/* Vendor Contact (Phone Number) */}
+
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
-                Vendor Phone Number <span className="text-red-500">*</span>
+                Vendor Contact (Phone Number) <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
-                placeholder="Enter Vendor Phone Number"
+                placeholder="+254..."
                 className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('vendor_phone_number', {
                   required: 'Vendor Phone Number is required',
+                  pattern: {
+                    value: /^\+254[0-9]{9}$/,
+                    message: 'Phone number must start with 07 and be 10 digits long',
+                  },
                 })}
               />
               {errors.vendor_phone_number && (
@@ -190,14 +174,13 @@ const BasicSysteminformation = ({ handleNext, handleBack }) => {
             {/* Vendor Website */}
             <div>
               <label className="block mb-2 text-md text-gray-600 dark:text-gray-600">
-                Vendor Website <span className="text-red-500">*</span>
+                Vendor Website
               </label>
               <input
                 type="url"
                 placeholder="Enter Vendor Website"
                 className="block w-full px-3 py-3 mt-2 text-black placeholder-gray-400 bg-white border border-gray-200 rounded-lg dark:placeholder-gray-400 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
                 {...register('vendor_website', {
-                  required: 'Vendor Website is required',
                   pattern: {
                     value: /^(https?:\/\/)?([\w\-])+\.{1}([a-zA-Z]{2,63})([\/\w\-.]*)*\/?$/,
                     message: 'Invalid URL',
