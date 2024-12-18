@@ -1,20 +1,30 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { CButton, CBadge, CFormInput, CFormSelect } from '@coreui/react'
+import { CButton, CBadge, CFormInput, CFormSelect, CSpinner } from '@coreui/react'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
-import { ArrowDownToLine, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
+import {
+  ArrowDownToLine,
+  Check,
+  Edit,
+  Link,
+  LucideCheckCheck,
+  Phone,
+  Plus,
+  RotateCw,
+  Trash2,
+} from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
 import CIcon from '@coreui/icons-react'
 import { cilWarning } from '@coreui/icons'
 import CertificationFeedback from './FeedBack/CertificationFeedback'
 import { useForm, Controller } from 'react-hook-form'
-import useFetchSystemsData from '@src/hooks/useFetchSystemsData'
 import { useCertificationSystems } from '@src/hooks/useCertificationSystems'
 import { useAtom } from 'jotai'
 import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
 import { LabelInput, InputWithIcon, getFileIcon } from './helper'
+import { FILE_SERVER_URL } from '@src/api/apiConfig'
 const { systemCertificationAtom } = AllsystemcertificationAtom
 
 const ViewCertification = () => {
@@ -23,10 +33,8 @@ const ViewCertification = () => {
   const [documents, setDocuments] = useState([])
   const [modalVisible, setModalVisible] = useState(false)
   const [uploads, setUploads] = useState({})
-  const { saveChanges } = useFetchSystemsData()
   const { systemName } = useParams()
 
-  // Access and set the Jotai atom
   const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
 
   const {
@@ -37,11 +45,7 @@ const ViewCertification = () => {
     updateCertificationSystem,
   } = useCertificationSystems()
 
-  // Find the specific certification data based on systemName
   const data = certifiedSystems.find((cert) => cert.name === systemName)
-
-  // Debugging: Log the data
-  console.log(certifiedSystems, systemName, data, 'data')
 
   const {
     register,
@@ -55,118 +59,173 @@ const ViewCertification = () => {
       system_name: '',
       version_number: '',
       type_of_application: '',
-      system_type: '',
+      system_source: '',
       vendor_name: '',
       vendor_phone_number: '',
       vendor_email: '',
-      phone: '',
-      website: '',
+      vendor_website: '',
       acknowledgment_of_requirements: false,
     },
   })
 
-  const documentTypes = ['security_protocols', 'data_flow_diagrams', 'system_architecture']
+  const mandatoryDocs = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
+  const uploadedDocuments = Array.isArray(documents)
+    ? documents.map((doc) => doc.document_type)
+    : []
+  const documentTypes = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
 
-  const uploadedDocuments = Array.isArray(documents) ? documents.map((doc) => doc.type) : []
   const availableDocumentTypes = documentTypes.filter((type) => !uploadedDocuments.includes(type))
-  const { uploadFile, deleteFile } = useFileUpload()
 
+  const allAvailableTypesForModal = [...availableDocumentTypes, 'Other']
+
+  const { uploadFile } = useFileUpload()
   const uploadTimers = useRef({})
 
-  const systemType = watch('system_type')
+  const systemSource = watch('system_source')
+  const systemNameVal = watch('system_name')
+  const typeOfApplicationVal = watch('type_of_application')
 
-  // Synchronize SWR data with Jotai atom
+  const vendorName = watch('vendor_name')
+  const vendorEmail = watch('vendor_email')
+  const vendorPhone = watch('vendor_phone_number')
+  const vendorWebsite = watch('vendor_website')
+
+  const showVendorFields =
+    systemSource === 'Commercial Software' || systemSource === 'Licensed Software'
+
+  const vendorFieldsComplete =
+    !showVendorFields ||
+    (vendorName &&
+      (systemSource !== 'Licensed Software' || vendorEmail) &&
+      vendorPhone &&
+      vendorWebsite)
+
+  const hasAllMandatoryDocs = mandatoryDocs.every((mDoc) =>
+    documents.some((doc) => doc.document_type === mDoc),
+  )
+
+  const canSave =
+    hasAllMandatoryDocs &&
+    vendorFieldsComplete &&
+    systemNameVal &&
+    typeOfApplicationVal &&
+    systemSource &&
+    (!showVendorFields ||
+      (vendorName && vendorPhone && (systemSource !== 'Licensed Software' || vendorEmail)))
+
+  const isApproved = data && data.docstatus === 1
+  const canEdit = !isApproved
+
   useEffect(() => {
     if (!isError && fetchedSystems && fetchedSystems.length > 0) {
-      console.log('Fetched Data:', fetchedSystems)
-      setCertifiedSystems(fetchedSystems) // Update the atom
+      setCertifiedSystems(fetchedSystems)
     }
   }, [fetchedSystems, isError, setCertifiedSystems])
 
-  // Populate form fields and state based on fetched data
   useEffect(() => {
     if (data) {
       reset({
         system_name: data.system_name || '',
         version_number: data.version_number || '',
         type_of_application: data.type_of_application || '',
-        system_type: data.system_source || '',
+        system_source: data.system_source || '',
         vendor_name: data.vendor_name || '',
         vendor_phone_number: data.vendor_phone_number || '',
         vendor_email: data.vendor_email || '',
-        phone: data.vendor_phone_number || '',
-        website: data.vendor_email || '', // Adjust if necessary
+        vendor_website: data.vendor_website || '',
         acknowledgment_of_requirements: data.acknowledgment_of_requirements || false,
-        // Add other fields as necessary
       })
+
       if (data.system_logo) {
         setSystemImage({
           file: null,
-          preview: data.system_logo, // Assuming this is a URL
+          preview: FILE_SERVER_URL + data.system_logo,
+          file_url: data.system_logo,
         })
       } else {
         setSystemImage(null)
       }
+
       if (Array.isArray(data.documents)) {
-        setDocuments(data.documents)
+        const mappedDocs = data.documents.map((doc) => ({
+          filename: doc.document_name,
+          document_type: doc.document_type,
+          fileUrl: doc.file_url,
+          size: 0,
+          description: doc.description || '',
+        }))
+        setDocuments(mappedDocs)
       } else {
         setDocuments([])
       }
     }
   }, [data, reset])
 
-  // Handle Image Change
-  const handleImageChange = (e) => {
+  const handleImageChange = async (e) => {
+    if (!isEditing || isApproved) return
     if (e.target.files && e.target.files[0]) {
-      const imageURL = URL.createObjectURL(e.target.files[0])
-      setSystemImage({
-        file: e.target.files[0],
-        preview: imageURL,
-      })
+      const file = e.target.files[0]
+      try {
+        const uploadedFile = await uploadFile('system_logo', file)
+        setSystemImage({
+          file: file,
+          preview: FILE_SERVER_URL + uploadedFile.fileUrl,
+          file_url: uploadedFile.fileUrl,
+        })
+        toastNotification(`System logo "${file.name}" uploaded successfully.`, 'success')
+      } catch (err) {
+        console.error(err)
+        toastNotification(`Failed to upload system logo.`, 'error')
+      }
     }
   }
 
-  // Handle Delete Document
-  const handleDeleteDocument = async (type, filename) => {
-    try {
-      await deleteFile(filename)
-
-      setDocuments((prevDocs) =>
-        prevDocs.filter((doc) => !(doc.type === type && doc.filename === filename)),
-      )
-      toastNotification('Document deleted successfully', 'success')
-    } catch (err) {
-      console.error(err)
-      toastNotification('Failed to delete the document', 'error')
-    }
+  const handleDeleteDocument = async (docType, filename) => {
+    if (isApproved) return
+    setDocuments((prevDocs) =>
+      prevDocs.filter((doc) => !(doc.document_type === docType && doc.filename === filename)),
+    )
+    toastNotification(`"${docType}" document removed.`, 'success')
   }
 
-  // Handle Form Submission
   const onSubmit = async (formData) => {
-    // Map formData to the required structure
+    const finalDocuments = documents.map((doc) => ({
+      document_name: doc.filename,
+      document_type: doc.document_type,
+      file_url: doc.fileUrl,
+      description: doc.description,
+    }))
+
     const payload = {
+      name: systemName,
       system_name: formData.system_name,
       version_number: formData.version_number,
       type_of_application: formData.type_of_application,
-      system_type: formData.system_type,
-      vendor_name: formData.system_type === 'Licensed Software' ? formData.vendor_name : '',
+      system_source: formData.system_source,
+      vendor_name:
+        formData.system_source === 'Commercial Software' ||
+        formData.system_source === 'Licensed Software'
+          ? formData.vendor_name
+          : '',
       vendor_phone_number:
-        formData.system_type === 'Licensed Software' ? formData.vendor_phone_number : '',
-      vendor_email: formData.system_type === 'Licensed Software' ? formData.vendor_email : '',
-      phone: formData.phone,
-      website: formData.website,
+        formData.system_source === 'Commercial Software' ||
+        formData.system_source === 'Licensed Software'
+          ? formData.vendor_phone_number
+          : '',
+      vendor_email: formData.system_source === 'Licensed Software' ? formData.vendor_email : '',
+      vendor_website:
+        formData.system_source === 'Commercial Software' ||
+        formData.system_source === 'Licensed Software'
+          ? formData.vendor_website
+          : '',
       acknowledgment_of_requirements: formData.acknowledgment_of_requirements ? 1 : 0,
-      // Add other fields as necessary
-      documents: JSON.stringify(documents),
-      systemImage: systemImage ? systemImage.file : null,
+      system_logo: systemImage && systemImage.file_url ? systemImage.file_url : data.system_logo,
+      documents: finalDocuments,
     }
 
-    console.log(formData, 'formdata')
-
     try {
-      await saveChanges(payload)
-      updateCertificationSystem(systemName, payload)
-      toastNotification('Form submitted successfully', 'success')
+      await updateCertificationSystem(payload, systemName)
+      // toastNotification('Form submitted successfully', 'success')
       setIsEditing(false)
     } catch (err) {
       console.error(err)
@@ -174,10 +233,13 @@ const ViewCertification = () => {
     }
   }
 
-  // Handle Modal Upload
-  const handleModalUpload = (type, file) => {
-    if (uploads[type] || documents.find((doc) => doc.type === type)) {
-      toastNotification(`A file for "${type}" is already being uploaded or exists.`, 'warning')
+  const handleModalUpload = (docType, file, description) => {
+    if (!isEditing || isApproved) return
+    if (
+      docType !== 'Other' &&
+      (uploads[docType] || documents.find((doc) => doc.document_type === docType))
+    ) {
+      toastNotification(`A file for "${docType}" already exists.`, 'warning')
       return
     }
 
@@ -186,10 +248,11 @@ const ViewCertification = () => {
       progress: 0,
       status: 'uploading',
       error: null,
-      type: type,
+      document_type: docType,
+      description: description || '',
     }
 
-    setUploads((prevUploads) => ({ ...prevUploads, [type]: newUpload }))
+    setUploads((prevUploads) => ({ ...prevUploads, [docType]: newUpload }))
 
     const progressStep = 5
     const progressInterval = 100
@@ -202,29 +265,25 @@ const ViewCertification = () => {
         currentProgress = targetInitialProgress
         setUploads((prevUploads) => ({
           ...prevUploads,
-          [type]: { ...prevUploads[type], progress: currentProgress },
+          [docType]: { ...prevUploads[docType], progress: currentProgress },
         }))
-        clearInterval(uploadTimers.current[type])
-        delete uploadTimers.current[type]
-        performUpload(type, file)
+        clearInterval(uploadTimers.current[docType])
+        delete uploadTimers.current[docType]
+        performUpload(docType, file, description)
       } else {
         setUploads((prevUploads) => ({
           ...prevUploads,
-          [type]: { ...prevUploads[type], progress: currentProgress },
+          [docType]: { ...prevUploads[docType], progress: currentProgress },
         }))
       }
     }, progressInterval)
 
-    uploadTimers.current[type] = initialTimer
+    uploadTimers.current[docType] = initialTimer
   }
 
-  // Perform Upload
-  const performUpload = async (type, file) => {
+  const performUpload = async (docType, file, description) => {
     try {
-      const uploadedFile = await uploadFile('documentation', 'HMIS', type, file, (progress) => {
-        // Handle progress if needed
-      })
-
+      const uploadedFile = await uploadFile(docType, file)
       const progressStep = 5
       const progressInterval = 100
       let currentProgress = 50
@@ -235,27 +294,33 @@ const ViewCertification = () => {
           currentProgress = 100
           setDocuments((prevDocs) => [
             ...prevDocs,
-            { ...uploadedFile, filename: file.name, type: type },
+            {
+              filename: file.name,
+              document_type: docType,
+              fileUrl: uploadedFile.fileUrl,
+              size: file.size,
+              description: description || '',
+            },
           ])
           toastNotification(`File "${file.name}" uploaded successfully.`, 'success')
 
           setUploads((prevUploads) => {
             const updatedUploads = { ...prevUploads }
-            delete updatedUploads[type]
+            delete updatedUploads[docType]
             return updatedUploads
           })
 
-          clearInterval(uploadTimers.current[type])
-          delete uploadTimers.current[type]
+          clearInterval(uploadTimers.current[docType])
+          delete uploadTimers.current[docType]
         } else {
           setUploads((prevUploads) => ({
             ...prevUploads,
-            [type]: { ...prevUploads[type], progress: currentProgress },
+            [docType]: { ...prevUploads[docType], progress: currentProgress },
           }))
         }
       }, progressInterval)
 
-      uploadTimers.current[type] = successTimer
+      uploadTimers.current[docType] = successTimer
     } catch (error) {
       console.error(error)
       const progressStep = 5
@@ -268,37 +333,37 @@ const ViewCertification = () => {
           currentProgress = 0
           setUploads((prevUploads) => ({
             ...prevUploads,
-            [type]: {
-              ...prevUploads[type],
+            [docType]: {
+              ...prevUploads[docType],
               progress: currentProgress,
               status: 'failed',
               error: error.message,
             },
           }))
-          clearInterval(uploadTimers.current[type])
-          delete uploadTimers.current[type]
+          clearInterval(uploadTimers.current[docType])
+          delete uploadTimers.current[docType]
         } else {
           setUploads((prevUploads) => ({
             ...prevUploads,
-            [type]: { ...prevUploads[type], progress: currentProgress },
+            [docType]: { ...prevUploads[docType], progress: currentProgress },
           }))
         }
       }, progressInterval)
 
-      uploadTimers.current[type] = failureTimer
+      uploadTimers.current[docType] = failureTimer
 
       toastNotification(`Failed to upload file "${file.name}".`, 'error')
     }
   }
 
-  // Handle Retry Upload
-  const handleRetryUpload = (type) => {
-    const upload = uploads[type]
+  const handleRetryUpload = (docType) => {
+    if (!isEditing || isApproved) return
+    const upload = uploads[docType]
     if (!upload) return
 
     const resetUpload = { ...upload, progress: 0, status: 'uploading', error: null }
 
-    setUploads((prevUploads) => ({ ...prevUploads, [type]: resetUpload }))
+    setUploads((prevUploads) => ({ ...prevUploads, [docType]: resetUpload }))
 
     const progressStep = 5
     const progressInterval = 100
@@ -311,35 +376,36 @@ const ViewCertification = () => {
         currentProgress = targetInitialProgress
         setUploads((prevUploads) => ({
           ...prevUploads,
-          [type]: { ...prevUploads[type], progress: currentProgress },
+          [docType]: { ...prevUploads[docType], progress: currentProgress },
         }))
-        clearInterval(uploadTimers.current[type])
-        delete uploadTimers.current[type]
-        performUpload(type, upload.file)
+        clearInterval(uploadTimers.current[docType])
+        delete uploadTimers.current[docType]
+        performUpload(docType, upload.file, upload.description)
       } else {
         setUploads((prevUploads) => ({
           ...prevUploads,
-          [type]: { ...prevUploads[type], progress: currentProgress },
+          [docType]: { ...prevUploads[docType], progress: currentProgress },
         }))
       }
     }, progressInterval)
 
-    uploadTimers.current[type] = initialTimer
+    uploadTimers.current[docType] = initialTimer
   }
 
-  const handleCancelUpload = (type) => {
-    if (uploadTimers.current[type]) {
-      clearInterval(uploadTimers.current[type])
-      delete uploadTimers.current[type]
+  const handleCancelUpload = (docType) => {
+    if (!isEditing || isApproved) return
+    if (uploadTimers.current[docType]) {
+      clearInterval(uploadTimers.current[docType])
+      delete uploadTimers.current[docType]
     }
 
     setUploads((prevUploads) => {
       const updatedUploads = { ...prevUploads }
-      delete updatedUploads[type]
+      delete updatedUploads[docType]
       return updatedUploads
     })
 
-    toastNotification(`Upload for "${type}" has been canceled.`, 'info')
+    toastNotification(`Upload for "${docType}" has been canceled.`, 'info')
   }
 
   useEffect(() => {
@@ -349,73 +415,109 @@ const ViewCertification = () => {
   }, [])
 
   const handleEditToggle = () => {
+    if (!canEdit) return
     if (isEditing) {
-      // Cancel editing
       setIsEditing(false)
-      reset()
-      if (data.system_logo) {
-        setSystemImage({
-          file: null,
-          preview: data.system_logo,
+      if (data) {
+        reset({
+          system_name: data.system_name || '',
+          version_number: data.version_number || '',
+          type_of_application: data.type_of_application || '',
+          system_source: data.system_source || '',
+          vendor_name: data.vendor_name || '',
+          vendor_phone_number: data.vendor_phone_number || '',
+          vendor_email: data.vendor_email || '',
+          vendor_website: data.vendor_website || '',
+          acknowledgment_of_requirements: data.acknowledgment_of_requirements || false,
         })
-      } else {
-        setSystemImage(null)
+
+        if (data.system_logo) {
+          setSystemImage({
+            file: null,
+            preview: FILE_SERVER_URL + data.system_logo,
+            file_url: data.system_logo,
+          })
+        } else {
+          setSystemImage(null)
+        }
+
+        if (Array.isArray(data.documents)) {
+          const mappedDocs = data.documents.map((doc) => ({
+            filename: doc.document_name,
+            document_type: doc.document_type,
+            fileUrl: doc.file_url,
+            size: 0,
+            description: doc.description || '',
+          }))
+          setDocuments(mappedDocs)
+        } else {
+          setDocuments([])
+        }
       }
-      setDocuments(data.documents || [])
       setUploads({})
     } else {
       setIsEditing(true)
     }
   }
 
-  if (isLoading) {
-    return <div>Loading certification systems...</div>
-  }
-
-  if (isError) {
-    return <div>Error loading certification systems.</div>
-  }
-
-  if (!data) {
-    return <div>Certification system not found.</div>
+  let badgeContent, badgeStyle, badgeTextColor
+  if (data && data.docstatus === 1) {
+    badgeContent = 'Approved'
+    badgeStyle = 'bg-green-100 border border-green-300 text-green-800'
+    badgeTextColor = 'text-green-800'
+  } else {
+    badgeContent = 'Pending'
+    badgeStyle = 'bg-[#FFFAEB] border border-[#FEDF89]'
+    badgeTextColor = 'text-[#B54708]'
   }
 
   return (
-    <div className="p-4">
-      {/* Header Section */}
+    <div className="relative p-4">
+      {isLoading && (
+        <div className="absolute inset-0 bg-white bg-opacity-50 flex justify-center items-center z-50">
+          <CSpinner color="primary" />
+        </div>
+      )}
+
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
         <div className="flex flex-col space-x-2">
-          <CBadge className="flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit bg-[#FFFAEB] border border-[#FEDF89] rounded-[15px]">
-            <img src={ClockSvgIcon} alt="Pending" />
-            <span className="text-[#B54708]">Pending</span>
+          <CBadge
+            className={`flex items-center space-x-1 px-2 py-1 text-sm whitespace-nowrap w-fit rounded-[15px] ${badgeStyle}`}
+          >
+            {data && data.docstatus === 1 ? <Check /> : <img src={ClockSvgIcon} alt="Pending" />}
+            <span className={badgeTextColor}>{badgeContent}</span>
           </CBadge>
           <div>
-            <h2 className="text-2xl font-semibold">{data.system_name}</h2>
+            <h2 className="text-2xl font-semibold">{data?.system_name}</h2>
             <p className="text-gray-600">
               Comprehensive information and documentation for the selected certification.
             </p>
           </div>
         </div>
-        <CButton className="mt-4 md:mt-0 flex items-center border" onClick={handleEditToggle}>
-          {isEditing ? (
-            <>
-              <span className="ml-2">Cancel</span>
-            </>
-          ) : (
-            <>
-              <Edit size={18} />
-              <span className="ml-2">Edit Details</span>
-            </>
-          )}
-        </CButton>
+        {!isApproved && (
+          <CButton className="mt-4 md:mt-0 flex items-center border" onClick={handleEditToggle}>
+            {isEditing ? (
+              <>
+                <span className="ml-2">Cancel</span>
+              </>
+            ) : (
+              <>
+                <Edit size={18} />
+                <span className="ml-2">Edit Details</span>
+              </>
+            )}
+          </CButton>
+        )}
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <LabelInput label="System Name">
           <div className="flex flex-col">
             <div
-              className={`flex flex-col cursor-pointer ${!isEditing ? 'pointer-events-none' : ''}`}
-              onClick={() => isEditing && document.getElementById('imageUpload').click()}
+              className={`flex flex-col cursor-pointer ${!isEditing || isApproved ? 'pointer-events-none' : ''}`}
+              onClick={() =>
+                isEditing && !isApproved && document.getElementById('imageUpload').click()
+              }
             >
               <div className="mb-2">
                 {systemImage && systemImage.preview ? (
@@ -436,15 +538,15 @@ const ViewCertification = () => {
                 accept="image/*"
                 onChange={handleImageChange}
                 className="hidden"
-                disabled={!isEditing}
+                disabled={!isEditing || isApproved}
               />
             </div>
 
             <CFormInput
               type="text"
-              placeholder="Name of System"
+              placeholder="Enter System Name"
               {...register('system_name', { required: true })}
-              disabled={!isEditing}
+              disabled={!isEditing || isApproved}
               className="mt-2"
             />
             {errors.system_name && (
@@ -452,137 +554,148 @@ const ViewCertification = () => {
             )}
           </div>
         </LabelInput>
+
         <hr className="my-4 border-gray-500" />
 
-        <LabelInput label="System Source">
-          <CFormInput
-            type="text"
-            placeholder="Enter system source"
-            {...register('type_of_application', { required: true })}
-            disabled={!isEditing}
+        <LabelInput label="System Type">
+          <Controller
+            control={control}
+            name="type_of_application"
+            defaultValue=""
+            rules={{ required: true }}
+            render={({ field }) => (
+              <CFormSelect {...field} disabled={!isEditing || isApproved}>
+                <option value="">Select System Type</option>
+                <option value="Hospital Management Information System (HMIS)">
+                  Hospital Management Information System (HMIS)
+                </option>
+              </CFormSelect>
+            )}
           />
           {errors.type_of_application && (
             <span className="text-red-500 text-sm">This field is required</span>
           )}
         </LabelInput>
 
-        <LabelInput label="System Type">
+        <LabelInput label="System Source">
           <Controller
             control={control}
-            name="system_type"
-            defaultValue={data.system_source || ''}
+            name="system_source"
+            defaultValue=""
             rules={{ required: true }}
             render={({ field }) => (
-              <CFormSelect {...field} disabled={!isEditing}>
-                <option value="">Select System Type</option>
-                <option value="Licensed Software">Licensed Software</option>
-                <option value="Open Source Software">Open Source Software</option>
+              <CFormSelect {...field} disabled={!isEditing || isApproved}>
+                <option value="">Select System Source</option>
                 <option value="Custom Software">Custom Software</option>
+                <option value="Open Source Software">Open Source Software</option>
+                <option value="Commercial Software">Commercial Software</option>
+                <option value="Licensed Software">Licensed Software</option>
               </CFormSelect>
             )}
           />
-          {errors.system_type && (
+          {errors.system_source && (
             <span className="text-red-500 text-sm">This field is required</span>
           )}
         </LabelInput>
 
-        {/* Conditional Fields Based on System Type */}
-        {systemType === 'Licensed Software' && (
+        {showVendorFields && (
           <>
             <LabelInput label="Vendor Name">
               <CFormInput
                 type="text"
-                placeholder="Enter vendor name"
+                placeholder="Enter Vendor Name"
                 {...register('vendor_name', { required: true })}
-                disabled={!isEditing}
+                disabled={!isEditing || isApproved}
               />
               {errors.vendor_name && (
                 <span className="text-red-500 text-sm">This field is required</span>
               )}
             </LabelInput>
 
-            <LabelInput label="Vendor Contact Information">
-              <CFormInput
-                type="text"
-                placeholder="Enter vendor contact information"
-                {...register('vendor_phone_number', { required: true })}
-                disabled={!isEditing}
+            {systemSource === 'Licensed Software' && (
+              <LabelInput label="Vendor Email">
+                <CFormInput
+                  type="email"
+                  placeholder="Enter Vendor Email"
+                  {...register('vendor_email', { required: true })}
+                  disabled={!isEditing || isApproved}
+                />
+                {errors.vendor_email && (
+                  <span className="text-red-500 text-sm">This field is required</span>
+                )}
+              </LabelInput>
+            )}
+
+            <LabelInput label="Vendor Contact (Phone Number)">
+              <InputWithIcon
+                icon={Phone}
+                type="tel"
+                placeholder="Enter vendor phone number"
+                {...register('vendor_phone_number', {
+                  required: true,
+                  pattern: {
+                    value: /^\+254[0-9]{9}$/,
+                    message: 'Phone number must start with +254 and be followed by 9 digits',
+                  },
+                })}
+                disabled={!isEditing || isApproved}
               />
               {errors.vendor_phone_number && (
-                <span className="text-red-500 text-sm">This field is required</span>
+                <span className="text-red-500 text-sm">{errors.vendor_phone_number.message}</span>
               )}
             </LabelInput>
 
-            <LabelInput label="Vendor Email">
-              <CFormInput
-                type="email"
-                placeholder="Enter vendor email"
-                {...register('vendor_email', { required: true })}
-                disabled={!isEditing}
+            <LabelInput label="Vendor Website">
+              <InputWithIcon
+                icon={Link}
+                type="url"
+                placeholder="Enter Vendor Website"
+                {...register('vendor_website', {
+                  required: false,
+                  pattern: {
+                    value:
+                      /(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z]{2,}(\.[a-zA-Z]{2,})(\.[a-zA-Z]{2,})?\/[a-zA-Z0-9]{2,}|((https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z]{2,}(\.[a-zA-Z]{2,})(\.[a-zA-Z]{2,})?)|(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z0-9]{2,}\.[a-zA-Z0-9]{2,}\.[a-zA-Z0-9]{2,}(\.[a-zA-Z0-9]{2,})?/g,
+                    message: 'Invalid website url',
+                  },
+                })}
+                disabled={!isEditing || isApproved}
               />
-              {errors.vendor_email && (
-                <span className="text-red-500 text-sm">This field is required</span>
+              {errors.vendor_website && (
+                <span className="text-red-500 text-sm">{errors.vendor_website.message}</span>
               )}
             </LabelInput>
           </>
         )}
 
-        {/* Phone Field */}
-        <LabelInput label="Phone">
-          <InputWithIcon
-            icon={Phone}
-            type="tel"
-            placeholder="Enter phone number"
-            {...register('phone', { required: true })}
-            disabled={!isEditing}
-          />
-
-          {errors.phone && <span className="text-red-500 text-sm">This field is required</span>}
-        </LabelInput>
-
-        {/* Website Field */}
-        <LabelInput label="Website">
-          <InputWithIcon
-            icon={Link}
-            type="text"
-            placeholder="Enter website URL"
-            {...register('website', { required: true })}
-            disabled={!isEditing}
-          />
-          {errors.website && <span className="text-red-500 text-sm">This field is required</span>}
-        </LabelInput>
-
-        {/* Documentation Upload Section */}
         <div className="mt-8">
           <LabelInput label="Documentation">
             <div className="text-center">
-              <CButton
-                color="primary"
-                onClick={() => setModalVisible(true)}
-                className="flex items-center"
-                style={{ backgroundColor: '#176BB1', border: '0px' }}
-                disabled={availableDocumentTypes.length === 0 || !isEditing}
-              >
-                <Plus className="mr-2" /> Upload Document
-              </CButton>
+              {!isApproved && (
+                <CButton
+                  color="primary"
+                  onClick={() => setModalVisible(true)}
+                  className="flex items-center"
+                  style={{ backgroundColor: '#176BB1', border: '0px' }}
+                  disabled={!isEditing || allAvailableTypesForModal.length === 0}
+                >
+                  <Plus className="mr-2" /> Upload Document
+                </CButton>
+              )}
             </div>
 
-            {/* Ongoing documents uploading */}
             {Object.keys(uploads).length > 0 && (
               <div className="mt-4 flex flex-col space-y-4">
-                {Object.entries(uploads).map(([type, upload]) => (
-                  <div key={type} className="flex flex-col w-full">
+                {Object.entries(uploads).map(([docType, upload]) => (
+                  <div key={docType} className="flex flex-col w-full">
                     <div className="flex items-center p-4 bg-white rounded-xl border border-gray-200 relative group">
                       <div className="flex items-center gap-3 w-full">
                         {getFileIcon(upload.file.name)}
 
                         <div className="flex flex-col flex-1">
                           <div className="text-sm font-medium text-slate-700">
-                            {upload.file.name}
+                            {upload.document_type}
                           </div>
-                          <div className="text-xs text-slate-600">
-                            {(upload.file.size / 1024).toFixed(2)} KB
-                          </div>
+                          <div className="text-xs text-slate-600">{upload.file.name}</div>
                           <div className="flex items-center mt-1 w-full">
                             <div className="flex flex-1 h-2 bg-gray-200 rounded">
                               <div
@@ -606,29 +719,13 @@ const ViewCertification = () => {
                       </div>
 
                       <div className="flex space-x-2">
-                        {upload.status === 'success' && (
-                          <>
-                            <CButton
-                              size="sm"
-                              onClick={() => window.open(upload.fileUrl, '_blank')}
-                            >
-                              <ArrowDownToLine className="mr-1" />
-                            </CButton>
-                            <CButton
-                              size="sm"
-                              onClick={() => handleDeleteDocument(upload.type, upload.file.name)}
-                            >
-                              <Trash2 size={'sm'} className="mr-1" />
-                            </CButton>
-                          </>
-                        )}
-                        {upload.status === 'uploading' && (
-                          <CButton size="sm" onClick={() => handleCancelUpload(type)}>
+                        {upload.status === 'uploading' && !isApproved && (
+                          <CButton size="sm" onClick={() => handleCancelUpload(docType)}>
                             Cancel
                           </CButton>
                         )}
-                        {upload.status === 'failed' && (
-                          <CButton size="sm" onClick={() => handleRetryUpload(type)}>
+                        {upload.status === 'failed' && !isApproved && (
+                          <CButton size="sm" onClick={() => handleRetryUpload(docType)}>
                             <RotateCw />
                           </CButton>
                         )}
@@ -638,76 +735,71 @@ const ViewCertification = () => {
                 ))}
               </div>
             )}
-            {/* Uploaded documents */}
+
             {Array.isArray(documents) && documents.length > 0 && (
               <div className="mt-4 flex flex-col space-y-4">
-                {documents.length > 0 &&
-                  documents !== undefined &&
-                  documents.map((doc, index) => (
-                    <div key={index} className="flex flex-col w-full">
-                      <div className="flex items-center p-4 bg-white rounded-xl border border-gray-200 relative group">
-                        <div className="flex items-center gap-3 w-full">
-                          {getFileIcon(doc.filename)}
+                {documents.map((doc, index) => (
+                  <div key={index} className="flex flex-col w-full">
+                    <div className="flex items-center p-4 bg-white rounded-xl border border-gray-200 relative group">
+                      <div className="flex items-center gap-3 w-full">
+                        {getFileIcon(doc.filename)}
 
-                          <div className="flex flex-col flex-1">
-                            <div className="text-sm font-medium text-slate-700">
-                              <a
-                                href={doc.fileUrl}
-                                download
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-blue-600 hover:underline"
-                              >
-                                {doc.filename}
-                              </a>
-                            </div>
-                            <div className="text-xs text-slate-600">
-                              {(doc.size / 1024).toFixed(2)} KB
-                            </div>
+                        <div className="flex flex-col flex-1">
+                          <div className="text-sm font-medium text-slate-700">
+                            {doc.document_type}
                           </div>
+                          <div className="text-xs font-medium text-slate-700">{doc.filename}</div>
                         </div>
+                      </div>
 
-                        <div className="flex space-x-2">
-                          <CButton size="sm" onClick={() => window.open(doc.fileUrl, '_blank')}>
-                            <ArrowDownToLine className="mr-1" />
-                          </CButton>
+                      <div className="flex space-x-2">
+                        <CButton
+                          size="sm"
+                          onClick={() => window.open(FILE_SERVER_URL + doc.fileUrl, '_blank')}
+                        >
+                          <ArrowDownToLine className="mr-1" />
+                        </CButton>
+                        {!isApproved && (
                           <CButton
                             size="sm"
-                            onClick={() => handleDeleteDocument(doc.type, doc.filename)}
-                            disabled={!isEditing}
+                            onClick={() => handleDeleteDocument(doc.document_type, doc.filename)}
+                            disabled={!isEditing || isApproved}
                           >
                             <Trash2 className="mr-1" />
                           </CButton>
-                        </div>
+                        )}
                       </div>
                     </div>
-                  ))}
+                  </div>
+                ))}
               </div>
             )}
           </LabelInput>
         </div>
 
-        {/* Upload Document Modal */}
-        <UploadDocumentModal
-          visible={modalVisible}
-          onClose={() => setModalVisible(false)}
-          availableSystems={availableDocumentTypes}
-          onUpload={handleModalUpload}
-        />
+        {!isApproved && (
+          <UploadDocumentModal
+            visible={modalVisible}
+            onClose={() => setModalVisible(false)}
+            availableDocumentTypes={allAvailableTypesForModal}
+            onUpload={handleModalUpload}
+          />
+        )}
 
-        {/* Save Changes Button */}
-        <div className="flex justify-end mt-6">
-          {isEditing && (
+        {!isApproved && isEditing && (
+          <div className="flex justify-end mt-6">
             <div className="text-white">
               <button
                 type="submit"
-                className="px-2 py-2 bg-[#176BB1] rounded border-1 border-[#176BB1] hover:bg-white hover:text-[#176BB1] transition-all duration-300 ease-in-out"
+                className="px-4 py-2 bg-[#176BB1] rounded border border-[#176BB1] hover:bg-white hover:text-[#176BB1] transition-all duration-300 ease-in-out flex items-center"
+                disabled={!canSave || isLoading}
               >
+                {isLoading && <CSpinner size="sm" color="white" className="mr-2" />}
                 Save Changes
               </button>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </form>
 
       <hr className="my-2" />

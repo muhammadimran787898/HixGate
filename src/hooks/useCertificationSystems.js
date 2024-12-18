@@ -29,8 +29,8 @@ export const useCertificationSystems = () => {
     error: swrError,
     isValidating,
   } = useSWR('certifiedSystems', fetcher, {
-    revalidateOnFocus: true,
-    revalidateOnReconnect: true,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
     refreshInterval: 0,
   })
 

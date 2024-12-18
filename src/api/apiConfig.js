@@ -1,5 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_PROD_PROXY_BASE_URL
 const FRAPPE_BASE_URL = import.meta.env.VITE_FRAPPE_SERVER_BASE_URL
+const FILE_SERVER_URL = 'https://afyalink-test.dha.go.ke'
 
 const ENDPOINTS = {
   HIE_CLIENT: `${API_BASE_URL}/hiecastle-direct`,
@@ -62,4 +63,4 @@ const ENDPOINTS = {
   RESET_PASSWORD_DIRECT: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
 }
 
-export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
+export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS, FILE_SERVER_URL }
