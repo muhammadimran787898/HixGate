@@ -3,17 +3,7 @@ import { CButton, CBadge, CFormInput, CFormSelect, CSpinner } from '@coreui/reac
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
-import {
-  ArrowDownToLine,
-  Check,
-  Edit,
-  Link,
-  LucideCheckCheck,
-  Phone,
-  Plus,
-  RotateCw,
-  Trash2,
-} from 'lucide-react'
+import { ArrowDownToLine, Check, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
 import CIcon from '@coreui/icons-react'
@@ -27,21 +17,24 @@ import { LabelInput, InputWithIcon, getFileIcon } from './helper'
 import { FILE_SERVER_URL } from '@src/api/apiConfig'
 const { systemCertificationAtom } = AllsystemcertificationAtom
 
+// Single array for mandatory documents
+const docTypes = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
+
 const ViewCertification = () => {
   const [isEditing, setIsEditing] = useState(false)
   const [systemImage, setSystemImage] = useState(null)
   const [documents, setDocuments] = useState([])
   const [modalVisible, setModalVisible] = useState(false)
   const [uploads, setUploads] = useState({})
-  const { systemName } = useParams()
+  const [isSaving, setIsSaving] = useState(false) // For showing spinner on save
 
+  const { systemName } = useParams()
   const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
 
   const {
     certifiedSystems: fetchedSystems,
     isLoading,
     isError,
-    fetchAllCertifiedSystems,
     updateCertificationSystem,
   } = useCertificationSystems()
 
@@ -68,23 +61,20 @@ const ViewCertification = () => {
     },
   })
 
-  const mandatoryDocs = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
+  // Track a counter for temporary idx for newly added docs
+  const [tempIdxCounter, setTempIdxCounter] = useState(-1)
+
   const uploadedDocuments = Array.isArray(documents)
     ? documents.map((doc) => doc.document_type)
     : []
-  const documentTypes = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
+  const availableDocumentTypes = docTypes.filter((type) => !uploadedDocuments.includes(type))
 
-  const availableDocumentTypes = documentTypes.filter((type) => !uploadedDocuments.includes(type))
-
-  const allAvailableTypesForModal = [...availableDocumentTypes, 'Other']
-
-  const { uploadFile } = useFileUpload()
+  const { uploadMultipleFiles } = useFileUpload()
   const uploadTimers = useRef({})
 
   const systemSource = watch('system_source')
   const systemNameVal = watch('system_name')
   const typeOfApplicationVal = watch('type_of_application')
-
   const vendorName = watch('vendor_name')
   const vendorEmail = watch('vendor_email')
   const vendorPhone = watch('vendor_phone_number')
@@ -93,14 +83,9 @@ const ViewCertification = () => {
   const showVendorFields =
     systemSource === 'Commercial Software' || systemSource === 'Licensed Software'
 
-  const vendorFieldsComplete =
-    !showVendorFields ||
-    (vendorName &&
-      (systemSource !== 'Licensed Software' || vendorEmail) &&
-      vendorPhone &&
-      vendorWebsite)
+  const vendorFieldsComplete = !showVendorFields || (showVendorFields && vendorName && vendorPhone)
 
-  const hasAllMandatoryDocs = mandatoryDocs.every((mDoc) =>
+  const hasAllMandatoryDocs = docTypes.every((mDoc) =>
     documents.some((doc) => doc.document_type === mDoc),
   )
 
@@ -110,8 +95,7 @@ const ViewCertification = () => {
     systemNameVal &&
     typeOfApplicationVal &&
     systemSource &&
-    (!showVendorFields ||
-      (vendorName && vendorPhone && (systemSource !== 'Licensed Software' || vendorEmail)))
+    (!showVendorFields || (vendorName && vendorPhone && vendorEmail))
 
   const isApproved = data && data.docstatus === 1
   const canEdit = !isApproved
@@ -151,6 +135,7 @@ const ViewCertification = () => {
           filename: doc.document_name,
           document_type: doc.document_type,
           fileUrl: doc.file_url,
+          idx: doc.idx, // store idx from backend
           size: 0,
           description: doc.description || '',
         }))
@@ -161,75 +146,105 @@ const ViewCertification = () => {
     }
   }, [data, reset])
 
-  const handleImageChange = async (e) => {
+  const handleImageChange = (e) => {
     if (!isEditing || isApproved) return
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0]
-      try {
-        const uploadedFile = await uploadFile('system_logo', file)
-        setSystemImage({
-          file: file,
-          preview: FILE_SERVER_URL + uploadedFile.fileUrl,
-          file_url: uploadedFile.fileUrl,
-        })
-        toastNotification(`System logo "${file.name}" uploaded successfully.`, 'success')
-      } catch (err) {
-        console.error(err)
-        toastNotification(`Failed to upload system logo.`, 'error')
-      }
+      const imageURL = URL.createObjectURL(file)
+      setSystemImage({
+        file: file,
+        preview: imageURL,
+        file_url: null,
+      })
+      toastNotification(`System logo "${file.name}" selected. Will upload on save.`, 'info')
     }
   }
 
-  const handleDeleteDocument = async (docType, filename) => {
+  // identify doc by idx
+  const handleDeleteDocument = (docIdx) => {
     if (isApproved) return
-    setDocuments((prevDocs) =>
-      prevDocs.filter((doc) => !(doc.document_type === docType && doc.filename === filename)),
-    )
-    toastNotification(`"${docType}" document removed.`, 'success')
+    setDocuments((prevDocs) => prevDocs.filter((doc) => doc.idx !== docIdx))
+    toastNotification(`Document removed.`, 'success')
   }
 
   const onSubmit = async (formData) => {
-    const finalDocuments = documents.map((doc) => ({
-      document_name: doc.filename,
-      document_type: doc.document_type,
-      file_url: doc.fileUrl,
-      description: doc.description,
-    }))
-
-    const payload = {
-      name: systemName,
-      system_name: formData.system_name,
-      version_number: formData.version_number,
-      type_of_application: formData.type_of_application,
-      system_source: formData.system_source,
-      vendor_name:
-        formData.system_source === 'Commercial Software' ||
-        formData.system_source === 'Licensed Software'
-          ? formData.vendor_name
-          : '',
-      vendor_phone_number:
-        formData.system_source === 'Commercial Software' ||
-        formData.system_source === 'Licensed Software'
-          ? formData.vendor_phone_number
-          : '',
-      vendor_email: formData.system_source === 'Licensed Software' ? formData.vendor_email : '',
-      vendor_website:
-        formData.system_source === 'Commercial Software' ||
-        formData.system_source === 'Licensed Software'
-          ? formData.vendor_website
-          : '',
-      acknowledgment_of_requirements: formData.acknowledgment_of_requirements ? 1 : 0,
-      system_logo: systemImage && systemImage.file_url ? systemImage.file_url : data.system_logo,
-      documents: finalDocuments,
-    }
-
+    setIsSaving(true)
     try {
+      // Separate docs to upload and already uploaded
+      const docsToUpload = documents.filter((doc) => doc.file)
+      const alreadyUploadedDocs = documents.filter((doc) => !doc.file)
+
+      const filesToUpload = docsToUpload.map((doc) => ({
+        fileType: doc.document_type === 'Other' ? 'Other' : doc.document_type,
+        file: doc.file,
+      }))
+
+      let uploadedResults = []
+      if (filesToUpload.length > 0) {
+        uploadedResults = await uploadMultipleFiles(filesToUpload)
+      }
+
+      const finalDocuments = [
+        ...alreadyUploadedDocs.map((d) => ({
+          document_name: d.filename,
+          document_type: d.document_type,
+          file_url: d.fileUrl,
+          description: d.description,
+        })),
+        ...docsToUpload.map((doc, index) => {
+          const result = uploadedResults[index]
+          return {
+            document_name: doc.filename,
+            document_type: doc.document_type,
+            file_url: result.fileUrl,
+            description: doc.description || '',
+          }
+        }),
+      ]
+
+      let systemLogoUrl = data && data.system_logo ? data.system_logo : ''
+      if (systemImage && systemImage.file && !systemImage.file_url) {
+        const logoResult = await uploadMultipleFiles([
+          { fileType: 'system_logo', file: systemImage.file },
+        ])
+        systemLogoUrl = logoResult[0].fileUrl
+      }
+
+      const payload = {
+        name: systemName,
+        system_name: formData.system_name,
+        version_number: formData.version_number,
+        type_of_application: formData.type_of_application,
+        system_source: formData.system_source,
+        vendor_name:
+          formData.system_source === 'Commercial Software' ||
+          formData.system_source === 'Licensed Software'
+            ? formData.vendor_name
+            : '',
+        vendor_phone_number:
+          formData.system_source === 'Commercial Software' ||
+          formData.system_source === 'Licensed Software'
+            ? formData.vendor_phone_number
+            : '',
+        vendor_email: formData.system_source === 'Licensed Software' ? formData.vendor_email : '',
+        vendor_website:
+          formData.system_source === 'Commercial Software' ||
+          formData.system_source === 'Licensed Software'
+            ? formData.vendor_website
+            : '',
+        acknowledgment_of_requirements: formData.acknowledgment_of_requirements ? 1 : 0,
+        system_logo: systemLogoUrl,
+        documents: finalDocuments,
+      }
+
       await updateCertificationSystem(payload, systemName)
       // toastNotification('Form submitted successfully', 'success')
       setIsEditing(false)
     } catch (err) {
       console.error(err)
       toastNotification('Failed to submit the form', 'error')
+    } finally {
+      setIsSaving(false)
     }
   }
 
@@ -237,14 +252,14 @@ const ViewCertification = () => {
     if (!isEditing || isApproved) return
     if (
       docType !== 'Other' &&
-      (uploads[docType] || documents.find((doc) => doc.document_type === docType))
+      (uploads[docType] || documents.some((doc) => doc.document_type === docType && !doc.file))
     ) {
       toastNotification(`A file for "${docType}" already exists.`, 'warning')
       return
     }
 
     const newUpload = {
-      file: file,
+      file,
       progress: 0,
       status: 'uploading',
       error: null,
@@ -269,7 +284,49 @@ const ViewCertification = () => {
         }))
         clearInterval(uploadTimers.current[docType])
         delete uploadTimers.current[docType]
-        performUpload(docType, file, description)
+
+        // After reaching 50%, simulate going to 100%
+        const successTimer = setInterval(() => {
+          currentProgress += progressStep
+          if (currentProgress >= 100) {
+            currentProgress = 100
+
+            // temporary idx by decrementing tempIdxCounter
+            setTempIdxCounter((prev) => prev - 1)
+            const newIdx = tempIdxCounter - 1
+
+            setDocuments((prevDocs) => [
+              ...prevDocs,
+              {
+                filename: file.name,
+                document_type: docType,
+                fileUrl: null,
+                file: file,
+                idx: newIdx,
+                size: file.size,
+                description: description || '',
+              },
+            ])
+            toastNotification(`File "${file.name}" selected. Will upload on save.`, 'info')
+
+            setUploads((prevUploads) => {
+              const updatedUploads = { ...prevUploads }
+              delete updatedUploads[docType]
+              return updatedUploads
+            })
+
+            setTempIdxCounter(newIdx)
+            clearInterval(uploadTimers.current[docType])
+            delete uploadTimers.current[docType]
+          } else {
+            setUploads((prevUploads) => ({
+              ...prevUploads,
+              [docType]: { ...prevUploads[docType], progress: currentProgress },
+            }))
+          }
+        }, progressInterval)
+
+        uploadTimers.current[docType] = successTimer
       } else {
         setUploads((prevUploads) => ({
           ...prevUploads,
@@ -281,115 +338,8 @@ const ViewCertification = () => {
     uploadTimers.current[docType] = initialTimer
   }
 
-  const performUpload = async (docType, file, description) => {
-    try {
-      const uploadedFile = await uploadFile(docType, file)
-      const progressStep = 5
-      const progressInterval = 100
-      let currentProgress = 50
-
-      const successTimer = setInterval(() => {
-        currentProgress += progressStep
-        if (currentProgress >= 100) {
-          currentProgress = 100
-          setDocuments((prevDocs) => [
-            ...prevDocs,
-            {
-              filename: file.name,
-              document_type: docType,
-              fileUrl: uploadedFile.fileUrl,
-              size: file.size,
-              description: description || '',
-            },
-          ])
-          toastNotification(`File "${file.name}" uploaded successfully.`, 'success')
-
-          setUploads((prevUploads) => {
-            const updatedUploads = { ...prevUploads }
-            delete updatedUploads[docType]
-            return updatedUploads
-          })
-
-          clearInterval(uploadTimers.current[docType])
-          delete uploadTimers.current[docType]
-        } else {
-          setUploads((prevUploads) => ({
-            ...prevUploads,
-            [docType]: { ...prevUploads[docType], progress: currentProgress },
-          }))
-        }
-      }, progressInterval)
-
-      uploadTimers.current[docType] = successTimer
-    } catch (error) {
-      console.error(error)
-      const progressStep = 5
-      const progressInterval = 100
-      let currentProgress = 50
-
-      const failureTimer = setInterval(() => {
-        currentProgress -= progressStep
-        if (currentProgress <= 0) {
-          currentProgress = 0
-          setUploads((prevUploads) => ({
-            ...prevUploads,
-            [docType]: {
-              ...prevUploads[docType],
-              progress: currentProgress,
-              status: 'failed',
-              error: error.message,
-            },
-          }))
-          clearInterval(uploadTimers.current[docType])
-          delete uploadTimers.current[docType]
-        } else {
-          setUploads((prevUploads) => ({
-            ...prevUploads,
-            [docType]: { ...prevUploads[docType], progress: currentProgress },
-          }))
-        }
-      }, progressInterval)
-
-      uploadTimers.current[docType] = failureTimer
-
-      toastNotification(`Failed to upload file "${file.name}".`, 'error')
-    }
-  }
-
-  const handleRetryUpload = (docType) => {
-    if (!isEditing || isApproved) return
-    const upload = uploads[docType]
-    if (!upload) return
-
-    const resetUpload = { ...upload, progress: 0, status: 'uploading', error: null }
-
-    setUploads((prevUploads) => ({ ...prevUploads, [docType]: resetUpload }))
-
-    const progressStep = 5
-    const progressInterval = 100
-    const targetInitialProgress = 50
-    let currentProgress = 0
-
-    const initialTimer = setInterval(() => {
-      currentProgress += progressStep
-      if (currentProgress >= targetInitialProgress) {
-        currentProgress = targetInitialProgress
-        setUploads((prevUploads) => ({
-          ...prevUploads,
-          [docType]: { ...prevUploads[docType], progress: currentProgress },
-        }))
-        clearInterval(uploadTimers.current[docType])
-        delete uploadTimers.current[docType]
-        performUpload(docType, upload.file, upload.description)
-      } else {
-        setUploads((prevUploads) => ({
-          ...prevUploads,
-          [docType]: { ...prevUploads[docType], progress: currentProgress },
-        }))
-      }
-    }, progressInterval)
-
-    uploadTimers.current[docType] = initialTimer
+  const handleRetryUpload = () => {
+    toastNotification('Retry not applicable. Files are uploaded on save.', 'info')
   }
 
   const handleCancelUpload = (docType) => {
@@ -446,6 +396,7 @@ const ViewCertification = () => {
             filename: doc.document_name,
             document_type: doc.document_type,
             fileUrl: doc.file_url,
+            idx: doc.idx,
             size: 0,
             description: doc.description || '',
           }))
@@ -497,9 +448,7 @@ const ViewCertification = () => {
         {!isApproved && (
           <CButton className="mt-4 md:mt-0 flex items-center border" onClick={handleEditToggle}>
             {isEditing ? (
-              <>
-                <span className="ml-2">Cancel</span>
-              </>
+              <span className="ml-2">Cancel</span>
             ) : (
               <>
                 <Edit size={18} />
@@ -536,8 +485,8 @@ const ViewCertification = () => {
                 id="imageUpload"
                 type="file"
                 accept="image/*"
-                onChange={handleImageChange}
                 className="hidden"
+                onChange={handleImageChange}
                 disabled={!isEditing || isApproved}
               />
             </div>
@@ -612,19 +561,17 @@ const ViewCertification = () => {
               )}
             </LabelInput>
 
-            {systemSource === 'Licensed Software' && (
-              <LabelInput label="Vendor Email">
-                <CFormInput
-                  type="email"
-                  placeholder="Enter Vendor Email"
-                  {...register('vendor_email', { required: true })}
-                  disabled={!isEditing || isApproved}
-                />
-                {errors.vendor_email && (
-                  <span className="text-red-500 text-sm">This field is required</span>
-                )}
-              </LabelInput>
-            )}
+            <LabelInput label="Vendor Email">
+              <CFormInput
+                type="email"
+                placeholder="Enter Vendor Email"
+                {...register('vendor_email', { required: true })}
+                disabled={!isEditing || isApproved}
+              />
+              {errors.vendor_email && (
+                <span className="text-red-500 text-sm">This field is required</span>
+              )}
+            </LabelInput>
 
             <LabelInput label="Vendor Contact (Phone Number)">
               <InputWithIcon
@@ -653,8 +600,7 @@ const ViewCertification = () => {
                 {...register('vendor_website', {
                   required: false,
                   pattern: {
-                    value:
-                      /(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z]{2,}(\.[a-zA-Z]{2,})(\.[a-zA-Z]{2,})?\/[a-zA-Z0-9]{2,}|((https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z]{2,}(\.[a-zA-Z]{2,})(\.[a-zA-Z]{2,})?)|(https:\/\/www\.|http:\/\/www\.|https:\/\/|http:\/\/)?[a-zA-Z0-9]{2,}\.[a-zA-Z0-9]{2,}\.[a-zA-Z0-9]{2,}(\.[a-zA-Z0-9]{2,})?/g,
+                    value: /(https?:\/\/)?([\w\-]+\.)+[a-zA-Z]{2,}(\/[\w\-.]*)*\/?$/,
                     message: 'Invalid website url',
                   },
                 })}
@@ -676,7 +622,7 @@ const ViewCertification = () => {
                   onClick={() => setModalVisible(true)}
                   className="flex items-center"
                   style={{ backgroundColor: '#176BB1', border: '0px' }}
-                  disabled={!isEditing || allAvailableTypesForModal.length === 0}
+                  disabled={!isEditing}
                 >
                   <Plus className="mr-2" /> Upload Document
                 </CButton>
@@ -725,7 +671,7 @@ const ViewCertification = () => {
                           </CButton>
                         )}
                         {upload.status === 'failed' && !isApproved && (
-                          <CButton size="sm" onClick={() => handleRetryUpload(docType)}>
+                          <CButton size="sm" onClick={handleRetryUpload}>
                             <RotateCw />
                           </CButton>
                         )}
@@ -738,8 +684,8 @@ const ViewCertification = () => {
 
             {Array.isArray(documents) && documents.length > 0 && (
               <div className="mt-4 flex flex-col space-y-4">
-                {documents.map((doc, index) => (
-                  <div key={index} className="flex flex-col w-full">
+                {documents.map((doc) => (
+                  <div key={doc.idx} className="flex flex-col w-full">
                     <div className="flex items-center p-4 bg-white rounded-xl border border-gray-200 relative group">
                       <div className="flex items-center gap-3 w-full">
                         {getFileIcon(doc.filename)}
@@ -755,14 +701,20 @@ const ViewCertification = () => {
                       <div className="flex space-x-2">
                         <CButton
                           size="sm"
-                          onClick={() => window.open(FILE_SERVER_URL + doc.fileUrl, '_blank')}
+                          onClick={() => {
+                            if (doc.fileUrl) {
+                              window.open(FILE_SERVER_URL + doc.fileUrl, '_blank')
+                            } else {
+                              toastNotification('File not uploaded yet.', 'info')
+                            }
+                          }}
                         >
                           <ArrowDownToLine className="mr-1" />
                         </CButton>
                         {!isApproved && (
                           <CButton
                             size="sm"
-                            onClick={() => handleDeleteDocument(doc.document_type, doc.filename)}
+                            onClick={() => handleDeleteDocument(doc.idx)}
                             disabled={!isEditing || isApproved}
                           >
                             <Trash2 className="mr-1" />
@@ -781,7 +733,7 @@ const ViewCertification = () => {
           <UploadDocumentModal
             visible={modalVisible}
             onClose={() => setModalVisible(false)}
-            availableDocumentTypes={allAvailableTypesForModal}
+            availableDocumentTypes={availableDocumentTypes}
             onUpload={handleModalUpload}
           />
         )}
@@ -792,9 +744,9 @@ const ViewCertification = () => {
               <button
                 type="submit"
                 className="px-4 py-2 bg-[#176BB1] rounded border border-[#176BB1] hover:bg-white hover:text-[#176BB1] transition-all duration-300 ease-in-out flex items-center"
-                disabled={!canSave || isLoading}
+                disabled={!canSave || isLoading || isSaving}
               >
-                {isLoading && <CSpinner size="sm" color="white" className="mr-2" />}
+                {(isLoading || isSaving) && <CSpinner size="sm" color="white" className="mr-2" />}
                 Save Changes
               </button>
             </div>
