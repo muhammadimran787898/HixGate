@@ -69,7 +69,7 @@ const ViewCertification = () => {
     : []
   const availableDocumentTypes = docTypes.filter((type) => !uploadedDocuments.includes(type))
 
-  const { uploadMultipleFiles } = useFileUpload()
+  const { uploadMultipleFiles, loading } = useFileUpload()
   const uploadTimers = useRef({})
 
   const systemSource = watch('system_source')
@@ -425,9 +425,13 @@ const ViewCertification = () => {
   return (
     <div className="relative p-4">
       {isLoading && (
-        <div className="absolute inset-0 bg-white bg-opacity-50 flex justify-center items-center z-50">
-          <CSpinner color="primary" />
-        </div>
+        <CSpinner
+          size="sm"
+          variant="grow"
+          className="mr-2 absolute"
+          color="primary"
+          style={{ width: '1.5rem', height: '1.5rem' }}
+        />
       )}
 
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
@@ -746,7 +750,14 @@ const ViewCertification = () => {
                 className="px-4 py-2 bg-[#176BB1] rounded border border-[#176BB1] hover:bg-white hover:text-[#176BB1] transition-all duration-300 ease-in-out flex items-center"
                 disabled={!canSave || isLoading || isSaving}
               >
-                {(isLoading || isSaving) && <CSpinner size="sm" color="white" className="mr-2" />}
+                {(isLoading || isSaving || loading) && (
+                  <CSpinner
+                    size="sm"
+                    variant="grow"
+                    className="mr-2"
+                    style={{ width: '1.5rem', height: '1.5rem' }}
+                  />
+                )}
                 Save Changes
               </button>
             </div>
