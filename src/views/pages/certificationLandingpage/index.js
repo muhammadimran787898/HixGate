@@ -34,7 +34,6 @@ export default function Certification() {
   const handleDelete = async (systemName) => {
     try {
       await deleteCertificationSystem(systemName)
-      toastNotification(`Certification system "${systemName}" deleted successfully!`, 'success')
     } catch (error) {
       console.error('Delete failed:', error)
     }
@@ -42,7 +41,7 @@ export default function Certification() {
   return (
     <>
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2   gap-4 w-full items-center">
           <div className="w-full max-w-md  flex  flex-col text-center">
             <div className="flex flex-col justify-start">
               <div className="relative w-full rounded-md border h-10 bg-gray-200">
@@ -118,7 +117,7 @@ export default function Certification() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 mx-auto gap-10">
           {filteredData?.map((data, index) => (
             <SystemCard
               key={index}

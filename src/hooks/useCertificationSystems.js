@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import useSWR, { mutate } from 'swr'
+import { ENDPOINTS } from '@src/api/apiConfig'
 import {
   fetchAllCertifiedSystemsAPI,
   fetchSingleCertifiedSystemAPI,
@@ -129,6 +130,25 @@ export const useCertificationSystems = () => {
     }
   }
 
+  // const deleteCertificationSystem = async (systemName) => {
+  //   setIsLoading(true)
+  //   setError(null)
+  //   try {
+  //     await deleteCertificationSystemAPI(systemName)
+  //     const updatedSystems = certifiedSystems.filter((system) => system.name !== systemName)
+  //     setCertifiedSystems(updatedSystems)
+  //     mutate('certifiedSystems', updatedSystems, false)
+  //     toastNotification('Certification system deleted successfully!', 'success')
+  //   } catch (err) {
+  //     console.error(`Error deleting certification system "${systemName}":`, err)
+  //     setError(err)
+  //     toastNotification(`Failed to delete certification system "${systemName}".`, 'error')
+  //     throw err
+  //   } finally {
+  //     setIsLoading(false)
+  //   }
+  // }
+
   const deleteCertificationSystem = async (systemName) => {
     setIsLoading(true)
     setError(null)
@@ -136,15 +156,33 @@ export const useCertificationSystems = () => {
       await deleteCertificationSystemAPI(systemName)
       const updatedSystems = certifiedSystems.filter((system) => system.name !== systemName)
       setCertifiedSystems(updatedSystems)
-      mutate('certifiedSystems', updatedSystems, false)
-      toastNotification('Certification system deleted successfully!', 'success')
+      console.log('updatedSystems', updatedSystems)
+
+      // Update SWR cache for 'certifiedSystems' key
+      // mutate('certifiedSystems', updatedSystems, false)
+      mutate(
+        ENDPOINTS.HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM,
+        (data) => ({
+          ...data,
+          message: {
+            ...data.message,
+            data: data.message.data.filter((system) => system.name !== name),
+          },
+        }),
+        false,
+      )
+
+      // Show success notification
+      toastNotification(`Certification system "${systemName}" deleted successfully!`, 'success')
     } catch (err) {
-      console.error(`Error deleting certification system "${systemName}":`, err)
+      console.error(`Error deleting certification system "${systemName}":`, 'error')
+
+      // Set error state and show failure notification
       setError(err)
       toastNotification(`Failed to delete certification system "${systemName}".`, 'error')
-      throw err
+      throw err // Re-throw to handle higher up if necessary
     } finally {
-      setIsLoading(false)
+      setIsLoading(false) // Always reset loading state
     }
   }
 
