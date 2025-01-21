@@ -1,47 +1,65 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import SystemCard from './components/SystemCard'
 import { Link } from 'react-router-dom'
 import { getCookie } from '@src/utils/CookieUtils'
-import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
-import { useFetchCertificationSystem } from './components/fetcher.js'
 import { useGlobalData } from '@src/GlobalDataContext'
-import { useAtom, useSetAtom, atom } from 'jotai'
-import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
+import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
 
-// import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
+import { CModal, CModalHeader, CModalTitle, CModalBody, CModalFooter, CButton } from '@coreui/react'
 
-export const systemCertificationAtom = atom([])
 export default function Certification() {
   const [selected, setSelected] = useState(true)
   const loggedInUserEmail = getCookie('loggedInUserEmail')
   const { setcertificationcount } = useGlobalData()
 
-  const setSystemCertification = useSetAtom(systemCertificationAtom) // Setter for the atom
-  const [certificationData] = useAtom(systemCertificationAtom) // Getter for the atom
-  const { certificationSystem, isLoading, isError } = useFetchCertificationSystem(loggedInUserEmail)
-  const { deleteCertificationSystem } = useCertificationSystems()
-  const totalCount = certificationSystem.length
+  const {
+    certifiedSystems: certificationSystem,
+    isLoading,
+    error: isError,
+    deleteCertificationSystem,
+  } = useCertificationSystems(loggedInUserEmail)
+
+  const totalCount = certificationSystem?.length || 0
   setcertificationcount(totalCount)
 
-  useEffect(() => {
-    if (!isError && certificationSystem && certificationSystem.length > 0) {
-      console.log('Fetched Data:', certificationSystem)
-      setSystemCertification(certificationSystem) // Update the atom
-    }
-  }, [certificationSystem, isError, setSystemCertification])
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+  const [systemToDelete, setSystemToDelete] = useState(null)
+
+  const handleDeleteClick = (name) => {
+    setSystemToDelete(name)
+    setShowDeleteDialog(true)
+  }
+
+  const confirmDelete = async () => {
+    await deleteCertificationSystem(systemToDelete)
+    setShowDeleteDialog(false)
+    setSystemToDelete(null)
+  }
+
+  const cancelDelete = () => {
+    setShowDeleteDialog(false)
+    setSystemToDelete(null)
+  }
 
   const filteredData = certificationSystem.filter((item) => item.docstatus == selected)
 
-  const handleDelete = async (systemName) => {
-    try {
-      await deleteCertificationSystem(systemName)
-      toastNotification(`Certification system "${systemName}" deleted successfully!`, 'success')
-    } catch (error) {
-      console.error('Delete failed:', error)
-    }
-  }
   return (
     <>
+      <CModal visible={showDeleteDialog} onClose={cancelDelete}>
+        <CModalHeader>
+          <CModalTitle>Confirm Deletion</CModalTitle>
+        </CModalHeader>
+        <CModalBody>Are you sure you want to delete this certification system?</CModalBody>
+        <CModalFooter>
+          <CButton color="secondary" outl onClick={cancelDelete}>
+            Cancel
+          </CButton>
+          <CButton color="danger" className="text-white" onClick={confirmDelete}>
+            Delete
+          </CButton>
+        </CModalFooter>
+      </CModal>
+
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
           <div className="w-full max-w-md  flex  flex-col text-center">
@@ -125,10 +143,11 @@ export default function Certification() {
               key={index}
               name={data.name}
               title={data.system_name}
-              source={data.system_source} // Example: data.description for description
-              status={data.docstatus} // Example: data.docstatus for status
-              icon={data.system_logo} // Default fallback icon
-              onDelete={handleDelete}
+              source={data.system_source}
+              status={data.docstatus}
+              icon={data.system_logo}
+              // 5) Pass a function that sets up the confirmation dialog
+              onDelete={() => handleDeleteClick(data.name)}
             />
           ))}
         </div>
