@@ -151,7 +151,7 @@ const StepIndicator = () => {
           ...finalValues,
           acknowledgment_of_requirements: finalValues.acknowledgment_of_requirements ? '1' : '0',
           system_logo: systemLogoUrl,
-          documents: documentsArray,
+          // documents: documentsArray,
           owned_by: getCookie('loggedInUserEmail'),
         }
 
