@@ -6,6 +6,9 @@ import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
 import { useFetchCertificationSystem } from './components/fetcher.js'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useAtom, useSetAtom, atom } from 'jotai'
+import PendingButton from './components/pendignbutton'
+import ApprovedButton from './components/approvedbutton'
+import { Trash2 } from 'lucide-react'
 
 // import { systemCertificationAtom as systemCertificationAtom } from '@src/state/atoms/systemCertification'
 
@@ -117,7 +120,8 @@ export default function Certification() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 mx-auto gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4">
+          {/* //// */}
           {filteredData?.map((data, index) => (
             <SystemCard
               key={index}
