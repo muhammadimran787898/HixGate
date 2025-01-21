@@ -1,11 +1,34 @@
-import { CButton, CBadge, CFormInput, CFormLabel, CFormSelect } from '@coreui/react'
+import {
+  CButton,
+  CBadge,
+  CFormInput,
+  CFormLabel,
+  CFormSelect,
+  CFormText,
+  CTooltip,
+} from '@coreui/react'
 import { FaFilePdf, FaFileWord, FaFilePowerpoint, FaFileImage, FaFileAlt } from 'react-icons/fa'
 import React, { forwardRef } from 'react'
 import CIcon from '@coreui/icons-react'
-export const LabelInput = ({ label, children }) => {
+import { cilInfo } from '@coreui/icons'
+export const LabelInput = ({ label, info, children }) => {
   return (
     <div className="flex flex-col md:flex-row items-start mb-4">
-      <CFormLabel className="w-full md:w-1/3 text-left mb-2 md:mb-0 font-bold">{label}</CFormLabel>
+      <CFormLabel className="w-full md:w-1/3 text-left mb-2 md:mb-0 font-bold flex align-middle">
+        {label}
+        {info && (
+          <CTooltip
+            content={info}
+            placement="right"
+            style={{ backgroundColor: '#4A90E2 !important', color: '#FFFFFF' }}
+          >
+            <span className="ml-2 cursor-pointer inline-flex items-center text-blue-500">
+              <CIcon icon={cilInfo} size="sm" />
+            </span>
+          </CTooltip>
+        )}
+      </CFormLabel>
+
       <div className="w-full md:w-2/3">{children}</div>
     </div>
   )

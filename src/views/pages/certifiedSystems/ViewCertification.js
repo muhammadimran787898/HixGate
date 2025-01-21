@@ -3,7 +3,17 @@ import { CButton, CBadge, CFormInput, CFormSelect, CSpinner } from '@coreui/reac
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useParams } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
-import { ArrowDownToLine, Check, Edit, Link, Phone, Plus, RotateCw, Trash2 } from 'lucide-react'
+import {
+  ArrowDownToLine,
+  Check,
+  Download,
+  Edit,
+  Link,
+  Phone,
+  Plus,
+  RotateCw,
+  Trash2,
+} from 'lucide-react'
 import UploadDocumentModal from './UploadDocumentModal'
 import useFileUpload from '@src/hooks/useFileUpload'
 import CIcon from '@coreui/icons-react'
@@ -234,7 +244,7 @@ const ViewCertification = () => {
             : '',
         acknowledgment_of_requirements: formData.acknowledgment_of_requirements ? 1 : 0,
         system_logo: systemLogoUrl,
-        documents: finalDocuments,
+        // documents: finalDocuments,
       }
 
       await updateCertificationSystem(payload, systemName)
@@ -423,7 +433,7 @@ const ViewCertification = () => {
   }
 
   return (
-    <div className="relative p-4">
+    <div className="relative py-5 px-20">
       {isLoading && (
         <CSpinner
           size="sm"
@@ -443,7 +453,7 @@ const ViewCertification = () => {
             <span className={badgeTextColor}>{badgeContent}</span>
           </CBadge>
           <div>
-            <h2 className="text-2xl font-semibold">{data?.system_name}</h2>
+            <h2 className="text-2xl  font-semibold uppercase">{data?.system_name}</h2>
             <p className="text-gray-600">
               Comprehensive information and documentation for the selected certification.
             </p>
@@ -459,6 +469,14 @@ const ViewCertification = () => {
                 <span className="ml-2">Edit Details</span>
               </>
             )}
+          </CButton>
+        )}
+        {isApproved && (
+          <CButton className="mt-4 md:mt-0 flex items-center border" onClick={handleEditToggle}>
+            <>
+              <Download size={18} />
+              <span className="ml-2">Download Certificate</span>
+            </>
           </CButton>
         )}
       </div>
@@ -618,7 +636,12 @@ const ViewCertification = () => {
         )}
 
         <div className="mt-8">
-          <LabelInput label="Documentation">
+          <LabelInput
+            label="Documentation"
+            info={
+              ' Please note that all documents will be uploaded automatically when you save your changes. Feel free to make edits and add documents as needed.'
+            }
+          >
             <div className="text-center">
               {!isApproved && (
                 <CButton
