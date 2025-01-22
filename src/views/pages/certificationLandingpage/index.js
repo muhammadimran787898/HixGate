@@ -4,6 +4,11 @@ import { Link } from 'react-router-dom'
 import { getCookie } from '@src/utils/CookieUtils'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useCertificationSystems } from '@src/hooks/useCertificationSystems.js'
+import { useFetchCertificationSystem } from './components/fetcher.js'
+import { useAtom, useSetAtom, atom } from 'jotai'
+import PendingButton from './components/pendignbutton'
+import ApprovedButton from './components/approvedbutton'
+import { Trash2 } from 'lucide-react'
 
 import { CModal, CModalHeader, CModalTitle, CModalBody, CModalFooter, CButton } from '@coreui/react'
 
@@ -45,6 +50,7 @@ export default function Certification() {
 
   return (
     <>
+      {' '}
       <CModal visible={showDeleteDialog} onClose={cancelDelete}>
         <CModalHeader>
           <CModalTitle>Confirm Deletion</CModalTitle>
@@ -59,9 +65,8 @@ export default function Certification() {
           </CButton>
         </CModalFooter>
       </CModal>
-
       <div className="flex-col justify-start items-start gap-8 inline-flex w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2   gap-4 w-full items-center">
           <div className="w-full max-w-md  flex  flex-col text-center">
             <div className="flex flex-col justify-start">
               <div className="relative w-full rounded-md border h-10 bg-gray-200">
@@ -137,7 +142,8 @@ export default function Certification() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4">
+          {/* //// */}
           {filteredData?.map((data, index) => (
             <SystemCard
               key={index}

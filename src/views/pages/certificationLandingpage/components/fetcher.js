@@ -41,3 +41,30 @@ export const useSingleCertificationSystem = (name) => {
     isError: error,
   }
 }
+
+export const useDeleteCertificationSystemS = (name) => {
+  const DeleteCertificationSystem = async () => {
+    try {
+      await axiosInstance.delete(`${ENDPOINTS.HIXGATE_DELETE_CERTIFICATION_SYSTEM}${systemName}`)
+
+      mutate(
+        ENDPOINTS.HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM,
+        (data) => ({
+          ...data,
+          message: {
+            ...data.message,
+            data: data.message.data.filter((system) => system.name !== name),
+          },
+        }),
+        false,
+      )
+
+      toastNotification(`Certification system "${name}" deleted successfully!`, 'success')
+    } catch (error) {
+      toastNotification(`Failed to delete certification system "${name}".`, 'error')
+      throw error
+    }
+  }
+
+  return { DeleteCertificationSystem }
+}

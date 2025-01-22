@@ -639,7 +639,7 @@ const ViewCertification = () => {
           <LabelInput
             label="Documentation"
             info={
-              ' Please note that all documents will be uploaded automatically when you save your changes. Feel free to make edits and add documents as needed.'
+              'Please note that all documents will be uploaded automatically when you save your changes. Feel free to make edits and add documents as needed.'
             }
           >
             <div className="text-center">

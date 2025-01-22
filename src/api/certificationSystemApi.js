@@ -18,8 +18,8 @@ export const createCertificationSystemAPI = (data, name) => {
   return axiosInstance.post(`${ENDPOINTS.HIXGATE_CREATE_CERTIFICATION_SYSTEM}`, data)
 }
 
-export const updateCertificationSystemAPI = (data) => {
-  return axiosInstance.put(`${ENDPOINTS.HIXGATE_UPDATE_CERTIFICATION_SYSTEM}${data.name}`, data)
+export const updateCertificationSystemAPI = (data, name) => {
+  return axiosInstance.put(`${ENDPOINTS.HIXGATE_UPDATE_CERTIFICATION_SYSTEM}${name}`, data)
 }
 
 export const deleteCertificationSystemAPI = (systemName) => {
