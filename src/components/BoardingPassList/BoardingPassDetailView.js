@@ -37,7 +37,6 @@ import {
   XCircle,
   X,
 } from 'lucide-react'
-import { useFetchCastleSettings } from '@src/hooks/useApiHooks'
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
