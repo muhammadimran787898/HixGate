@@ -42,7 +42,7 @@ const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
   const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
-  console.log(settings.postman_collection_url)
+
   const iconList = [
     cilUser,
     cilLaptop,
@@ -234,8 +234,8 @@ const Docs = () => {
                               Create Test Boarding Pass
                             </a>
                             <S3FileDownloader
-                              // apiDocumentationUrl={ENDPOINTS.API_DOCUMENTATION_URL}
-                              apiDocumentationUrl={settings.postman_collection_url}
+                              apiDocumentationUrl={`${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`}
+                              // apiDocumentationUrl={settings.postman_collection_url}
                               fileName="Kenya_Digital_Superhighway_Postman_Collection.json"
                             />
                           </span>
@@ -251,7 +251,7 @@ const Docs = () => {
                       >
                         <div className="h-full overflow-auto">
                           <div>
-                            <SwaggerUI url={settings.swagger_docs_url} />
+                            <SwaggerUI url={`${ENDPOINTS.SPEC_URL}/${settings.swagger_docs_url}`} />
                           </div>
                         </div>
                       </div>
