@@ -70,7 +70,6 @@ const BoardingPassDetails = () => {
   const { register, handleSubmit, setValue } = useForm()
 
   const uatPrivateKey = import.meta.env.VITE_CONSORTIUM_AGENT_PRIVATE_KEY
-  // console.log(settings.production_interoperability_base_url)
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
