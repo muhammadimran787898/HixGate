@@ -37,11 +37,11 @@ import {
 import SwaggerUI from 'swagger-ui-react'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { useFetchCastleSettings } from '@src/hooks/useApiHooks'
-
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
   const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
+  console.log(settings)
 
   const iconList = [
     cilUser,
