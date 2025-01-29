@@ -37,7 +37,6 @@ import {
   XCircle,
   X,
 } from 'lucide-react'
-
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
@@ -58,7 +57,6 @@ const BoardingPassDetails = () => {
   const generalSettings = useAtomValue(generalSettingsAtom)
   const UATBaseUrl = generalSettings?.uat_interoperability_base_url
   const PRODBaseUrl = generalSettings?.production_interoperability_base_url
-
   const { globalUserBoardingPassesAtom } = facilityAtoms
   const [pass, setPass] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -317,7 +315,9 @@ const BoardingPassDetails = () => {
                 {isEditing ? (
                   <input {...register('base_url')} className="w-full mt-1 p-2 border rounded" />
                 ) : (
-                  <span className="block mt-1">{pass.base_url}</span>
+                  <span className="block mt-1">
+                    {pass.authorization_type === 'P' ? PRODBaseUrl : UATBaseUrl}
+                  </span>
                 )}
               </div>
             </div>
