@@ -86,7 +86,7 @@ export const useFetchCastleSettings = () => {
   //   ([url, authType]) => fetcher(url, authType),
   //   swrOptions,
   // )
-
+  // console.log(data)
   return {
     settings: data?.message.data || {},
     status: data?.message?.status || '',

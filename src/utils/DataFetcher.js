@@ -56,7 +56,6 @@ const DataFetcher = ({ children }) => {
   } = useFetchCurrentUserDetails(currentUserEmail)
   const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
 
-  // console.log(settings)
 
   useEffect(() => {
     if (currentUserEmail) {
