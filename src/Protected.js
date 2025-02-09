@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { CButton, CCard, CCardBody, CCardHeader, CAlert } from '@coreui/react'
 import unDrawRestricted from './assets/undraw/undraw_secure_login_pdn4.svg'
 
-import { getCookie } from '@src/utils/CookieUtils'
+import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 const Protected = ({ children }) => {
   const navigate = useNavigate()
 
@@ -13,9 +13,12 @@ const Protected = ({ children }) => {
 
   if (
     (sessionID && sessionID === 'Guest') ||
-    (userId && userId === 'Guest') ||
+    (!userId || userId === 'Guest') ||
     !loggedInUserEmail
   ) {
+    eraseCookie("full_name")
+    eraseCookie("loggedInUserEmail")
+    eraseCookie("loggedInUsername")
     return <Unauthorized navigate={navigate} />
   }
 
