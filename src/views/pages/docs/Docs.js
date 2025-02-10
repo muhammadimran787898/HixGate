@@ -36,10 +36,12 @@ import {
 
 import SwaggerUI from 'swagger-ui-react'
 import { ENDPOINTS } from '@src/api/apiConfig'
-
+import { useFetchCastleSettings } from '@src/hooks/useApiHooks'
 const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
+  const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
+  console.log(settings)
 
   const iconList = [
     cilUser,
@@ -232,7 +234,8 @@ const Docs = () => {
                               Create Test Boarding Pass
                             </a>
                             <S3FileDownloader
-                              apiDocumentationUrl={ENDPOINTS.API_DOCUMENTATION_URL}
+                              apiDocumentationUrl={`${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`}
+                              // apiDocumentationUrl={settings.postman_collection_url}
                               fileName="Kenya_Digital_Superhighway_Postman_Collection.json"
                             />
                           </span>
@@ -248,7 +251,7 @@ const Docs = () => {
                       >
                         <div className="h-full overflow-auto">
                           <div>
-                            <SwaggerUI url={ENDPOINTS.SPEC_URL} />
+                            <SwaggerUI url={`${ENDPOINTS.SPEC_URL}/${settings.swagger_docs_url}`} />
                           </div>
                         </div>
                       </div>

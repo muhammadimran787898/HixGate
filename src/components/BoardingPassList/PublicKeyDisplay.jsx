@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Copy, Info } from 'lucide-react'
 
-const PublicKeyDisplay = ({ publicKey, isEditing = false, register }) => {
+const PublicKeyDisplay = ({ publicKey, title = 'Public Key', isEditing = false, register }) => {
   const [isCopied, setIsCopied] = useState(false)
 
   // Add local state to track the public key
@@ -29,7 +29,7 @@ const PublicKeyDisplay = ({ publicKey, isEditing = false, register }) => {
   return (
     <div className="border rounded-lg p-4 bg-gray-50 mb-4">
       <div className="flex items-center justify-between mb-3">
-        <h4 className="text-lg font-medium">Public Key</h4>
+        <h4 className="text-lg font-medium">{title}</h4>
         <button
           type="button"
           onClick={copyToClipboard}

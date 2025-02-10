@@ -37,7 +37,6 @@ import {
   XCircle,
   X,
 } from 'lucide-react'
-
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { capitalizeFirstLetter } from '@src/utils/CapitalizeFirstLetter'
 import ReadMoreReadLess from 'react-read-more-read-less'
@@ -58,7 +57,6 @@ const BoardingPassDetails = () => {
   const generalSettings = useAtomValue(generalSettingsAtom)
   const UATBaseUrl = generalSettings?.uat_interoperability_base_url
   const PRODBaseUrl = generalSettings?.production_interoperability_base_url
-
   const { globalUserBoardingPassesAtom } = facilityAtoms
   const [pass, setPass] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -71,6 +69,7 @@ const BoardingPassDetails = () => {
   const [baseURL, setBaseURL] = useState('')
   const { register, handleSubmit, setValue } = useForm()
 
+  const uatPrivateKey = import.meta.env.VITE_CONSORTIUM_AGENT_PRIVATE_KEY
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -107,6 +106,7 @@ const BoardingPassDetails = () => {
     }
   }
 
+  // console.log(pass)
   useEffect(() => {
     const findBoardingPass = () => {
       const foundPass = userBoardingPasses.find((p) => p.name === id)
@@ -178,6 +178,7 @@ const BoardingPassDetails = () => {
       ...data,
       name: pass.name,
     }
+    console.log(requestData)
     const active_auth =
       import.meta.env.VITE_MODE == 'development'
         ? `token ${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_KEY}:${import.meta.env.VITE_UAT_HIECASTLE_ADMIN_SECRET}`
@@ -314,7 +315,9 @@ const BoardingPassDetails = () => {
                 {isEditing ? (
                   <input {...register('base_url')} className="w-full mt-1 p-2 border rounded" />
                 ) : (
-                  <span className="block mt-1">{pass.base_url}</span>
+                  <span className="block mt-1">
+                    {pass.authorization_type === 'P' ? PRODBaseUrl : UATBaseUrl}
+                  </span>
                 )}
               </div>
             </div>
@@ -340,6 +343,20 @@ const BoardingPassDetails = () => {
                 )}
               </div>
             </div>
+            <div className="flex items-start mb-3">
+              <Globe className="mr-2 text-[#176BB1] mt-1" size={18} />
+              <div className="flex-grow">
+                <strong>Public IP Address:</strong>
+                {isEditing ? (
+                  <input
+                    {...register('public_ip_address')}
+                    className="w-full mt-1 p-2 border rounded"
+                  />
+                ) : (
+                  <span className="block mt-1">{pass.public_ip_address}</span>
+                )}
+              </div>
+            </div>
           </div>
           <div className="mt-6 p-4 bg-gray-50 rounded-lg">
             {pass && (
@@ -350,7 +367,17 @@ const BoardingPassDetails = () => {
               />
             )}
 
-            {/* {pass && <PrivateKeyReveal boardingPassName={pass.name} />} */}
+            {pass && pass.authorization_type === 'U' && (
+              <PrivateKeyReveal privateKey={uatPrivateKey} boardingPassName={pass.name || ''} />
+            )}
+
+            {pass && pass.authorization_type === 'P' && pass.public_key_hie && (
+              <PublicKeyDisplay
+                title={'HIE Public Key'}
+                publicKey={pass.public_key_hie}
+                register={register}
+              />
+            )}
 
             <p className="text-gray-700 flex items-start mb-3">
               <Calendar className="mr-2 text-[#176BB1] mt-1" size={18} />

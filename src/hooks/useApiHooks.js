@@ -74,9 +74,12 @@ export const useGenerateClientKeys = (generateNow = false) => {
   }
 }
 
+const API_BASE_URL = import.meta.env.VITE_PROD_PROXY_BASE_URL
+const FETCH_HIE_CASTLE_SETTINGS = `${API_BASE_URL}/hiecastle/hixgate-fetch-castle-settings`
+
 export const useFetchCastleSettings = () => {
   const { data, error, isLoading } = useSWR(
-    `${ENDPOINTS.FETCH_HIE_CASTLE_SETTINGS}`,
+    `${FETCH_HIE_CASTLE_SETTINGS}`,
     fetcher,
     swrOptions,
     AuthType.ADMIN_DEVELOP_LOCAL,
@@ -86,7 +89,7 @@ export const useFetchCastleSettings = () => {
   //   ([url, authType]) => fetcher(url, authType),
   //   swrOptions,
   // )
-
+  // console.log(data)
   return {
     settings: data?.message.data || {},
     status: data?.message?.status || '',

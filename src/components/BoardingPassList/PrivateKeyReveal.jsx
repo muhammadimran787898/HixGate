@@ -84,7 +84,7 @@ const PrivateKeyReveal = ({ privateKey, onPrivateKeyCopied }) => {
 
           <div className="mt-3 text-red-600 text-sm flex items-center">
             <AlertTriangle className="w-4 h-4 mr-1" />
-            Make sure to save this private key securely. It will not be accessible again.
+            Make sure to save this private key securely.
           </div>
         </div>
       )}

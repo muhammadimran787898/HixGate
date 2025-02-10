@@ -45,8 +45,8 @@ const LoginPage = () => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then(() => {
-        setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
-        setCookie('loggedInUserEmail', data.username, 15 / 60)
+        setCookie('loggedInUsername', data.username.split('@')[0])
+        setCookie('loggedInUserEmail', data.username)
         navigate('/control-tower')
         setCurrentUserEmail(data.username)
       })
