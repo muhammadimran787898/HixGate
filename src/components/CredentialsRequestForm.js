@@ -351,7 +351,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
 
             <div className="flex flex-wrap -mx-2">
               <div className="w-full md:w-1/2 px-2 mb-4">
-                <CFormLabel htmlFor="callback_url">Callback URL</CFormLabel>
+                <CFormLabel htmlFor="callback_url">Callback URL<span className="text-red-600 text-md">*</span></CFormLabel>
                 <Controller
                   name="callback_url"
                   control={control}
