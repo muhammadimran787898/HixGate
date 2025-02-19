@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
 
-// coreui imports
+// Coreui imports
 import {
   CCard,
   CCardBody,
@@ -26,10 +26,10 @@ import { useAtom } from 'jotai'
 // Cookies
 import { getCookie, setCookie } from '@src/utils/CookieUtils'
 
-// components
+// Components
 import TimeoutCountdown from '@src/components/TimeoutCountdown'
 
-// helpers
+// Helpers
 import { toastNotification } from '@src/utils/ToastNotifications'
 import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
@@ -41,12 +41,12 @@ const OTPValidation = () => {
   const inputRefs = useRef([])
   const { handleSubmit } = useForm()
 
-  // customHooks
+  // CustomHooks
   const { sendHixgateOtp, validateHixgateOtp } = useOTP()
   const [currentUserEmail] = useAtom(currentUserEmailAtom)
   const { userDetails } = useFetchCurrentUserDetails(currentUserEmail)
 
-  // states
+  // States
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
   const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -59,7 +59,7 @@ const OTPValidation = () => {
   }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
 
-  // side Effect code
+  // Side Effect code
   useEffect(() => {
     const loggedInUser = getCookie('loggedInUsername')
     if (loggedInUser) {
