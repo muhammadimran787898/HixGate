@@ -55,7 +55,7 @@ const OTPValidation = () => {
   // Obtaining Phone
   const phone = userDetails?.phone ?? ''
   const phoneNumberObject = {
-    phoneNumber: phone.startsWith('0') ? `+254${userDetails?.phone.slice(1)}` : phone,
+    phoneNumber: phone.startsWith('0') ? `254${userDetails?.phone.slice(1)}` : phone,
   }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
 
