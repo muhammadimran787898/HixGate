@@ -99,6 +99,7 @@ const OTPValidation = () => {
 
     try {
       const response = await sendHixgateOtp(data)
+      toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setResendOtp(false)
     } catch (error) {
@@ -120,14 +121,15 @@ const OTPValidation = () => {
     try {
       const response = await validateHixgateOtp(otpVerificationData)
       if (response.message.status === 'Valid') {
-        toastNotification('OTP Verification Successful', 'success')
         // setting cookies and navigate to control-tower
         setCookie('loggedInUsername', currentUserEmail.split('@')[0])
         setCookie('loggedInUserEmail', currentUserEmail)
         navigate('/control-tower')
       }
-      const errorMessage = extractUserError(response)
-      toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+      if (response.message.status === 'error') {
+        const errorMessage = extractUserError(response)
+        toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+      }
       resetOtpDigits()
     } catch (error) {
       const errorMessage = extractUserError(error)
