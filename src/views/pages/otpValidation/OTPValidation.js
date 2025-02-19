@@ -1,131 +1,110 @@
+// React Imports
 import React, { useState, useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
-import { useFrappeAuth } from 'frappe-react-sdk'
-import {} from '@src/state/atoms/index'
 
-import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
-import { useSetAtom } from 'jotai'
-
-import { getCookie, setCookie } from '@src/utils/CookieUtils'
-
-import { extractLoginError } from '@src/utils/ExractErrors'
-import CIcon from '@coreui/icons-react'
-import { cilWarning } from '@coreui/icons'
-import { authAtoms } from '@src/state/atoms/authAtoms'
-import PasswordToggleButton from '@src/components/PasswordToggleButton'
-
-import { toastNotification } from '@src/utils/ToastNotifications'
-
+// coreui imports
 import {
   CCard,
   CCardBody,
   CCardHeader,
   CButton,
-  CCardFooter,
   CInputGroup,
   CFormInput,
-  CCallout,
   CSpinner,
 } from '@coreui/react'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
+import CIcon from '@coreui/icons-react'
 import 'tailwindcss/tailwind.css'
+
+// CustomHooks
+import { useOTP } from '@src/hooks/useOTP'
+import { useFetchCurrentUserDetails } from '@src/hooks/useApiHooks'
+import { authAtoms } from '@src/state/atoms/authAtoms'
+import { useAtom } from 'jotai'
+
+// Cookies
+import { getCookie, setCookie } from '@src/utils/CookieUtils'
+
+// components
+import TimeoutCountdown from '@src/components/TimeoutCountdown'
+
+// helpers
+import { toastNotification } from '@src/utils/ToastNotifications'
 import maskData from '@src/components/DataMasking'
 import { extractUserError } from '@src/utils/ExractErrors'
-import TimeoutCountdown from '@src/components/TimeoutCountdown'
-import { useOTP } from '@src/hooks/useOTP'
 
 const OTPValidation = () => {
-  const [loginError, setLoginError] = useState('')
   const { currentUserEmailAtom } = authAtoms
-  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
-  const [otpSent, setOtpSent] = useState(false)
-  const [otp_record, setOTPRecord] = useState('')
-  const { sendHixgateOtp, validateHixgateOtp, isLoading: otpLoading, otpError: error } = useOTP()
 
-  //   const phone = userDataFromCR.phone
-  //   const phoneNumberObject = { phoneNumber: phone }
-  //   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
-  const userPhoneNumber = '03052678839'
-
-  const inputRefs = useRef([])
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm()
-  const [customError, setCustomError] = useState('')
   const navigate = useNavigate()
-  const setCurrentUserEmail = useSetAtom(currentUserEmailAtom)
+  const inputRefs = useRef([])
+  const { handleSubmit } = useForm()
 
-  // ------------------------- USING FRAPPE AUTH -------------------------
-  const { login } = useFrappeAuth()
+  // customHooks
+  const { sendHixgateOtp, validateHixgateOtp } = useOTP()
+  const [currentUserEmail] = useAtom(currentUserEmailAtom)
+  const { userDetails } = useFetchCurrentUserDetails(currentUserEmail)
+
+  // states
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', ''])
+  const [otp_record, setOTPRecord] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [resendOtp, setResendOtp] = useState(false)
 
+  // Obtaining Phone
+  const phone = userDetails?.phone ?? ''
+  const phoneNumberObject = {
+    phoneNumber: phone.startsWith('0') ? `+254${userDetails?.phone.slice(1)}` : phone,
+  }
+  const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
+
+  // side Effect code
   useEffect(() => {
     const loggedInUser = getCookie('loggedInUsername')
     if (loggedInUser) {
       navigate('/control-tower')
     }
+
+    if (!currentUserEmail) {
+      navigate('/login')
+    }
   }, [navigate])
 
-  const loginHandler = (data) => {
-    setIsLoading(true)
-    login({ username: data.username, password: data.password })
-      .then(() => {
-        setCookie('loggedInUsername', data.username.split('@')[0])
-        setCookie('loggedInUserEmail', data.username)
-        na('/control-tower')
-        setCurrentUserEmail(data.username)
-      })
-      .catch((err) => {
-        const extractederror = extractLoginError(err)
-        setCustomError(extractederror)
-        setLoginError(err)
-      })
-      .finally(() => {
-        setIsLoading(false)
-        reset()
-      })
-  }
-
-  const [showPassword, setShowPassword] = useState(false)
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword)
-  }
-
-  const handleOtpInputChange = (index, value) => {
-    if (value && index < otpDigits.length - 1) {
-      inputRefs.current[index + 1].focus()
+  useEffect(() => {
+    if (currentUserEmail && userPhoneNumber) {
+      handleSendOtp()
     }
+  }, [userPhoneNumber])
+
+  // Functions
+  const handleOtpInputChange = (index, value) => {
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
     setOtpDigits(newOtpDigits)
+    if (!value) {
+      inputRefs.current[index - 1].focus()
+    }
+    if (value && index < otpDigits.length - 1) {
+      inputRefs.current[index + 1].focus()
+    }
   }
 
-  // console.log(userDataFromCR)
   const handleSendOtp = async () => {
     setIsLoading(true)
 
     const data = {
-      phone: userDataFromCR.phone,
-      // phone: '+254700562291',
+      phone: userPhoneNumber,
     }
 
     try {
       const response = await sendHixgateOtp(data)
-      // console.log('Response:', response)
-      toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
-      setOtpSent(true)
       setResendOtp(false)
     } catch (error) {
       console.error('Error fetching data:', error)
       const errorMessage = extractUserError(error)
-      //   setForgotPasswordError(errorMessage)
+      toastNotification(errorMessage, 'error')
     } finally {
       setIsLoading(false)
     }
@@ -140,25 +119,31 @@ const OTPValidation = () => {
     }
     try {
       const response = await validateHixgateOtp(otpVerificationData)
-      console.log('response  validateHixgateOTP', response)
       if (response.message.status === 'Valid') {
-        // toastNotification('OTP Verification Successful', 'success')
-        onNext()
+        toastNotification('OTP Verification Successful', 'success')
+        // setting cookies and navigate to control-tower
+        setCookie('loggedInUsername', currentUserEmail.split('@')[0])
+        setCookie('loggedInUserEmail', currentUserEmail)
+        navigate('/control-tower')
       }
+      const errorMessage = extractUserError(response)
+      toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+      resetOtpDigits()
     } catch (error) {
-      console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      //   setForgotPasswordError(errorMessage)
-      onNext()
+      toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+      resetOtpDigits()
     } finally {
       setIsLoading(false)
     }
-    // setOtpSent(false)
   }
 
-  const [resendOtp, setResendOtp] = useState(false)
   const handleExpire = () => {
     setResendOtp(true)
+  }
+
+  const resetOtpDigits = () => {
+    setOtpDigits(['', '', '', ''])
   }
 
   return (
@@ -195,7 +180,7 @@ const OTPValidation = () => {
           <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
             <CCard className="w-full max-w-xl p-6 border-transparent bg-gray-100" color="light">
               <CCardHeader className="bg-gray-100  text-center mb-4">
-                <h2 className="text-2xl font-bold text-blue-700">OTP Verification</h2>
+                <h2 className="text-2xl font-bold text-blue-700">OTP Validation</h2>
                 <p className="text-gray-600">
                   The One-Time Password (OTP) will be sent to your registered phone number for
                   verification.
@@ -228,7 +213,6 @@ const OTPValidation = () => {
                 </div>
 
                 {/* OTP Input */}
-                {/* {otpSent ? ( */}
                 <form onSubmit={handleSubmit(handleVerifyOtp)}>
                   {!resendOtp ? (
                     <div>
@@ -284,7 +268,12 @@ const OTPValidation = () => {
                       </div>
                     ) : (
                       <div>
-                        <CButton type="submit" color="primary" className="w-full py-2">
+                        <CButton
+                          type="submit"
+                          color="primary"
+                          className="w-full py-2"
+                          disabled={otpDigits.join('').length !== otpDigits.length}
+                        >
                           {isLoading ? (
                             <>
                               <CSpinner
@@ -311,50 +300,7 @@ const OTPValidation = () => {
                       </div>
                     )}
                   </div>
-
-                  {/* {forgotPasswordError && (
-                      <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                        {forgotPasswordError}
-                      </CCallout>
-                    )} */}
                 </form>
-                {/* ) : ( */}
-                {/* <form onSubmit={handleSubmit(handleSendOtp)}>
-                  <p className="mb-2 text-gray-600">
-                    Click below to send OTP to your registered mobile number.
-                  </p>
-
-                  <CButton type="submit" color="primary" className="w-full py-2">
-                    {isLoading ? (
-                      <>
-                        <CSpinner
-                          size="sm"
-                          variant="grow"
-                          style={{ width: '1.5rem', height: '1.5rem' }}
-                        />
-                      </>
-                    ) : (
-                      'Send OTP'
-                    )}
-                  </CButton>
-                  {forgotPasswordError && (
-                      <CCallout className="bg-red-400 p-1 text-center text-sm border-0 ">
-                        {forgotPasswordError}
-                      </CCallout>
-                    )}
-                </form> */}
-                {/* )} */}
-
-                {/* <CCardFooter className="text-center mt-4 border-transparent bg-gray-100">
-                  <p className="text-gray-600">
-                    Already have an account?{' '}
-                    <span className="text-blue-600 cursor-pointer">
-                      <Link to="/login" className="mx-2 text-base">
-                        Sign In
-                      </Link>
-                    </span>
-                  </p>
-                </CCardFooter> */}
               </CCardBody>
             </CCard>
           </div>

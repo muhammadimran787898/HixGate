@@ -45,9 +45,7 @@ const LoginPage = () => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then(() => {
-        setCookie('loggedInUsername', data.username.split('@')[0])
-        setCookie('loggedInUserEmail', data.username)
-        navigate('/control-tower')
+        navigate('/otp-validation')
         setCurrentUserEmail(data.username)
       })
       .catch((err) => {
