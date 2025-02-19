@@ -94,7 +94,7 @@ const OTPValidation = () => {
     setIsLoading(true)
 
     const data = {
-      phone: userPhoneNumber,
+      phone: phoneNumberObject?.phoneNumber,
     }
 
     try {
@@ -143,7 +143,7 @@ const OTPValidation = () => {
   }
 
   const resetOtpDigits = () => {
-    setOtpDigits(['', '', '', ''])
+    setOtpDigits(['', '', '', '', ''])
   }
 
   return (
