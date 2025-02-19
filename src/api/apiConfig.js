@@ -24,6 +24,7 @@ const ENDPOINTS = {
 
   CHECK_IDENTITY_IDENTIFICATION: `${API_BASE_URL}/hiecastle/hixgate-fetch-hie-developer?identification_number=`,
   CHECK_IN_CLIENT_REGISTERY: `${API_BASE_URL}/clientregistry/client-registry/fetch-client?payload=`,
+  CHECK_IN_CLIENT_REGISTRY_V3: `${API_BASE_URL}/clientregistry/v3/client-registry/fetch-client?`,
 
   HIECASTLE_DIRECT: `${API_BASE_URL}/hiecastle-direct`,
   HIXGATE_REGISTER_CLIENT: `${API_BASE_URL}/hiecastle/hixgate-register-client`,
@@ -38,8 +39,8 @@ const ENDPOINTS = {
   RESET_PASSWORD: `${API_BASE_URL}/hiecastle/hixgate-reset-password`,
   REGISTER_USER: `${API_BASE_URL}/hiecastle/hixgate-user-registration`,
 
-  API_DOCUMENTATION_URL: `${API_BASE_URL}/documentation/docs.json`,
-  SPEC_URL: `${API_BASE_URL}/documentation/kenyahie.json`,
+  API_DOCUMENTATION_URL: `${API_BASE_URL}/documentation`,
+  SPEC_URL: `${API_BASE_URL}/documentation`,
   FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,
   HIXGATE_GENERATE_CLIENT_KEYS: `${API_BASE_URL}/hiecastle/hixgate-generate-keys`,
 

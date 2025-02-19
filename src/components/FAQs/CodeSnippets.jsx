@@ -66,7 +66,7 @@ from Crypto.Util.Padding import unpad
 from Crypto.Cipher import PKCS1_OAEP
 
 # Your RSA private key (replace with your actual private key)
-agent="YOUR AGENT NUMBER"
+agent="SAFARICOM-CONSORTIUM-SANDBOX"
 production_private_key = """-----BEGIN PRIVATE KEY-----
 Sample Private Key
 -----END PRIVATE KEY-----"""
@@ -138,5 +138,22 @@ token = response.json()["token"]`,
   usingJWTTokenSnippets: {
     cURL: `curl -X GET "{base_url}/v1/facility-search?facility_code=FACILITY_CODE_HERE" \\
     -H "Authorization: Bearer TOKEN_HERE"`,
+  },
+  selfGenerateJWTToken: {
+    python: `import jwt
+import datetime
+
+key = "your-key-here"
+secret = "your-secret-here"
+now = datetime.datetime.utcnow()
+
+payload = {
+    "key": key,
+    "iat": now,
+    "exp": now + datetime.timedelta(seconds=20)
+}
+
+token = jwt.encode(payload, secret, algorithm="HS256")
+print(f"Generated JWT: {token}")`,
   },
 }

@@ -8,7 +8,7 @@ import { CCallout, CCardFooter, CSpinner } from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
 
-import { getCookie, setCookie } from '@src/utils/CookieUtils'
+import { getCookie } from '@src/utils/CookieUtils'
 
 import { extractLoginError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
@@ -45,9 +45,7 @@ const LoginPage = () => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then(() => {
-        setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
-        setCookie('loggedInUserEmail', data.username, 15 / 60)
-        navigate('/control-tower')
+        navigate('/otp-validation')
         setCurrentUserEmail(data.username)
       })
       .catch((err) => {

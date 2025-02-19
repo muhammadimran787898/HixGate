@@ -156,6 +156,7 @@ See [the Releases section of our project](https://github.com/coreui/coreui-free-
 
 * <https://twitter.com/lukaszholeczek>
 * <https://github.com/mrholek>
+* 
 
 **Andrzej Kopański**
 
@@ -181,5 +182,7 @@ CoreUI is an MIT-licensed open source project and is completely free to use. How
 ## Copyright and License
 
 copyright 2024 creativeLabs Łukasz Holeczek.   
+
+
 
 Code released under [the MIT license](https://github.com/coreui/coreui-free-react-admin-template/blob/main/LICENSE).
