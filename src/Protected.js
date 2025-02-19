@@ -5,33 +5,52 @@ import { CButton, CCard, CCardBody, CCardHeader, CAlert } from '@coreui/react'
 import unDrawRestricted from './assets/undraw/undraw_secure_login_pdn4.svg'
 import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 
+// const Protected = ({ children }) => {
+//   const navigate = useNavigate()
+//   const [isAuthenticated, setIsAuthenticated] = useState(true)
+
+//   useEffect(() => {
+//     const checkAuth = () => {
+//       const sessionID = getCookie('sid')
+//       const userId = getCookie('user_id')
+//       const loggedInUserEmail = getCookie('loggedInUserEmail')
+
+//       if (
+//         (sessionID && sessionID === 'Guest') ||
+//         !userId ||
+//         userId === 'Guest' ||
+//         !loggedInUserEmail
+//       ) {
+//         // Clear all auth-related cookies at once
+//         eraseCookie('loggedInUserEmail')
+//         eraseCookie('loggedInUsername')
+//         setIsAuthenticated(false)
+//       }
+//     }
+
+//     checkAuth()
+//   }, []) // Empty dependency array means this runs once on mount
+
+//   if (!isAuthenticated) {
+//     return <Unauthorized navigate={navigate} />
+//   }
+
+//   return <>{children}</>
+// }
+
+
 const Protected = ({ children }) => {
   const navigate = useNavigate()
-  const [isAuthenticated, setIsAuthenticated] = useState(true)
 
-  useEffect(() => {
-    const checkAuth = () => {
-      const sessionID = getCookie('sid')
-      const userId = getCookie('user_id')
-      const loggedInUserEmail = getCookie('loggedInUserEmail')
+  const sessionID = getCookie('sid')
+  const userId = getCookie('user_id')
+  const loggedInUserEmail = getCookie('loggedInUserEmail')
 
-      if (
-        (sessionID && sessionID === 'Guest') ||
-        !userId ||
-        userId === 'Guest' ||
-        !loggedInUserEmail
-      ) {
-        // Clear all auth-related cookies at once
-        eraseCookie('loggedInUserEmail')
-        eraseCookie('loggedInUsername')
-        setIsAuthenticated(false)
-      }
-    }
-
-    checkAuth()
-  }, []) // Empty dependency array means this runs once on mount
-
-  if (!isAuthenticated) {
+  if (
+    (sessionID && sessionID === 'Guest') ||
+    (userId && userId === 'Guest') ||
+    !loggedInUserEmail
+  ) {
     return <Unauthorized navigate={navigate} />
   }
 
