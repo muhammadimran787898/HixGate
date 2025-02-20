@@ -107,13 +107,13 @@ const OTPVerificationPassword = ({
       }
       if (response.message.status === 'error') {
         const errorMessage = extractUserError(response)
-        toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+        toastNotification(`Failed to validate OTP`, 'error')
       }
       resetOtpDigits()
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      toastNotification(`Failed to validate OTP: ${errorMessage}`, 'error')
+      toastNotification(`Failed to validate OTP`, 'error')
       setForgotPasswordError(errorMessage)
       resetOtpDigits()
     } finally {
