@@ -21,13 +21,16 @@ import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 //         userId === 'Guest' ||
 //         !loggedInUserEmail
 //       ) {
+
 //         // Clear all auth-related cookies
 //         console.log("clearing");
+
 //         eraseCookie('loggedInUserEmail')
 //         eraseCookie('loggedInUsername')
 //         setIsAuthenticated(false)
 //       }
 //     }
+
 
 //     checkAuth()
 //   }, []) // Empty dependency array means this runs once on mount
@@ -38,6 +41,7 @@ import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 
 //   return <>{children}</>
 // }
+
 
 const Protected = ({ children }) => {
   const navigate = useNavigate()
