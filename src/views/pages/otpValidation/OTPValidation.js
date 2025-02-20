@@ -116,6 +116,7 @@ const OTPValidation = () => {
     try {
       const response = await sendHixgateOtp(data)
       toastNotification('OTP sent successfully', 'success')
+
       setOTPRecord(response.message.otp_record)
       setResendOtp(false)
     } catch (error) {
