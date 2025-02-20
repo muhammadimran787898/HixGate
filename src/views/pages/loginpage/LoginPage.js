@@ -66,16 +66,16 @@ const LoginPage = () => {
   }
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
-      <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-evenly items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
+      <div className="flex justify-start items-center h-full text-center">
+        <div className="flex justify-start items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
-            className="hidden md:flex bg-black flex-wrap  h-full w-2/3  text-center text-white"
+            className="hidden md:flex bg-black h-full w-2/3 text-white"
             style={{
               backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: 'cover',
-              backgroundPosition: 'top',
+              backgroundPosition: 'left',
               opacity: 0.95,
             }}
           >
