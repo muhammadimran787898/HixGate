@@ -31,8 +31,8 @@ const OTPVerificationPassword = ({
   setForgotPasswordError,
   forgotPasswordError,
 }) => {
-  const phone = userDataFromCR.phone
-  const phoneNumberObject = { phoneNumber: phone }
+  const phone = userDataFromCR.phone ?? ''
+  const phoneNumberObject = { phoneNumber: phone.startsWith('0') ? `254${phone.slice(1)}` : phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
   const inputRefs = useRef([])
   const navigate = useNavigate()
@@ -55,12 +55,15 @@ const OTPVerificationPassword = ({
   }, [])
 
   const handleOtpInputChange = (index, value) => {
-    if (value && index < otpDigits.length - 1) {
-      inputRefs.current[index + 1].focus()
-    }
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
     setOtpDigits(newOtpDigits)
+    if (!value) {
+      inputRefs.current[index - 1].focus()
+    }
+    if (value && index < otpDigits.length - 1) {
+      inputRefs.current[index + 1].focus()
+    }
   }
 
   // console.log(userDataFromCR)
@@ -102,11 +105,17 @@ const OTPVerificationPassword = ({
         // toastNotification('OTP Verification Successful', 'success')
         onNext()
       }
+      if (response.message.status === 'error') {
+        const errorMessage = extractUserError(response)
+        toastNotification(`Failed to validate OTP`, 'error')
+      }
+      resetOtpDigits()
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
+      toastNotification(`Failed to validate OTP`, 'error')
       setForgotPasswordError(errorMessage)
-      onNext()
+      resetOtpDigits()
     } finally {
       setIsLoading(false)
     }
@@ -116,6 +125,10 @@ const OTPVerificationPassword = ({
   const [resendOtp, setResendOtp] = useState(false)
   const handleExpire = () => {
     setResendOtp(true)
+  }
+
+  const resetOtpDigits = () => {
+    setOtpDigits(['', '', '', '', ''])
   }
 
   return (

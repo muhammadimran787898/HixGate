@@ -1,5 +1,4 @@
-// src/hooks/useOTP.js
-
+// src/hooks/useOTP.j
 import { useState } from 'react'
 import {
   sendHixgateOTP,
@@ -27,12 +26,14 @@ export const useOTP = () => {
     }
   }
 
-  const validateHixgateOtp = async (data) => {
+  const validateHixgateOtp = async (data, showToast = true) => {
     setIsLoading(true)
     try {
       const response = await validateHixgateOTP(data)
       if (response.data.message.status === 'Valid') {
-        toastNotification('OTP Verification Successful', 'success')
+        if (showToast) {
+          toastNotification('OTP Verification Successful', 'success')
+        }
       }
       return response.data
     } catch (error) {
@@ -67,6 +68,7 @@ export const useOTP = () => {
       setIsLoading(false)
     }
   }
+
 
   return {
     isLoading,
