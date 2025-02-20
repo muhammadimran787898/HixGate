@@ -78,7 +78,7 @@ const OTPVerificationPassword = ({
     try {
       const response = await sendHixgateOtp(data)
       // console.log('Response:', response)
-      toastNotification('OTP sent to this number', 'success')
+      toastNotification('OTP Sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setOtpSent(true)
       setResendOtp(false)
