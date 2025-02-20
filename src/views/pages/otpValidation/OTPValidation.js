@@ -42,7 +42,7 @@ const OTPValidation = () => {
   const { handleSubmit } = useForm()
 
   // CustomHooks
-  const { sendHixgateOtp, validateHixgateOtp, sendWhatsappOtp, validateWhatsappOtp } = useOTP()
+  const { sendHixgateOtp, validateHixgateOtp } = useOTP()
   const [currentUserEmail] = useAtom(currentUserEmailAtom)
   const { userDetails } = useFetchCurrentUserDetails(currentUserEmail)
 
@@ -63,12 +63,12 @@ const OTPValidation = () => {
   }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
 
-  // Effect to show alternative methods after 15 sec delay
+  // Effect to show alternative methods after 7 sec delay
   useEffect(() => {
     if (!showAlternatives && !resendOtp) {
       const timer = setTimeout(() => {
         setShowAlternatives(true)
-      }, 5000)
+      }, 10000)
       return () => clearTimeout(timer)
     }
   }, [showAlternatives, resendOtp])
@@ -92,26 +92,6 @@ const OTPValidation = () => {
   }, [userPhoneNumber])
 
   // Functions
-
-  // Handler for WhatsApp OTP delivery
-  const handleWhatsappOtp = async () => {
-    setAlternativeMethodLoading('whatsapp')
-    const data = {
-      phone: phoneNumberObject?.phoneNumber,
-    }
-
-    try {
-      await sendWhatsappOtp(data)
-      toastNotification('OTP sent via WhatsApp', 'success')
-      setShowAlternatives(false)
-    } catch (error) {
-      const errorMessage = extractUserError(error)
-      toastNotification(errorMessage, 'error')
-    } finally {
-      setAlternativeMethodLoading('')
-    }
-  }
-
   const handleOtpInputChange = (index, value) => {
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
@@ -124,17 +104,18 @@ const OTPValidation = () => {
     }
   }
 
-  const handleSendOtp = async () => {
+  const handleSendOtp = async (mode='sms') => {
     setIsLoading(true)
-    setShowAlternatives(false) // whatsapp otp
+    setShowAlternatives(false) // for whatsapp/email otp
 
     const data = {
       phone: phoneNumberObject?.phoneNumber,
+      mode: mode
     }
 
     try {
       const response = await sendHixgateOtp(data)
-      toastNotification('OTP sent to this number', 'success')
+      toastNotification('OTP sent successfully', 'success')
       setOTPRecord(response.message.otp_record)
       setResendOtp(false)
     } catch (error) {
@@ -289,7 +270,7 @@ const OTPValidation = () => {
                           <div className="flex justify-center space-x-6">
                             <button
                               type="button"
-                              onClick={handleWhatsappOtp}
+                              onClick={() => handleSendOtp('whatsapp')}
                               disabled={alternativeMethodLoading === 'whatsapp'}
                               className="flex items-center px-4 py-2 bg-white border border-blue-300 rounded-md text-blue-700 hover:bg-blue-50 hover:border-blue-400 transition-colors disabled:opacity-50"
                             >
@@ -310,7 +291,7 @@ const OTPValidation = () => {
                             </button>
                             <button
                               type="button"
-                              // onClick={handleEmailOtp}
+                              onClick={() => handleSendOtp('email')}
                               disabled={alternativeMethodLoading === 'email'}
                               className="flex items-center px-4 py-2 bg-white border border-blue-300 rounded-md text-blue-700 hover:bg-blue-50 hover:border-blue-400 transition-colors disabled:opacity-50"
                             >
@@ -349,7 +330,8 @@ const OTPValidation = () => {
                         </p>
                         <CButton
                           type="button"
-                          onClick={handleSubmit(handleSendOtp)}
+                          // onClick={handleSubmit(handleSendOtp)}
+                          onClick={() => handleSendOtp('sms')}
                           color="primary"
                           className="w-full py-2"
                         >
