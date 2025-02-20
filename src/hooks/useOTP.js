@@ -1,5 +1,4 @@
-// src/hooks/useOTP.js
-
+// src/hooks/useOTP.j
 import { useState } from 'react'
 import {
   sendHixgateOTP,
@@ -69,6 +68,7 @@ export const useOTP = () => {
       setIsLoading(false)
     }
   }
+
 
   return {
     isLoading,
