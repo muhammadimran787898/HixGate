@@ -14,6 +14,7 @@ import { extractUserError } from '@src/utils/ExractErrors'
 import { cilScreenSmartphone, cilCheckCircle } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import maskData from './DataMasking'
+
 const OTPVerification = ({
   sendOtp,
   verifyOtp,
@@ -22,9 +23,13 @@ const OTPVerification = ({
   onSuccess,
   resendText = 'Resend OTP',
   verificationText = 'Verify OTP',
+  autoSendCode = true,
   otp_record = '',
   showPhone = true,
   resendTime = 3,
+  fullWidth = false, // Controls width
+  backgroundStyle = 'bg-gray-100', // Default background
+  headingColor = 'text-blue-700', // New prop for heading color
 }) => {
   const inputRefs = useRef([])
   const [otpDigits, setOtpDigits] = useState(Array(otpLength).fill(''))
@@ -43,7 +48,7 @@ const OTPVerification = ({
   }, [])
 
   useEffect(() => {
-    if (phoneNumberObject?.phoneNumber) {
+    if (phoneNumberObject?.phoneNumber && autoSendCode) {
       handleSendOtp()
     }
   }, [phoneNumberObject.phoneNumber])
@@ -118,9 +123,13 @@ const OTPVerification = ({
   }
 
   return (
-    <CCard className="w-full max-w-xl p-6 border-transparent bg-gray-100">
-      <CCardHeader className="bg-gray-100  text-center mb-4">
-        <h2 className="text-2xl font-bold text-blue-700">OTP Validation</h2>
+    <CCard
+      className={`p-6 border-transparent ${backgroundStyle} ${
+        fullWidth ? 'w-full' : 'w-full max-w-xl'
+      }`} // Apply full width and background style dynamically
+    >
+      <CCardHeader className={`${backgroundStyle} text-center mb-4`}>
+        <h2 className={`text-2xl font-bold ${headingColor}`}>OTP Validation</h2>
         <p className="text-gray-600">
           The One-Time Password (OTP) will be sent to your registered phone number for verification.
         </p>
@@ -128,7 +137,7 @@ const OTPVerification = ({
       <CCardBody>
         {showPhone && (
           <div className="flex items-center justify-evenly border-1 border-blue-500 p-4 rounded-lg mb-6">
-            <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
+            <div className="flex align-middle bg-blue-200 rounded-full p-2">
               <CIcon
                 icon={cilScreenSmartphone}
                 width={20}
@@ -143,7 +152,7 @@ const OTPVerification = ({
               )}
               <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
-            <div className="flex align-middle  bg-blue-200 rounded-full p-2 ">
+            <div className="flex align-middle bg-blue-200 rounded-full p-2">
               <CIcon icon={cilCheckCircle} width={20} style={{ '--ci-primary-color': 'blue' }} />
             </div>
           </div>
