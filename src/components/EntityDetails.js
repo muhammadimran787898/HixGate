@@ -184,22 +184,23 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         <h5 className="text-lg">Facility Contact Details</h5>
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
-            <CFormLabel htmlFor="contact_name">Contact Name</CFormLabel>
+            <CFormLabel htmlFor="contact_name"> Full Name</CFormLabel>
             <CFormInput type="text" id="contact_name" {...register('contact_name')} required />
           </div>
           <div className="w-full md:w-1/2 px-2">
-            <CFormLabel htmlFor="contact_id_number">Contact ID Number</CFormLabel>
+            <CFormLabel htmlFor="contact_telephone"> Phone Number</CFormLabel>
             <CFormInput
               type="text"
-              id="contact_id_number"
-              {...register('contact_id_number')}
+              id="contact_telephone"
+              {...register('contact_telephone')}
+              placeholder="Enter 0712..."
               required
             />
           </div>
         </div>
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
-            <CFormLabel htmlFor="contact_person_email">Contact Email</CFormLabel>
+            <CFormLabel htmlFor="contact_person_email">Email Address</CFormLabel>
             <CFormInput
               type="email"
               id="contact_person_email"
@@ -208,12 +209,11 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             />
           </div>
           <div className="w-full md:w-1/2 px-2">
-            <CFormLabel htmlFor="contact_telephone">Contact Telephone</CFormLabel>
+            <CFormLabel htmlFor="contact_id_number">ID Number</CFormLabel>
             <CFormInput
               type="text"
-              id="contact_telephone"
-              {...register('contact_telephone')}
-              placeholder="Enter 0712..."
+              id="contact_id_number"
+              {...register('contact_id_number')}
               required
             />
           </div>
