@@ -108,18 +108,19 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       <div className="w-full md:w-1/2 p-2">
         <div className="mb-3">
           <CFormLabel htmlFor="facilityName">Facility Name</CFormLabel>
-          <CFormInput type="text" id="facilityName" {...register('facility_name')} readOnly />
+          <CFormInput type="text" id="facilityName" {...register('facility_name')} disabled />
         </div>
 
         <div className="mb-3">
-          <CFormLabel htmlFor="facilityName">Industry</CFormLabel>
+          <CFormLabel htmlFor="industry">
+            Industry <span className="text-danger">*</span>
+          </CFormLabel>
           <CFormInput
             type="text"
-            // value={industry.name}
             id="industry"
-            {...register('industry')}
-            // readOnly
+            {...register('industry', { required: 'Industry is required' })}
           />
+          {errors.industry && <p className="text-danger mt-2">{errors.industry.message}</p>}
         </div>
 
         {/* <div className="mb-3">
@@ -152,7 +153,7 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
       <div className="w-full md:w-1/2 p-2">
         <div className="mb-3">
           <CFormLabel htmlFor="facilityCode">Facility Code</CFormLabel>
-          <CFormInput type="text" id="facilityCode" {...register('facility_code')} readOnly />
+          <CFormInput type="text" id="facilityCode" {...register('facility_code')} disabled />
         </div>
         <div className="mb-3">
           <CFormLabel htmlFor="facilityRegistrationNumber">Facility Registration Number</CFormLabel>
@@ -160,42 +161,76 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
             type="text"
             id="facilityRegistrationNumber"
             {...register('facility_registration_number')}
-            readOnly
+            disabled
           />
         </div>
       </div>
       <div className="w-full p-2">
         <div className="flex flex-wrap -mx-2 mb-3">
+          {/* County Field */}
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
-            <CFormLabel htmlFor="county">County</CFormLabel>
-            <CFormInput type="text" id="county" {...register('county')} />
+            <CFormLabel htmlFor="county">
+              County <span className="text-danger">*</span>
+            </CFormLabel>
+            <CFormInput
+              type="text"
+              id="county"
+              {...register('county', { required: 'County is required' })}
+            />
+            {errors.county && <p className="text-danger mt-2">{errors.county.message}</p>}
           </div>
+
+          {/* Sub County Field */}
           <div className="w-full md:w-1/2 px-2">
-            <CFormLabel htmlFor="subCounty">Sub County</CFormLabel>
-            <CFormInput type="text" id="subCounty" {...register('sub_county')} />
+            <CFormLabel htmlFor="subCounty">
+              Sub County <span className="text-danger">*</span>
+            </CFormLabel>
+            <CFormInput
+              type="text"
+              id="subCounty"
+              {...register('sub_county', { required: 'Sub County is required' })}
+            />
+            {errors.sub_county && <p className="text-danger mt-2">{errors.sub_county.message}</p>}
           </div>
         </div>
+
         <div className="mb-3">
           <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
           <CFormTextarea id="physicalAddress" {...register('physical_address')} rows={2} />
         </div>
       </div>
       <div className="w-full p-2">
-        <h5 className="text-lg">Facility Contact Details</h5>
-        <div className="flex flex-wrap -mx-2 mb-3">
+        <h5 className="text-lg font-bold">Facility Contact Details:</h5>
+        <div className="flex flex-wrap -mx-2 mb-3 mt-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
-            <CFormLabel htmlFor="contact_name"> Full Name</CFormLabel>
-            <CFormInput type="text" id="contact_name" {...register('contact_name')} required />
+            {/* Full Name Field */}
+            <CFormLabel htmlFor="contact_name">
+              Full Name <span className="text-danger">*</span>
+            </CFormLabel>
+            <CFormInput
+              type="text"
+              id="contact_name"
+              {...register('contact_name', { required: 'Full Name is required' })}
+            />
+            {errors.contact_name && <p className="text-danger">{errors.contact_name.message}</p>}
           </div>
+
           <div className="w-full md:w-1/2 px-2">
-            <CFormLabel htmlFor="contact_telephone"> Phone Number</CFormLabel>
+            {/* Phone Number Field */}
+            <CFormLabel htmlFor="contact_telephone">
+              Phone Number <span className="text-danger">*</span>
+            </CFormLabel>
             <CFormInput
               type="text"
               id="contact_telephone"
-              {...register('contact_telephone')}
               placeholder="Enter 0712..."
-              required
+              {...register('contact_telephone', { required: 'Phone Number is required' })}
             />
+            {errors.contact_telephone && (
+              <p className="text-danger" mt-2>
+                {errors.contact_telephone.message}
+              </p>
+            )}
           </div>
         </div>
         <div className="flex flex-wrap -mx-2 mb-3">
@@ -205,17 +240,11 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
               type="email"
               id="contact_person_email"
               {...register('contact_person_email')}
-              required
             />
           </div>
           <div className="w-full md:w-1/2 px-2">
             <CFormLabel htmlFor="contact_id_number">ID Number</CFormLabel>
-            <CFormInput
-              type="text"
-              id="contact_id_number"
-              {...register('contact_id_number')}
-              required
-            />
+            <CFormInput type="text" id="contact_id_number" {...register('contact_id_number')} />
           </div>
         </div>
       </div>
