@@ -91,9 +91,8 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         setNewEntityError('This organization is already onboarded to a different account')
         toastNotification('This organization is already onboarded to a different account', 'error')
       } else {
-        let extractederror = extractResponseError(error)
-        setNewEntityError(extractederror)
-        toastNotification(extractederror, 'error')
+        setNewEntityError(error)
+        toastNotification(error, 'error')
       }
     } finally {
       // setIsLoading(false)
