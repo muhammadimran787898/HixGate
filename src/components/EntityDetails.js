@@ -59,6 +59,9 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
     if (telephone_no.startsWith('0')) {
       telephone_no = `+254${telephone_no.slice(1)}`
     }
+    if (telephone_no.startsWith('254')) {
+      telephone_no = `+254${telephone_no.slice(3)}`
+    }
 
     const facility_user = getCookie('loggedInUserEmail')
     const updatedFacilityData = {
