@@ -22,10 +22,8 @@ const Confirmation = ({ setCurrentStep, currentStep }) => {
   } = useFetchUserOrganizations(currentUserEmail)
 
   useEffect(() => {
-    if (currentUserEmail) {
-      if (!orgLoading && !orgError && organizations) {
-        setUserOrganizations(organizations)
-      }
+    if (currentUserEmail && !orgLoading && !orgError && organizations) {
+      setUserOrganizations(organizations)
     }
   }, [currentUserEmail, orgLoading])
 
