@@ -194,8 +194,14 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         </div>
 
         <div className="mb-3">
-          <CFormLabel htmlFor="physicalAddress">Physical Address</CFormLabel>
-          <CFormTextarea id="physicalAddress" {...register('physical_address')} rows={2} />
+          <CFormLabel htmlFor="physicalAddress">
+            Physical Address <span className="text-danger">*</span>
+          </CFormLabel>
+          <CFormTextarea
+            id="physicalAddress"
+            {...register('physical_address', { required: 'Physical Address is required' })}
+            rows={2}
+          />
         </div>
       </div>
       <div className="w-full p-2">
@@ -234,16 +240,24 @@ const EntityDetails = ({ currentStep, setCurrentStep }) => {
         </div>
         <div className="flex flex-wrap -mx-2 mb-3">
           <div className="w-full md:w-1/2 px-2 mb-3 md:mb-0">
-            <CFormLabel htmlFor="contact_person_email">Email Address</CFormLabel>
+            <CFormLabel htmlFor="contact_person_email">
+              Email Address <span className="text-danger">*</span>
+            </CFormLabel>
             <CFormInput
               type="email"
               id="contact_person_email"
-              {...register('contact_person_email')}
+              {...register('contact_person_email', { required: 'Email Address is required' })}
             />
           </div>
           <div className="w-full md:w-1/2 px-2">
-            <CFormLabel htmlFor="contact_id_number">ID Number</CFormLabel>
-            <CFormInput type="text" id="contact_id_number" {...register('contact_id_number')} />
+            <CFormLabel htmlFor="contact_id_number">
+              ID Number<span className="text-danger">*</span>
+            </CFormLabel>
+            <CFormInput
+              type="text"
+              id="contact_id_number"
+              {...register('contact_id_number', { required: 'ID Number is required' })}
+            />
           </div>
         </div>
       </div>
