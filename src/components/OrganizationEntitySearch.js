@@ -35,11 +35,11 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         // console.log(response)
         setOTPRecord(response.message.otp_record)
         setFacilityCode(data.facilityCode)
-        toastNotification('OTP sent successfully', 'success')
+        toastNotification('OTP sent to Facility Owner/Admin', 'success')
         setCurrentStep(currentStep + 1)
       }
       if (response.message && response.message.status === 'error') {
-        toastNotification(response.message.description, 'success')
+        toastNotification(response.message.description, 'error')
         setApiError(response.message.description)
       }
     } catch (error) {

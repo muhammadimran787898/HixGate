@@ -21,6 +21,7 @@ const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
 
 // Pages
 const LoginPage = React.lazy(() => import('./views/pages/loginpage/LoginPage'))
+const OTPValidation = React.lazy(() => import('./views/pages/otpValidation/OTPValidation'))
 const Signup = React.lazy(() => import('./views/pages/signup/Signup'))
 const ForgotPassword = React.lazy(() => import('./views/pages/forgotPassword/ForgotPassword'))
 const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
@@ -90,6 +91,7 @@ const App = () => {
                     <Route path="/" name="home" element={<LandingPage />} />
                     <Route path="/500" name="Page 500" element={<Page500 />} />
                     <Route path="/login" name="Login Page" element={<LoginPage />} />
+                    <Route path="/otp-validation" name="OTP Page" element={<OTPValidation />} />
                     <Route path="/afyalink-support" name="Login Page" element={<AfyaLinkForum />} />
                     <Route path="/register" name="Signup Page" element={<Signup />} />
                     <Route

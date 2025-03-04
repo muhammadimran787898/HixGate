@@ -66,15 +66,16 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
     }
   }, [facilityError])
 
-
-
   const handleOtpInputChange = (index, value) => {
-    if (value && index < otpDigits.length - 1) {
-      inputRefs.current[index + 1].focus()
-    }
     const newOtpDigits = [...otpDigits]
     newOtpDigits[index] = value
     setOtpDigits(newOtpDigits)
+    if (!value) {
+      inputRefs.current[index - 1].focus()
+    }
+    if (value && index < otpDigits.length - 1) {
+      inputRefs.current[index + 1].focus()
+    }
   }
 
   const handleVerifyOtp = async () => {
@@ -93,13 +94,14 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
         // setIsLoading(false)
       } else {
         const errorMessage = response.message || 'Invalid OTP'
-        setError('otp', { type: 'manual', message: errorMessage })
+        toastNotification(errorMessage, 'error')
+        resetOtpDigits()
         // setIsLoading(false)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
-      setError('otp', { type: 'manual', message: errorMessage })
+      resetOtpDigits()
       // setIsLoading(false)
     }
   }
@@ -114,7 +116,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
       // console.log(response)
       if (response.message && response.message.otp_record) {
         setNewOtp(response.message.otp_record)
-        toastNotification('OTP sent successfully', 'success')
+        toastNotification('OTP sent to Facility Owner/Admin', 'success')
         // setIsLoading(false)
         setResendOtp(false)
         // console.log('otp rest,', response.data.message.otp_record)
@@ -135,6 +137,10 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
 
   const handleExpire = () => {
     setResendOtp(true)
+  }
+
+  const resetOtpDigits = () => {
+    setOtpDigits(['', '', '', '', ''])
   }
 
   return (
@@ -196,7 +202,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
             )}
           </div>
 
-          {errors.otp ? (
+          {/* {errors.otp ? (
             <div
               className="w-full bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative my-2"
               role="alert"
@@ -206,7 +212,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                 <span className="block sm:inline">{errors.otp.message}</span>
               </div>
             </div>
-          ) : null}
+          ) : null} */}
           <div>
             {!resendOtp ? (
               <div>
@@ -234,7 +240,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                     Haven&apos;t received <span className="font-bold">OTP</span>
                   </p>
                   <TimeoutCountdown
-                    initialMinutes={1}
+                    initialMinutes={3}
                     textBeforeCountdownClock="Resend in "
                     onExpire={handleExpire}
                   />

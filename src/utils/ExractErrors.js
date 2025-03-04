@@ -57,6 +57,10 @@ const extractResponseError = (error) => {
       return 'Some required information  is missing or incorrect. Please provide it to proceed.'
     }
 
+    if (errorData.exc_type && errorData.exc_type.includes('InvalidPhoneNumberError')) {
+      return 'Please select a country code for field Phone number'
+    }
+
     if (errorData._server_messages) {
       try {
         const serverMessages = JSON.parse(errorData._server_messages)
@@ -82,6 +86,7 @@ const extractResponseError = (error) => {
     errorMessage = `Request failed with status code ${error.status}`
   }
 
+  console.log('should not be there')
   return errorMessage
 }
 
