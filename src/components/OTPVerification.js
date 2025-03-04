@@ -57,7 +57,7 @@ const OTPVerification = ({
   useEffect(() => {
     if (!showAlternatives && !resendOtp) {
       const timer = setTimeout(() => {
-        setShowAlternatives(false)
+        setShowAlternatives(true)
       }, 10000)
       return () => clearTimeout(timer)
     }
