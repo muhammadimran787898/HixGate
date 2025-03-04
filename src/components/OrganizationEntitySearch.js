@@ -39,7 +39,7 @@ const OrganizationEntitySearch = ({ currentStep, setCurrentStep, setOTPRecord })
         setCurrentStep(currentStep + 1)
       }
       if (response.message && response.message.status === 'error') {
-        toastNotification(response.message.description, 'success')
+        toastNotification(response.message.description, 'error')
         setApiError(response.message.description)
       }
     } catch (error) {
