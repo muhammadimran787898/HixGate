@@ -240,7 +240,7 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
                     Haven&apos;t received <span className="font-bold">OTP</span>
                   </p>
                   <TimeoutCountdown
-                    initialMinutes={1}
+                    initialMinutes={3}
                     textBeforeCountdownClock="Resend in "
                     onExpire={handleExpire}
                   />
