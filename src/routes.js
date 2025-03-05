@@ -62,6 +62,8 @@ const BoardingPassDetails = React.lazy(
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
+const APIReference = React.lazy(() => import('./views/pages/apidocumentation/ApiDocumentation'))
+const APIOverview = React.lazy(() => import('./views/pages/apioverview/APIOverview'))
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
 const Stepper = React.lazy(
@@ -131,7 +133,9 @@ const routes = [
   { path: '/empty', name: 'empty', element: EmptyState },
   { path: '/control-tower', name: 'Control Tower', element: ControlTower },
   { path: '/hangar', name: 'Hangar', element: Hangar },
-  { path: '/docs', name: 'Docs', element: Docs },
+  { path: '/docs/swagger', name: 'Swagger', element: Docs },
+  { path: '/docs/overview', name: 'APIs Overview', element: APIOverview },
+  { path: '/docs/api', name: 'API Reference', element: APIReference },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/stepper', name: 'stepper', element: Stepper },
