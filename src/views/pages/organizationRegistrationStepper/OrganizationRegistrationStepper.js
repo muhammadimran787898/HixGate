@@ -31,7 +31,7 @@ const OrganizationRegistrationStepper = () => {
 
   return (
     <div className="w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
-      {currentStep > 0 && (
+      {currentStep > 0 && currentStep < 4 && (
         <button
           class="bg-transparent border border-gray-500 text-black px-4 py-2 rounded-md hover:bg-gray-100"
           onClick={handleBack}

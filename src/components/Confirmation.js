@@ -1,10 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { CCard, CCardBody, CCol, CRow, CButton } from '@coreui/react'
+
+import { useAtom } from 'jotai'
+import { CCard, CCardBody, CCol, CRow, CButton, CSpinner } from '@coreui/react'
 import CompletedIllustration from '../assets/undraw/undraw_completed.svg'
+
+import { authAtoms } from '@src/state/atoms'
+import { useGlobalData } from '@src/GlobalDataContext'
+import { useFetchUserOrganizations } from '@src/hooks/useApiHooks'
 
 const Confirmation = ({ setCurrentStep, currentStep }) => {
   const navigate = useNavigate()
+  const { currentUserEmailAtom } = authAtoms
+  const [currentUserEmail] = useAtom(currentUserEmailAtom)
+
+  const { setUserOrganizations } = useGlobalData()
+  const {
+    organizations,
+    isLoading: orgLoading,
+    isError: orgError,
+  } = useFetchUserOrganizations(currentUserEmail)
+
+  useEffect(() => {
+    if (currentUserEmail && !orgLoading && !orgError && organizations) {
+      setUserOrganizations(organizations)
+    }
+  }, [currentUserEmail, orgLoading])
 
   const handleContinue = () => {
     setCurrentStep(currentStep + 1)
@@ -32,7 +53,17 @@ const Confirmation = ({ setCurrentStep, currentStep }) => {
             <CRow className="justify-content-center">
               <CCol xs={12} sm={6} md={4} className="mb-3">
                 <CButton color="secondary" size="md" className="px-4 w-100" onClick={handleExit}>
-                  Exit
+                  {orgLoading ? (
+                    <>
+                      <CSpinner
+                        size="sm"
+                        variant="grow"
+                        style={{ width: '1.5rem', height: '1.5rem' }}
+                      />
+                    </>
+                  ) : (
+                    'Exit'
+                  )}
                 </CButton>
               </CCol>
             </CRow>
