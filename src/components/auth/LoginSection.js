@@ -55,8 +55,10 @@ const LoginSection = ({ setShowLoginModal }) => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then((res) => {
-        setCookie('loggedInUsername', data.username.split('@')[0], 60 / 60)
-        setCookie('loggedInUserEmail', data.username, 60 / 60)
+        // setCookie('loggedInUsername', data.username.split('@')[0], 60 / 60)
+        // setCookie('loggedInUserEmail', data.username, 60 / 60)
+        setCookie('loggedInUsername', data.username.split('@')[0])
+        setCookie('loggedInUserEmail', data.username)
         setShowLoginModal(false)
         toastNotification('Login Successful', 'success')
         setIsLoggedIn(true)

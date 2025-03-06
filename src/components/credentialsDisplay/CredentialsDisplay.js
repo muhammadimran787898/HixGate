@@ -55,10 +55,20 @@ const CredentialsDisplay = ({
 
         <CRow className="mt-4 mx-4">
           <CCol md={6}>
-            <h5 className="mb-3 text-[#176BB1] fw-bold">Token Authentication</h5>
+            <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
             <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
+
+            <CredentialItem label="Username" value={pass.username} icon={User} />
             <CredentialItem
-              label="Consumer Key"
+              label="Password"
+              value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
+              icon={Key}
+            />
+          </CCol>
+          <CCol md={6}>
+            <h5 className="mb-3 text-[#176BB1] fw-bold">Token Authentication</h5>
+            <CredentialItem
+              label="Key"
               value={pass.client_id || 'Key not available'}
               icon={User}
             />
@@ -72,15 +82,6 @@ const CredentialsDisplay = ({
                   : '••••••••••••'
               }
               // value="Secret not available"
-              icon={Key}
-            />
-          </CCol>
-          <CCol md={6}>
-            <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
-            <CredentialItem label="Username" value={pass.username} icon={User} />
-            <CredentialItem
-              label="Password"
-              value={showCredentials ? decryptedPassword || 'Decrypting...' : '••••••••••••'}
               icon={Key}
             />
           </CCol>

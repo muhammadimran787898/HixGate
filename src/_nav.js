@@ -9,10 +9,10 @@ import {
   cilShieldAlt,
   cilChart,
   cilCheck,
-  cilBook,
+  cilBook,cilCode
 } from '@coreui/icons'
 import { HelpCircle, Headphones } from 'lucide-react'
-import { CNavGroup, CNavItem, CNavTitle , CNavLink} from '@coreui/react'
+import { CNavGroup, CNavItem, CNavTitle, CNavLink } from '@coreui/react'
 import StyledNavItem from './components/StyledNavItem'
 import ScrollLink from './components/Documentation/ScrollLink'
 const iconStyles = {
@@ -20,8 +20,8 @@ const iconStyles = {
 }
 
 const listItemStyles = {
-  listStyleType: 'none',  
-  paddingLeft: '1rem',    
+  listStyleType: 'none',
+  paddingLeft: '1rem',
   marginLeft: '0',
   fontSize: '0.9rem',
 }
@@ -49,75 +49,65 @@ const _nav = [
     to: '/boarding-pass',
     icon: <CIcon icon={cilShieldAlt} customClassName="nav-icon" style={iconStyles} />,
   },
-  // {
-  //   component: CNavItem,
-  //   name: 'Certified Systems',
-  //   to: '/certified-systems',
-  //   icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
-  // },
-
   {
     component: CNavGroup,
-    name: 'API Documentation',
+    name: 'Documentation',
     icon: <CIcon icon={cilBook} customClassName="nav-icon" style={iconStyles} />,
     items: [
       {
         component: CNavItem,
         name: 'Overview',
         to: '/docs/overview',
-        style: listItemStyles,
+      },
+      {
+        component: CNavItem,
+        name: 'Getting Started',
+        to: '/docs/getting-started',
       },
       {
         component: CNavItem,
         name: 'API Explorer',
         to: '/docs/swagger',
-        style: listItemStyles,
+      },
+    ],
+  },
+  {
+    component: CNavGroup,
+    name: 'API Reference',
+    icon: <CIcon icon={cilCode} customClassName="nav-icon" style={iconStyles} />,
+    items: [
+      {
+        component: CNavItem,
+        name: 'Patient',
+        to: '/docs/api#patient-resource',
       },
       {
-        component: CNavGroup,
-        name: 'API Reference',
-        items: [
-          {
-            component: CNavItem,
-            name: 'Authentication',
-            // customComponent: <ScrollLink to="/docs#authentication" className="nav-link">Introduction</ScrollLink>,
-            to: '/docs/api#authentication',
-            // style: listItemStyles,
-          },
-          {
-            component: CNavItem,
-            name: 'Patient Data',
-            // customComponent: <ScrollLink to="/docs#atient-resources" className="nav-link">Introduction</ScrollLink>,
-            to: '/docs/api#patient-resources',
-            // style: listItemStyles,
-          },
-          {
-            component: CNavItem,
-            name: 'FHIR Resources',
-            to: '/docs/api/fhir',
-            // style: listItemStyles,
-          },
-          {
-            component: CNavItem,
-            name: 'Shared Health Record',
-            to: '/docs/api/shr',
-            // style: listItemStyles,
-          },
-          {
-            component: CNavItem,
-            name: 'Claims Integration',
-            to: '/docs/api/claims',
-            // style: listItemStyles,
-          },
-          {
-            component: CNavItem,
-            name: 'Notifications',
-            to: '/docs/api/notifications',
-            // style: listItemStyles,
-          }
-        ]
-      }
-    ]
+        component: CNavItem,
+        name: 'Practitioner',
+        to: '/docs/api/#practitioner-resource',
+      },
+      {
+        component: CNavItem,
+        name: 'Facility',
+        to: '/docs/api/#facility-resource',
+      },
+      {
+        component: CNavItem,
+        name: 'Claims Integration',
+        to: '/docs/api/#claims-resource',
+      },
+      {
+        component: CNavItem,
+        name: 'Shared Health Record',
+        to: '/docs/api/#shr-resource',
+      },
+      
+      {
+        component: CNavItem,
+        name: 'Terminology',
+        to: '/docs/api#terminology',
+      },
+    ],
   },
   {
     component: CNavItem,
@@ -135,7 +125,6 @@ const _nav = [
     to: '/faqs',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" style={iconStyles} />,
   },
-
   {
     component: CNavItem,
     name: 'Support',
@@ -144,24 +133,49 @@ const _nav = [
   },
 ]
 
+const _navigation = [
+  {
+    name: 'Dashboard',
+    to: '/control-tower',
+    active: true,
+  },
+  {
+    name: 'Facilities',
+    to: '/facility-onboarding',
+  },
+  {
+    name: 'Credentials',
+    to: '/boarding-pass',
+  },
+  {
+    name: 'Support',
+    to: '/support',
+    disabled: true, // This will be handled separately
+  },
+]
+
+export const Sidebar = () => {
+  return (
+    <ul className="nav flex-column">
+      {_navigation.map((item, index) => (
+        <li key={index} className="nav-item">
+          <a
+            className={`nav-link ${item.active ? 'active' : ''} ${item.disabled ? 'disabled' : ''}`}
+            href={item.to}
+            aria-disabled={item.disabled}
+          >
+            {item.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 export default _nav
 
 // {
 //   component: CNavItem,
-//   name: 'CASTLE ADMIN',
-//   to: '/dashboard',
-//   // icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
-//   // badge: {
-//   //   color: 'info',
-//   //   text: 'NEW',
-//   // },
-// },
-
-// // --------- ADMIN TOOLS  ---------------
-
-// {
-//   component: CNavItem,
-//   name: 'Home',
-//   to: '/control-tower',
-//   icon: <CIcon icon={cilHome} customClassName="nav-icon" />,
+//   name: 'Certified Systems',
+//   to: '/certified-systems',
+//   icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
 // },

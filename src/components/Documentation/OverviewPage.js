@@ -16,13 +16,13 @@ const OverviewPage = () => {
           <div className="intro-header mb-4">
             <div className="flex justify-between">
               <h2 className="section-title">
-                <span className="title-accent"></span>Health Information Exchange (HIE) API
+                <span className="title-accent"></span>Health Information Exchange (HIE) API GATEWAY
               </h2>
-              <div className="version-badge">
-                <CBadge color="primary">API Version: v1.0</CBadge>
+              <div className="version-badge p-3 text-md">
+                <CBadge color="primary" >API Version: v1.0</CBadge>
               </div>
             </div>
-            <p className="lead text-muted">
+            <p className="lead">
               Securely access, exchange, and integrate healthcare data across systems through our
               standardized RESTful API endpoints.
             </p>
