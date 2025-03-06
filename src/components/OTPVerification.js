@@ -57,7 +57,7 @@ const OTPVerification = ({
   useEffect(() => {
     if (!showAlternatives && !resendOtp) {
       const timer = setTimeout(() => {
-        setShowAlternatives(true)
+        setShowAlternatives(true) // Change this to false to hide whatsapp otp option
       }, 10000)
       return () => clearTimeout(timer)
     }
