@@ -14,30 +14,44 @@ import { useForm } from 'react-hook-form'
 import { cilPencil } from '@coreui/icons'
 import _nav from '../../../_nav'
 import CIcon from '@coreui/icons-react'
+
+import { useFetchCurrentUserDetails } from '@src/hooks/useApiHooks'
+import { authAtoms } from '@src/state/atoms/authAtoms'
+import { useAtom } from 'jotai'
+
 const ProfilePage = () => {
+  const { currentUserEmailAtom } = authAtoms
+  const [currentUserEmail] = useAtom(currentUserEmailAtom)
+  const { userDetails } = useFetchCurrentUserDetails(currentUserEmail)
+
   const [isReadOnly, setIsReadOnly] = useState(true)
   const [userData, setUserData] = useState({})
   const {
     register,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm()
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await fetch('/api/user/profile')
+      // const response = await fetch('/api/user/profile')
       // const data = await response.json()
+      if (!userDetails) {
+        return
+      }
+
       const data = {
-        first_name: '',
-        middle_name: '',
-        last_name: '',
-        email: '',
+        first_name: userDetails?.first_name,
+        middle_name: userDetails?.middle_name,
+        last_name: userDetails?.last_name,
+        email: userDetails?.username,
         mobile_no: '',
-        gender: '',
+        gender: userDetails?.gender,
         creation: '2024-07-23 15:12:06.470435',
       }
-      setUserData(data)
+      setUserData(userDetails)
 
       setValue('name', data.name)
       setValue('creation', data.creation)
@@ -51,7 +65,7 @@ const ProfilePage = () => {
     }
 
     fetchData()
-  }, [setValue])
+  }, [userDetails])
 
   const toggleEdit = () => {
     setIsReadOnly(!isReadOnly)
