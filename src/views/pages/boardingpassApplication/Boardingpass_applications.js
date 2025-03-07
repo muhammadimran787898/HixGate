@@ -153,12 +153,22 @@ const Boardingpass_applications = () => {
                           </CTableDataCell>
 
                           <CTableDataCell>
-                            <span
-                              className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
-                              onClick={() => navigate('/boarding-pass')}
-                            >
-                              Create Credentials
-                            </span>
+                            <div className="flex gap-2">
+                              <span
+                                className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
+                                onClick={() => {}}
+                              >
+                                View
+                              </span>
+                              <span
+                                className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
+                                onClick={() =>
+                                  navigate(`/boarding-pass?facility=${org.organization_name}`)
+                                }
+                              >
+                                Create Credentials
+                              </span>
+                            </div>
                           </CTableDataCell>
                         </CTableRow>
                       ))}

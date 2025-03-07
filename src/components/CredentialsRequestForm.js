@@ -24,7 +24,12 @@ import { useGlobalData } from '@src/GlobalDataContext'
 import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
 import GenerateClientKeys from './BoardingPassList/GenerateClientKeys'
 
-const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
+const RequestCredentialsForm = ({
+  setShowRequestForm,
+  organizations,
+  systems,
+  preSelectedOrg = null,
+}) => {
   const [isPrivateKeyCopied, setIsPrivateKeyCopied] = useState(false)
   const { setUserBoardingPasses, userBoardingPasses, setBoardingPassCounts, boardingPassCounts } =
     useGlobalData()
@@ -49,6 +54,13 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       generate_client_keys: false,
     },
   })
+
+  useEffect(() => {
+    if (preSelectedOrg) {
+      setValue('organization', preSelectedOrg)
+    }
+  }, [preSelectedOrg])
+
   const handleSystemApplicationDetails = async (data) => {
     if (hasGeneratedKeys && !isPrivateKeyCopied && watchRequestCertificates === false) {
       e.preventDefault()
