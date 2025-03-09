@@ -77,6 +77,10 @@ const SupportTicketDetails = React.lazy(
 )
 const FAQs = React.lazy(() => import('./views/pages/faqs/FAQs'))
 
+const FacilityDetails = React.lazy(
+  () => import('./views/pages/boardingpassApplication/FacilityDetails'),
+)
+
 const routes = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', element: Dashboard },
@@ -134,6 +138,7 @@ const routes = [
   { path: '/docs', name: 'Docs', element: Docs },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
+  { path: '/facility/:name', name: 'Applications', element: FacilityDetails },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
   { path: '/support', name: 'Support', element: Support },

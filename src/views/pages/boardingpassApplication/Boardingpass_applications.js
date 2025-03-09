@@ -156,7 +156,9 @@ const Boardingpass_applications = () => {
                             <div className="flex gap-2">
                               <span
                                 className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
-                                onClick={() => {}}
+                                onClick={() => {
+                                  navigate(`/facility/${org.organization_name}`)
+                                }}
                               >
                                 View
                               </span>
