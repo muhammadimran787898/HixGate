@@ -41,7 +41,6 @@ const Docs = () => {
   const [activeKey, setActiveKey] = useState(4)
   const navigate = useNavigate()
   const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
-  // console.log(settings)
 
   const iconList = [
     cilUser,

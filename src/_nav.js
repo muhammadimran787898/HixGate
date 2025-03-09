@@ -53,6 +53,7 @@ const _nav = [
     component: CNavGroup,
     name: 'Documentation',
     icon: <CIcon icon={cilBook} customClassName="nav-icon" style={iconStyles} />,
+    defaultOpen: true,
     items: [
       {
         component: CNavItem,
@@ -64,57 +65,62 @@ const _nav = [
         name: 'Getting Started',
         to: '/docs/getting-started',
       },
+      // {
+      //   component: CNavItem,
+      //   name: 'API Explorer',
+      //   to: '/docs/swagger',
+      // },
       {
         component: CNavItem,
-        name: 'API Explorer',
-        to: '/docs/swagger',
-      },
+        name: 'Explore APIs',
+        to: '/docs/apidog',
+      }
     ],
   },
-  {
-    component: CNavGroup,
-    name: 'API Reference',
-    icon: <CIcon icon={cilCode} customClassName="nav-icon" style={iconStyles} />,
-    items: [
-      {
-        component: CNavItem,
-        name: 'Patient',
-        to: '/docs/api#patient-resource',
-      },
-      {
-        component: CNavItem,
-        name: 'Practitioner',
-        to: '/docs/api/#practitioner-resource',
-      },
-      {
-        component: CNavItem,
-        name: 'Facility',
-        to: '/docs/api/#facility-resource',
-      },
-      {
-        component: CNavItem,
-        name: 'Claims Integration',
-        to: '/docs/api/#claims-resource',
-      },
-      {
-        component: CNavItem,
-        name: 'Shared Health Record',
-        to: '/docs/api/#shr-resource',
-      },
+  // {
+  //   component: CNavGroup,
+  //   name: 'API Reference',
+  //   icon: <CIcon icon={cilCode} customClassName="nav-icon" style={iconStyles} />,
+  //   items: [
+  //     {
+  //       component: CNavItem,
+  //       name: 'Patient',
+  //       to: '/docs/api#patient-resource',
+  //     },
+  //     {
+  //       component: CNavItem,
+  //       name: 'Practitioner',
+  //       to: '/docs/api/#practitioner-resource',
+  //     },
+  //     {
+  //       component: CNavItem,
+  //       name: 'Facility',
+  //       to: '/docs/api/#facility-resource',
+  //     },
+  //     {
+  //       component: CNavItem,
+  //       name: 'Claims Integration',
+  //       to: '/docs/api/#claims-resource',
+  //     },
+  //     {
+  //       component: CNavItem,
+  //       name: 'Shared Health Record',
+  //       to: '/docs/api/#shr-resource',
+  //     },
       
-      {
-        component: CNavItem,
-        name: 'Terminology',
-        to: '/docs/api#terminology',
-      },
-    ],
-  },
-  {
-    component: CNavItem,
-    name: 'Apps',
-    to: '/hangar',
-    icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
-  },
+  //     {
+  //       component: CNavItem,
+  //       name: 'Terminology',
+  //       to: '/docs/api#terminology',
+  //     },
+  //   ],
+  // },
+  // {
+  //   component: CNavItem,
+  //   name: 'Apps',
+  //   to: '/hangar',
+  //   icon: <CIcon icon={cilApps} customClassName="nav-icon" style={iconStyles} />,
+  // },
   {
     component: CNavTitle,
     name: 'User Management',
