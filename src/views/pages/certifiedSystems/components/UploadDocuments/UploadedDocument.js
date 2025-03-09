@@ -5,7 +5,8 @@ import { ArrowDownToLine, Trash2 } from 'lucide-react'
 const UploadedDocument = ({ doc, onDownload, onDelete }) => {
   return (
     <tr>
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{doc.documentType}</td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{doc.document_type}</td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{doc.description}</td>
       <td className="px-6 py-4 whitespace-nowrap text-sm">
         {doc.status === 'uploading' && (
           <div className="w-full bg-gray-200 rounded-full h-2.5">

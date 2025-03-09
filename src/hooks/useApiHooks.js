@@ -2,15 +2,16 @@ import useSWR from 'swr'
 import axiosInstance from '@src/services/axiosInstance'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { AuthType } from '@src/services/authTypes'
-// const fetcher = (url) => axiosInstance.get(url).then((res) => res.data)
+
 const fetcher = (url, authType) =>
-  axiosInstance.get(url, authType ? { authType } : undefined).then((res) => res.data)
+  axiosInstance.get(url, authType ? { authType } : '').then((res) => res.data)
 
 const swrOptions = {
   revalidateOnFocus: false,
   revalidateOnReconnect: false,
   refreshInterval: 0,
 }
+
 export const useFetchUserOrganizations = (email) => {
   const { data, error, isLoading } = useSWR(
     email ? `${ENDPOINTS.HIXGATE_FETCH_FACILITIES}${email}` : null,
@@ -20,6 +21,24 @@ export const useFetchUserOrganizations = (email) => {
 
   return {
     organizations: data?.message?.result || [],
+    isLoading: isLoading,
+    isError: error,
+  }
+}
+
+export const useFetchCertificationSystem = (email) => {
+  const { data, error, isLoading } = useSWR(
+    `${ENDPOINTS.HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM}${email}`,
+    fetcher,
+    swrOptions,
+  )
+
+  {
+    console.log(data?.message?.data), 'system'
+  }
+
+  return {
+    certificationSystem: data?.message?.data,
     isLoading: isLoading,
     isError: error,
   }

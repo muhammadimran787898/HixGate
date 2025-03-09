@@ -1,36 +1,44 @@
 import React, { useState, useRef, useEffect } from 'react'
-
-import { CButton, CTable, CTableHead, CTableRow, CTableHeaderCell, CTableBody } from '@coreui/react'
-import { CloudDownload, Plus } from 'lucide-react'
+import {
+  CButton,
+  CTable,
+  CTableHead,
+  CTableRow,
+  CTableHeaderCell,
+  CTableBody,
+  CAlert,
+} from '@coreui/react'
+import { Plus } from 'lucide-react'
 import UploadedDocument from './UploadedDocument'
 import UploadDocumentModal from '../../UploadDocumentModal'
-import useFileUpload from '@src/hooks/useFileUpload'
-import dayjs from 'dayjs'
-
 import { toastNotification } from '@src/utils/ToastNotifications'
-import { cilCloudDownload } from '@coreui/icons'
+import { cilCloudDownload, cilX } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
-const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
-  const handleProceed = () => {
-    setCurrentStep(currentStep + 1)
-  }
+import { useFormContext } from 'react-hook-form'
 
+const DocumentsUpload = ({ uploadedDocuments, setUploadedDocuments }) => {
   const [modalVisible, setModalVisible] = useState(false)
-  const [uploadedDocuments, setUploadedDocuments] = useState([])
-  const { uploadFile, deleteFile } = useFileUpload()
+  const { setValue } = useFormContext()
 
   const uploadTimers = useRef({})
 
-  const requiredDocuments = ['System Architecture*', 'Data Flow Diagrams*', 'Security Protocols*']
+  const requiredDocuments = ['System Architecture', 'Data Flow Diagrams', 'Security Protocols']
 
-  const computeAvailableSystems = () => {
-    const uploadedSystemTypes = uploadedDocuments.map((doc) => doc.systemType)
-    return requiredDocuments
-      .map((doc) => doc.replace('*', '').trim())
-      .filter((system) => !uploadedSystemTypes.includes(system))
+  const fieldMap = {
+    'System Architecture': 'system_architecture',
+    'Data Flow Diagrams': 'data_flow_diagrams',
+    'Security Protocols': 'security_protocols',
+    // 'Other' will not be mapped to a single field since multiple entries are allowed
   }
 
-  const availableSystems = computeAvailableSystems()
+  const computeAvailableDocumentTypes = () => {
+    const uploadedMainTypes = uploadedDocuments
+      .filter((doc) => requiredDocuments.includes(doc.document_type))
+      .map((doc) => doc.document_type)
+    return requiredDocuments.filter((docType) => !uploadedMainTypes.includes(docType))
+  }
+
+  const availableDocumentTypes = computeAvailableDocumentTypes()
 
   const handleOpenModal = () => {
     setModalVisible(true)
@@ -40,126 +48,127 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
     setModalVisible(false)
   }
 
-  const handleAddDocument = async (systemType, file) => {
-    const existingDoc = uploadedDocuments.find((doc) => doc.systemType === systemType)
-    if (existingDoc) {
-      toastNotification(`A document for "${systemType}" has already been uploaded.`, 'warning')
-      return
+  const simulateUploadProgress = (documentType, docIndex) => {
+    uploadTimers.current[`${documentType}-${docIndex}`] = setInterval(() => {
+      setUploadedDocuments((prevDocs) =>
+        prevDocs.map((doc, index) =>
+          index === docIndex ? { ...doc, progress: Math.min(doc.progress + 5, 50) } : doc,
+        ),
+      )
+    }, 100)
+
+    setTimeout(() => {
+      clearInterval(uploadTimers.current[`${documentType}-${docIndex}`])
+      delete uploadTimers.current[`${documentType}-${docIndex}`]
+
+      // Simulate going from 50% to 100%
+      uploadTimers.current[`${documentType}-${docIndex}`] = setInterval(() => {
+        setUploadedDocuments((prevDocs) =>
+          prevDocs.map((doc, index) =>
+            index === docIndex ? { ...doc, progress: Math.min(doc.progress + 5, 100) } : doc,
+          ),
+        )
+      }, 100)
+
+      setTimeout(() => {
+        clearInterval(uploadTimers.current[`${documentType}-${docIndex}`])
+        delete uploadTimers.current[`${documentType}-${docIndex}`]
+
+        setUploadedDocuments((prevDocs) =>
+          prevDocs.map((doc, index) =>
+            index === docIndex ? { ...doc, status: 'success', progress: 100 } : doc,
+          ),
+        )
+        toastNotification(
+          `Document for "${documentType}" simulated as uploaded (locally).`,
+          'success',
+        )
+      }, 500)
+    }, 1000)
+  }
+
+  const handleAddDocument = (documentType, file, description) => {
+    if (requiredDocuments.includes(documentType)) {
+      const existingDoc = uploadedDocuments.find((doc) => doc.document_type === documentType)
+      if (existingDoc) {
+        toastNotification(`A document for "${documentType}" has already been uploaded.`, 'warning')
+        return
+      }
     }
 
     const newDoc = {
-      systemType,
-      documentType: systemType,
-      fileName: file.name,
-      fileUrl: '',
+      document_name: file.name,
+      document_type: documentType,
+      description: description,
+      file_url: '',
       status: 'uploading',
       progress: 0,
       timestamp: new Date(),
       file,
     }
 
-    setUploadedDocuments((prevDocs) => [...prevDocs, newDoc])
+    setUploadedDocuments((prevDocs) => {
+      const updated = [...prevDocs, newDoc]
+      return updated
+    })
 
-    uploadTimers.current[systemType] = setInterval(() => {
-      setUploadedDocuments((prevDocs) =>
-        prevDocs.map((doc) =>
-          doc.systemType === systemType
-            ? { ...doc, progress: Math.min(doc.progress + 5, 50) }
-            : doc,
-        ),
-      )
-    }, 100)
-
-    try {
-      const uploadedFile = await uploadFile('ekyc', systemType, file, (progress) => {})
-
-      clearInterval(uploadTimers.current[systemType])
-      delete uploadTimers.current[systemType]
-
-      uploadTimers.current[systemType] = setInterval(() => {
-        setUploadedDocuments((prevDocs) =>
-          prevDocs.map((doc) =>
-            doc.systemType === systemType
-              ? { ...doc, progress: Math.min(doc.progress + 5, 100) }
-              : doc,
-          ),
-        )
-      }, 100)
-
-      setTimeout(() => {
-        clearInterval(uploadTimers.current[systemType])
-        delete uploadTimers.current[systemType]
-        setUploadedDocuments((prevDocs) =>
-          prevDocs.map((doc) =>
-            doc.systemType === systemType
-              ? { ...doc, status: 'success', fileUrl: uploadedFile.fileUrl, progress: 100 }
-              : doc,
-          ),
-        )
-        toastNotification(`"${file.name}" uploaded successfully.`, 'success')
-      }, 500)
-    } catch (error) {
-      clearInterval(uploadTimers.current[systemType])
-      delete uploadTimers.current[systemType]
-      setUploadedDocuments((prevDocs) =>
-        prevDocs.map((doc) =>
-          doc.systemType === systemType
-            ? { ...doc, status: 'failed', progress: 0, error: error.message }
-            : doc,
-        ),
-      )
-      toastNotification(`Failed to upload "${file.name}".`, 'error')
+    if (requiredDocuments.includes(documentType)) {
+      const fieldName = fieldMap[documentType]
+      setValue(fieldName, file)
     }
+
+    const docIndex = uploadedDocuments.length
+    simulateUploadProgress(documentType, docIndex)
   }
 
   const handleDownload = (fileUrl) => {
+    if (!fileUrl) {
+      toastNotification('File not available for download yet.', 'info')
+      return
+    }
     window.open(fileUrl, '_blank')
   }
 
-  const handleDelete = async (systemType) => {
-    try {
-      const docToDelete = uploadedDocuments.find((doc) => doc.systemType === systemType)
-      if (!docToDelete) return
-
-      await deleteFile(docToDelete.fileName)
-
-      setUploadedDocuments((prevDocs) => prevDocs.filter((doc) => doc.systemType !== systemType))
-      toastNotification(`"${docToDelete.fileName}" deleted successfully.`, 'success')
-    } catch (error) {
-      console.error(error)
-      toastNotification('Failed to delete the document.', 'error')
+  const handleDelete = (documentType, docIndex) => {
+    if (requiredDocuments.includes(documentType)) {
+      const fieldName = fieldMap[documentType]
+      setValue(fieldName, '')
     }
+
+    if (uploadTimers.current[`${documentType}-${docIndex}`]) {
+      clearInterval(uploadTimers.current[`${documentType}-${docIndex}`])
+      delete uploadTimers.current[`${documentType}-${docIndex}`]
+    }
+
+    setUploadedDocuments((prevDocs) => {
+      const updated = prevDocs.filter((_, index) => index !== docIndex)
+      return updated
+    })
+
+    toastNotification(`"${documentType}" document removed.`, 'success')
   }
 
-  const handleRetry = async (systemType) => {
-    const docToRetry = uploadedDocuments.find((doc) => doc.systemType === systemType)
-    if (!docToRetry) return
-
-    const file = docToRetry.file
-    if (!file) {
-      toastNotification('File not found for retry.', 'error')
-      return
-    }
-
-    setUploadedDocuments((prevDocs) =>
-      prevDocs.map((doc) =>
-        doc.systemType === systemType
-          ? { ...doc, status: 'uploading', progress: 0, error: null }
-          : doc,
-      ),
-    )
-
-    handleAddDocument(systemType, file)
+  const handleRetry = (documentType, docIndex) => {
+    toastNotification('Retry not applicable now. Actual upload happens at Finish.', 'info')
   }
 
-  const handleCancelUpload = (systemType) => {
-    if (uploadTimers.current[systemType]) {
-      clearInterval(uploadTimers.current[systemType])
-      delete uploadTimers.current[systemType]
+  const handleCancelUpload = (documentType, docIndex) => {
+    if (uploadTimers.current[`${documentType}-${docIndex}`]) {
+      clearInterval(uploadTimers.current[`${documentType}-${docIndex}`])
+      delete uploadTimers.current[`${documentType}-${docIndex}`]
     }
 
-    setUploadedDocuments((prevDocs) => prevDocs.filter((doc) => doc.systemType !== systemType))
-    toastNotification(`Upload for "${systemType}" has been canceled.`, 'info')
+    setUploadedDocuments((prevDocs) => {
+      const updated = prevDocs.filter((_, index) => index !== docIndex)
+      return updated
+    })
+
+    if (requiredDocuments.includes(documentType)) {
+      const fieldName = fieldMap[documentType]
+      setValue(fieldName, '')
+    }
+
+    toastNotification(`Upload for "${documentType}" has been canceled.`, 'info')
   }
 
   useEffect(() => {
@@ -188,16 +197,31 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
         </CButton>
       </div>
 
-      <div className="bg-gray-100 p-4 rounded-md">
-        <h4 className="font-semibold mb-2">Required Documents</h4>
-        <ol className="list-decimal list-inside space-y-1">
-          {requiredDocuments.map((doc, index) => (
-            <li key={index} className="text-gray-700">
-              {doc}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <CAlert
+        color="danger"
+        variant="outline"
+        className="d-flex align-items-start gap-4 justify-items-center mb-2 position-relativ bg-[#fff7fd] "
+        // onClick={() => setShowInfoAlert(false)}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 17q.425 0 .713-.288T13 16v-4q0-.425-.288-.712T12 11t-.712.288T11 12v4q0 .425.288.713T12 17m0-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"
+          />
+        </svg>
+        <div className="fs-6 mx-1 ">
+          <h4 className="font-semibold mb-2">Required Documents</h4>
+          <ol className="list-decimal list-inside space-y-1">
+            {requiredDocuments.map((docType, index) => (
+              <li key={index} className="text-gray-700">
+                {docType}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </CAlert>
+
+      {/* <div className="bg-gray-100 p-4 rounded-md"></div> */}
 
       <div className="flex justify-end mt-4">
         <div className="text-center">
@@ -217,20 +241,21 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
           <CTableHead>
             <CTableRow>
               <CTableHeaderCell>Document Type</CTableHeaderCell>
+              <CTableHeaderCell>Description</CTableHeaderCell>
               <CTableHeaderCell>Status</CTableHeaderCell>
               <CTableHeaderCell>Actions</CTableHeaderCell>
             </CTableRow>
           </CTableHead>
           <CTableBody>
             {uploadedDocuments.length > 0 ? (
-              uploadedDocuments.map((doc) => (
+              uploadedDocuments.map((doc, index) => (
                 <UploadedDocument
-                  key={doc.systemType}
+                  key={`${doc.document_type}-${index}`}
                   doc={doc}
                   onDownload={handleDownload}
-                  onDelete={handleDelete}
-                  onRetry={handleRetry}
-                  onCancel={handleCancelUpload}
+                  onDelete={() => handleDelete(doc.document_type, index)}
+                  onRetry={() => handleRetry(doc.document_type, index)}
+                  onCancel={() => handleCancelUpload(doc.document_type, index)}
                 />
               ))
             ) : (
@@ -244,29 +269,10 @@ const DocumentsUpload = ({ setCurrentStep, currentStep }) => {
         </CTable>
       </div>
 
-      <div className="flex justify-between overflow-hidden  self-stretch  py-2.5 my-auto text-base font-semibold text-white whitespace-nowrap">
-        <CButton
-          color="primary w-auto"
-          className="px-4"
-          onClick={() => setCurrentStep(currentStep - 1)}
-          style={{ backgroundColor: '#176BB1', border: '0px' }}
-        >
-          Back
-        </CButton>
-        <CButton
-          color="primary w-auto"
-          className="px-4"
-          onClick={null}
-          style={{ backgroundColor: '#176BB1', border: '0px' }}
-        >
-          Finish
-        </CButton>
-      </div>
-
       <UploadDocumentModal
         visible={modalVisible}
         onClose={handleCloseModal}
-        availableSystems={availableSystems}
+        availableDocumentTypes={availableDocumentTypes}
         onUpload={handleAddDocument}
       />
     </div>

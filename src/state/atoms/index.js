@@ -6,6 +6,7 @@ import { facilityAtoms } from './facilityAtoms'
 import { authAtoms } from './authAtoms'
 import { userDetailsAtoms } from './userAtoms'
 import { settingsAtoms } from './generalAtoms'
+import { AllsystemcertificationAtom } from './systemCertification'
 
 export {
   uiAtoms,
@@ -16,4 +17,5 @@ export {
   authAtoms,
   userDetailsAtoms,
   settingsAtoms,
+  AllsystemcertificationAtom,
 }

@@ -1,5 +1,6 @@
 const API_BASE_URL = import.meta.env.VITE_PROD_PROXY_BASE_URL
 const FRAPPE_BASE_URL = import.meta.env.VITE_FRAPPE_SERVER_BASE_URL
+const FILE_SERVER_URL = 'https://afyalink-test.dha.go.ke'
 
 const ENDPOINTS = {
   HIE_CLIENT: `${API_BASE_URL}/hiecastle-direct`,
@@ -11,7 +12,7 @@ const ENDPOINTS = {
   CREATE_BOARDING_PASS: `${API_BASE_URL}/hiecastle/hixgate-create-boarding-pass`,
   EDIT_BOARDING_PASS: `${API_BASE_URL}/hiecastle-direct/api/resource/Boarding Pass/`,
   FETCH_HIE_CASTLE_SETTINGS: `${API_BASE_URL}/hiecastle/hixgate-fetch-castle-settings`,
-  FILE_UPLOAD: `http://hiecastle.com/api/method/upload_file`,
+  FILE_UPLOAD: `${API_BASE_URL}/hiecastle/hixgate-file-upload`,
   FILE_UPLOAD_CUSTOM: `http://hiecastle.com/api/method/hie_castle.hie_castle.doctype.hie_compliant_system.hie_compliant_system.upload_hie_documents`,
   // FETCH_HIE_CASTLE_SETTINGS: `http://hiecastle.com/api/method/hie_castle.hie_castle.api.doctype_apis.get_hie_settings`,
 
@@ -46,7 +47,11 @@ const ENDPOINTS = {
   FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,
   HIXGATE_GENERATE_CLIENT_KEYS: `${API_BASE_URL}/hiecastle/hixgate-generate-keys`,
 
-  HIXGATE_CREATE_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-create-system`,
+  HIXGATE_CREATE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-create-system`,
+  HIXGATE_FETCH_ALL_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-user-systems?owned_by=`,
+  HIXGATE_FETCH_SINGLE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-fetch-system?name=`,
+  HIXGATE_DELETE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-delete-system?name=`,
+  HIXGATE_UPDATE_CERTIFICATION_SYSTEM: `${API_BASE_URL}/hiecastle/hixgate-update-system?name=`,
 
   // DIRECT OR LOCAL
   FETCH_BOARDING_PASS_PRIVATE_KEY_LOCAL: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.doctype.boarding_pass.boarding_pass.fetch_private_key?boarding_pass_name=`,
@@ -58,4 +63,4 @@ const ENDPOINTS = {
   RESET_PASSWORD_DIRECT: `${API_BASE_URL}/hiecastle-direct/api/method/hie_castle.hie_castle.api.user.reset_password`,
 }
 
-export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS }
+export { API_BASE_URL, FRAPPE_BASE_URL, ENDPOINTS, FILE_SERVER_URL }

@@ -13,6 +13,7 @@ export const GlobalDataProvider = ({ children }) => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
   const [isLoading, setIsLoading] = useState(true)
+  const [certificationcount, setcertificationcount] = useState()
 
   const value = {
     userOrganizations,
@@ -23,6 +24,8 @@ export const GlobalDataProvider = ({ children }) => {
     setBoardingPassCounts,
     isLoading,
     setIsLoading,
+    certificationcount,
+    setcertificationcount,
   }
 
   return <GlobalDataContext.Provider value={value}>{children}</GlobalDataContext.Provider>

@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Approvedbutton = () => {
+const ApprovedButton = () => {
   return (
     <div className="h-[21.85px] pl-[5.78px] pr-[7.71px] py-[1.93px] mix-blend-multiply bg-[#ecfcf2] rounded-2xl !border border-[#aaefc6] justify-start items-center gap-[3.85px] inline-flex">
       <svg
@@ -19,4 +19,4 @@ const Approvedbutton = () => {
   )
 }
 
-export default Approvedbutton
+export default ApprovedButton
