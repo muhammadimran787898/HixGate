@@ -46,3 +46,25 @@ body {
 .swagger-ui .information-container .info hgroup.main a {
   display: none;
 }
+
+
+/* // Create a CSS file (e.g., NavStyles.css) */
+.c-sidebar-nav-item, 
+.c-nav-item {
+  list-style-type: none !important;
+}
+
+.c-sidebar-nav-item::marker,
+.c-nav-item::marker {
+  display: none !important;
+}
+
+.c-sidebar-nav .c-nav-link {
+  padding-left: 1rem !important;
+  border-left: 3px solid transparent;
+}
+
+.c-sidebar-nav .c-nav-link:hover {
+  border-left-color: #3c91e6;
+  background-color: rgba(60, 145, 230, 0.1);
+}

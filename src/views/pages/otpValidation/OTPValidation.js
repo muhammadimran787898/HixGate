@@ -37,8 +37,8 @@ const OTPValidation = () => {
 
   // Handle successful OTP verification
   const handleSuccess = () => {
-    setCookie('loggedInUsername', currentUserEmail.split('@')[0], 15 / 60)
-    setCookie('loggedInUserEmail', currentUserEmail, 15 / 60)
+    setCookie('loggedInUsername', currentUserEmail.split('@')[0], 60 / 60)
+    setCookie('loggedInUserEmail', currentUserEmail, 60 / 60)
     navigate('/control-tower')
   }
 
