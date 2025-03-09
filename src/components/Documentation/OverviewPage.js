@@ -3,11 +3,12 @@ import { CCard, CCardBody, CCardHeader, CRow, CCol, CCallout, CBadge } from '@co
 import CIcon from '@coreui/icons-react'
 import { cilSettings, cilCode, cilPuzzle, cilLink, cilCloudDownload } from '@coreui/icons'
 import { useNavigate } from 'react-router-dom'
+import ViewAPIDocsCTA from './ViewAPIDocsCTA'
 const OverviewPage = () => {
   const navigate = useNavigate()
 
   const handleNavigation = () => {
-    navigate('/boarding-pass')
+    window.open('https://afyalink.dha.go.ke/wiki/product-documentation-overview', '_blank')
   }
   return (
     <section id="introduction" className="doc-section mx-6">
@@ -19,7 +20,7 @@ const OverviewPage = () => {
                 <span className="title-accent"></span>Health Information Exchange (HIE) API GATEWAY
               </h2>
               <div className="version-badge p-3 text-md">
-                <CBadge color="primary" >API Version: v1.0</CBadge>
+                <CBadge color="primary">API Version: v1.0</CBadge>
               </div>
             </div>
             <p className="lead">
@@ -103,7 +104,8 @@ const OverviewPage = () => {
                   </CCardHeader>
                   <CCardBody>
                     <p>
-                      Seamlessly exchange data using industry-standard formats like FHIR and HL7 to ensure compatibility across healthcare systems.
+                      Seamlessly exchange data using industry-standard formats like FHIR and HL7 to
+                      ensure compatibility across healthcare systems.
                     </p>
                   </CCardBody>
                 </CCard>
@@ -143,7 +145,7 @@ const OverviewPage = () => {
 
           <div className="intro-section mb-4">
             <h2 className="section-title">
-              <span className="title-accent"></span>Available API Integrations
+              <span className="title-accent"></span>Overview of Core Components
             </h2>
             <p>
               Our HIE platform offers several API integration options to meet various healthcare
@@ -154,9 +156,9 @@ const OverviewPage = () => {
               <div className="integration-item">
                 <div className="integration-header">
                   <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Patient Data Access</h4>
+                  <h4>Client Registry</h4>
                   <CBadge color="success" className="ms-auto">
-                    FHIR R4
+                    CR
                   </CBadge>
                 </div>
                 <p>
@@ -169,7 +171,7 @@ const OverviewPage = () => {
               <div className="integration-item">
                 <div className="integration-header">
                   <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Shared Health Record Access</h4>
+                  <h4>Shared Health Record</h4>
                   <CBadge color="success" className="ms-auto">
                     SHR
                   </CBadge>
@@ -181,36 +183,12 @@ const OverviewPage = () => {
                 </p>
               </div>
 
-              {/* <div className="integration-item">
-                <div className="integration-header">
-                  <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Clinical Documents API</h4>
-                  <CBadge color="success" className="ms-auto">C-CDA</CBadge>
-                </div>
-                <p>
-                  Retrieve, submit and query clinical documents such as Continuity of Care Documents (CCDs), 
-                  discharge summaries, and progress notes with full metadata support.
-                </p>
-              </div> */}
-
-              {/* <div className="integration-item">
-                <div className="integration-header">
-                  <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Notification API</h4>
-                  <CBadge color="info" className="ms-auto">Webhooks</CBadge>
-                </div>
-                <p>
-                  Subscribe to real-time event notifications for patient admissions, discharges, 
-                  transfers, and other clinical events to coordinate care effectively.
-                </p>
-              </div> */}
-
               <div className="integration-item">
                 <div className="integration-header">
                   <CIcon icon={cilLink} className="me-2 text-primary" />
                   <h4>Provider Directory Access</h4>
                   <CBadge color="success" className="ms-auto">
-                    FHIR R4
+                    HWR/FR
                   </CBadge>
                 </div>
                 <p>
@@ -237,7 +215,7 @@ const OverviewPage = () => {
               <div className="integration-item">
                 <div className="integration-header">
                   <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Consent Management API</h4>
+                  <h4>Consent Management</h4>
                   <CBadge color="warning" className="ms-auto">
                     OAuth 2.0
                   </CBadge>
@@ -251,7 +229,7 @@ const OverviewPage = () => {
               <div className="integration-item">
                 <div className="integration-header">
                   <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>FHIR Resources API</h4>
+                  <h4>FHIR Resources</h4>
                   <CBadge color="primary" className="ms-auto">
                     FHIR R4
                   </CBadge>
@@ -270,7 +248,7 @@ const OverviewPage = () => {
             <h2 className="section-title">
               <span className="title-accent"></span>Getting Started
             </h2>
-            <p>Ready to integrate with our HIE platform? Follow these steps to begin:</p>
+            <p>Ready to integrate to the HIE? Follow these steps to begin:</p>
 
             <div className="getting-started-container">
               <div className="getting-started-timeline">
@@ -335,18 +313,7 @@ const OverviewPage = () => {
               </div>
             </div>
 
-            <div className="cta-container">
-              <div className="cta-card">
-                <h3>Ready to integrate with our HIE API?</h3>
-                <p>
-                  Get started today and unlock powerful healthcare data capabilities for your
-                  applications.
-                </p>
-                <button className="btn btn-primary btn-lg" onClick={handleNavigation}>
-                  Request Production Access
-                </button>
-              </div>
-            </div>
+            <ViewAPIDocsCTA />
           </div>
         </CCol>
       </CRow>

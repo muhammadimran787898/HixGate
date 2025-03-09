@@ -41,6 +41,7 @@ const ENDPOINTS = {
 
   API_DOCUMENTATION_URL: `${API_BASE_URL}/documentation`,
   SPEC_URL: `${API_BASE_URL}/documentation`,
+  AFYALINK_WIKI_URL: `${API_BASE_URL}/afyalink-wiki`,
   FETCH_BOARDING_PASS_PRIVATE_KEY: `${API_BASE_URL}/hiecastle-local/api/method/hie_castle.hie_castle.api.doctype_apis.fetch_user_boarding_pass?email=`,
   HIXGATE_GENERATE_CLIENT_KEYS: `${API_BASE_URL}/hiecastle/hixgate-generate-keys`,
 

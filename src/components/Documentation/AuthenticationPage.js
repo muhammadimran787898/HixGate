@@ -9,6 +9,7 @@ import {
   CTabContent,
   CTabPane,
   CButton,
+  CBadge,
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilLockLocked, cilCode, cilNotes, cilWarning, cilCheckCircle } from '@coreui/icons'
@@ -16,17 +17,38 @@ import CredentialExplanation from './CredentialExplanation'
 import { cilBadge, cilUserFollow, cilImage, cilX, cilShieldAlt } from '@coreui/icons'
 import ImageModal from './ShowImageModal'
 import { Sidebar } from '@src/_nav'
+import ViewAPIDocsCTA from './ViewAPIDocsCTA'
 const AuthenticationPage = () => {
   const [activeTab, setActiveTab] = useState(1)
   const [showImageModal, setShowImageModal] = useState(false)
+  const apidog_documentation_fetch_client = `https://www.apidog.com/apidoc/shared-8b76f465-ff80-4fb5-8b8e-99d6744f7b1e/api-14328000`
+
+  const handleNavigation = () => {
+    window.open('https://afyalink.dha.go.ke/wiki/product-documentation-overview', '_blank')
+  }
 
   return (
     <section id="authentication" className="doc-section mx-4 px-4">
-    {/* <Sidebar/> */}
+      {/* <Sidebar/> */}
 
-      <h1 className="section-title">
-        <span className="title-accent"></span>Getting Started
-      </h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="section-title">
+          <span className="title-accent"></span>Getting Started
+        </h1>
+        <div className="space-x-2">
+          <a href={'/docs/apidog'} className="inline-block">
+            <CBadge color="primary" className="cursor-pointer px-3 py-2">
+              View APIs in Interactive Docs
+            </CBadge>
+          </a>
+          <a href={apidog_documentation_fetch_client} target="_blank" className="inline-block">
+            <CBadge color="success" className="cursor-pointer px-3 py-2">
+              Download Postman Collection
+            </CBadge>
+          </a>
+        </div>
+      </div>
+      <p className="text-xl">Getting connected to the HIE</p>
       <div className="auth-intro mb-4">
         <p>
           The HIE API uses a two-step authentication process to ensure secure access to healthcare
@@ -414,11 +436,47 @@ async function main() {
       <CCallout color="info" className="mb-4">
         <h4>Token Expiration</h4>
         <p>
-          JWT tokens are valid for less than 30 seconds after issuance. When a token expires, you'll need to
-          obtain a new one using Basic Authentication.
+          JWT tokens are valid for less than 30 seconds after issuance. When a token expires, you'll
+          need to obtain a new one using Basic Authentication.
         </p>
       </CCallout>
+
+      <ViewAPIDocsCTA />
       <style jsx>{`
+        .cta-container {
+          margin-top: 3rem;
+        }
+
+        .cta-card {
+          background: linear-gradient(135deg, #4e73df 0%, #3c91e6 100%);
+          padding: 2.5rem;
+          border-radius: 0.75rem;
+          color: white;
+          text-align: center;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-card h3 {
+          font-size: 1.5rem;
+          margin-bottom: 1rem;
+          font-weight: 600;
+        }
+
+        .cta-card .btn {
+          margin-top: 1.5rem;
+          background-color: white;
+          color: #3c91e6;
+          border: none;
+          font-weight: 600;
+          padding: 0.75rem 1.5rem;
+          transition: all 0.2s;
+        }
+
+        .cta-card .btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+          background-color: #f8f9fa;
+        }
         .section-title {
           position: relative;
           font-size: 2rem;
