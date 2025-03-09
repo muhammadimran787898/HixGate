@@ -92,7 +92,7 @@ const ProfilePage = () => {
         </div>
       )}
       
-      <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+      <div className="">
         {/* Header with profile image */}
         <div className="bg-white border-b px-6 py-4">
           <div className="flex flex-col sm:flex-row items-center justify-between">
