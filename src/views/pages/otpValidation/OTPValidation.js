@@ -73,7 +73,7 @@ const OTPValidation = () => {
 
           {/* -------------OTP PROCESS ----------------- */}
 
-          <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
+          <div className="flex justify-center items-center m-auto min-h-screen bg-gray-100 p-3">
             <OTPVerification
               sendOtp={sendHixgateOtp}
               verifyOtp={validateHixgateOtp}
