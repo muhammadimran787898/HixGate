@@ -9,7 +9,8 @@ import {
   cilShieldAlt,
   cilChart,
   cilCheck,
-  cilBook,cilCode
+  cilBook,
+  cilCode,
 } from '@coreui/icons'
 import { HelpCircle, Headphones } from 'lucide-react'
 import { CNavGroup, CNavItem, CNavTitle, CNavLink } from '@coreui/react'
@@ -74,7 +75,12 @@ const _nav = [
         component: CNavItem,
         name: 'Explore APIs',
         to: '/docs/apidog',
-      }
+      },
+      {
+        component: CNavItem,
+        name: 'API Docs',
+        to: '/docs/product-documentation',
+      },
     ],
   },
   // {
@@ -107,7 +113,7 @@ const _nav = [
   //       name: 'Shared Health Record',
   //       to: '/docs/api/#shr-resource',
   //     },
-      
+
   //     {
   //       component: CNavItem,
   //       name: 'Terminology',
