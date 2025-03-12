@@ -63,9 +63,14 @@ const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
 const APIDog = React.lazy(() => import('./views/pages/apidogpage/ApidogPage'))
+const ProductDocumentation = React.lazy(
+  () => import('./views/pages/productdocumentationpage/ProductDocumentationPage'),
+)
 const APIReference = React.lazy(() => import('./views/pages/apireferencepage/ApiReferencePage'))
 const APIOverview = React.lazy(() => import('./views/pages/apioverview/APIOverview'))
-const GettingStarted =  React.lazy(() => import('./views/pages/gettingstartedpage/GettingStartedPage'))
+const GettingStarted = React.lazy(
+  () => import('./views/pages/gettingstartedpage/GettingStartedPage'),
+)
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
 const Stepper = React.lazy(
@@ -141,6 +146,11 @@ const routes = [
   { path: '/hangar', name: 'Hangar', element: Hangar },
   { path: '/docs/swagger', name: 'Swagger', element: Docs },
   { path: '/docs/apidog', name: 'Apidog', element: APIDog },
+  {
+    path: '/docs/product-documentation',
+    name: 'ProductDocumentation',
+    element: ProductDocumentation,
+  },
   { path: '/docs/overview', name: 'APIs Overview', element: APIOverview },
   { path: '/docs/getting-started', name: 'Getting Started', element: GettingStarted },
   { path: '/docs/api', name: 'API Reference', element: APIReference },
