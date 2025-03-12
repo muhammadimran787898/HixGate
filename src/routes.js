@@ -148,7 +148,7 @@ const routes = [
   { path: '/docs/apidog', name: 'Apidog', element: APIDog },
   {
     path: '/docs/product-documentation',
-    name: 'ProductDocumentation',
+    name: 'Product Documentation',
     element: ProductDocumentation,
   },
   { path: '/docs/overview', name: 'APIs Overview', element: APIOverview },
