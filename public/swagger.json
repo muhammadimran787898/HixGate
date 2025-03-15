@@ -26,7 +26,7 @@
                     {
                         "name": "key",
                         "in": "query",
-                        "description": "Consumer key for token generation",
+                        "description": "key for token generation",
                         "required": true,
                         "type": "string"
                     }

@@ -16,7 +16,7 @@ export const faqData = [
         {/* <br /> */}
         <p>1. Agent: Your unique agent identifier</p>
         <p>2. Username & Password: For Basic Auth authentication</p>
-        <p>3. Consumer Key: Required as a parameter in token requests</p>
+        <p>3. Key: Required as a parameter in token requests</p>
         <p className="mt-2 mb-2">
           These credentials will be used to{' '}
           <strong>
@@ -41,7 +41,7 @@ export const faqData = [
           2. Use the username and password <strong>(Basic Auth)</strong> to authenticate this
           request
         </p>
-        <p>3. Include your Consumer Key as a query parameter</p>
+        <p>3. Include your Key as a query parameter</p>
         <p>
           4. Use the token to authenticate other API requests{' '}
           <strong>(Bearer Token Authentication)</strong>{' '}

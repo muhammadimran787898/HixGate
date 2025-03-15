@@ -11,6 +11,8 @@ const CredentialsDisplay = ({
   handleShowCredentials,
   copyToClipboard,
 }) => {
+  const consumerKey = pass.authorization_type == 'U' ? 'SAFARICOM-CONSORTIUM-SANDBOX' : pass.name
+
   const CredentialItem = ({ label, value, icon: Icon, canCopy = true }) => (
     <div className="d-flex justify-content-between align-items-center py-2 border-bottom">
       <div className="d-flex align-items-center">
@@ -56,9 +58,9 @@ const CredentialsDisplay = ({
         <CRow className="mt-4 mx-4">
           <CCol md={6}>
             <h5 className="mb-3 text-[#176BB1] fw-bold">Token Authentication</h5>
-            <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
+            <CredentialItem label="Agent" value={consumerKey} icon={IdCard} />
             <CredentialItem
-              label="Consumer Key"
+              label="Key"
               value={pass.client_id || 'Key not available'}
               icon={User}
             />
