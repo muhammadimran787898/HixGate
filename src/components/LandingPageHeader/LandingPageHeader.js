@@ -14,7 +14,7 @@ import afyaLinkLogoWhite from '@src/assets/images/afyaLinkLogoWhite.svg'
 import { useAtom } from 'jotai'
 import { authAtoms } from '@src/state/atoms/authAtoms'
 
-import { getCookie } from '@src/utils/CookieUtils'
+import { getCookie,eraseCookie } from '@src/utils/CookieUtils'
 import { useFrappeAuth } from 'frappe-react-sdk'
 import { useNavigate } from 'react-router-dom'
 

@@ -27,7 +27,7 @@ export const useFetchUserOrganizations = (email) => {
 
 export const useFetchBoardingPassesByUser = (email) => {
   const { data, error, isLoading } = useSWR(
-    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS}${email}` : null,
+    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS_LOCAL}${email}` : null,
     fetcher,
     swrOptions,
   )
