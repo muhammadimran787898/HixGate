@@ -27,7 +27,7 @@ export const useFetchUserOrganizations = (email) => {
 
 export const useFetchBoardingPassesByUser = (email) => {
   const { data, error, isLoading } = useSWR(
-    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS_LOCAL}${email}` : null,
+    email ? `${ENDPOINTS.FETCH_USER_BOARDING_PASS}${email}` : null,
     fetcher,
     swrOptions,
   )
@@ -82,7 +82,7 @@ export const useFetchCastleSettings = () => {
     `${FETCH_HIE_CASTLE_SETTINGS}`,
     fetcher,
     swrOptions,
-    AuthType.ADMIN_DEVELOP_LOCAL,
+    AuthType.ADMIN_DEVELOP,
   )
   // const { data, error, isLoading } = useSWR(
   //   [`${ENDPOINTS.FETCH_HIE_CASTLE_SETTINGS}`, AuthType.ADMIN_DEVELOP_LOCAL],
