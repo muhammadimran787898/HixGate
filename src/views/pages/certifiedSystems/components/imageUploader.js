@@ -27,11 +27,20 @@ const ImageUpload = () => {
           htmlFor="image-upload"
           className="flex flex-col justify-center items-center px-6 py-4 w-full bg-white rounded-xl border border-gray-200 cursor-pointer"
         >
-          <img
-            src={selectedImage || 'https://via.placeholder.com/60'}
-            alt="Selected"
-            className="object-contain w-10 h-10 rounded shadow-sm"
-          />
+          {selectedImage !== null ? (
+            <img
+              src={selectedImage}
+              alt="Selected"
+              className="object-contain w-10 h-10 rounded shadow-sm"
+            />
+          ) : (
+            <img
+              loading="lazy"
+              src="https://cdn.builder.io/api/v1/image/assets/TEMP/f7c4a2c235a484012f4e1c7be35e15db98016206d2003a9062205c365edcf7f3?placeholderIfAbsent=true&apiKey=928433f417bd4f129ec03dab4ed5e9ab"
+              className="object-contain self-center w-10 shadow-sm aspect-square"
+            />
+          )}
+
           <div className="flex flex-col mt-3 items-center">
             <span className="font-semibold text-sky-600">Click to upload</span>
             <span className="text-slate-600 text-xs">or drag and drop</span>
