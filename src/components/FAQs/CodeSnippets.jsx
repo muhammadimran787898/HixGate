@@ -108,6 +108,85 @@ def main():
 
 if __name__ == "__main__":
     main()`,
+    Java: `import javax.crypto.Cipher;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import java.security.KeyFactory;
+import java.security.PrivateKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.util.Base64;
+import org.json.JSONObject;
+import javax.crypto.BadPaddingException;
+public class DecryptionUtil {
+    private static final String PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\n" +
+            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDsrl9AOLD+40Hk\n" +
+            "kkmMl09CSNs1EjHtfGNjf/8qsp2whNbaMqay676xYz0z/p8fVxZmqDmQPo+N6a0v\n" +
+            "8mvF7feesHzNVxqHFnasMsaJNYbJ61hiNwAg5YUsXAbvKKs0tHt06xbk5YOiVKq6\n" +
+         ...
+            "UFx2ql+SG5nuWBfB8+2s6wM=\n" +
+            "-----END PRIVATE KEY-----";
+    // Decrypt AES key using RSA private key
+    private static byte[] decryptWithRSA(String privateKey, String encryptedData) throws Exception {
+        System.out.println("Attempting to decrypt RSA data of length: " + encryptedData.length());
+        // Remove header, footer, and newlines from private key
+        String pkcs8Pem = privateKey.replace("-----BEGIN PRIVATE KEY-----", "")
+                                  .replace("-----END PRIVATE KEY-----", "")
+                                  .replaceAll("\\s+", "");
+        // Debug print
+        System.out.println("Processed private key length: " + pkcs8Pem.length());
+        // Convert base64 private key to bytes
+        byte[] pkcs8EncodedBytes = Base64.getDecoder().decode(pkcs8Pem);
+        // Get private key instance
+        PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(pkcs8EncodedBytes);
+        KeyFactory kf = KeyFactory.getInstance("RSA");
+        PrivateKey privKey = kf.generatePrivate(keySpec);
+        // Initialize cipher and decrypt
+        Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-1AndMGF1Padding");
+        cipher.init(Cipher.DECRYPT_MODE, privKey);
+        // Decrypt and decode the base64 data
+        byte[] encryptedBytes = Base64.getDecoder().decode(encryptedData);
+        System.out.println("Encrypted bytes length: " + encryptedBytes.length);
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+        return Base64.getDecoder().decode(decryptedBytes);
+    }
+    // Decrypt data using AES
+    private static String decryptWithAES(String encryptedData, byte[] aesKey, byte[] iv) throws Exception {
+        // Initialize cipher with AES key and IV
+        SecretKeySpec secretKey = new SecretKeySpec(aesKey, "AES");
+        IvParameterSpec ivSpec = new IvParameterSpec(iv);
+        Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+        cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
+        // Decrypt the base64 encoded data
+        byte[] encryptedBytes = Base64.getDecoder().decode(encryptedData);
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+        return new String(decryptedBytes);
+    }
+    public static void main(String[] args) {
+        try {
+            // <------------------------------------------------The PII goes here
+            String combinedBase64 = "NDNHenRNdzRSd1R1d2xKTnZQQkJRU0w1M1VIZXM9";
+            // <------------------------------------------------The PII goes here
+            // Decode the combined base64 string
+            byte[] decodedBytes = Base64.getDecoder().decode(combinedBase64);
+            String combinedString = new String(decodedBytes);
+            // Split the string into its components
+            String[] parts = combinedString.split(":");
+            String encryptedAesKey = parts[0];
+            String encryptedIv = parts[1];
+            String encryptedJsonData = parts[2];
+            // Decrypt the AES key and IV using RSA
+            byte[] aesKey = decryptWithRSA(PRIVATE_KEY, encryptedAesKey);
+            byte[] iv = decryptWithRSA(PRIVATE_KEY, encryptedIv);
+            // Decrypt the JSON data using AES
+            String decryptedJsonData = decryptWithAES(encryptedJsonData, aesKey, iv);
+            // Parse and print the JSON data
+            JSONObject jsonObject = new JSONObject(decryptedJsonData);
+            System.out.println("Decrypted JSON Data: " + jsonObject.toString(2));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}`,
   },
   obtainJWTTokenSnippet: {
     cURL: `curl -X GET "{base_url}/v1/hie-auth?key=YOUR-CONSUMER-KEY" \\
