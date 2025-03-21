@@ -15,6 +15,7 @@ import {
   CFormSelect,
   CFormFeedback,
   CFormCheck,
+  CFormText,
 } from '@coreui/react'
 import { toastNotification } from '../utils/ToastNotifications'
 import { defaultAppOptions } from '../dummyData/dummyData'
@@ -23,7 +24,12 @@ import { useGlobalData } from '@src/GlobalDataContext'
 import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
 import GenerateClientKeys from '@src/views/pages/boardingpass/components/GenerateClientKeys'
 
-const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) => {
+const RequestCredentialsForm = ({
+  setShowRequestForm,
+  organizations,
+  systems,
+  preSelectedOrg = null,
+}) => {
   const [isPrivateKeyCopied, setIsPrivateKeyCopied] = useState(false)
   const { setUserBoardingPasses, userBoardingPasses, setBoardingPassCounts, boardingPassCounts } =
     useGlobalData()
@@ -48,6 +54,13 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       generate_client_keys: false,
     },
   })
+
+  useEffect(() => {
+    if (preSelectedOrg) {
+      setValue('organization', preSelectedOrg)
+    }
+  }, [preSelectedOrg])
+
   const handleSystemApplicationDetails = async (data) => {
     if (hasGeneratedKeys && !isPrivateKeyCopied && watchRequestCertificates === false) {
       e.preventDefault()
@@ -66,7 +79,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
       authorization_type: data.environment_type || 'P',
       callback_url: data.callback_url || data.base_url,
     }
-    // console.log(formattedData)
+    console.log(formattedData)
     createNewBoardingPass(formattedData)
   }
 
@@ -77,6 +90,7 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
         newBoardingPassData.authorization_type === 'U' ? 'APISix-Sandbox' : 'APISix-Production',
       consumer_group: 'Standard',
     }
+    console.log(newBoardingPassData)
 
     try {
       const response = await createBoardingPass(editedNewBoardingPassData)
@@ -346,30 +360,63 @@ const RequestCredentialsForm = ({ setShowRequestForm, organizations, systems }) 
             </div>
 
             {/* Callback URL field */}
-            <div className="w-full mb-4">
-              <CFormLabel htmlFor="callback_url">Callback URL</CFormLabel>
-              <Controller
-                name="callback_url"
-                control={control}
-                rules={{ validate: validateCallbackUrl }}
-                render={({ field, fieldState: { error } }) => (
-                  <>
-                    <CInputGroup>
-                      <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
-                      <CFormInput
-                        id="callback_url"
-                        {...field}
-                        placeholder="example.com or /path"
-                        invalid={!!error}
-                      />
-                    </CInputGroup>
-                    {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
-                  </>
+
+            <div className="flex flex-wrap -mx-2">
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="callback_url">Callback URL</CFormLabel>
+                <Controller
+                  name="callback_url"
+                  control={control}
+                  rules={{ validate: validateCallbackUrl }}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <CInputGroup>
+                        <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText>
+                        <CFormInput
+                          id="callback_url"
+                          {...field}
+                          placeholder="example.com or /path"
+                          invalid={!!error}
+                        />
+                      </CInputGroup>
+                      {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
+                    </>
+                  )}
+                />
+                {errors.callback_url && (
+                  <span className="text-red-500">{errors.callback_url.message}</span>
                 )}
-              />
-              {errors.callback_url && (
-                <span className="text-red-500">{errors.callback_url.message}</span>
-              )}
+              </div>
+              <div className="w-full md:w-1/2 px-2 mb-4">
+                <CFormLabel htmlFor="public_ip_address">
+                  Public IP Address<span className="text-red-600 text-md">*</span>
+                </CFormLabel>
+                <Controller
+                  name="public_ip_address"
+                  control={control}
+                  render={({ field, fieldState: { error } }) => (
+                    <>
+                      <CInputGroup>
+                        {/* <CInputGroupText id="inputGroup-sizing-sm">https://</CInputGroupText> */}
+                        <CFormInput
+                          id="public_ip_address"
+                          {...field}
+                          placeholder="1.1.1.1"
+                          invalid={!!error}
+                          required
+                        />
+                      </CInputGroup>
+                      {error && <CFormFeedback invalid>{error.message}</CFormFeedback>}
+                    </>
+                  )}
+                />
+                <CFormText className="text-gray-600 mt-1 text-sm">
+                  Note: This IP address will be used for whitelisting.
+                </CFormText>
+                {errors.public_ip_address && (
+                  <span className="text-red-500">{errors.public_ip_address.message}</span>
+                )}
+              </div>
             </div>
 
             <div className="mb-6 border p-4 rounded-lg bg-gray-50">

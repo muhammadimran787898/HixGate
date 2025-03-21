@@ -60,6 +60,15 @@ const BoardingPassDetails = React.lazy(
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
+const APIDog = React.lazy(() => import('./views/pages/apidogpage/ApidogPage'))
+const ProductDocumentation = React.lazy(
+  () => import('./views/pages/productdocumentationpage/ProductDocumentationPage'),
+)
+const APIReference = React.lazy(() => import('./views/pages/apireferencepage/ApiReferencePage'))
+const APIOverview = React.lazy(() => import('./views/pages/apioverview/APIOverview'))
+const GettingStarted = React.lazy(
+  () => import('./views/pages/gettingstartedpage/GettingStartedPage'),
+)
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
 const Stepper = React.lazy(
@@ -79,6 +88,10 @@ const SupportTicketDetails = React.lazy(
 )
 const FAQs = React.lazy(() => import('./views/pages/faqs/FAQs'))
 const FileUpload = React.lazy(() => import('./views/pages/fileUpload/FileUpload'))
+
+const FacilityDetails = React.lazy(
+  () => import('./views/pages/boardingpassApplication/FacilityDetails'),
+)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -134,9 +147,19 @@ const routes = [
   { path: '/empty', name: 'empty', element: EmptyState },
   { path: '/control-tower', name: 'Control Tower', element: ControlTower },
   { path: '/hangar', name: 'Hangar', element: Hangar },
-  { path: '/docs', name: 'Docs', element: Docs },
+  { path: '/docs/swagger', name: 'Swagger', element: Docs },
+  { path: '/docs/apidog', name: 'Apidog', element: APIDog },
+  {
+    path: '/docs/product-documentation',
+    name: 'Product Documentation',
+    element: ProductDocumentation,
+  },
+  { path: '/docs/overview', name: 'APIs Overview', element: APIOverview },
+  { path: '/docs/getting-started', name: 'Getting Started', element: GettingStarted },
+  { path: '/docs/api', name: 'API Reference', element: APIReference },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
+  { path: '/facility/:name', name: 'Applications', element: FacilityDetails },
   { path: '/stepper', name: 'stepper', element: Stepper },
   { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
   { path: '/certification', name: 'Certification', element: Certification },

@@ -1,20 +1,32 @@
 import React, { useState, useEffect } from 'react'
-import {
-  CForm,
-  CFormLabel,
-  CFormInput,
-  CButton,
-  CCard,
-  CCardHeader,
-  CCardBody,
-} from '@coreui/react'
 import { useForm } from 'react-hook-form'
-import { cilPencil } from '@coreui/icons'
+import { useAtom } from 'jotai'
+import { authAtoms } from '@src/state/atoms/authAtoms'
+import { useFetchCurrentUserDetails } from '@src/hooks/useApiHooks'
+import {
+  User,
+  Mail,
+  Phone,
+  Calendar,
+  Save,
+  Edit2,
+  Lock,
+  Users,
+  Bell,
+  MessageSquare,
+  ChevronDown,
+  Upload,
+  Check,
+} from 'lucide-react'
 
-import CIcon from '@coreui/icons-react'
 const ProfilePage = () => {
+  const { currentUserEmailAtom } = authAtoms
+  const [currentUserEmail] = useAtom(currentUserEmailAtom)
+  const { userDetails } = useFetchCurrentUserDetails(currentUserEmail)
   const [isReadOnly, setIsReadOnly] = useState(true)
-  const [userData, setUserData] = useState({})
+  const [activeTab, setActiveTab] = useState('personal')
+  const [showSuccess, setShowSuccess] = useState(false)
+
   const {
     register,
     handleSubmit,
@@ -23,136 +35,380 @@ const ProfilePage = () => {
   } = useForm()
 
   useEffect(() => {
-    const fetchData = async () => {
-      const response = await fetch('/api/user/profile')
-      // const data = await response.json()
-      const data = {
-        first_name: '',
-        middle_name: '',
-        last_name: '',
-        email: '',
-        mobile_no: '',
-        gender: '',
-        creation: '2024-07-23 15:12:06.470435',
-      }
-      setUserData(data)
+    if (userDetails) {
+      setValue('first_name', userDetails.first_name || '')
+      setValue('middle_name', userDetails.middle_name || '')
+      setValue('last_name', userDetails.last_name || '')
+      setValue('email', userDetails.username || '')
+      setValue('gender', userDetails.gender || '')
+      setValue('creation', userDetails.creation_date || new Date().toISOString().split('T')[0])
+      setValue('mobile_no', userDetails.mobile_no || '')
+      setValue('organizations', userDetails.organizations?.join(', ') || '')
 
-      setValue('name', data.name)
-      setValue('creation', data.creation)
-      setValue('email', data.email)
-      setValue('first_name', data.first_name)
-      setValue('middle_name', data.middle_name)
-      setValue('last_name', data.last_name)
-      setValue('username', data.username)
-      setValue('mobile_no', data.mobile_no)
-      setValue('gender', data.gender)
+      // Default values for checkboxes
+      setValue('emailNotifications', true)
+      setValue('systemNotifications', true)
     }
-
-    fetchData()
-  }, [setValue])
+  }, [userDetails, setValue])
 
   const toggleEdit = () => {
     setIsReadOnly(!isReadOnly)
   }
 
   const onSubmit = (data) => {
-    // Handle form submission
-    // console.log(data)
+    console.log('Form submitted:', data)
+    setIsReadOnly(true)
+    setShowSuccess(true)
+    setTimeout(() => setShowSuccess(false), 3000)
   }
 
+  const FormField = ({
+    icon,
+    label,
+    name,
+    type = 'text',
+    required = false,
+    readOnly = isReadOnly,
+  }) => (
+    <div className="relative">
+      <label htmlFor={name} className="block text-sm font-medium text-gray-700 mb-1">
+        {label}
+      </label>
+      <div className="relative rounded-md shadow-sm">
+        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          {icon}
+        </div>
+        <input
+          {...register(name, { required: required && !readOnly })}
+          type={type}
+          id={name}
+          readOnly={readOnly}
+          className={`pl-10 block w-full rounded-md border ${errors[name] ? 'border-red-500' : readOnly ? 'border-gray-200 bg-gray-50' : 'border-gray-300'} 
+            py-2.5 focus:border-blue-500 focus:ring-blue-500 transition duration-150 ${!readOnly && 'hover:border-gray-400'}`}
+        />
+      </div>
+      {errors[name] && <p className="mt-1 text-sm text-red-600">{`${label} is required`}</p>}
+    </div>
+  )
+
   return (
-    <CCard className="max-w-4xl mx-auto my-5 p-5  rounded-lg">
-      <CCardHeader className="text-left bg-gray-100 mb-4 flex justify-between align-middle">
-        <div className="mb-4 bg-white w-1/4 p-5 rounded-full">
-          <img
-            src="profile-pic-placeholder.png"
-            alt="Profile"
-            className="rounded-full text-center w-20"
-          />
-          <CButton color="secondary" className="mt-2">
-            Change Picture
-          </CButton>
+    <div className="">
+      {/* Success message */}
+      {showSuccess && (
+        <div className="fixed top-6 right-6 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded shadow-md z-50 animate-fade-in-out flex items-center">
+          <Check className="h-5 w-5 mr-2" />
+          Profile updated successfully!
         </div>
-        <div className="m-4">
-          <CButton
-            onClick={() => setIsReadOnly(false)}
-            type="submit"
-            color="primary"
-            style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
-          >
-            Edit
-            <CIcon customClassName="sidebar-brand-full" icon={cilPencil} height={25} />
-          </CButton>
+      )}
+
+      <div className="">
+        {/* Header with profile image */}
+        <div className="bg-white border-b px-6 py-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between">
+            <div className="flex items-center mb-4 sm:mb-0">
+              <div className="relative">
+                <div className="h-24 w-24 rounded-full bg-white p-1 shadow-lg">
+                  <div className="h-full w-full rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+                    {userDetails?.profile_image ? (
+                      <img
+                        src={userDetails.profile_image}
+                        alt="Profile"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <User className="h-12 w-12 text-gray-400" />
+                    )}
+                  </div>
+                </div>
+                <button className="absolute bottom-0 right-0 bg-white rounded-full p-1 shadow-md hover:bg-gray-100">
+                  <Upload className="h-4 w-4 text-[#176BB1]" />
+                </button>
+              </div>
+              <div className="ml-4">
+                <h2 className="text-xl font-bold text-gray-800">
+                  {userDetails?.first_name} {userDetails?.last_name}
+                </h2>
+                <p className="text-gray-500">{userDetails?.username}</p>
+              </div>
+            </div>
+            <button
+              onClick={toggleEdit}
+              className={`flex items-center px-4 py-2 rounded-md transition-colors ${
+                isReadOnly
+                  ? 'bg-white text-blue-700 hover:bg-blue-50'
+                  : 'bg-blue-100 text-blue-800 hover:bg-blue-200'
+              }`}
+            >
+              {isReadOnly ? (
+                <>
+                  <Edit2 className="mr-2 h-4 w-4" />
+                  Edit Profile
+                </>
+              ) : (
+                <>
+                  <Lock className="mr-2 h-4 w-4" />
+                  Cancel Edit
+                </>
+              )}
+            </button>
+          </div>
         </div>
-      </CCardHeader>
-      <CCardBody>
-        <CForm onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <CFormLabel>First Name</CFormLabel>
-              <CFormInput {...register('first_name')} readOnly={isReadOnly} />
-            </div>
 
-            <div>
-              <CFormLabel>Last Name</CFormLabel>
-              <CFormInput {...register('last_name')} readOnly={isReadOnly} />
-            </div>
+        {/* Tabs */}
+        <div className="border-b border-gray-200">
+          <nav className="flex">
+            <button
+              className={`py-4 px-6 flex items-center font-medium text-sm border-b-2 ${
+                activeTab === 'personal'
+                  ? 'border-blue-500 text-[#176BB1]'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+              onClick={() => setActiveTab('personal')}
+            >
+              <User className="mr-2 h-4 w-4" />
+              Personal Info
+            </button>
+            <button
+              className={`py-4 px-6 flex items-center font-medium text-sm border-b-2 ${
+                activeTab === 'security'
+                  ? 'border-blue-500 text-[#176BB1]'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+              onClick={() => setActiveTab('security')}
+            >
+              <Lock className="mr-2 h-4 w-4" />
+              Security
+            </button>
+            <button
+              className={`py-4 px-6 flex items-center font-medium text-sm border-b-2 ${
+                activeTab === 'notifications'
+                  ? 'border-blue-500 text-[#176BB1]'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+              onClick={() => setActiveTab('notifications')}
+            >
+              <Bell className="mr-2 h-4 w-4" />
+              Notifications
+            </button>
+          </nav>
+        </div>
 
-            <div>
-              <CFormLabel>Your Email</CFormLabel>
-              <CFormInput
-                {...register('email', { required: 'Email is required' })}
-                readOnly={isReadOnly}
-              />
-              {errors.email && <p className="text-red-500 text-sm">Email is incorrect</p>}
-            </div>
-            <div>
-              <CFormLabel>Gender</CFormLabel>
-              <CFormInput {...register('gender')} readOnly={isReadOnly} />
-            </div>
-            <div>
-              <CFormLabel>Password</CFormLabel>
-              <CFormInput
+        {/* Form */}
+        <form onSubmit={handleSubmit(onSubmit)} className="p-6">
+          {activeTab === 'personal' && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <FormField
+                  icon={<User className="h-5 w-5 text-gray-400" />}
+                  label="First Name"
+                  name="first_name"
+                  required
+                />
+                <FormField
+                  icon={<User className="h-5 w-5 text-gray-400" />}
+                  label="Last Name"
+                  name="last_name"
+                  required
+                />
+                <FormField
+                  icon={<Mail className="h-5 w-5 text-gray-400" />}
+                  label="Email Address"
+                  name="email"
+                  type="email"
+                  required
+                />
+                <FormField
+                  icon={<Phone className="h-5 w-5 text-gray-400" />}
+                  label="Mobile Number"
+                  name="mobile_no"
+                />
+                <div className="relative">
+                  <label htmlFor="gender" className="block text-sm font-medium text-gray-700 mb-1">
+                    Gender
+                  </label>
+                  <div className="relative rounded-md shadow-sm">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <User className="h-5 w-5 text-gray-400" />
+                    </div>
+                    <select
+                      {...register('gender')}
+                      id="gender"
+                      disabled={isReadOnly}
+                      className={`pl-10 block w-full rounded-md border ${
+                        isReadOnly ? 'border-gray-200 bg-gray-50' : 'border-gray-300'
+                      } py-2.5 focus:border-blue-500 focus:ring-blue-500 appearance-none pr-10`}
+                    >
+                      <option value="">Select gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                      <ChevronDown className="h-4 w-4 text-gray-400" />
+                    </div>
+                  </div>
+                </div>
+                <FormField
+                  icon={<Calendar className="h-5 w-5 text-gray-400" />}
+                  label="Account Created"
+                  name="creation"
+                  type="date"
+                  readOnly={true}
+                />
+              </div>
+
+              <div className="mb-6">
+                <label
+                  htmlFor="organizations"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
+                  Organizations
+                </label>
+                <div className="relative rounded-md shadow-sm">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <Users className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <textarea
+                    {...register('organizations')}
+                    id="organizations"
+                    readOnly={isReadOnly}
+                    rows={3}
+                    className={`pl-10 block w-full rounded-md border ${
+                      isReadOnly ? 'border-gray-200 bg-gray-50' : 'border-gray-300'
+                    } py-2 focus:border-blue-500 focus:ring-blue-500`}
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'security' && (
+            <div className="space-y-6">
+              <FormField
+                icon={<Lock className="h-5 w-5 text-gray-400" />}
+                label="Current Password"
+                name="currentPassword"
                 type="password"
-                {...register('password', { required: !isReadOnly })}
-                readOnly={isReadOnly}
+                required={!isReadOnly}
               />
-            </div>
-            <div>
-              <CFormLabel>Creation Date</CFormLabel>
-              <CFormInput
-                type="date"
-                {...register('Creation Date', { required: !isReadOnly })}
-                readOnly={isReadOnly}
+              <FormField
+                icon={<Lock className="h-5 w-5 text-gray-400" />}
+                label="New Password"
+                name="newPassword"
+                type="password"
+                required={!isReadOnly}
               />
-            </div>
-            <div className="col-span-2">
-              <CFormLabel>Organizations</CFormLabel>
-              <textarea
-                className="w-full p-3 border rounded-lg"
-                {...register('organizations')}
-                readOnly={isReadOnly}
+              <FormField
+                icon={<Lock className="h-5 w-5 text-gray-400" />}
+                label="Confirm New Password"
+                name="confirmPassword"
+                type="password"
+                required={!isReadOnly}
               />
+
+              <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
+                <h3 className="font-medium text-blue-700">Password Requirements</h3>
+                <ul className="mt-2 text-sm text-[#176BB1] space-y-1 list-disc list-inside">
+                  <li>Minimum 8 characters</li>
+                  <li>At least one uppercase letter</li>
+                  <li>At least one number</li>
+                  <li>At least one special character</li>
+                </ul>
+              </div>
             </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex items-center">
-              <input type="checkbox" className="mr-2" {...register('emailNotifications')} />
-              <CFormLabel>Email Notifications</CFormLabel>
+          )}
+
+          {activeTab === 'notifications' && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-4">
+                <h3 className="font-medium flex items-center text-gray-900 mb-3">
+                  <Mail className="mr-2 h-5 w-5 text-blue-500" />
+                  Email Notifications
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-center">
+                    <input
+                      {...register('emailUpdates')}
+                      type="checkbox"
+                      id="emailUpdates"
+                      disabled={isReadOnly}
+                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
+                    />
+                    <label htmlFor="emailUpdates" className="ml-3 text-sm text-gray-700">
+                      System updates and announcements
+                    </label>
+                  </div>
+                  <div className="flex items-center">
+                    <input
+                      {...register('emailNotifications')}
+                      type="checkbox"
+                      id="emailNotifications"
+                      disabled={isReadOnly}
+                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
+                    />
+                    <label htmlFor="emailNotifications" className="ml-3 text-sm text-gray-700">
+                      Account activity notifications
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gray-50 rounded-lg p-4">
+                <h3 className="font-medium flex items-center text-gray-900 mb-3">
+                  <MessageSquare className="mr-2 h-5 w-5 text-blue-500" />
+                  System Notifications
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-center">
+                    <input
+                      {...register('systemNotifications')}
+                      type="checkbox"
+                      id="systemNotifications"
+                      disabled={isReadOnly}
+                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
+                    />
+                    <label htmlFor="systemNotifications" className="ml-3 text-sm text-gray-700">
+                      In-app notifications
+                    </label>
+                  </div>
+                  <div className="flex items-center">
+                    <input
+                      {...register('browserNotifications')}
+                      type="checkbox"
+                      id="browserNotifications"
+                      disabled={isReadOnly}
+                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
+                    />
+                    <label htmlFor="browserNotifications" className="ml-3 text-sm text-gray-700">
+                      Browser push notifications
+                    </label>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center">
-              <input type="checkbox" className="mr-2" {...register('systemNotifications')} />
-              <CFormLabel>System Notifications</CFormLabel>
+          )}
+
+          {!isReadOnly && (
+            <div className="mt-6 flex justify-end">
+              <button
+                type="button"
+                onClick={toggleEdit}
+                className="mr-3 px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-[#176BB1] text-white rounded-md hover:bg-blue-700 flex items-center"
+              >
+                <Save className="mr-2 h-4 w-4" />
+                Save Changes
+              </button>
             </div>
-          </div>
-          <div className="text-center">
-            <CButton type="button" color="primary" className="w-full" onClick={toggleEdit}>
-              Save
-            </CButton>
-          </div>
-        </CForm>
-      </CCardBody>
-    </CCard>
+          )}
+        </form>
+      </div>
+    </div>
   )
 }
 

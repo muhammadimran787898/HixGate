@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
 import { cilInfo } from '@coreui/icons'
 import { useAtom } from 'jotai'
@@ -40,6 +40,12 @@ const BoardingPass = () => {
   const [userBoardingPasses, setUserBoardingPasses] = useAtom(globalUserBoardingPassesAtom)
   const [userOrganizations, setUserOrganizations] = useAtom(globalOrganizationsAtom)
   const [newCredsIsLoading, setNewCredsIsLoading] = useState(false)
+
+  // get query params
+  const location = useLocation()
+  const queryParams = new URLSearchParams(location.search)
+  const facility = queryParams.get('facility')
+
   const { fetchData, systems, isLoading: isSystemsLoading, isError } = useSystems()
   // console.log(userBoardingPasses)
 
@@ -54,6 +60,12 @@ const BoardingPass = () => {
     setFilteredCards(userBoardingPasses)
     setIsLoading(false)
   }, [userBoardingPasses])
+
+  useEffect(() => {
+    if (facility) {
+      handleRequestNewAuth()
+    }
+  }, [facility])
 
   useEffect(() => {
     if (userBoardingPasses.length > 0) {
@@ -351,6 +363,7 @@ const BoardingPass = () => {
               onSubmit={handleSubmitCredentials}
               setShowRequestForm={handleCloseRequestForm}
               showRequestForm={showRequestForm}
+              preSelectedOrg={facility}
             />
           </CModalBody>
         </CModal>

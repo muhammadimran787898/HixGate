@@ -8,7 +8,7 @@ import { CCallout, CCardFooter, CSpinner } from '@coreui/react'
 import UndrawLogin from '../../../assets/undraw/undraw_login_re_4vu2.svg'
 import { useSetAtom } from 'jotai'
 
-import { getCookie, setCookie } from '@src/utils/CookieUtils'
+import { getCookie } from '@src/utils/CookieUtils'
 
 import { extractLoginError } from '@src/utils/ExractErrors'
 import CIcon from '@coreui/icons-react'
@@ -45,9 +45,7 @@ const LoginPage = () => {
     setIsLoading(true)
     login({ username: data.username, password: data.password })
       .then(() => {
-        setCookie('loggedInUsername', data.username.split('@')[0], 15 / 60)
-        setCookie('loggedInUserEmail', data.username, 15 / 60)
-        navigate('/control-tower')
+        navigate('/otp-validation')
         setCurrentUserEmail(data.username)
       })
       .catch((err) => {
@@ -68,16 +66,16 @@ const LoginPage = () => {
   }
   return (
     <section className="parallax w-full h-screen bg-cover bg-center p-0 m-0">
-      <div className="flex justify-center items-center h-full text-center">
-        <div className="flex m-auto justify-evenly items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
+      <div className="flex justify-start items-center h-full text-center">
+        <div className="flex justify-start items-center bg-gray-100 p-0 shadow-lg w-full h-full opacity-90">
           {/* ------------------- WELCOME TO CASTLE -------------------*/}
           <div
-            className="hidden md:flex bg-black flex-wrap  h-full w-2/3  text-center text-white"
+            className="hidden md:flex bg-black h-full w-2/3 text-white"
             style={{
               backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: 'cover',
-              backgroundPosition: 'top',
+              backgroundPosition: 'left',
               opacity: 0.95,
             }}
           >

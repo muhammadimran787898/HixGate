@@ -7,7 +7,7 @@ export const useOrganization = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  const sendOtp = async (facilityCode) => {
+  const sendOtp = async (facilityCode, showToast = true) => {
     setIsLoading(true)
     setError(null)
     try {
@@ -16,14 +16,14 @@ export const useOrganization = () => {
     } catch (err) {
       const errorMessage = extractUserError(err)
       setError(errorMessage)
-      toastNotification(errorMessage, 'error')
+      showToast && toastNotification(errorMessage, 'error')
       throw err
     } finally {
       setIsLoading(false)
     }
   }
 
-  const verifyOtp = async (otpRecord, otp) => {
+  const verifyOtp = async (otpRecord, otp, showToast = true) => {
     setIsLoading(true)
     setError(null)
     try {
@@ -32,7 +32,7 @@ export const useOrganization = () => {
     } catch (err) {
       const errorMessage = extractUserError(err)
       setError(errorMessage)
-      toastNotification(errorMessage, 'error')
+      showToast && toastNotification(errorMessage, 'error')
       throw err
     } finally {
       setIsLoading(false)

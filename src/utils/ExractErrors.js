@@ -49,12 +49,35 @@ const extractResponseError = (error) => {
 
     // Check for MandatoryError in exc_type
     if (errorData.exc_type && errorData.exc_type.includes('MandatoryError')) {
+      if (errorData.exception.includes('industry')) {
+        return 'Industry is missing. Please provide it to proceed.'
+      }
+      if (errorData.exception.includes('county')) {
+        return 'County is missing. Please provide it to proceed.'
+      }
+      if (errorData.exception.includes('sub_county')) {
+        return 'Sub County is missing. Please provide it to proceed.'
+      }
+      if (errorData.exception.includes('physical_address')) {
+        return 'Physical Address is missing. Please provide it to proceed.'
+      }
+      if (errorData.exception.includes('contact_name')) {
+        return 'Full Name is missing. Please provide it to proceed.'
+      }
+      if (errorData.exception.includes('telephone_no')) {
+        return 'Phone Number is missing. Please provide it to proceed.'
+      }
+
       return 'Some required information is missing. Please provide it to proceed.'
     }
 
     // Check for MandatoryError in exc_type
     if (errorData.exc_type && errorData.exc_type.includes('ValidationError')) {
       return 'Some required information  is missing or incorrect. Please provide it to proceed.'
+    }
+
+    if (errorData.exc_type && errorData.exc_type.includes('InvalidPhoneNumberError')) {
+      return 'Please select a country code for field telephone_no'
     }
 
     if (errorData._server_messages) {
@@ -82,6 +105,7 @@ const extractResponseError = (error) => {
     errorMessage = `Request failed with status code ${error.status}`
   }
 
+  console.log('should not be there')
   return errorMessage
 }
 

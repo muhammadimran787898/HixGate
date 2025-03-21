@@ -3,12 +3,28 @@ import { AuthType } from './authTypes'
 import { ENDPOINTS } from '@src/api/apiConfig'
 import { generateJWT } from '@src/utils/JWTGenerator'
 import { extractApiError } from '@src/utils/ExractErrors'
+import { toast } from 'react-toastify' // or your existing toast notification system
+
+// Flag to track if the offline notification has been shown
+let isOfflineToastVisible = false
+
+// Listen for the 'online' event to notify the user when connectivity is restored
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('online', () => {
+    // Only show restoration toast if an offline error was previously shown
+    if (isOfflineToastVisible) {
+      toast.success('Internet connection restored')
+      isOfflineToastVisible = false
+    }
+  })
+}
 
 const axiosInstance = axios.create({
   baseURL: ENDPOINTS.API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
+  // withCredentials: true,
 })
 
 axiosInstance.interceptors.request.use(
@@ -68,7 +84,16 @@ axiosInstance.interceptors.response.use(
         console.error('API Error:', errorMessage)
       }
     } else {
-      console.error('Network or Unexpected Error:', error)
+      // Check the browser's online status.
+      if (!navigator.onLine) {
+        // Show the "No internet connection" toast only once.
+        if (!isOfflineToastVisible) {
+          toast.error('No internet connection')
+          isOfflineToastVisible = true
+        }
+      } else {
+        console.error('Network or Unexpected Error:', error)
+      }
     }
 
     return Promise.reject(error)
