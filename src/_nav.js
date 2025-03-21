@@ -4,7 +4,6 @@ import {
   cilDescription,
   cilSpreadsheet,
   cilApps,
-  cilSettings,
   cilContact,
   cilShieldAlt,
   cilChart,
@@ -12,6 +11,9 @@ import {
   cilBook,
   cilCode,
 } from '@coreui/icons'
+
+import { CNavItem, CNavTitle } from '@coreui/react'
+
 import { HelpCircle, Headphones } from 'lucide-react'
 import { CNavGroup, CNavItem, CNavTitle, CNavLink } from '@coreui/react'
 import StyledNavItem from './components/StyledNavItem'
@@ -43,6 +45,12 @@ const _nav = [
     name: 'Facilities',
     to: '/facility-onboarding',
     icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" style={iconStyles} />,
+  },
+  {
+    component: CNavItem,
+    name: 'Certification',
+    to: '/certification',
+    icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
   },
   {
     component: CNavItem,

@@ -22,7 +22,7 @@ import { defaultAppOptions } from '../dummyData/dummyData'
 import { getCookie } from '@src/utils/CookieUtils'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useCreateBoardingPass } from '@src/hooks/useBoardingPass'
-import GenerateClientKeys from './BoardingPassList/GenerateClientKeys'
+import GenerateClientKeys from '@src/views/pages/boardingpass/components/GenerateClientKeys'
 
 const RequestCredentialsForm = ({
   setShowRequestForm,

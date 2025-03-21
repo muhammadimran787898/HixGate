@@ -1,6 +1,6 @@
 import React, { memo, useEffect } from 'react'
-import { useAtomValue, useSetAtom } from 'jotai'
-import { useAtom } from 'jotai'
+import { useAtom, useSetAtom } from 'jotai'
+import { getCookie } from '@src/utils/CookieUtils'
 import { useGlobalData } from '@src/GlobalDataContext'
 import { useTicketsFetcher } from '@src/components/CustomHooks/PaginatedTicketFetcher'
 import {
@@ -10,6 +10,7 @@ import {
   ticketAtoms,
   dataLoadingAtoms,
   settingsAtoms,
+  // AllsystemcertificationAtom,
 } from '@src/state/atoms/index'
 
 import {
@@ -17,11 +18,8 @@ import {
   useFetchBoardingPassesByUser,
   useFetchCurrentUserDetails,
   useFetchCastleSettings,
+  useFetchCertificationSystem,
 } from '../hooks/useApiHooks'
-
-const encodedCredentials = btoa(
-  `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
-)
 
 const DataFetcher = ({ children }) => {
   const { allTicketsAtom, currentTicketPageAtom } = ticketAtoms
@@ -31,6 +29,8 @@ const DataFetcher = ({ children }) => {
   const { loggedInUserDetailsAtom } = userDetailsAtoms
   const { generalSettingsAtom } = settingsAtoms
 
+  // const { systemCertificationAtom } = AllsystemcertificationAtom
+
   const { setUserOrganizations, setUserBoardingPasses, setBoardingPassCounts, setIsLoading } =
     useGlobalData()
 
@@ -38,28 +38,40 @@ const DataFetcher = ({ children }) => {
 
   const [loggedInUserDetails, setLoggedInUserDetails] = useAtom(loggedInUserDetailsAtom)
   const [castleSettings, setCastleSettings] = useAtom(generalSettingsAtom)
+  // const SystemCertification = useSetAtom(systemCertificationAtom)
 
   const {
     organizations,
     isLoading: orgLoading,
     isError: orgError,
   } = useFetchUserOrganizations(currentUserEmail)
+
   const {
     boardingPasses,
     isLoading: passLoading,
     isError: boardingPassError,
   } = useFetchBoardingPassesByUser(currentUserEmail)
+
   const {
     userDetails,
     isLoading: userDetailsLoading,
     isError: userDetailsError,
   } = useFetchCurrentUserDetails(currentUserEmail)
+
   const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
 
+  const loggedInUserEmail = getCookie('loggedInUserEmail')
+  // const setSystemCertification = useSetAtom(AllsystemcertificationAtom)
+
+  const {
+    certificationSystem,
+    isLoading: systemLoading,
+    isError: systemError,
+  } = useFetchCertificationSystem(loggedInUserEmail)
 
   useEffect(() => {
     if (currentUserEmail) {
-      setIsLoading(orgLoading || passLoading || userDetailsLoading)
+      setIsLoading(orgLoading || passLoading || userDetailsLoading || systemLoading)
 
       if (!orgError && organizations) {
         setUserOrganizations(organizations)
@@ -74,13 +86,23 @@ const DataFetcher = ({ children }) => {
         setLoggedInUserDetails(userDetails)
       }
 
-      if (!settingsError && settings) {
-        setCastleSettings(settings)
-      }
+      // if (!settingsError && certificationSystem && certificationSystem.length > 0) {
+      //   setSystemCertification(certificationSystem)
+      // }
 
       setIsLoading(false)
     }
-  }, [currentUserEmail, orgLoading, passLoading, userDetailsLoading, settingsLoading])
+  }, [
+    currentUserEmail,
+    orgLoading,
+    passLoading,
+    userDetailsLoading,
+    settingsLoading,
+    systemLoading,
+    // certificationSystem,
+    // systemError,
+    // setSystemCertification,
+  ])
 
   const updateBoardingPassCounts = (boardingPasses) => {
     const passes = Array.isArray(boardingPasses) ? boardingPasses : []

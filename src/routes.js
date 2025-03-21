@@ -1,6 +1,4 @@
 import React from 'react'
-import Protected from './Protected'
-import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -80,11 +78,16 @@ const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
+const Certification = React.lazy(() => import('./views/pages/certificationLandingpage/index'))
+const ViewCertification = React.lazy(
+  () => import('./views/pages/certifiedSystems/ViewCertification'),
+)
 const Support = React.lazy(() => import('./views/pages/support/Support'))
 const SupportTicketDetails = React.lazy(
   () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
 )
 const FAQs = React.lazy(() => import('./views/pages/faqs/FAQs'))
+const FileUpload = React.lazy(() => import('./views/pages/fileUpload/FileUpload'))
 
 const FacilityDetails = React.lazy(
   () => import('./views/pages/boardingpassApplication/FacilityDetails'),
@@ -158,10 +161,18 @@ const routes = [
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
   { path: '/facility/:name', name: 'Applications', element: FacilityDetails },
   { path: '/stepper', name: 'stepper', element: Stepper },
-  { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
+  { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
+  { path: '/certification', name: 'Certification', element: Certification },
+  {
+    path: '/certificationDetail/:systemName',
+    name: 'Certification Details',
+    element: ViewCertification,
+  },
+
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },
+  { path: '/fileupload', name: 'File Upload', element: FileUpload },
 ]
 
 export default routes
