@@ -40,7 +40,9 @@ export const useCertificationSystems = () => {
     }
     if (swrError) {
       setError(swrError)
-      toastNotification('Failed to fetch certified systems.', 'error')
+      if (swrError?.status !== 404) {
+        toastNotification('Failed to fetch certified systems.', 'error')
+      }
     }
   }, [data, swrError, setCertifiedSystems])
 

@@ -116,18 +116,20 @@ const SystemCard = ({ title, status, source, icon, name, onDelete, index }) => {
             </div>
           </Link>
 
-          <div className="flex justify-end align-end group relative mb-8 w-full">
-            <button
-              onClick={(e) => {
-                e.stopPropagation() // Prevent the event from propagating to the Link
-                onDelete(name)
-              }}
-              className="hidden group-hover:block absolute top-2 right-2 text-red-500 cursor-pointer"
-              aria-label={`Delete ${title}`}
-            >
-              <Trash2 size={20} />
-            </button>
-          </div>
+          {status === 0 && (
+            <div className="flex justify-end align-end group relative mb-8 w-full">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation() // Prevent the event from propagating to the Link
+                  onDelete(name)
+                }}
+                className="hidden group-hover:block absolute top-2 right-2 text-red-500 cursor-pointer"
+                aria-label={`Delete ${title}`}
+              >
+                <Trash2 size={20} />
+              </button>
+            </div>
+          )}
           <div className="flex justify-start align-start group relative  w-full">
             <Link to={`/certificationDetail/${name}`} className="text-blue-600 hover:text-blue-800">
               {status === 1 && <div>View Certificate</div>}
