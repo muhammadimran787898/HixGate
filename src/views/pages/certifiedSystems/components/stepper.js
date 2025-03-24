@@ -194,7 +194,7 @@ const StepIndicator = () => {
   }
 
   useEffect(() => {
-    if (error) {
+    if (error && error?.status !== 404) {
       toastNotification('Something went wrong', 'error')
     }
   }, [error])
