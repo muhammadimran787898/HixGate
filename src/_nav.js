@@ -12,8 +12,6 @@ import {
   cilCode,
 } from '@coreui/icons'
 
-import { CNavItem, CNavTitle } from '@coreui/react'
-
 import { HelpCircle, Headphones } from 'lucide-react'
 import { CNavGroup, CNavItem, CNavTitle, CNavLink } from '@coreui/react'
 import StyledNavItem from './components/StyledNavItem'

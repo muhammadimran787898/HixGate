@@ -132,18 +132,18 @@ export default function Certification() {
           <div className="justify-start items-start gap-4 inline-flex">
             <div className="grow shrink basis-0 self-stretch flex-col justify-center items-start gap-1 inline-flex">
               <div className="self-stretch text-[#0f1728] text-lg font-semibold leading-7">
-                Approved System Certificates
+                {selected ? 'Approved System Certificates' : 'Pending System Certificates'}
               </div>
               <div className="self-stretch text-[#475466] text-sm font-normal  leading-tight">
-                View all approved certifications for your systems. Click on a certificate to see
-                detailed information.
+                {selected
+                  ? 'View all approved certifications for your systems. Click on a certificate to see detailed information.'
+                  : 'View all pending certifications for your systems. Click on a certificate to see detailed information.'}
               </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4">
-          {/* //// */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4 min-h-[400px]">
           {filteredData?.map((data, index) => (
             <SystemCard
               key={index}
@@ -152,10 +152,14 @@ export default function Certification() {
               source={data.system_source}
               status={data.docstatus}
               icon={data.system_logo}
-              // 5) Pass a function that sets up the confirmation dialog
               onDelete={() => handleDeleteClick(data.name)}
             />
           ))}
+          {isError?.status === 404 && (
+            <div className="col-span-full flex justify-center items-center w-full min-h-[400px]">
+              <h1 className="text-center">No Data Found</h1>
+            </div>
+          )}
         </div>
       </div>
     </>
