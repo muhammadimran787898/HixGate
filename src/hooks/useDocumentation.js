@@ -4,7 +4,7 @@ import { toastNotification } from '@src/utils/ToastNotifications'
 
 const fetcher = async () => {
   const response = await fetchProductDocumentation()
-  return response?.data?.message?.data // Adjust based on your API structure
+  return response?.data?.data ?? [] // Adjust based on your API structure
 }
 
 export const useProductDocumentation = () => {

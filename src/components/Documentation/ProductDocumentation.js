@@ -1,9 +1,7 @@
 import React, { useState } from 'react'
 import { CSidebar, CSidebarBrand, CSidebarNav, CNavItem } from '@coreui/react'
-import { useProductDocumentation } from '@src/hooks/useDocumentation'
 
-const ProductDocumentation = () => {
-  const { documentation, isLoading, error } = useProductDocumentation()
+const ProductDocumentation = ({ documentation }) => {
   const [hoveredItem, setHoveredItem] = useState(null)
   const menuItems = [
     { name: 'Home', path: '/home' },
@@ -11,6 +9,8 @@ const ProductDocumentation = () => {
     { name: 'Patient Reference', path: '/patient-reference' },
     { name: 'Facility Reference', path: '/facility-reference' },
   ]
+
+  console.log('Documentation data:', documentation)
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
