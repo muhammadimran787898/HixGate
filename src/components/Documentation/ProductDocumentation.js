@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { CSidebar, CSidebarBrand, CSidebarNav, CNavItem, CNavGroup } from '@coreui/react'
-import ReactMarkdown from 'react-markdown'
+import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw'
 
 const ProductDocumentation = ({ documentation }) => {
   const [activeDoc, setActiveDoc] = useState(null)
@@ -74,7 +75,7 @@ const ProductDocumentation = ({ documentation }) => {
                     style={{
                       padding: '8px 16px 8px 32px',
                       cursor: 'pointer',
-                      color: activeDoc?.name === doc.name ? '#321fdb' : '#333',
+                      color: activeDoc?.name === doc.name ? '#333' : '#333',
                       backgroundColor: activeDoc?.name === doc.name ? '#e9ecef' : 'transparent',
                       fontWeight: activeDoc?.name === doc.name ? '600' : '500',
                       transition: 'all 0.2s ease',
@@ -112,7 +113,11 @@ const ProductDocumentation = ({ documentation }) => {
                 boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
               }}
             >
-              <ReactMarkdown remarkPlugins={[remarkGfm]} children={activeDoc.content} />
+              <Markdown
+                rehypePlugins={[rehypeRaw]}
+                remarkPlugins={[remarkGfm]}
+                children={activeDoc.content}
+              />
             </div>
           </div>
         ) : (
