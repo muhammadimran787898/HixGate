@@ -1,30 +1,51 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { Highlight, themes } from 'prism-react-renderer'
 
-const MarkdownRenderer = ({ markdownContent }) => {
-  const processedContent = markdownContent
-    // Convert field: description format to bold field names (only if not a bullet point)
-    .replace(/^(?!-\s)(\w+)\s*:\s*(.*)$/gm, (match, field, description) => {
-      return `- **${field}**: ${description}`
-    })
-    // Handle multiline field descriptions
-    .replace(
-      /(-\s\*\*.+?\*\*:.*?)(\n\s{2,}.+?)(?=\n-\s|\n$|\n\w)/gs,
-      (match, firstLine, continuation) => {
-        return `${firstLine} ${continuation.trim()}`
-      },
+const MarkdownRenderer = ({ markdownContent = '' }) => {
+  const transformedContent = useMemo(() => {
+    return (
+      markdownContent
+        // Convert "key: value" format into "- **key**: value"
+        .replace(/^(?!-\s)(\w+)\s*:\s*(.*)$/gm, (match, field, description) => {
+          return `- **${field}**: ${description}`
+        })
+        // Combine lines that are part of the same bullet (indented continuation)
+        .replace(
+          /(-\s\*\*.+?\*\*:.*?)(\n\s{2,}.+?)(?=\n-\s|\n$|\n\w)/gs,
+          (match, firstLine, continuation) => {
+            return `${firstLine} ${continuation.trim()}`
+          },
+        )
+        // Extract code blocks from <div> wrapper
+        .replace(/<div[^>]*>\s*(```[\s\S]*?```)\s*<\/div>/gm, (match, codeBlock) => {
+          return `\n\n${codeBlock.trim()}\n\n`
+        })
     )
-    .replace(/<div[^>]*>\s*(```[\s\S]*?```)\s*<\/div>/gm, (match, codeBlock) => {
-      return `\n\n${codeBlock.trim()}\n\n`
-    })
+  }, [markdownContent])
+
+  // Shared scroll styles
+  const scrollbarCss = {
+    '&::-webkit-scrollbar': {
+      height: '6px',
+      width: '6px',
+    },
+    '&::-webkit-scrollbar-thumb': {
+      backgroundColor: '#d6d6d6',
+      borderRadius: '3px',
+    },
+    '&::-webkit-scrollbar-track': {
+      backgroundColor: '#f1f1f1',
+      borderRadius: '3px',
+    },
+  }
 
   return (
     <div
       style={{
-        maxWidth: '800px',
+        maxWidth: '100%',
         margin: '0 auto',
         padding: '24px',
         fontFamily:
@@ -37,8 +58,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
         rehypePlugins={[rehypeRaw]}
         remarkPlugins={[remarkGfm]}
         components={{
-          // Headings
-          h1: ({ node, ...props }) => (
+          h1: (props) => (
             <h1
               style={{
                 fontSize: '2em',
@@ -50,7 +70,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
               {...props}
             />
           ),
-          h2: ({ node, ...props }) => (
+          h2: (props) => (
             <h2
               style={{
                 fontSize: '1.5em',
@@ -62,7 +82,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
               {...props}
             />
           ),
-          h3: ({ node, ...props }) => (
+          h3: (props) => (
             <h3
               style={{
                 fontSize: '1.25em',
@@ -72,9 +92,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
               {...props}
             />
           ),
-
-          // Paragraphs
-          p: ({ node, ...props }) => (
+          p: (props) => (
             <p
               style={{
                 margin: '16px 0',
@@ -82,44 +100,37 @@ const MarkdownRenderer = ({ markdownContent }) => {
               {...props}
             />
           ),
-
-          // Lists
-          ul: ({ node, ...props }) => (
+          ul: (props) => (
             <ul
               style={{
                 paddingLeft: '2em',
                 margin: '16px 0',
-                listStyleType: 'disc', // Ensure bullets are visible
+                listStyleType: 'disc',
               }}
               {...props}
             />
           ),
-          ol: ({ node, ...props }) => (
+          ol: (props) => (
             <ol
               style={{
                 paddingLeft: '2em',
                 margin: '16px 0',
-                listStyleType: 'decimal', // This ensures numbers are shown
+                listStyleType: 'decimal',
               }}
               {...props}
             />
           ),
-          li: ({ node, ordered, ...props }) => (
+          li: ({ ordered, ...props }) => (
             <li
               style={{
                 marginBottom: '0.5em',
-                display: 'list-item', // Ensures proper list item rendering
-                // Add indentation for nested lists
-                ...(ordered && {
-                  paddingLeft: '0.5em',
-                }),
+                display: 'list-item',
+                ...(ordered && { paddingLeft: '0.5em' }),
               }}
               {...props}
             />
           ),
-
-          // Code blocks with syntax highlighting
-          code: ({ node, inline, className, children, ...props }) => {
+          code: ({ className, children, ...props }) => {
             const match = /language-(\w+)/.exec(className || '')
 
             if (match) {
@@ -127,7 +138,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
                 <Highlight
                   theme={themes.github}
                   code={String(children).replace(/\n$/, '')}
-                  language={match?.[1] || 'text'}
+                  language={match[1]}
                 >
                   {({ className, style, tokens, getLineProps, getTokenProps }) => (
                     <div style={{ position: 'relative' }}>
@@ -139,22 +150,9 @@ const MarkdownRenderer = ({ markdownContent }) => {
                           borderRadius: '6px',
                           overflow: 'auto',
                           margin: '16px 0',
-                          scrollbarWidth: 'thin', // For Firefox
+                          scrollbarWidth: 'thin',
                         }}
-                        css={{
-                          '&::-webkit-scrollbar': {
-                            height: '6px',
-                            width: '6px',
-                          },
-                          '&::-webkit-scrollbar-thumb': {
-                            backgroundColor: '#d6d6d6',
-                            borderRadius: '3px',
-                          },
-                          '&::-webkit-scrollbar-track': {
-                            backgroundColor: '#f1f1f1',
-                            borderRadius: '3px',
-                          },
-                        }}
+                        css={scrollbarCss}
                       >
                         {tokens.map((line, i) => (
                           <div key={i} {...getLineProps({ line, key: i })}>
@@ -169,6 +167,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
                 </Highlight>
               )
             }
+
             return (
               <code
                 style={{
@@ -185,26 +184,17 @@ const MarkdownRenderer = ({ markdownContent }) => {
               </code>
             )
           },
-
-          // Links
-          a: ({ node, ...props }) => (
+          a: (props) => (
             <a
               style={{
                 color: '#0366d6',
                 textDecoration: 'none',
-                ':hover': {
-                  textDecoration: 'underline',
-                },
               }}
               {...props}
             />
           ),
-
-          // Bold text
-          strong: ({ node, ...props }) => <strong style={{ fontWeight: 600 }} {...props} />,
-
-          // Tables
-          table: ({ node, ...props }) => (
+          strong: (props) => <strong style={{ fontWeight: 600 }} {...props} />,
+          table: (props) => (
             <table
               style={{
                 borderCollapse: 'collapse',
@@ -212,26 +202,13 @@ const MarkdownRenderer = ({ markdownContent }) => {
                 margin: '16px 0',
                 display: 'block',
                 overflow: 'auto',
-                scrollbarWidth: 'thin', // For Firefox
+                scrollbarWidth: 'thin',
               }}
-              css={{
-                '&::-webkit-scrollbar': {
-                  height: '6px',
-                  width: '6px',
-                },
-                '&::-webkit-scrollbar-thumb': {
-                  backgroundColor: '#d6d6d6',
-                  borderRadius: '3px',
-                },
-                '&::-webkit-scrollbar-track': {
-                  backgroundColor: '#f1f1f1',
-                  borderRadius: '3px',
-                },
-              }}
+              css={scrollbarCss}
               {...props}
             />
           ),
-          th: ({ node, ...props }) => (
+          th: (props) => (
             <th
               style={{
                 border: '1px solid #dfe2e5',
@@ -242,7 +219,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
               {...props}
             />
           ),
-          td: ({ node, ...props }) => (
+          td: (props) => (
             <td
               style={{
                 border: '1px solid #dfe2e5',
@@ -253,7 +230,7 @@ const MarkdownRenderer = ({ markdownContent }) => {
           ),
         }}
       >
-        {processedContent}
+        {transformedContent}
       </Markdown>
     </div>
   )
