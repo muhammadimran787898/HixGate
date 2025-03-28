@@ -17,6 +17,9 @@ const MarkdownRenderer = ({ markdownContent }) => {
         return `${firstLine} ${continuation.trim()}`
       },
     )
+    .replace(/<div[^>]*>\s*(```[\s\S]*?```)\s*<\/div>/gm, (match, codeBlock) => {
+      return `\n\n${codeBlock.trim()}\n\n`
+    })
 
   return (
     <div
@@ -209,6 +212,21 @@ const MarkdownRenderer = ({ markdownContent }) => {
                 margin: '16px 0',
                 display: 'block',
                 overflow: 'auto',
+                scrollbarWidth: 'thin', // For Firefox
+              }}
+              css={{
+                '&::-webkit-scrollbar': {
+                  height: '6px',
+                  width: '6px',
+                },
+                '&::-webkit-scrollbar-thumb': {
+                  backgroundColor: '#d6d6d6',
+                  borderRadius: '3px',
+                },
+                '&::-webkit-scrollbar-track': {
+                  backgroundColor: '#f1f1f1',
+                  borderRadius: '3px',
+                },
               }}
               {...props}
             />
