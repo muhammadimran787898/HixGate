@@ -47,7 +47,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
       style={{
         maxWidth: '100%',
         margin: '0 auto',
-        padding: '24px',
+        padding: '14px',
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         lineHeight: 1.6,
