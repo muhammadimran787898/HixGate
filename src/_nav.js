@@ -60,7 +60,7 @@ const _nav = [
     component: CNavGroup,
     name: 'Resources',
     icon: <CIcon icon={cilBook} customClassName="nav-icon" style={iconStyles} />,
-    defaultOpen: true,
+    // defaultOpen: true,
     items: [
       {
         component: CNavItem,

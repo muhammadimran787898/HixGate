@@ -11,6 +11,8 @@ const CredentialsDisplay = ({
   handleShowCredentials,
   copyToClipboard,
 }) => {
+  const consumerKey = pass.authorization_type == 'U' ? 'SAFARICOM-CONSORTIUM-SANDBOX' : pass.name
+
   const CredentialItem = ({ label, value, icon: Icon, canCopy = true }) => (
     <div className="d-flex justify-content-between align-items-center py-2 border-bottom">
       <div className="d-flex align-items-center">
@@ -57,7 +59,6 @@ const CredentialsDisplay = ({
           <CCol md={6}>
             <h5 className="mb-3 text-[#176BB1] fw-bold">Basic Authentication</h5>
             <CredentialItem label="Agent" value={pass.name} icon={IdCard} />
-
             <CredentialItem label="Username" value={pass.username} icon={User} />
             <CredentialItem
               label="Password"
