@@ -47,7 +47,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
       style={{
         maxWidth: '100%',
         margin: '0 auto',
-        padding: '24px',
+        padding: '14px',
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         lineHeight: 1.6,
@@ -141,15 +141,23 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                   language={match[1]}
                 >
                   {({ className, style, tokens, getLineProps, getTokenProps }) => (
-                    <div style={{ position: 'relative' }}>
+                    <div
+                      style={{
+                        maxWidth: '100%',
+                        overflow: 'auto', // 👈 Enables BOTH horizontal and vertical scrolls
+                        margin: '16px 0',
+                        borderRadius: '6px',
+                      }}
+                    >
                       <pre
                         className={className}
                         style={{
                           ...style,
+                          minWidth: '700px',
+                          maxHeight: '500px', // 👈 This enables vertical scroll when needed
                           padding: '16px',
-                          borderRadius: '6px',
-                          overflow: 'auto',
-                          margin: '16px 0',
+                          overflow: 'auto', // 👈 Needed again to apply on <pre>
+                          whiteSpace: 'pre',
                           scrollbarWidth: 'thin',
                         }}
                         css={scrollbarCss}

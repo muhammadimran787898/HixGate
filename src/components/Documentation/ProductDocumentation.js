@@ -95,20 +95,18 @@ const ProductDocumentation = ({ documentation }) => {
           flexGrow: 1,
           marginLeft: '25px',
           padding: '24px',
-          maxWidth: '900px',
+          maxWidth: '80%',
         }}
       >
         {activeDoc ? (
           <div>
-            <h1 style={{ marginBottom: '24px', fontSize: '16px', fontWeight: 600 }}>
+            <h1 style={{ marginBottom: '10px', fontSize: '24px', fontWeight: 600 }}>
               {activeDoc.title}
             </h1>
             <div
               style={{
                 backgroundColor: 'white',
-                padding: '24px',
                 borderRadius: '4px',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
               }}
             >
               <MarkdownRenderer markdownContent={activeDoc?.content ?? ''} />

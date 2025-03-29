@@ -1,10 +1,22 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+
+import { CSpinner } from '@coreui/react'
+
 import ProductDocumentation from '@src/components/Documentation/ProductDocumentation'
 import { useProductDocumentation } from '@src/hooks/useDocumentation'
-import { CSpinner } from '@coreui/react'
 
 const ProductDocumentationPage = () => {
   const { documentation, isLoading, error } = useProductDocumentation()
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch({ type: 'set', sidebarShow: false })
+
+    return () => {
+      dispatch({ type: 'set', sidebarShow: true })
+    }
+  }, [dispatch])
 
   if (isLoading) {
     return (
