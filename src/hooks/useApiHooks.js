@@ -34,7 +34,7 @@ export const useFetchCertificationSystem = (email) => {
   )
 
   {
-    console.log(data?.message?.data), 'system'
+    // console.log(data?.message?.data), 'system'
   }
 
   return {

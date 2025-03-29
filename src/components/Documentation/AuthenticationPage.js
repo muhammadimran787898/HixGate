@@ -18,14 +18,20 @@ import { cilBadge, cilUserFollow, cilImage, cilX, cilShieldAlt } from '@coreui/i
 import ImageModal from './ShowImageModal'
 import { Sidebar } from '@src/_nav'
 import ViewAPIDocsCTA from './ViewAPIDocsCTA'
+import { ENDPOINTS } from '@src/api/apiConfig'
+import { useFetchCastleSettings } from '@src/hooks/useApiHooks'
+import S3FileDownloader from '../S3FileDownloader'
 const AuthenticationPage = () => {
   const [activeTab, setActiveTab] = useState(1)
   const [showImageModal, setShowImageModal] = useState(false)
   const apidog_documentation_fetch_client = `https://www.apidog.com/apidoc/shared-8b76f465-ff80-4fb5-8b8e-99d6744f7b1e/api-14328000`
+  const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
 
   const handleNavigation = () => {
     window.open('https://afyalink.dha.go.ke/wiki/product-documentation-overview', '_blank')
   }
+  const apiDocumentationUrl2 = `${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`
+  console.log(apiDocumentationUrl2)
 
   return (
     <section id="authentication" className="doc-section mx-4 px-4">
@@ -35,18 +41,23 @@ const AuthenticationPage = () => {
         <h1 className="section-title">
           <span className="title-accent"></span>Getting Started
         </h1>
-        <div className="space-x-2">
-          <a href={'/docs/apidog'} className="inline-block">
-            <CBadge color="primary" className="cursor-pointer px-3 py-2">
+        <div className="space-x-2 flex">
+          <a href={'/docs/swagger'} target='blank' className="inline-block ">
+            <button className="rounded-3xl px-4 py-2 bg-green-600 text-white hover:bg-green-700 transition-colors duration-200 text-md font-medium">
               View APIs in Interactive Docs
-            </CBadge>
+            </button>
           </a>
-          <a href={apidog_documentation_fetch_client} target="_blank" className="inline-block">
-            <CBadge color="success" className="cursor-pointer px-3 py-2">
-              Download Postman Collection
-            </CBadge>
-          </a>
+          <S3FileDownloader
+            apiDocumentationUrl={`${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`}
+            fileName="Kenya_Digital_Superhighway_Postman_Collection.json"
+            className="rounded-md px-4 py-2 bg-[#176bb1] text-white hover:bg-[#0f4570] transition-colors duration-200 text-sm font-medium"
+          />
         </div>
+        {/* <a href={apidog_documentation_fetch_client} target="_blank" className="inline-block">
+          <CBadge color="success" className="cursor-pointer px-3 py-2">
+            Download Postman Collection
+          </CBadge>
+        </a> */}
       </div>
       <p className="text-xl">Getting connected to the HIE</p>
       <div className="auth-intro mb-4">

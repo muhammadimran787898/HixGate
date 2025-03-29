@@ -44,12 +44,12 @@ const _nav = [
     to: '/facility-onboarding',
     icon: <CIcon icon={cilSpreadsheet} customClassName="nav-icon" style={iconStyles} />,
   },
-  {
-    component: CNavItem,
-    name: 'Certification',
-    to: '/certification',
-    icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
-  },
+  // {
+  //   component: CNavItem,
+  //   name: 'Certification',
+  //   to: '/certification',
+  //   icon: <CIcon icon={cilCheck} customClassName="nav-icon" style={iconStyles} />,
+  // },
   {
     component: CNavItem,
     name: 'Credentials',
@@ -58,7 +58,7 @@ const _nav = [
   },
   {
     component: CNavGroup,
-    name: 'Documentation',
+    name: 'Resources',
     icon: <CIcon icon={cilBook} customClassName="nav-icon" style={iconStyles} />,
     defaultOpen: true,
     items: [
@@ -72,21 +72,22 @@ const _nav = [
         name: 'Getting Started',
         to: '/docs/getting-started',
       },
-      // {
-      //   component: CNavItem,
-      //   name: 'API Explorer',
-      //   to: '/docs/swagger',
-      // },
       {
         component: CNavItem,
-        name: 'Explore APIs',
-        to: '/docs/apidog',
-      },
-      {
-        component: CNavItem,
-        name: 'API Docs',
+        name: 'Integration Guide',
         to: '/docs/product-documentation',
       },
+      {
+        component: CNavItem,
+        name: 'API Explorer',
+        to: '/docs/swagger',
+      },
+      // {
+      //   component: CNavItem,
+      //   name: 'Explore APIs',
+      //   to: '/docs/apidog',
+      // },
+     
     ],
   },
   // {

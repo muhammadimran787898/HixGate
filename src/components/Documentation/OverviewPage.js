@@ -19,8 +19,8 @@ const OverviewPage = () => {
               <h2 className="section-title">
                 <span className="title-accent"></span>Health Information Exchange (HIE) API GATEWAY
               </h2>
-              <div className="version-badge p-3 text-md">
-                <CBadge color="primary">API Version: v1.0</CBadge>
+              <div className="version-badge p-4 text-md">
+                <CBadge className='p-3 text-md rounded-3xl bg-[#176BB1]'>Powered by Digital Health Agency (DHA)</CBadge>
               </div>
             </div>
             <p className="lead">
@@ -167,6 +167,32 @@ const OverviewPage = () => {
                   parameters.
                 </p>
               </div>
+              <div className="integration-item">
+                <div className="integration-header">
+                  <CIcon icon={cilLink} className="me-2 text-primary" />
+                  <h4>Health Worker Registry</h4>
+                  <CBadge color="success" className="ms-auto">
+                    HWR
+                  </CBadge>
+                </div>
+                <p>
+                  Access comprehensive directory of healthcare providers and practitioners within
+                  the HIE network, including credentials, specialties, and contact information.
+                </p>
+              </div>
+              <div className="integration-item">
+                <div className="integration-header">
+                  <CIcon icon={cilLink} className="me-2 text-primary" />
+                  <h4>Health Facility Registry</h4>
+                  <CBadge color="success" className="ms-auto">
+                    FR
+                  </CBadge>
+                </div>
+                <p>
+                  Access detailed information about healthcare facilities and organizations in the
+                  network, including location, services offered, and operational details.
+                </p>
+              </div>
 
               <div className="integration-item">
                 <div className="integration-header">
@@ -180,20 +206,6 @@ const OverviewPage = () => {
                   Access, store, and search standardized clinical information including patient
                   summaries, hospital discharge records, and clinical notes with complete contextual
                   data.
-                </p>
-              </div>
-
-              <div className="integration-item">
-                <div className="integration-header">
-                  <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Provider Directory Access</h4>
-                  <CBadge color="success" className="ms-auto">
-                    HWR/FR
-                  </CBadge>
-                </div>
-                <p>
-                  Access comprehensive directory of healthcare providers, organizations, and
-                  facilities within the HIE network, including specialties and contact information.
                 </p>
               </div>
 

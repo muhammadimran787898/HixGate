@@ -21,10 +21,13 @@ import { cilCopy, cilLockLocked, cilCheck } from '@coreui/icons'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 import { useNavigate } from 'react-router-dom'
+import { ENDPOINTS } from '@src/api/apiConfig'
+import { useFetchCastleSettings } from '@src/hooks/useApiHooks'
 const PatientResourcePage = () => {
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState('overview')
   const [copied, setCopied] = useState(false)
+  const { settings, isLoading: settingsLoading, isError: settingsError } = useFetchCastleSettings()
 
   const handleCopy = () => {
     setCopied(true)
@@ -99,6 +102,8 @@ const PatientResourcePage = () => {
 }`
 
   const apidog_documentation_fetch_client = `https://www.apidog.com/apidoc/shared-8b76f465-ff80-4fb5-8b8e-99d6744f7b1e/api-14328000`
+  const dowloadPostmanCollectionLink = `${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`
+  console.log(url)
   return (
     <div className="patient-resource-page">
       <div className="">
@@ -110,7 +115,7 @@ const PatientResourcePage = () => {
                 Try APIs in Interactive Docs
               </CBadge>
             </a>
-            <a href={apidog_documentation_fetch_client} target="_blank" className="inline-block">
+            <a href={dowloadPostmanCollectionLink} target="_blank" className="inline-block">
               <CBadge color="success" className="cursor-pointer px-3 py-2">
                 Download Postman Collection
               </CBadge>
@@ -590,7 +595,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Search Before Creating</h4>
@@ -607,7 +612,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Validate Patient Identity</h4>
@@ -624,7 +629,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Update Information Promptly</h4>
@@ -641,7 +646,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Check Eligibility Regularly</h4>
@@ -658,7 +663,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Handle Sensitive Data Securely</h4>
@@ -675,7 +680,7 @@ const PatientResourcePage = () => {
               <CCardBody>
                 <div className="flex items-start">
                   <div className="rounded-full bg-success text-white w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="font-bold text-lg">✓</span>
+                    <span className="font-bold text-lg">✓</span>
                   </div>
                   <div>
                     <h4 className="font-bold mb-2">Document Data Sources</h4>

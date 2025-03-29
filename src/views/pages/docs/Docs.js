@@ -96,14 +96,14 @@ const Docs = () => {
     <div className="mx-4">
       <CCardTitle>
         <div className="flex flex-col md:flex-row justify-between items-center w-full gap-4">
-          <h2 className="text-xl font-semibold text-gray-800">Explore HIE APIs</h2>
+          <h2 className="text-xl font-semibold text-gray-800">Explore APIs</h2>
           <div className="flex flex-wrap gap-3 justify-center md:justify-end">
-            <a
+          {/* <a
               href="boarding-pass"
               className="rounded-md px-4 py-2 text-[#176bb1] border border-[#176bb1] hover:bg-[#0f4570] hover:text-white transition-colors duration-200 text-sm font-medium"
             >
               Create Test Boarding Pass
-            </a>
+            </a> */}
             <S3FileDownloader
               apiDocumentationUrl={`${ENDPOINTS.API_DOCUMENTATION_URL}/${settings.postman_collection_url}`}
               fileName="Kenya_Digital_Superhighway_Postman_Collection.json"
@@ -115,7 +115,7 @@ const Docs = () => {
       <div
         style={{
           width: '100%',
-          height: '600px',
+          // height: '600px',
           border: 'none',
           overflow: 'hidden',
         }}
