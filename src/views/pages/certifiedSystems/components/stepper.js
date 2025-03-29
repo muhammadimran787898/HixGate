@@ -300,7 +300,7 @@ const StepIndicator = () => {
       <CModal visible={showSuccessModal} onClose={handleCloseModal} backdrop="static">
         <CModalHeader>
           <CModalTitle className="flex items-center">
-            <CheckCircle className="mr-2 text-green-500" /> You’re all set
+            <CheckCircle className="mr-2 text-green-500" /> System Certification Request SUccessful
           </CModalTitle>
         </CModalHeader>
         <CModalBody>

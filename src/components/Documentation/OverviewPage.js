@@ -15,12 +15,25 @@ const OverviewPage = () => {
       <CRow>
         <CCol>
           <div className="intro-header mb-4">
-            <div className="flex justify-between">
-              <h2 className="section-title">
+            {/* <div className="flex justify-between">     
+              <h1 className="section-title flex justify-between">
                 <span className="title-accent"></span>Health Information Exchange (HIE) API GATEWAY
-              </h2>
-              <div className="version-badge p-3 text-md">
-                <CBadge color="primary">API Version: v1.0</CBadge>
+                <span className="version-badge px-4  text-sm">
+                <CBadge className='px-2 text-sm rounded-xl bg-[#176BB1]'>Powered by Digital Health Agency (DHA)</CBadge>
+              </span>
+              </h1> 
+            </div> */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+              <div className="flex items-center">
+                <span className="title-accent mr-2"></span>
+                <h1 className=" section-title text-2xl font-bold text-gray-800">
+                  Health Information Exchange (HIE) API GATEWAY
+                </h1>
+              </div>
+              <div className="flex-shrink-0">
+                <CBadge className="px-3 py-1.5 text-sm font-medium rounded-xl bg-[#176BB1] text-white shadow-sm">
+                  Powered by Digital Health Agency (DHA)
+                </CBadge>
               </div>
             </div>
             <p className="lead">
@@ -167,6 +180,32 @@ const OverviewPage = () => {
                   parameters.
                 </p>
               </div>
+              <div className="integration-item">
+                <div className="integration-header">
+                  <CIcon icon={cilLink} className="me-2 text-primary" />
+                  <h4>Health Worker Registry</h4>
+                  <CBadge color="success" className="ms-auto">
+                    HWR
+                  </CBadge>
+                </div>
+                <p>
+                  Access comprehensive directory of healthcare providers and practitioners within
+                  the HIE network, including credentials, specialties, and contact information.
+                </p>
+              </div>
+              <div className="integration-item">
+                <div className="integration-header">
+                  <CIcon icon={cilLink} className="me-2 text-primary" />
+                  <h4>Health Facility Registry</h4>
+                  <CBadge color="success" className="ms-auto">
+                    FR
+                  </CBadge>
+                </div>
+                <p>
+                  Access detailed information about healthcare facilities and organizations in the
+                  network, including location, services offered, and operational details.
+                </p>
+              </div>
 
               <div className="integration-item">
                 <div className="integration-header">
@@ -180,20 +219,6 @@ const OverviewPage = () => {
                   Access, store, and search standardized clinical information including patient
                   summaries, hospital discharge records, and clinical notes with complete contextual
                   data.
-                </p>
-              </div>
-
-              <div className="integration-item">
-                <div className="integration-header">
-                  <CIcon icon={cilLink} className="me-2 text-primary" />
-                  <h4>Provider Directory Access</h4>
-                  <CBadge color="success" className="ms-auto">
-                    HWR/FR
-                  </CBadge>
-                </div>
-                <p>
-                  Access comprehensive directory of healthcare providers, organizations, and
-                  facilities within the HIE network, including specialties and contact information.
                 </p>
               </div>
 
@@ -342,15 +367,15 @@ const OverviewPage = () => {
           display: inline-block;
         }
 
-        // .section-title:after {
-        //   content: '';
-        //   position: absolute;
-        //   left: 0;
-        //   bottom: 0;
-        //   height: 4px;
-        //   width: 60px;
-        //   background-color: #3c91e6;
-        // }
+        .section-title:after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          height: 4px;
+          width: 60px;
+          background-color: #3c91e6;
+        }
 
         .callout-title {
           font-size: 1.25rem;

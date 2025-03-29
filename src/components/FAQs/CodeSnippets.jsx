@@ -117,64 +117,43 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Base64;
 import org.json.JSONObject;
 import javax.crypto.BadPaddingException;
-
 public class DecryptionUtil {
-    private static final String PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\n" +
-            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDsrl9AOLD+40Hk\n" +
-            "kkmMl09CSNs1EjHtfGNjf/8qsp2whNbaMqay676xYz0z/p8fVxZmqDmQPo+N6a0v\n" +
-            "8mvF7feesHzNVxqHFnasMsaJNYbJ61hiNwAg5YUsXAbvKKs0tHt06xbk5YOiVKq6\n" +
-            "2tGfSpcwBztW/fvx44nC8+35Jj4KUpgs7COHi0kvvHatMMAojrCoLUx9r0EYq/Yw\n" +
-            "IDjDE2mArSsHsiSxawc30z9klDYHYWMTTK4ydcH4Otf7VEgN8aBfkwft7MqQawTH\n" +
-            "/h12kmensTBIkXfUG8jKR4eRNv+X9tlbzKcJhL74bxLQC/xGiQy+5uUkHvfoL2Bm\n" +
-            "XLvUL019AgMBAAECggEAGCK7YDtdF/kJK1Zxp/khd4MiJi9/UOuvikzaCBAj6DAm\n" +
-            "ZXo8fqAaF6Z6Q3byjMnJj9lq2VdP4KsU4qqoK+HVr7npWC/1lWizMbc8gMR+b3vk\n" +
-            "96Bf49A+vDnRk9+ZVJbCb4yuY9Q15Wlt6ap5LZ3NJ3QtVx8vwJ3cBWSbqXMpaM2L\n" +
-            "i2rOisbHWoBpVKk9ED0A518WWuOioEtbc8vLzspsr2+RtZkBOtiqCILhrrtqmarK\n" +
-            "F+KzFLZ79eNGhaBm5EYXF7YVMo+xsk0rSBJmtuFWSV8F6Xpva8Hq7GrO8KdAIX45\n" +
-            "cCAk0fv9PUw0yghfoJggBNKlt/X6g+lN3MMJn6oXvwKBgQD4oprMIs/2k6WkxFRW\n" +
-            "PzkMlwB0UXOlBeHrcv4QLbLrCvR8XAuijMFjCEMWp+WR354Wp3zqlNMUdohq3fQx\n" +
-            "XKjMgaiS8gdxg6ZdBFrPUoLJZyRz26MhiDhcZcgowK+loXew1UixnFehJMv4BxC2\n" +
-            "eeuAw4/70sZdsVJN0f9OMNqegwKBgQDzsR7GERfCy36TdOOtPXgl/yjIIvafFUKz\n" +
-            "Q1Uh47ingLlzAPeP+IA2Zxvh9r4hHCxkQMb5cBt0Kyz3zxAz1GRStZfI+1NRjhQz\n" +
-            "A3XLSTIoHGc//BISxQ9t3GJIdWSzKpWlZlYB3uliZRCcBiezVzGmRh/AFZ7pmYND\n" +
-            "DwJeUiqj/wKBgQDy2niSvcodkZewuWebGoPRrUhvVQO9A2LpBFfuW4SwGfI16f4f\n" +
-            "Vpap8W7+GR6d/iq++/eCdb069pBGuecDs/rYTijm5uqoUKvVnSRJ7tD6gflUBQtw\n" +
-            "/En4zh3U2Gh4Qp/TJHCtswTQzE1CRTxoz+tcySfBE95Xs5StmFlj+UoAmwKBgHdU\n" +
-            "mFktLZF5zHWwm3zNyPPySqoWVOX5pzvZEOsTc+yyIB2sr42UhlQdkY3JIblc7m/5\n" +
-            "OHYU65yrN83xW2HF84p82eLVDyu0gzenzhrJsQHrRrQSX1dJoBCQBqCsu67wf28K\n" +
-            "+brYyTghfUypxu8PF4TwecO50qNZROmlg+dkHPVJAoGAa4bUU9gIUfNS0DhScdOn\n" +
-            "Fxsw/dLtCOaDoyVqmk1WNM6GKz1MlGAU5wdI/72P5YtzfwFRIpLfbXXhscOUBcCH\n" +
-            "i3OaJk8zEBDeyjzoDJcQtXiPoDYMdAJayXdXlZV78mPmQVXajFWK0j0XyIWQMOpa\n" +
-            "UFx2ql+SG5nuWBfB8+2s6wM=\n" +
+    private static final String PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
+" +
+            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDsrl9AOLD+40Hk
+" +
+            "kkmMl09CSNs1EjHtfGNjf/8qsp2whNbaMqay676xYz0z/p8fVxZmqDmQPo+N6a0v
+" +
+            "8mvF7feesHzNVxqHFnasMsaJNYbJ61hiNwAg5YUsXAbvKKs0tHt06xbk5YOiVKq6
+" +
+         ...
+            "UFx2ql+SG5nuWBfB8+2s6wM=
+" +
             "-----END PRIVATE KEY-----";
-
     // Decrypt AES key using RSA private key
     private static byte[] decryptWithRSA(String privateKey, String encryptedData) throws Exception {
+        System.out.println("Attempting to decrypt RSA data of length: " + encryptedData.length());
         // Remove header, footer, and newlines from private key
         String pkcs8Pem = privateKey.replace("-----BEGIN PRIVATE KEY-----", "")
                                   .replace("-----END PRIVATE KEY-----", "")
-                                  .replaceAll("\\s+", "");
-
-                                  // Debug print
-        
+                                  .replaceAll("\s+", "");
+        // Debug print
+        System.out.println("Processed private key length: " + pkcs8Pem.length());
         // Convert base64 private key to bytes
         byte[] pkcs8EncodedBytes = Base64.getDecoder().decode(pkcs8Pem);
-        
         // Get private key instance
         PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(pkcs8EncodedBytes);
         KeyFactory kf = KeyFactory.getInstance("RSA");
         PrivateKey privKey = kf.generatePrivate(keySpec);
-        
         // Initialize cipher and decrypt
         Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-1AndMGF1Padding");
         cipher.init(Cipher.DECRYPT_MODE, privKey);
-        
         // Decrypt and decode the base64 data
         byte[] encryptedBytes = Base64.getDecoder().decode(encryptedData);
+        System.out.println("Encrypted bytes length: " + encryptedBytes.length);
         byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
         return Base64.getDecoder().decode(decryptedBytes);
     }
-
     // Decrypt data using AES
     private static String decryptWithAES(String encryptedData, byte[] aesKey, byte[] iv) throws Exception {
         // Initialize cipher with AES key and IV
@@ -182,41 +161,32 @@ public class DecryptionUtil {
         IvParameterSpec ivSpec = new IvParameterSpec(iv);
         Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
         cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
-        
         // Decrypt the base64 encoded data
         byte[] encryptedBytes = Base64.getDecoder().decode(encryptedData);
         byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
-        
         return new String(decryptedBytes);
     }
-
     public static void main(String[] args) {
         try {
-            //  <------------------------------------------------The PII goes here
-
-            String combinedBase64 = "PII GOES HERE";
-
+            // <------------------------------------------------The PII goes here
+            String combinedBase64 = "NDNHenRNdzRSd1R1d2xKTnZQQkJRU0w1M1VIZXM9";
+            // <------------------------------------------------The PII goes here
             // Decode the combined base64 string
             byte[] decodedBytes = Base64.getDecoder().decode(combinedBase64);
             String combinedString = new String(decodedBytes);
-
             // Split the string into its components
             String[] parts = combinedString.split(":");
             String encryptedAesKey = parts[0];
             String encryptedIv = parts[1];
             String encryptedJsonData = parts[2];
-
             // Decrypt the AES key and IV using RSA
             byte[] aesKey = decryptWithRSA(PRIVATE_KEY, encryptedAesKey);
             byte[] iv = decryptWithRSA(PRIVATE_KEY, encryptedIv);
-
             // Decrypt the JSON data using AES
             String decryptedJsonData = decryptWithAES(encryptedJsonData, aesKey, iv);
-
             // Parse and print the JSON data
             JSONObject jsonObject = new JSONObject(decryptedJsonData);
             System.out.println("Decrypted JSON Data: " + jsonObject.toString(2));
-
         } catch (Exception e) {
             e.printStackTrace();
         }

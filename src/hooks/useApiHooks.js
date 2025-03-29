@@ -34,7 +34,7 @@ export const useFetchCertificationSystem = (email) => {
   )
 
   {
-    console.log(data?.message?.data), 'system'
+    // console.log(data?.message?.data), 'system'
   }
 
   return {
@@ -101,7 +101,7 @@ export const useFetchCastleSettings = () => {
     `${FETCH_HIE_CASTLE_SETTINGS}`,
     fetcher,
     swrOptions,
-    AuthType.ADMIN_DEVELOP_LOCAL,
+    AuthType.ADMIN_DEVELOP,
   )
   // const { data, error, isLoading } = useSWR(
   //   [`${ENDPOINTS.FETCH_HIE_CASTLE_SETTINGS}`, AuthType.ADMIN_DEVELOP_LOCAL],
