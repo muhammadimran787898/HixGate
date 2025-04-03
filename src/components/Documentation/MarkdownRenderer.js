@@ -1,5 +1,7 @@
-import React, { useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
+
 import Markdown from 'react-markdown'
+import { CopyToClipboard } from 'react-copy-to-clipboard'
 import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { Highlight, themes } from 'prism-react-renderer'
@@ -134,29 +136,55 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
             const match = /language-(\w+)/.exec(className || '')
 
             if (match) {
+              const codeString = String(children).replace(/\n$/, '')
+              const [copied, setCopied] = useState(false)
+
+              const handleCopy = () => {
+                setCopied(true)
+                setTimeout(() => setCopied(false), 1500) // Reset after 1.5s
+              }
+
               return (
-                <Highlight
-                  theme={themes.github}
-                  code={String(children).replace(/\n$/, '')}
-                  language={match[1]}
+                <div
+                  style={{
+                    position: 'relative',
+                    maxWidth: '100%',
+                    overflow: 'auto',
+                    margin: '16px 0',
+                    borderRadius: '6px',
+                  }}
                 >
-                  {({ className, style, tokens, getLineProps, getTokenProps }) => (
-                    <div
+                  <CopyToClipboard text={codeString} onCopy={handleCopy}>
+                    <button
                       style={{
-                        maxWidth: '100%',
-                        overflow: 'auto', // 👈 Enables BOTH horizontal and vertical scrolls
-                        margin: '16px 0',
-                        borderRadius: '6px',
+                        position: 'absolute',
+                        top: '8px',
+                        right: '8px',
+                        background: copied ? '#d1e7dd' : '#f3f4f6',
+                        color: copied ? '#0f5132' : '#000',
+                        border: '1px solid #ccc',
+                        padding: '4px 8px',
+                        fontSize: '12px',
+                        borderRadius: '4px',
+                        cursor: 'pointer',
+                        zIndex: 1,
+                        transition: 'all 0.3s ease',
                       }}
                     >
+                      {copied ? '✅ Copied!' : '📋 Copy'}
+                    </button>
+                  </CopyToClipboard>
+
+                  <Highlight theme={themes.github} code={codeString} language={match[1]}>
+                    {({ className, style, tokens, getLineProps, getTokenProps }) => (
                       <pre
                         className={className}
                         style={{
                           ...style,
                           minWidth: '700px',
-                          maxHeight: '500px', // 👈 This enables vertical scroll when needed
+                          maxHeight: '500px',
                           padding: '16px',
-                          overflow: 'auto', // 👈 Needed again to apply on <pre>
+                          overflow: 'auto',
                           whiteSpace: 'pre',
                           scrollbarWidth: 'thin',
                         }}
@@ -170,9 +198,9 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                           </div>
                         ))}
                       </pre>
-                    </div>
-                  )}
-                </Highlight>
+                    )}
+                  </Highlight>
+                </div>
               )
             }
 
@@ -192,6 +220,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
               </code>
             )
           },
+
           a: (props) => (
             <a
               style={{
