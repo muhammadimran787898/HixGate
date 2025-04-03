@@ -25,6 +25,7 @@ import { useNavigate } from 'react-router-dom'
 import { extractUserError } from '@src/utils/ExractErrors'
 
 import { useCheckIdentity, useFetchClientData } from '@src/hooks/useVerifyIdentity'
+import { toastNotification } from '@src/utils/ToastNotifications'
 
 const IdentityVerification = ({
   onNext,
@@ -46,12 +47,11 @@ const IdentityVerification = ({
       ? import.meta.env.VITE_CR_AGENT_UAT
       : import.meta.env.VITE_CR_AGENT_PROD
 
-  const { triggerCheckIdentity, isCheckingIdentity, checkIdentityData, checkIdentityError } =
-    useCheckIdentity()
+  const { checkIdentityMutation } = useCheckIdentity()
 
   const { triggerFetchClientData, isFetchingClientData, fetchClientData, fetchClientDataError } =
     useFetchClientData()
-  const isLoading = isCheckingIdentity || isFetchingClientData
+  const isLoading = isFetchingClientData
 
   const handleOptionChange = (option) => {
     setSelectedOption(option)
@@ -65,7 +65,7 @@ const IdentityVerification = ({
     const { identification_type, identification_number } = formData
 
     try {
-      const verifyResponse = await triggerCheckIdentity(identification_number)
+      const verifyResponse = await checkIdentityMutation(identification_number)
       console.log('verify REsponse -----------', verifyResponse)
       if (verifyResponse.message.status === 'success') {
         setSignupError('An account with this ID already exists. Please proceed to log in.')
