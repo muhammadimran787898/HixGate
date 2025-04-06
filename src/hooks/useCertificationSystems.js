@@ -10,6 +10,7 @@ import {
 import { toastNotification } from '@src/utils/ToastNotifications'
 import { useAtom } from 'jotai'
 import { AllsystemcertificationAtom } from '@src/state/atoms/systemCertification'
+import { extractResponseError } from '@src/utils/ExractErrors'
 
 const { systemCertificationAtom } = AllsystemcertificationAtom
 
@@ -101,8 +102,9 @@ export const useCertificationSystems = () => {
     } catch (err) {
       console.error('Error creating certification system:', err)
       setError(err)
-      toastNotification('Failed to create certification system.', 'error')
-      throw err
+      const errorMessage = extractResponseError(err)
+      toastNotification(`Failed to create certification system: ${errorMessage}`, 'error')
+      throw errorMessage ?? err
     } finally {
       setIsLoading(false)
     }
