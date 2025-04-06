@@ -22,7 +22,7 @@ export async function generateJWT(mode = 'auto') {
   const payload = {
     key: key,
     iat: now,
-    exp: now + 120,
+    exp: now + 300,
   }
 
   try {
