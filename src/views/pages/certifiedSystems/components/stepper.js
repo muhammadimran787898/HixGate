@@ -80,7 +80,7 @@ const StepIndicator = () => {
   const vendorFieldsComplete =
     !showVendorFields || (vendorName && vendorEmail && isValidVendorPhone(vendorPhone))
 
-  const stepOneValid = systemName && typeOfApp && systemSource && systemLogo && vendorFieldsComplete
+  const stepOneValid = systemName && typeOfApp && systemSource && vendorFieldsComplete
 
   const allRequiredDocsUploaded = requiredDocuments.every((reqDoc) =>
     uploadedDocuments.some((doc) => doc.document_type === reqDoc && doc.status === 'success'),
@@ -162,6 +162,7 @@ const StepIndicator = () => {
         setUploadedDocuments([])
         setCurrentStep(currentStep + 1)
         setShowSuccessModal(true)
+        navigate('/certification')
       } catch (err) {
         console.error('Failed to create certification system:', err)
         toastNotification('Failed to create certification system and uploading of files', 'error')
@@ -178,8 +179,8 @@ const StepIndicator = () => {
   }
 
   const isNextDisabled = () => {
-    if (currentStep === 0 && !acknowledged) return true
-    if (currentStep === 1 && !stepOneValid) return true
+    // if (currentStep === 0 && !acknowledged) return true
+    // if (currentStep === 1 && !stepOneValid) return true
     return false
   }
 
