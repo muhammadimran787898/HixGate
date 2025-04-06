@@ -112,8 +112,100 @@ const Boardingpass_applications = () => {
                   </div>
                 )}
               </CTabPanel>
-              <CTabPanel className="py-3 w-full m-auto" aria-labelledby="uat-tab-pane" itemKey={2}>
-                {/* <UATAuthStepper /> */}
+              <CTabPanel
+                className="py-4 w-full mx-auto"
+                aria-labelledby="uat-tab-pane"
+                itemKey={2}
+              >
+                <div className="w-full">
+                  <CTable hover responsive className="shadow-lg rounded-lg overflow-hidden">
+                    <CTableHead>
+                      <CTableRow className="bg-[#f8f9fa]">
+                        <CTableHeaderCell scope="col" className="py-3 px-4 font-semibold">
+                          Organization Name
+                        </CTableHeaderCell>
+                        <CTableHeaderCell scope="col" className="py-3 px-4 font-semibold">
+                          Facility Code
+                        </CTableHeaderCell>
+                        <CTableHeaderCell scope="col" className="py-3 px-4 font-semibold">
+                          Industry
+                        </CTableHeaderCell>
+                        <CTableHeaderCell scope="col" className="py-3 px-4 font-semibold">
+                          County
+                        </CTableHeaderCell>
+                        <CTableHeaderCell
+                          scope="col"
+                          className="py-3 px-4 font-semibold text-center"
+                        >
+                          Details
+                        </CTableHeaderCell>
+                        <CTableHeaderCell
+                          scope="col"
+                          className="py-3 px-4 font-semibold text-center"
+                        >
+                          Credentials
+                        </CTableHeaderCell>
+                      </CTableRow>
+                    </CTableHead>
+                    <CTableBody>
+                      {userOrganizations?.map((org, index) => (
+                        <CTableRow
+                          key={index}
+                          onClick={() => {
+                            setIsLoading(true)
+                            setSelectedOrganization(org)
+                            selectedOrganizationHandler(org)
+                            setIsLoading(false)
+                          }}
+                          className={`cursor-pointer transition-all duration-300 hover:bg-gray-100 ${
+                            index % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                          }`}
+                        >
+                          <CTableDataCell className="py-3 px-4 border-t">
+                            <span className="text-[#176BB1] font-medium">
+                              {org.organization_name}
+                            </span>
+                          </CTableDataCell>
+                          <CTableDataCell className="py-3 px-4 border-t">
+                            <span className="bg-gray-100 px-3 py-1 rounded-md text-sm font-medium">
+                              {org.master_facility_code_number}
+                            </span>
+                          </CTableDataCell>
+                          <CTableDataCell className="py-3 px-4 border-t">
+                            <span>{org.industry}</span>
+                          </CTableDataCell>
+                          <CTableDataCell className="py-3 px-4 border-t">
+                            <span>{org.county}</span>
+                          </CTableDataCell>
+                          <CTableDataCell className="py-3 px-4 border-t text-center">
+                            <button
+                              className="bg-[#176BB1] text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:bg-[#135694] focus:ring-2 focus:ring-[#176BB1] focus:ring-opacity-50"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(`/facility/${org.organization_name}`)
+                              }}
+                            >
+                              View Details
+                            </button>
+                          </CTableDataCell>
+                          <CTableDataCell className="py-3 px-4 border-t text-center">
+                            <button
+                              className="bg-[#176BB1] text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:bg-[#135694] focus:ring-2 focus:ring-[#176BB1] focus:ring-opacity-50"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                navigate(`/boarding-pass?facility=${org.organization_name}`)
+                              }}
+                            >
+                              Create Credentials
+                            </button>
+                          </CTableDataCell>
+                        </CTableRow>
+                      ))}
+                    </CTableBody>
+                  </CTable>
+                </div>
+              </CTabPanel>
+              {/* <CTabPanel className="py-3 w-full m-auto" aria-labelledby="uat-tab-pane" itemKey={2}>
                 <div className="w-full m-auto">
                   <CTable hover responsive className="shadow-sm">
                     <CTableHead>
@@ -123,6 +215,7 @@ const Boardingpass_applications = () => {
                         <CTableHeaderCell scope="col">Industry</CTableHeaderCell>
                         <CTableHeaderCell scope="col">County</CTableHeaderCell>
                         <CTableHeaderCell scope="col">Details</CTableHeaderCell>
+                        <CTableHeaderCell scope="col">Credentials</CTableHeaderCell>
                       </CTableRow>
                     </CTableHead>
                     <CTableBody>
@@ -153,19 +246,35 @@ const Boardingpass_applications = () => {
                           </CTableDataCell>
 
                           <CTableDataCell>
-                            <span
-                              className="bg-[#176BB1] text-white px-2 py-1 rounded-md text-sm"
-                              onClick={() => navigate('/boarding-pass')}
-                            >
-                              Create Credentials
-                            </span>
+                            <div className="flex gap-2">
+                              <span
+                                className="bg-[#176BB1] text-white px-5 py-1 rounded-md text-md"
+                                onClick={() => {
+                                  navigate(`/facility/${org.organization_name}`)
+                                }}
+                              >
+                                View Details
+                              </span>
+                            </div>
+                          </CTableDataCell>
+                          <CTableDataCell>
+                            <div className="flex gap-2">
+                              <span
+                                className="bg-[#176BB1] text-white px-5 py-1 rounded-md text-md"
+                                onClick={() =>
+                                  navigate(`/boarding-pass?facility=${org.organization_name}`)
+                                }
+                              >
+                                Create Credentials
+                              </span>
+                            </div>
                           </CTableDataCell>
                         </CTableRow>
                       ))}
                     </CTableBody>
                   </CTable>
                 </div>
-              </CTabPanel>
+              </CTabPanel> */}
             </CTabContent>
           </CTabs>
         </CCardBody>

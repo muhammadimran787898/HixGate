@@ -28,7 +28,14 @@ const encodedCredentials = btoa(
   `${import.meta.env.VITE_CR_USERNAME}:${import.meta.env.VITE_CR_PASSWORD}`,
 )
 
-const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, setStep }) => {
+const OTPVerification = ({
+  onNext,
+  userDataFromCR,
+  setSignupError,
+  signupError,
+  setStep,
+  otpLength = 5,
+}) => {
   const phone = userDataFromCR.phoneNumber
   const phoneNumberObject = { phoneNumber: phone }
   const userPhoneNumber = maskData(phoneNumberObject).phoneNumber
@@ -101,11 +108,14 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
       // console.log('OTP Verify Response:', response)
       if (response.message.status == 'Valid') {
         onNext()
-
         setResendOtp(3)
+      } else {
+        toastNotification('Invalid OTP, please try again.', 'error')
+        resetOtpDigits()
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
+      resetOtpDigits()
       const errorMessage = extractUserError(error)
       setSignupError(errorMessage)
       onNext()
@@ -118,6 +128,10 @@ const OTPVerification = ({ onNext, userDataFromCR, setSignupError, signupError, 
   const handleExpire = useCallback(() => {
     setResendOtp(true)
   }, [])
+
+  const resetOtpDigits = () => {
+    setOtpDigits(Array(otpLength).fill(''))
+  }
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">

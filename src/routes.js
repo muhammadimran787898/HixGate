@@ -1,6 +1,4 @@
 import React from 'react'
-import Protected from './Protected'
-import AfyaLinkSupport from './components/AfyaLinkSupport/AfyaLinkSupport'
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -62,6 +60,15 @@ const BoardingPassDetails = React.lazy(
 const EmptyState = React.lazy(() => import('./components/EmptyState'))
 const ControlTower = React.lazy(() => import('./views/pages/controltower/ControlTower'))
 const Docs = React.lazy(() => import('./views/pages/docs/Docs'))
+const APIDog = React.lazy(() => import('./views/pages/apidogpage/ApidogPage'))
+const ProductDocumentation = React.lazy(
+  () => import('./views/pages/productdocumentationpage/ProductDocumentationPage'),
+)
+const APIReference = React.lazy(() => import('./views/pages/apireferencepage/ApiReferencePage'))
+const APIOverview = React.lazy(() => import('./views/pages/apioverview/APIOverview'))
+const GettingStarted = React.lazy(
+  () => import('./views/pages/gettingstartedpage/GettingStartedPage'),
+)
 const Hangar = React.lazy(() => import('./views/pages/hangar/Hangar'))
 const Settings = React.lazy(() => import('./views/pages/settings/Settings'))
 const Stepper = React.lazy(
@@ -71,11 +78,20 @@ const BoardingPassApplications = React.lazy(
   () => import('./views/pages/boardingpassApplication/Boardingpass_applications'),
 )
 const CertifiedSystems = React.lazy(() => import('./views/pages/certifiedSystems/CertifiedSystems'))
+const Certification = React.lazy(() => import('./views/pages/certificationLandingpage/index'))
+const ViewCertification = React.lazy(
+  () => import('./views/pages/certifiedSystems/ViewCertification'),
+)
 const Support = React.lazy(() => import('./views/pages/support/Support'))
 const SupportTicketDetails = React.lazy(
   () => import('./views/pages/supportTicketDetails/SupportTicketDetails'),
 )
 const FAQs = React.lazy(() => import('./views/pages/faqs/FAQs'))
+const FileUpload = React.lazy(() => import('./views/pages/fileUpload/FileUpload'))
+
+const FacilityDetails = React.lazy(
+  () => import('./views/pages/boardingpassApplication/FacilityDetails'),
+)
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -131,14 +147,32 @@ const routes = [
   { path: '/empty', name: 'empty', element: EmptyState },
   { path: '/control-tower', name: 'Control Tower', element: ControlTower },
   { path: '/hangar', name: 'Hangar', element: Hangar },
-  { path: '/docs', name: 'Docs', element: Docs },
+  { path: '/docs/swagger', name: 'Swagger', element: Docs },
+  { path: '/docs/apidog', name: 'Apidog', element: APIDog },
+  {
+    path: '/docs/product-documentation',
+    name: 'Product Documentation',
+    element: ProductDocumentation,
+  },
+  { path: '/docs/overview', name: 'APIs Overview', element: APIOverview },
+  { path: '/docs/getting-started', name: 'Getting Started', element: GettingStarted },
+  { path: '/docs/api', name: 'API Reference', element: APIReference },
   { path: '/settings', name: 'Settings', element: Settings },
   { path: '/facility-onboarding', name: 'Applications', element: BoardingPassApplications },
+  { path: '/facility/:name', name: 'Applications', element: FacilityDetails },
   { path: '/stepper', name: 'stepper', element: Stepper },
-  { path: '/certified-systems', name: 'Certified Systems', element: CertifiedSystems },
+  { path: '/certification-system', name: 'Certification-system', element: CertifiedSystems },
+  { path: '/certification', name: 'Certification', element: Certification },
+  {
+    path: '/certificationDetail/:systemName',
+    name: 'Certification Details',
+    element: ViewCertification,
+  },
+
   { path: '/support', name: 'Support', element: Support },
   { path: '/support/:id', name: 'Support Ticket Details', element: SupportTicketDetails },
   { path: '/faqs', name: 'FAQs', element: FAQs },
+  { path: '/fileupload', name: 'File Upload', element: FileUpload },
 ]
 
 export default routes

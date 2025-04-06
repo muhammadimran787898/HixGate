@@ -35,6 +35,7 @@ const OTPVerification = ({
   const [otpDigits, setOtpDigits] = useState(Array(otpLength).fill(''))
   const [otpRecord, setOtpRecord] = useState(otp_record)
   const [isLoading, setIsLoading] = useState(false)
+  const [isPhoneNumberRetrieved, setIsPhoneNumberRetrieved] = useState(false)
   const [resendOtp, setResendOtp] = useState(false)
   const [showAlternatives, setShowAlternatives] = useState(false)
   const [alternativeMethodLoading, setAlternativeMethodLoading] = useState(null)
@@ -49,6 +50,7 @@ const OTPVerification = ({
 
   useEffect(() => {
     if (phoneNumberObject?.phoneNumber && autoSendCode) {
+      setIsPhoneNumberRetrieved(true)
       handleSendOtp()
     }
   }, [phoneNumberObject.phoneNumber])
@@ -120,6 +122,17 @@ const OTPVerification = ({
   const handleExpire = () => {
     setResendOtp(true)
     setShowAlternatives(false)
+  }
+
+  if (!isPhoneNumberRetrieved) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="flex justify-center items-center h-64 space-x-3">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#176BB1]"></div>
+          <p className="text-gray-600 text-lg font-medium">Retrieving your phone number...</p>
+        </div>
+      </div>
+    )
   }
 
   return (

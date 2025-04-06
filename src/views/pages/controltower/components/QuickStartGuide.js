@@ -14,57 +14,11 @@ import {
   CTab,
   CTabPanel,
 } from '@coreui/react'
-import { Rocket, Key, Code, Server, Zap, Copy, FileText, Settings, CheckCircle } from 'lucide-react'
+import { Rocket, Key, Code, Server, Zap, Copy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEncryptedValue } from '@src/hooks/useDecrypt'
 import { toastNotification } from '@src/utils/ToastNotifications'
-
-const ProcessOverview = () => {
-  const steps = [
-    { icon: <FileText size={24} />, text: 'Onboard a Facility', current: true },
-    { icon: <Settings size={24} />, text: 'Configure your platform', current: false },
-    { icon: <CheckCircle size={24} />, text: 'Request Production Credentials', current: false },
-    { icon: <CheckCircle size={24} />, text: 'Integrate your HMIS to HIE', current: false },
-  ]
-
-  return (
-    <CCard className="border-0 shadow-md mb-6">
-      <CCardBody className="p-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-          {steps.map((step, index) => (
-            <div key={index} className="flex items-center mb-4 md:mb-0">
-              <div
-                className={`flex items-center justify-center w-10 h-10 rounded-full mr-3 ${
-                  step.current ? 'bg-[#176BB1] text-white' : 'bg-gray-200 text-gray-600'
-                }`}
-              >
-                {step.icon}
-              </div>
-              <div className="flex flex-col">
-                <span
-                  className={`font-medium ${step.current ? 'text-[#176BB1]' : 'text-gray-600'}`}
-                >
-                  Step {index + 1}
-                </span>
-                <span className={`text-sm ${step.current ? 'text-[#176BB1]' : 'text-gray-500'}`}>
-                  {step.text}
-                </span>
-              </div>
-              {index < steps.length - 1 && (
-                <div className="hidden md:block w-12 h-1 mx-4 bg-gray-200">
-                  <div
-                    className={`h-full ${index === 0 ? 'bg-[#176BB1]' : 'bg-gray-200'}`}
-                    style={{ width: '100%' }}
-                  ></div>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </CCardBody>
-    </CCard>
-  )
-}
+import ProcessOverview from './ProcessOverview'
 
 const QuickStartGuide = ({ UATpass }) => {
   const [showCredentials, setShowCredentials] = useState(false)
@@ -99,42 +53,6 @@ const QuickStartGuide = ({ UATpass }) => {
       toastNotification('Copied to clipboard!', 'success')
     }
   }
-
-  // const handleShowCredentials = async () => {
-  //   console.log('handleShowCredentials')
-  //   if (UATpass) {
-  //     setDecrypting(true)
-  //     console.log(UATpass.password)
-  //     try {
-  //       console.log('Attempting to decrypt password for pass:', UATpass.pass_id)
-  //       console.log('Encrypted password:', UATpass.password) // Log the encrypted password
-
-  //       const decrypted = await decryptRSA(UATpass.password)
-  //       console.log(decrypted)
-  //       console.log('Decryption result:', decrypted) // Log the result of decryption
-
-  //       if (decrypted) {
-  //         console.log('Password decrypted successfully')
-  //         setShowCredentials(true)
-  //         setDecryptedPassword(decrypted)
-  //         navigator.clipboard.writeText(decrypted)
-  //         copyToClipboard(decrypted)
-  //         console.log('Decrypted password:', decrypted)
-  //       } else {
-  //         throw new Error('Decryption returned null or undefined')
-  //       }
-  //     } catch (error) {
-  //       console.error('Failed to decrypt password:', error)
-  //       console.error('Error details:', error.message)
-  //       console.error('Error stack:', error.stack)
-  //       toastNotification('Failed to decrypt password: ' + error.message, 'error')
-  //       setShowCredentials(false)
-  //     } finally {
-  //       setDecrypting(false)
-  //     }
-  //   }
-  //   setShowCredentials(!showCredentials)
-  // }
 
   return (
     <>

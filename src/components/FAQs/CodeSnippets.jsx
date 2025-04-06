@@ -108,7 +108,7 @@ def main():
 
 if __name__ == "__main__":
     main()`,
-    Java: `import javax.crypto.Cipher;
+    Java:`import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.security.KeyFactory;
@@ -118,12 +118,17 @@ import java.util.Base64;
 import org.json.JSONObject;
 import javax.crypto.BadPaddingException;
 public class DecryptionUtil {
-    private static final String PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----\n" +
-            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDsrl9AOLD+40Hk\n" +
-            "kkmMl09CSNs1EjHtfGNjf/8qsp2whNbaMqay676xYz0z/p8fVxZmqDmQPo+N6a0v\n" +
-            "8mvF7feesHzNVxqHFnasMsaJNYbJ61hiNwAg5YUsXAbvKKs0tHt06xbk5YOiVKq6\n" +
+    private static final String PRIVATE_KEY = "-----BEGIN PRIVATE KEY-----
+" +
+            "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDsrl9AOLD+40Hk
+" +
+            "kkmMl09CSNs1EjHtfGNjf/8qsp2whNbaMqay676xYz0z/p8fVxZmqDmQPo+N6a0v
+" +
+            "8mvF7feesHzNVxqHFnasMsaJNYbJ61hiNwAg5YUsXAbvKKs0tHt06xbk5YOiVKq6
+" +
          ...
-            "UFx2ql+SG5nuWBfB8+2s6wM=\n" +
+            "UFx2ql+SG5nuWBfB8+2s6wM=
+" +
             "-----END PRIVATE KEY-----";
     // Decrypt AES key using RSA private key
     private static byte[] decryptWithRSA(String privateKey, String encryptedData) throws Exception {
@@ -131,7 +136,7 @@ public class DecryptionUtil {
         // Remove header, footer, and newlines from private key
         String pkcs8Pem = privateKey.replace("-----BEGIN PRIVATE KEY-----", "")
                                   .replace("-----END PRIVATE KEY-----", "")
-                                  .replaceAll("\\s+", "");
+                                  .replaceAll("\s+", "");
         // Debug print
         System.out.println("Processed private key length: " + pkcs8Pem.length());
         // Convert base64 private key to bytes
@@ -186,7 +191,7 @@ public class DecryptionUtil {
             e.printStackTrace();
         }
     }
-}`,
+}`
   },
   obtainJWTTokenSnippet: {
     cURL: `curl -X GET "{base_url}/v1/hie-auth?key=YOUR-CONSUMER-KEY" \\

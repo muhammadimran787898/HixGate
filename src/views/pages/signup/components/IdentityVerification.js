@@ -40,7 +40,7 @@ const IdentityVerification = ({
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToLogin, setProceedToLogin] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+
   const navigate = useNavigate()
   const cr_agent =
     import.meta.env.VITE_MODE === 'development'
@@ -49,7 +49,9 @@ const IdentityVerification = ({
 
   const { checkIdentityMutation } = useCheckIdentity()
 
-  const { triggerFetchClientData } = useFetchClientData()
+  const { triggerFetchClientData, isFetchingClientData, fetchClientData, fetchClientDataError } =
+    useFetchClientData()
+  const isLoading = isFetchingClientData
 
   const handleOptionChange = (option) => {
     setSelectedOption(option)
@@ -63,9 +65,8 @@ const IdentityVerification = ({
     const { identification_type, identification_number } = formData
 
     try {
-      setIsLoading(true)
       const verifyResponse = await checkIdentityMutation(identification_number)
-      // console.log('verify REsponse -----------', verifyResponse)
+      console.log('verify REsponse -----------', verifyResponse)
       if (verifyResponse.message.status === 'success') {
         setSignupError('An account with this ID already exists. Please proceed to log in.')
         setProceedToLogin(true)
@@ -116,7 +117,6 @@ const IdentityVerification = ({
           birth_date: fullData.birth_date || '1990-01-01',
         }
         setUserDataFromCR(retrievedData)
-        setIsLoading(false)
         toastNotification('Successfully retrieved data', 'success') //
         onNext()
       }

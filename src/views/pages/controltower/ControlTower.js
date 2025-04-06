@@ -1,34 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import {
-  CCard,
-  CCardHeader,
-  CCardBody,
-  CButton,
-  CModal,
-  CModalHeader,
-  CModalBody,
-  CModalFooter,
-  CRow,
-  CCol,
-} from '@coreui/react'
-import { Rocket, Key, Code, Server, Zap, Copy } from 'lucide-react'
-
-import axios from 'axios'
-
-// import { CiBuildingSkyscraper, CiShield, CiCircleCheck, CiRocket } from 'react-icons/ci'
-import {
-  cilDescription,
-  cilSpreadsheet,
-  cilApps,
-  cilSettings,
-  cilContact,
-  cilShieldAlt,
-  cilChart,
-  cilCheck,
-  cilClock,
-  cilBuilding,
-  cilArrowTop,
-} from '@coreui/icons'
+import { CCard, CCardBody, CRow, CCol } from '@coreui/react'
+import { cilArrowTop } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import BuildingBlue from '@src/assets/images/Featured icon.svg'
 import BuildingGreen from '@src/assets/images/Featured icon (1).svg'
@@ -36,7 +8,8 @@ import Pending from '@src/assets/images/Featured icon (2).svg'
 import Authorization from '@src/assets/images/Featured icon (3).svg'
 import { facilityAtoms } from '@src/state/atoms/index'
 import { useAtom } from 'jotai'
-import QuickStartGuide from '@src/components/QuickStartGuide'
+import QuickStartGuide from './components/QuickStartGuide'
+import { useGlobalData } from '@src/GlobalDataContext'
 
 import { getCookie } from '@src/utils/CookieUtils'
 
@@ -50,6 +23,7 @@ const Dashboard = () => {
   const currentUserEmail = getCookie('loggedInUserEmail')
   const [boardingPassCounts, setBoardingPassCounts] = useState({ pending: 0, complete: 0 })
   const [showCredentials, setShowCredentials] = useState(false)
+  const { certificationcount } = useGlobalData()
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text)
@@ -83,7 +57,7 @@ const Dashboard = () => {
 
   const stats = {
     organizations: 0,
-    certifiedSystems: 0,
+    certifiedSystems: certificationcount,
     pendingRequests: 0,
     completeRequests: 0,
   }
@@ -107,8 +81,8 @@ const Dashboard = () => {
               color: 'bg-[#176BB1]',
             },
             {
-              title: 'Certified Systems',
-              value: stats.certifiedSystems,
+              title: 'Certification',
+              value: stats.certifiedSystems ?? 0,
               icon: BuildingGreen,
               color: 'bg-green-500',
             },

@@ -37,8 +37,8 @@ const OTPValidation = () => {
 
   // Handle successful OTP verification
   const handleSuccess = () => {
-    setCookie('loggedInUsername', currentUserEmail.split('@')[0], 15 / 60)
-    setCookie('loggedInUserEmail', currentUserEmail, 15 / 60)
+    setCookie('loggedInUsername', currentUserEmail.split('@')[0], 60 / 60)
+    setCookie('loggedInUserEmail', currentUserEmail, 60 / 60)
     navigate('/control-tower')
   }
 
@@ -73,7 +73,7 @@ const OTPValidation = () => {
 
           {/* -------------OTP PROCESS ----------------- */}
 
-          <div className="flex justify-center items-center min-h-screen bg-gray-100 p-3">
+          <div className="flex justify-center items-center m-auto min-h-screen bg-gray-100 p-3">
             <OTPVerification
               sendOtp={sendHixgateOtp}
               verifyOtp={validateHixgateOtp}
