@@ -55,9 +55,9 @@ const ProductDocumentation = ({ documentation }) => {
           backgroundColor: 'white',
         }}
       >
-        <CSidebarBrand style={{ padding: '16px', borderBottom: '1px solid #eee' }}>
+        {/* <CSidebarBrand style={{ padding: '16px', borderBottom: '1px solid #eee' }}>
           <h5 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Documentation</h5>
-        </CSidebarBrand>
+        </CSidebarBrand> */}
 
         <CSidebarNav style={{ padding: '8px 0' }}>
           {categories.map((category) => (
