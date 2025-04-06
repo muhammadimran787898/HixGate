@@ -64,7 +64,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h1: (props) => (
             <h1
               style={{
-                fontSize: '3em',
+                fontSize: '2.5em',
                 borderBottom: '1px solid #eaecef',
                 paddingBottom: '0.1em',
                 margin: '24px 0 16px',
@@ -78,7 +78,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h2: (props) => (
             <h2
               style={{
-                fontSize: '1.5em',
+                fontSize: '2em',
                 borderBottom: '1px solid #eaecef',
                 paddingBottom: '0.3em',
                 margin: '24px 0 16px',
@@ -91,7 +91,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h3: (props) => (
             <h3
               style={{
-                fontSize: '1em',
+                fontSize: '1.5em',
                 margin: '24px 0 16px',
                 fontWeight: 600,
                 fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -111,7 +111,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           ul: (props) => (
             <ul
               style={{
-                paddingLeft: '2em',
+                paddingLeft: '1.5em',
                 margin: '16px 0',
                 listStyleType: 'disc',
                 fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -122,7 +122,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           ol: (props) => (
             <ol
               style={{
-                paddingLeft: '2em',
+                paddingLeft: '1.5em',
                 margin: '16px 0',
                 listStyleType: 'decimal',
                 fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
