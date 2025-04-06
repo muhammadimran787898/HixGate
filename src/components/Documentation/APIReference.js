@@ -1,7 +1,5 @@
 // DocumentationPage.jsx
 import React, { useState, useEffect } from 'react'
-import AuthenticationPage from './AuthenticationPage'
-import CredentialsDisplay from '../credentialsDisplay/CredentialsDisplay'
 import PatientResourcePage from './PatientReference'
 
 const ApiReference = () => {
