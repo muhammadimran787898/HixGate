@@ -1,9 +1,11 @@
 import React from 'react'
 import ApiDocumentationEmbed from './ApidogEmbed'
+import { ENDPOINTS } from '@src/api/apiConfig'
+
 
 const ViewAPIDocsCTA = () => {
   const handleNavigation = () => {
-    window.open('https://afyalink.dha.go.ke/wiki/product-documentation-overview', '_blank')
+    window.open('https://afyalink.dha.go.ke/apidocs/hie-overview', '_blank')
   }
   return (
     <div className="cta-container">
