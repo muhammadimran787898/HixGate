@@ -20,7 +20,7 @@ const ProductDocumentationPage = () => {
 
   if (isLoading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '80vh' }}>
         <CSpinner color="primary" variant="grow" />
         <span className="ms-2">Loading documentation...</span>
       </div>
