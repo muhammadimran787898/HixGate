@@ -31,7 +31,6 @@ import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 //       }
 //     }
 
-
 //     checkAuth()
 //   }, []) // Empty dependency array means this runs once on mount
 
@@ -41,7 +40,6 @@ import { eraseCookie, getCookie } from '@src/utils/CookieUtils'
 
 //   return <>{children}</>
 // }
-
 
 const Protected = ({ children }) => {
   const navigate = useNavigate()
@@ -67,26 +65,42 @@ const Unauthorized = ({ navigate }) => {
   }
 
   return (
-    <CCard className="text-center w-3/4 m-auto h-screen mt-4">
-      <CCardHeader>
-        <h3>Restricted Content</h3>
-      </CCardHeader>
-      <CCardBody>
-        <div>
-          <img
-            src={unDrawRestricted}
-            alt="No data illustration"
-            className="mx-auto w-full max-h-40"
-          />
+    <div className="flex items-center justify-center min-h-screen bg-gray-50">
+      <CCard className="w-full max-w-xl shadow-lg border-0 overflow-hidden">
+        <div className="bg-[#176BB1] p-4 text-white">
+          <h2 className="text-xl font-bold text-center">Session Expired</h2>
         </div>
-        <CAlert color="danger" className="my-3 w-1/3 text-center m-auto">
-          Oops! You are logged out. Please login to gain access.
-        </CAlert>
-        <CButton color="primary" className="w-1/3" onClick={routeToLogin}>
-          Back To Login
-        </CButton>
-      </CCardBody>
-    </CCard>
+
+        <CCardBody className="flex flex-col items-center p-8 gap-6">
+          <div className="mb-2 w-full max-w-xs">
+            <img src={unDrawRestricted} alt="Access restricted" className="w-full h-auto" />
+          </div>
+
+          <CAlert
+            color="danger"
+            className="w-full text-center border-0 bg-red-50 text-orange-700 py-3 px-4 rounded-lg"
+          >
+            Your session has expired. Please log in again to continue.
+          </CAlert>
+
+          <CButton
+            color="primary"
+            className="w-full py-3 font-medium tracking-wide bg-[#176BB1] hover:bg-[#145a94] border-0 shadow-md"
+            onClick={routeToLogin}
+          >
+            Return to Login
+          </CButton>
+
+          <p className="text-sm text-gray-500 text-center">
+            Having trouble? Contact the{' '}
+            <a href="/afyalink-support" className="text-[#176BB1] hover:underline">
+              support
+            </a>{' '}
+            team for assistance.
+          </p>
+        </CCardBody>
+      </CCard>
+    </div>
   )
 }
 
