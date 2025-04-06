@@ -15,7 +15,6 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           return `- **${field}**: ${description}`
         })
 
-        
         // Combine lines that are part of the same bullet (indented continuation)
         .replace(
           /(-\s\*\*.+?\*\*:.*?)(\n\s{2,}.+?)(?=\n-\s|\n$|\n\w)/gs,
@@ -51,7 +50,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
       style={{
         maxWidth: '100%',
         margin: '0 auto',
-        padding: '14px',
+        // padding: '14px',
         // fontFamily:       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
           fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
         lineHeight: 1.6,

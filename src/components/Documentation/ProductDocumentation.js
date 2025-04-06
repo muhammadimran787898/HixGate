@@ -94,15 +94,12 @@ const ProductDocumentation = ({ documentation }) => {
         style={{
           flexGrow: 1,
           marginLeft: '25px',
-          padding: '24px',
+          paddingLeft: '24px',
           maxWidth: '80%',
         }}
       >
         {activeDoc ? (
           <div>
-            <h1 style={{ marginBottom: '10px', fontSize: '24px', fontWeight: 600 }}>
-              {activeDoc.title}
-            </h1>
             <div
               style={{
                 backgroundColor: 'white',
