@@ -80,7 +80,7 @@ const StepIndicator = () => {
   const vendorFieldsComplete =
     !showVendorFields || (vendorName && vendorEmail && isValidVendorPhone(vendorPhone))
 
-  const stepOneValid = systemName && typeOfApp && systemSource && systemLogo && vendorFieldsComplete
+  const stepOneValid = systemName && typeOfApp && systemSource && vendorFieldsComplete
 
   const allRequiredDocsUploaded = requiredDocuments.every((reqDoc) =>
     uploadedDocuments.some((doc) => doc.document_type === reqDoc && doc.status === 'success'),
@@ -156,15 +156,14 @@ const StepIndicator = () => {
         }
 
         await createCertificationSystem(payload)
-        toastNotification('Certification system created successfully!', 'success')
 
         reset()
         setUploadedDocuments([])
         setCurrentStep(currentStep + 1)
         setShowSuccessModal(true)
+        navigate('/certification')
       } catch (err) {
         console.error('Failed to create certification system:', err)
-        toastNotification('Failed to create certification system and uploading of files', 'error')
       }
     }
   }
@@ -195,7 +194,7 @@ const StepIndicator = () => {
 
   useEffect(() => {
     if (error && error?.status !== 404) {
-      toastNotification('Something went wrong', 'error')
+      // toastNotification('Something went wrong', 'error')
     }
   }, [error])
 

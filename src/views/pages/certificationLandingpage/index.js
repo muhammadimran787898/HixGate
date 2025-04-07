@@ -143,7 +143,7 @@ export default function Certification() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4 min-h-[400px]">
+        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full gap-4">
           {filteredData?.map((data, index) => (
             <SystemCard
               key={index}

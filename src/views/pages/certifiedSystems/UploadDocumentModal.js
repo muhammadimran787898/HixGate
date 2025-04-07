@@ -106,6 +106,7 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
       <CModalBody>
         <div className="mb-4">
           <CFormLabel htmlFor="documentTypeSelect">Select Document Type</CFormLabel>
+          <span className="text-red-500">*</span>
           <CFormSelect
             id="documentTypeSelect"
             value={selectedDocumentType}
@@ -124,6 +125,7 @@ const UploadDocumentModal = ({ visible, onClose, availableDocumentTypes, onUploa
 
         <div className="mb-4">
           <CFormLabel>Upload File</CFormLabel>
+          <span className="text-red-500">*</span>
           <FileUpload
             onFileSelected={handleFileSelected}
             accept="*/*"

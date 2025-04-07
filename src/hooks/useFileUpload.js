@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { fileUploaderAPI } from '@src/api/uploadFilesApi'
+import { extractResponseError } from '@src/utils/ExractErrors'
 
 const useFileUpload = () => {
   const [error, setError] = useState(null)
@@ -29,6 +30,8 @@ const useFileUpload = () => {
         )
       }
     } catch (err) {
+      const errorMessage = extractResponseError(err)
+      toastNotification(`Failed to upload file: ${errorMessage}`, 'error')
       setError('Upload failed. Please try again.')
       throw err
     }
@@ -44,7 +47,9 @@ const useFileUpload = () => {
       return results
     } catch (err) {
       setLoading(false)
-      throw err
+      const errorMessage = extractResponseError(err)
+      toastNotification(`Failed to upload files: ${errorMessage}`, 'error')
+      throw errorMessage ?? err
     }
   }
 
