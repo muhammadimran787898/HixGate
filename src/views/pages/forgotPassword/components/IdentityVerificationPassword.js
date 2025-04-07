@@ -69,6 +69,7 @@ const IdentityVerificationPassword = ({
   const [proceedToRegister, setProceedToRegister] = useState(false)
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
+  const { checkIdentityMutation } = useCheckIdentity()
   const [isLoading, setIsLoading] = useState()
   const handleOptionChange = (option) => {
     setSelectedOption(option)
@@ -78,7 +79,7 @@ const IdentityVerificationPassword = ({
   const handleProceedForCitizen = async (formData) => {
     try {
       setIsLoading(true)
-      const response = await fetcher(url, 'GET')
+      const response = await checkIdentityMutation(formData?.identification_number)
       // console.log('Fetched data:', response)
       if (response.message.status == 'error') {
         setForgotPasswordError('Sorry, this user does not exist. Please proceed to register.')
