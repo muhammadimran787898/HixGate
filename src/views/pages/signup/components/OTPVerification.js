@@ -156,7 +156,7 @@ const OTPVerification = ({
               {resendOtp ? (
                 <p className="text-blue-700 font-semibold">Resend code to this number</p>
               ) : (
-                <p className="text-blue-700 font-semibold">Send code to this number</p>
+                <p className="text-blue-700 font-semibold">OTP code sent to this number</p>
               )}
               <p className="text-gray-700">{userPhoneNumber}</p>
             </div>
