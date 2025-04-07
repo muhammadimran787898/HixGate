@@ -190,7 +190,7 @@ const Boardingpass_applications = () => {
                           </CTableDataCell>
                           <CTableDataCell className="py-3 px-4 border-t text-center">
                             <button
-                              className="bg-[#176BB1] text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:bg-[#135694] focus:ring-2 focus:ring-[#176BB1] focus:ring-opacity-50"
+                              className="bg-[#4b93ce] text-white px-4 py-2 rounded-md text-sm font-medium transition-all hover:bg-[#135694] focus:ring-2 focus:ring-[#176BB1] focus:ring-opacity-50"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 navigate(`/boarding-pass?facility=${org.organization_name}`)

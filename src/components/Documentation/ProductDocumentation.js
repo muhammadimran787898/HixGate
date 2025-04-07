@@ -55,9 +55,9 @@ const ProductDocumentation = ({ documentation }) => {
           backgroundColor: 'white',
         }}
       >
-        <CSidebarBrand style={{ padding: '16px', borderBottom: '1px solid #eee' }}>
+        {/* <CSidebarBrand style={{ padding: '16px', borderBottom: '1px solid #eee' }}>
           <h5 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Documentation</h5>
-        </CSidebarBrand>
+        </CSidebarBrand> */}
 
         <CSidebarNav style={{ padding: '8px 0' }}>
           {categories.map((category) => (
@@ -94,15 +94,12 @@ const ProductDocumentation = ({ documentation }) => {
         style={{
           flexGrow: 1,
           marginLeft: '25px',
-          padding: '24px',
+          paddingLeft: '24px',
           maxWidth: '80%',
         }}
       >
         {activeDoc ? (
           <div>
-            <h1 style={{ marginBottom: '10px', fontSize: '24px', fontWeight: 600 }}>
-              {activeDoc.title}
-            </h1>
             <div
               style={{
                 backgroundColor: 'white',

@@ -14,6 +14,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
         .replace(/^(?!-\s)(\w+)\s*:\s*(.*)$/gm, (match, field, description) => {
           return `- **${field}**: ${description}`
         })
+
         // Combine lines that are part of the same bullet (indented continuation)
         .replace(
           /(-\s\*\*.+?\*\*:.*?)(\n\s{2,}.+?)(?=\n-\s|\n$|\n\w)/gs,
@@ -49,9 +50,9 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
       style={{
         maxWidth: '100%',
         margin: '0 auto',
-        padding: '14px',
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+        // padding: '14px',
+        // fontFamily:       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+          fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
         lineHeight: 1.6,
         color: '#24292e',
       }}
@@ -63,11 +64,13 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h1: (props) => (
             <h1
               style={{
-                fontSize: '2em',
+                fontSize: '2.5em',
                 borderBottom: '1px solid #eaecef',
-                paddingBottom: '0.3em',
+                paddingBottom: '0.1em',
                 margin: '24px 0 16px',
                 fontWeight: 600,
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                
               }}
               {...props}
             />
@@ -75,11 +78,12 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h2: (props) => (
             <h2
               style={{
-                fontSize: '1.5em',
+                fontSize: '2em',
                 borderBottom: '1px solid #eaecef',
                 paddingBottom: '0.3em',
                 margin: '24px 0 16px',
                 fontWeight: 600,
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -87,9 +91,10 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           h3: (props) => (
             <h3
               style={{
-                fontSize: '1.25em',
+                fontSize: '1.5em',
                 margin: '24px 0 16px',
                 fontWeight: 600,
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -98,6 +103,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
             <p
               style={{
                 margin: '16px 0',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -105,9 +111,10 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           ul: (props) => (
             <ul
               style={{
-                paddingLeft: '2em',
+                paddingLeft: '1.5em',
                 margin: '16px 0',
                 listStyleType: 'disc',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -115,9 +122,10 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
           ol: (props) => (
             <ol
               style={{
-                paddingLeft: '2em',
+                paddingLeft: '1.5em',
                 margin: '16px 0',
                 listStyleType: 'decimal',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -127,6 +135,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
               style={{
                 marginBottom: '0.5em',
                 display: 'list-item',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                 ...(ordered && { paddingLeft: '0.5em' }),
               }}
               {...props}
@@ -152,6 +161,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                     overflow: 'auto',
                     margin: '16px 0',
                     borderRadius: '6px',
+                    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                   }}
                 >
                   <CopyToClipboard text={codeString} onCopy={handleCopy}>
@@ -169,6 +179,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                         cursor: 'pointer',
                         zIndex: 1,
                         transition: 'all 0.3s ease',
+                        fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                       }}
                     >
                       {copied ? '✅ Copied!' : '📋 Copy'}
@@ -187,6 +198,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                           overflow: 'auto',
                           whiteSpace: 'pre',
                           scrollbarWidth: 'thin',
+                          fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                         }}
                         css={scrollbarCss}
                       >
@@ -211,7 +223,8 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                   padding: '0.2em 0.4em',
                   borderRadius: '6px',
                   fontSize: '85%',
-                  fontFamily: 'monospace',
+                  // fontFamily: 'monospace',
+                  fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                   whiteSpace: 'pre-wrap',
                 }}
                 {...props}
@@ -226,6 +239,8 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
               style={{
                 color: '#0366d6',
                 textDecoration: 'none',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                fontWeight: 300,
               }}
               {...props}
             />
@@ -240,6 +255,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                 display: 'block',
                 overflow: 'auto',
                 scrollbarWidth: 'thin',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               css={scrollbarCss}
               {...props}
@@ -252,6 +268,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
                 padding: '6px 13px',
                 fontWeight: 600,
                 textAlign: 'left',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
@@ -261,6 +278,7 @@ const MarkdownRenderer = ({ markdownContent = '' }) => {
               style={{
                 border: '1px solid #dfe2e5',
                 padding: '6px 13px',
+                fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
               }}
               {...props}
             />
