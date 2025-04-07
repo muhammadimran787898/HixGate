@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { CButton, CBadge, CFormInput, CFormSelect, CSpinner } from '@coreui/react'
 import { toastNotification } from '@src/utils/ToastNotifications'
-import { useParams } from 'react-router-dom'
+import { useParams, useLocation, useNavigate } from 'react-router-dom'
 import ClockSvgIcon from '../../../assets/images/clock.svg'
 import {
   ArrowDownToLine,
@@ -31,7 +31,12 @@ const { systemCertificationAtom } = AllsystemcertificationAtom
 const docTypes = ['Security Protocols', 'Data Flow Diagrams', 'System Architecture']
 
 const ViewCertification = () => {
-  const [isEditing, setIsEditing] = useState(false)
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const searchParams = new URLSearchParams(location.search)
+  const initialEditing = searchParams.get('edit') === 'true'
+  const [isEditing, setIsEditing] = useState(initialEditing)
   const [systemImage, setSystemImage] = useState(null)
   const [documents, setDocuments] = useState([])
   const [modalVisible, setModalVisible] = useState(false)
@@ -39,6 +44,7 @@ const ViewCertification = () => {
   const [isSaving, setIsSaving] = useState(false) // For showing spinner on save
 
   const { systemName } = useParams()
+
   const [certifiedSystems, setCertifiedSystems] = useAtom(systemCertificationAtom)
 
   const {
@@ -109,6 +115,31 @@ const ViewCertification = () => {
 
   const isApproved = data && data.docstatus === 1
   const canEdit = !isApproved
+
+  const hasMounted = useRef(false)
+
+  useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true
+      return
+    }
+
+    const searchParams = new URLSearchParams(location.search)
+    if (isEditing) {
+      searchParams.set('edit', 'true')
+    } else {
+      searchParams.delete('edit')
+    }
+
+    const newSearch = searchParams.toString()
+    const currentSearch = location.search.startsWith('?')
+      ? location.search.substring(1)
+      : location.search
+
+    if (newSearch !== currentSearch) {
+      navigate(`${location.pathname}?${newSearch}`, { replace: true })
+    }
+  }, [isEditing, location.pathname])
 
   useEffect(() => {
     if (!isError && fetchedSystems && fetchedSystems.length > 0) {

@@ -3,7 +3,7 @@ import PendingButton from './pendignbutton'
 import ApprovedButton from './approvedbutton'
 import { Link } from 'react-router-dom'
 import CIcon from '@coreui/icons-react'
-import { Link2OffIcon, Trash2 } from 'lucide-react'
+import { Link2OffIcon, Trash2, Edit } from 'lucide-react' // Added Edit icon import
 import Accordion from './accordian'
 
 const SystemCard = ({ title, status, source, icon, name, onDelete, index }) => {
@@ -17,22 +17,23 @@ const SystemCard = ({ title, status, source, icon, name, onDelete, index }) => {
 
   return (
     <>
-      <div className="block lg:hidden group overflow-hidden  duration-300">
+      <div className="block lg:hidden group overflow-hidden duration-300">
         <Accordion
           key={index}
           name={name}
           title={title}
-          source={source} // Example: data.description for description
-          status={status} // Example: data.docstatus for status
-          icon={icon} // Default fallback icon
+          source={source}
+          status={status}
+          icon={icon}
           onDelete={onDelete}
         />
       </div>
 
-      <div className="group hidden lg:block relative flex flex-col  bg-white shadow-sm border border-slate-200 rounded-xl w-full  h-full  p-6 max-w-full overflow-hidden hover:shadow-md transition-shadow duration-300">
-        <div className=" ">
-          <Link className="cursor-pointer" to={`/certificationDetail/${name}`}>
-            <div className="flex justify-between ">
+      {/* Desktop view with fixed height */}
+      <div className="group hidden lg:block relative flex flex-col bg-white shadow-sm border border-slate-200 rounded-xl w-full h-[180px] p-6 max-w-full overflow-hidden hover:shadow-md transition-shadow duration-300">
+        <div className="flex flex-col h-full">
+          <Link className="cursor-pointer flex-grow" to={`/certificationDetail/${name}`}>
+            <div className="flex justify-between h-full">
               <div className="flex gap-2">
                 <div className={`w-12 h-12 rounded-lg flex items-center justify-center`}>
                   <svg
@@ -102,10 +103,10 @@ const SystemCard = ({ title, status, source, icon, name, onDelete, index }) => {
                 </div>
 
                 <div className="mr-3">
-                  <h5 className=" text-lg -mt-1 font-semibold text-gray-900">
+                  <h5 className="text-lg -mt-1 font-semibold text-gray-900 line-clamp-2">
                     {title.toUpperCase()}
                   </h5>
-                  <p className="block  text-sm text-gray-500 leading-normal font-light mb-8">
+                  <p className="block text-sm text-gray-500 leading-normal font-light line-clamp-2">
                     {source}
                   </p>
                 </div>
@@ -116,24 +117,36 @@ const SystemCard = ({ title, status, source, icon, name, onDelete, index }) => {
             </div>
           </Link>
 
-          {status === 0 && (
-            <div className="flex justify-end align-end group relative mb-8 w-full">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation() // Prevent the event from propagating to the Link
-                  onDelete(name)
-                }}
-                className="hidden group-hover:block absolute top-2 right-2 text-red-500 cursor-pointer"
-                aria-label={`Delete ${title}`}
+          <div className="mt-auto">
+            {status === 0 && (
+              <div className="flex items-center gap-2 w-full justify-end">
+                <Link
+                  to={`/certificationDetail/${name}?edit=true`}
+                  className="hidden group-hover:block text-blue-500 cursor-pointer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Edit size={20} />
+                </Link>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onDelete(name)
+                  }}
+                  className="hidden group-hover:block text-red-500 cursor-pointer"
+                  aria-label={`Delete ${title}`}
+                >
+                  <Trash2 size={20} />
+                </button>
+              </div>
+            )}
+            <div className="flex justify-start">
+              <Link
+                to={`/certificationDetail/${name}`}
+                className="text-blue-600 hover:text-blue-800"
               >
-                <Trash2 size={20} />
-              </button>
+                {status === 1 && <div>View Certificate</div>}
+              </Link>
             </div>
-          )}
-          <div className="flex justify-start align-start group relative  w-full">
-            <Link to={`/certificationDetail/${name}`} className="text-blue-600 hover:text-blue-800">
-              {status === 1 && <div>View Certificate</div>}
-            </Link>
           </div>
         </div>
       </div>
