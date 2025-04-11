@@ -19,6 +19,8 @@ import {
   Check,
 } from 'lucide-react'
 
+import PasswordForm from './PasswordForm'
+
 const ProfilePage = () => {
   const { currentUserEmailAtom } = authAtoms
   const [currentUserEmail] = useAtom(currentUserEmailAtom)
@@ -347,151 +349,16 @@ const ProfilePage = () => {
       )}
 
       {/* Security Form */}
+
       {activeTab === 'security' && (
-        <form onSubmit={handleSubmit(handlePasswordSubmit)} className="p-6 space-y-6">
-          <FormField
-            icon={<Lock className="h-5 w-5 text-gray-400" />}
-            label="Current Password"
-            name="currentPassword"
-            type="password"
-            required={!isSecurityReadOnly}
-            readOnly={isSecurityReadOnly}
-          />
-          <FormField
-            icon={<Lock className="h-5 w-5 text-gray-400" />}
-            label="New Password"
-            name="newPassword"
-            type="password"
-            required={!isSecurityReadOnly}
-            readOnly={isSecurityReadOnly}
-          />
-          <FormField
-            icon={<Lock className="h-5 w-5 text-gray-400" />}
-            label="Confirm New Password"
-            name="confirmPassword"
-            type="password"
-            required={!isSecurityReadOnly}
-            readOnly={isSecurityReadOnly}
-          />
-
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
-            <h3 className="font-medium text-blue-700">Password Requirements</h3>
-            <ul className="mt-2 text-sm text-[#176BB1] space-y-1 list-disc list-inside">
-              <li>Minimum 8 characters</li>
-              <li>At least one uppercase letter</li>
-              <li>At least one number</li>
-              <li>At least one special character</li>
-            </ul>
-          </div>
-
-          {!isSecurityReadOnly && (
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setIsSecurityReadOnly(true)}
-                className="mr-3 px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#176BB1] text-white rounded-md hover:bg-blue-700 flex items-center"
-              >
-                <Save className="mr-2 h-4 w-4" />
-                Save Password
-              </button>
-            </div>
-          )}
-
-          {activeTab === 'notifications' && (
-            <div className="space-y-6">
-              <div className="bg-gray-50 rounded-lg p-4">
-                <h3 className="font-medium flex items-center text-gray-900 mb-3">
-                  <Mail className="mr-2 h-5 w-5 text-blue-500" />
-                  Email Notifications
-                </h3>
-                <div className="space-y-3">
-                  <div className="flex items-center">
-                    <input
-                      {...register('emailUpdates')}
-                      type="checkbox"
-                      id="emailUpdates"
-                      disabled={isReadOnly}
-                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
-                    />
-                    <label htmlFor="emailUpdates" className="ml-3 text-sm text-gray-700">
-                      System updates and announcements
-                    </label>
-                  </div>
-                  <div className="flex items-center">
-                    <input
-                      {...register('emailNotifications')}
-                      type="checkbox"
-                      id="emailNotifications"
-                      disabled={isReadOnly}
-                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
-                    />
-                    <label htmlFor="emailNotifications" className="ml-3 text-sm text-gray-700">
-                      Account activity notifications
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-gray-50 rounded-lg p-4">
-                <h3 className="font-medium flex items-center text-gray-900 mb-3">
-                  <MessageSquare className="mr-2 h-5 w-5 text-blue-500" />
-                  System Notifications
-                </h3>
-                <div className="space-y-3">
-                  <div className="flex items-center">
-                    <input
-                      {...register('systemNotifications')}
-                      type="checkbox"
-                      id="systemNotifications"
-                      disabled={isReadOnly}
-                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
-                    />
-                    <label htmlFor="systemNotifications" className="ml-3 text-sm text-gray-700">
-                      In-app notifications
-                    </label>
-                  </div>
-                  <div className="flex items-center">
-                    <input
-                      {...register('browserNotifications')}
-                      type="checkbox"
-                      id="browserNotifications"
-                      disabled={isReadOnly}
-                      className="h-4 w-4 text-[#176BB1] rounded border-gray-300 focus:ring-blue-500"
-                    />
-                    <label htmlFor="browserNotifications" className="ml-3 text-sm text-gray-700">
-                      Browser push notifications
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {!isReadOnly && (
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                onClick={toggleEdit}
-                className="mr-3 px-4 py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#176BB1] text-white rounded-md hover:bg-blue-700 flex items-center"
-              >
-                <Save className="mr-2 h-4 w-4" />
-                Save Changes
-              </button>
-            </div>
-          )}
-        </form>
+        <PasswordForm
+          register={register}
+          handleSubmit={handleSubmit}
+          errors={errors}
+          isReadOnly={isSecurityReadOnly}
+          setIsReadOnly={setIsSecurityReadOnly}
+          onSubmit={handlePasswordSubmit}
+        />
       )}
 
       {activeTab === 'notifications' && (
