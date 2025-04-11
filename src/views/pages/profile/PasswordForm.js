@@ -5,7 +5,15 @@ import CIcon from '@coreui/icons-react'
 import { cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
 import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 
-const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handleSubmit }) => {
+const PasswordForm = ({
+  register,
+  errors,
+  isReadOnly,
+  onSubmit,
+  onCancel,
+  handleSubmit,
+  getValues,
+}) => {
   const [copied, setCopied] = useState(false)
   const [suggestedStrongPassword, setSuggestedStrongPassword] = useState('')
   const [passwordError, setPasswordError] = useState('')
@@ -25,6 +33,10 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
     const error = enforcePasswordPolicy(value)
     setPasswordError(error || '')
     return !error || error
+  }
+
+  const validateConfirmPassword = (value) => {
+    return value === getValues('newPassword') || 'Passwords do not match'
   }
 
   return (
@@ -94,7 +106,10 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
               <Lock className="h-5 w-5 text-gray-400" />
             </div>
             <input
-              {...register('confirmPassword', { required: !isReadOnly })}
+              {...register('confirmPassword', {
+                required: !isReadOnly,
+                validate: validateConfirmPassword,
+              })}
               type="password"
               id="confirmPassword"
               readOnly={isReadOnly}
@@ -108,7 +123,7 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
             />
           </div>
           {errors.confirmPassword && (
-            <p className="mt-1 text-sm text-red-600">Confirm Password is required</p>
+            <p className="mt-1 text-sm text-red-600">{errors.confirmPassword.message}</p>
           )}
         </div>
       </div>

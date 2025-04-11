@@ -358,6 +358,7 @@ const ProfilePage = () => {
           isReadOnly={isSecurityReadOnly}
           setIsReadOnly={setIsSecurityReadOnly}
           onSubmit={handlePasswordSubmit}
+          getValues={getValues}
         />
       )}
 
