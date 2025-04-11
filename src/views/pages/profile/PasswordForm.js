@@ -3,22 +3,29 @@ import { Lock, Save } from 'lucide-react'
 import { CCallout, CButton } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
-import { generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
+import { enforcePasswordPolicy, generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 
 const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handleSubmit }) => {
   const [copied, setCopied] = useState(false)
-  const [suggestedStrongPassword, setSuggestedStrongPassword] = useState(false)
+  const [suggestedStrongPassword, setSuggestedStrongPassword] = useState('')
+  const [passwordError, setPasswordError] = useState('')
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(signupMessage)
+    navigator.clipboard.writeText(suggestedStrongPassword)
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
+    setTimeout(() => setCopied(false), 2000)
   }
 
   useEffect(() => {
     const suggestedPassword = generateStrongPassword()
     setSuggestedStrongPassword(suggestedPassword)
   }, [])
+
+  const validatePassword = (value) => {
+    const error = enforcePasswordPolicy(value)
+    setPasswordError(error || '')
+    return !error || error
+  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
@@ -59,7 +66,10 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
               <Lock className="h-5 w-5 text-gray-400" />
             </div>
             <input
-              {...register('newPassword', { required: !isReadOnly })}
+              {...register('newPassword', {
+                required: !isReadOnly,
+                validate: validatePassword,
+              })}
               type="password"
               id="newPassword"
               readOnly={isReadOnly}
@@ -72,9 +82,7 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
               } py-2.5 focus:border-blue-500 focus:ring-blue-500`}
             />
           </div>
-          {errors.newPassword && (
-            <p className="mt-1 text-sm text-red-600">New Password is required</p>
-          )}
+          {passwordError && <p className="mt-1 text-sm text-red-600">{passwordError}</p>}
         </div>
 
         <div className="relative">
@@ -128,6 +136,7 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
           </div>
         </CCallout>
       )}
+
       <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
         <h3 className="font-medium text-blue-700">Password Requirements</h3>
         <ul className="mt-2 text-sm text-[#176BB1] space-y-1 list-disc list-inside">
