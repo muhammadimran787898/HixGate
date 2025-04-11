@@ -1,7 +1,25 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Lock, Save } from 'lucide-react'
+import { CCallout, CButton } from '@coreui/react'
+import CIcon from '@coreui/icons-react'
+import { cilCopy, cilShieldAlt, cilCheck } from '@coreui/icons'
+import { generateStrongPassword } from '@src/utils/EnforcePasswordPolicy'
 
 const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handleSubmit }) => {
+  const [copied, setCopied] = useState(false)
+  const [suggestedStrongPassword, setSuggestedStrongPassword] = useState(false)
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(signupMessage)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000) // Reset after 2 seconds
+  }
+
+  useEffect(() => {
+    const suggestedPassword = generateStrongPassword()
+    setSuggestedStrongPassword(suggestedPassword)
+  }, [])
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
       <div className="space-y-4">
@@ -87,6 +105,29 @@ const PasswordForm = ({ register, errors, isReadOnly, onSubmit, onCancel, handle
         </div>
       </div>
 
+      {!isReadOnly && suggestedStrongPassword && (
+        <CCallout color="info" className="mt-1 mb-1">
+          <div className="flex items-center mb-2">
+            <CIcon icon={cilShieldAlt} size="xl" className="text-primary mr-2" />
+            <h6 className="mb-0 text-sm font-medium">Suggested Strong Password</h6>
+          </div>
+          <div className="flex flex-col sm:flex-row justify-between items-center">
+            <code className="bg-light p-2 rounded text-sm mb-2 sm:mb-0">
+              {suggestedStrongPassword}
+            </code>
+            <CButton
+              color={copied ? 'success' : 'primary'}
+              variant="outline"
+              size="sm"
+              onClick={handleCopy}
+              className="mt-2 sm:mt-0 sm:ml-3 w-full sm:w-auto"
+            >
+              <CIcon icon={copied ? cilCheck : cilCopy} size="sm" className="mr-1" />
+              {copied ? 'Copied' : 'Copy'}
+            </CButton>
+          </div>
+        </CCallout>
+      )}
       <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-md">
         <h3 className="font-medium text-blue-700">Password Requirements</h3>
         <ul className="mt-2 text-sm text-[#176BB1] space-y-1 list-disc list-inside">
