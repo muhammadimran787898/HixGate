@@ -1,0 +1,191 @@
+[{
+    "message": {
+        "id": "FID-47-103707-1",
+        "registration_number": "GK-016504",
+        "facility_code": "24980",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 5B",
+        "facility_category": "Private",
+        "facility_owner": "Kenya Healthcare Group",
+        "facility_type": "GENERAL HOSPITAL",
+        "county": "NAKURU",
+        "sub_county": "NAKURU CENTRAL",
+        "ward": null,
+        "found": 1,
+        "approved": 1,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2025-12-01"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103708-2",
+        "registration_number": "GK-016505",
+        "facility_code": "24981",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 3",
+        "facility_category": "Public",
+        "facility_owner": "",
+        "facility_type": "DISTRICT HOSPITAL",
+        "county": "KIAMBU",
+        "sub_county": "KIAMBU",
+        "ward": null,
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2026-05-15"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103709-3",
+        "registration_number": "GK-016506",
+        "facility_code": "24982",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 4",
+        "facility_category": "Private",
+        "facility_owner": "MediCare Hospital Group",
+        "facility_type": "SPECIALIZED HOSPITAL",
+        "county": "MOMBASA",
+        "sub_county": "MOMBASA CENTRAL",
+        "ward": null,
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2024-08-30"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103710-4",
+        "registration_number": "GK-016507",
+        "facility_code": "24983",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 2",
+        "facility_category": "Public",
+        "facility_owner": "Laikipia City Health ",
+        "facility_type": "HEALTH CENTER",
+        "county": "LAIKIPIA",
+        "sub_county": "NYAHURURU",
+        "ward": "LARI",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2025-03-10"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103711-5",
+        "registration_number": "GK-016508",
+        "facility_code": "24984",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 6A",
+        "facility_category": "Private",
+        "facility_owner": "City Health Partners",
+        "facility_type": "NATIONAL TEACHING AND REFERRAL HOSPITAL",
+        "county": "NAIROBI",
+        "sub_county": "KAREN",
+        "ward": "Kileleshwa",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2025-11-20"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103712-6",
+        "registration_number": "GK-016509",
+        "facility_code": "24985",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 5A",
+        "facility_category": "Public",
+        "facility_owner": "",
+        "facility_type": "DISTRICT HOSPITAL",
+        "county": "MERU",
+        "sub_county": "MERU CENTRAL",
+        "ward": "Meru Sub-county",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2024-09-01"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103713-7",
+        "registration_number": "GK-016510",
+        "facility_code": "24986",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 4",
+        "facility_category": "Private",
+        "facility_owner": "Mombasa Health Ltd.",
+        "facility_type": "SPECIALIZED HOSPITAL",
+        "county": "MOMBASA",
+        "sub_county": "MOMBASA NORTH",
+        "ward": "Nyali",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Inactive",
+        "current_license_expiry_date": "2025-10-20"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103714-8",
+        "registration_number": "GK-016511",
+        "facility_code": "24987",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 3",
+        "facility_category": "Public",
+        "facility_owner": "",
+        "facility_type": "HEALTH CENTER",
+        "county": "BUNGOMA",
+        "sub_county": "BUNGOMA EAST",
+        "ward": "Bungoma East",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2025-02-10"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103715-9",
+        "registration_number": "GK-016512",
+        "facility_code": "24988",
+        "regulator": "Kenya Medical Practitioners and Dentists Council ",
+        "facility_level": "Level 2",
+        "facility_category": "Private",
+        "facility_owner": "Western Medical Center",
+        "facility_type": "GENERAL HOSPITAL",
+        "county": "KISUMU",
+        "sub_county": "KISUMU CENTRAL",
+        "ward": "Kisumu Central",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Inactive",
+        "current_license_expiry_date": "2026-01-15"
+    }
+},
+{
+    "message": {
+        "id": "FID-47-103716-10",
+        "registration_number": "GK-016513",
+        "facility_code": "24989",
+        "regulator": "Kenya Medical Practitioners and Dentists Council (KMPDC)",
+        "facility_level": "Level 6A",
+        "facility_category": "Public",
+        "facility_owner": "KISUMU WEST HOSPITAL",
+        "facility_type": "NATIONAL TEACHING AND REFERRAL HOSPITAL",
+        "county": "KISUMU",
+        "sub_county": "KISUMU WEST",
+        "ward": "Kisumu West",
+        "found": 1,
+        "approved": null,
+        "operational_status": "Active",
+        "current_license_expiry_date": "2025-07-25"
+    }
+}
+]

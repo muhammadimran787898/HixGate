@@ -1,0 +1,239 @@
+[{
+    "message": {
+        "id": "CR1234725102491-10",
+        "eligible": 0,
+        "reason": "Employer information not provided for this member.",
+        "possible_solution": "Employer to submit necessary information for Eligibility processing",
+        "eligible_nhif": 0,
+        "transition_status": "2897399 Not in NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 404,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 1,
+        "request_id_number": "2897399",
+        "isNHIFPrepaid": false,
+        "message": "The individual is not covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-03-15T21:00:00Z",
+        "status": 1,
+        "means_testing_details": {
+            "means_testing_done": 1
+        },
+        "full_name": "JANE DOE",
+        "client_portal_details": {
+            "employment_type": "Permanent",
+            "employer_name": "Safaricom PLC"
+        }
+    }
+},
+{
+    "message": {
+        "id": "CR1234725102491-11",
+        "eligible": 1,
+        "reason": "No issues found with the member's coverage.",
+        "possible_solution": "No action required",
+        "eligible_nhif": 1,
+        "transition_status": "2903401 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 2,
+        "request_id_number": "A123456789B",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-05-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+            "means_testing_done": 1
+        },
+        "full_name": "MICHAEL SMITH",
+        "client_portal_details": {
+            "employment_type": "Intern",
+            "employer_name": "Standard Chartered Bank"
+        }
+    }
+},
+{
+    "message": {
+        "id": "CR1234725102491-12",
+        "eligible": 0,
+        "reason": "Member does not meet eligibility criteria.",
+        "possible_solution": "Review eligibility criteria or submit required documentation",
+        "eligible_nhif": 0,
+        "transition_status": "2903402 Not in NHIF transition records",
+        "eligible_employee": false,
+        "policy_end_employer": null,
+        "ep_code": 404,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 3,
+        "request_id_number": "MND-KCB-20250409-83927",
+        "isNHIFPrepaid": false,
+        "message": "The individual is not covered",
+        "isEmployed": false,
+        "coverageEndDate": "2025-06-01T21:00:00Z",
+        "status": 1,
+        "means_testing_details": {
+            "means_testing_done": 0
+        },
+        "full_name": "SARAH KIMANI",
+        "client_portal_details": {
+            "employment_type": "Freelance",
+            "employer_name": "Self-employed"
+        }
+    }
+},
+{
+    "message": {
+        "id": "CR1234725102491-13",
+        "eligible": 1,
+        "reason": "Employer has submitted valid by-product for the member.",
+        "possible_solution": "No further action needed",
+        "eligible_nhif": 1,
+        "transition_status": "2903403 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 4,
+        "request_id_number": " ",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-07-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+            "means_testing_done": 1
+        },
+        "full_name": "JAMES MWANGI",
+        "client_portal_details": {
+            "employment_type": "Full-time",
+            "employer_name": "Citi Bank"
+        }
+    }
+},
+
+
+
+
+    {
+      "message": {
+        "id": "CR1234725102491-14",
+        "eligible": 1,
+        "reason": "Employer has submitted valid by-product for the member.",
+        "possible_solution": "No further action needed",
+        "eligible_nhif": 1,
+        "transition_status": "2903404 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 5,
+        "request_id_number": "SHA-KE-2025-104923",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-07-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+          "means_testing_done": 1
+        },
+        "full_name": "GRACE NJERI",
+        "client_portal_details": {
+          "employment_type": "Contract",
+          "employer_name": "Safaricom PLC"
+        }
+      }
+    },
+    {
+      "message": {
+        "id": "CR1234725102491-15",
+        "eligible": 1,
+        "reason": "Employer has submitted valid by-product for the member.",
+        "possible_solution": "No further action needed",
+        "eligible_nhif": 1,
+        "transition_status": "2903405 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 6,
+        "request_id_number": "HH-NRB-2025-01934",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-07-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+          "means_testing_done": 1
+        },
+        "full_name": "FATUMA ABDI",
+        "client_portal_details": {
+          "employment_type": "Full-time",
+          "employer_name": "Equity Bank"
+        }
+      }
+    },
+    {
+      "message": {
+        "id": "CR1234725102491-16",
+        "eligible": 1,
+        "reason": "Employer has submitted valid by-product for the member.",
+        "possible_solution": "No further action needed",
+        "eligible_nhif": 1,
+        "transition_status": "2903406 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 7,
+        "request_id_number": "BC078234619",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-07-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+          "means_testing_done": 1
+        },
+        "full_name": "KEVIN OTIENO",
+        "client_portal_details": {
+          "employment_type": "Internship",
+          "employer_name": "KRA"
+        }
+      }
+    },
+    {
+      "message": {
+        "id": "CR1234725102491-17",
+        "eligible": 1,
+        "reason": "Employer has submitted valid by-product for the member.",
+        "possible_solution": "No further action needed",
+        "eligible_nhif": 1,
+        "transition_status": "2903407 In NHIF transition records",
+        "eligible_employee": true,
+        "policy_end_employer": null,
+        "ep_code": 200,
+        "NhifPrepaidEnd": null,
+        "request_id_type": 8,
+        "request_id_number": "RFG-KE-00273841",
+        "isNHIFPrepaid": true,
+        "message": "The individual is covered",
+        "isEmployed": true,
+        "coverageEndDate": "2025-07-01T21:00:00Z",
+        "status": 0,
+        "means_testing_details": {
+          "means_testing_done": 1
+        },
+        "full_name": "MERCY WAMBUI",
+        "client_portal_details": {
+          "employment_type": "Part-time",
+          "employer_name": "Kenya Power"
+        }
+      }
+    }
+  
+  
+]
