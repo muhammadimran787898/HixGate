@@ -1,0 +1,367 @@
+[
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0195234-1",
+                "status": "Not Licensed. Update requested from regulator. Check again after awhile.",
+                "full_name": "JANE DOE KEVIN ",
+                "gender": "Female",
+                "first_name": "JANE",
+                "middle_name": "DOE",
+                "last_name": "KEVIN",
+                "registration_id": "PUID-152565",
+                "external_reference_id": "7553",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 0
+            },
+            "licenses": 
+                {
+                    "id": "NC-KRCHN-2025-195236",
+                    "external_reference_id": "366591",
+                    "license_type": "KRCHN",
+                    "license_start": "2023-06-21",
+                    "license_end": "2024-06-30"
+                }
+            ,
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "Certification"
+            },
+            "contacts": {
+                "phone": "",
+                "email": "",
+                "postal_address": ""
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "24406777",
+                "client_registry_id": "",
+                "student_id": ""
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0294536-2",
+                "status": "Licensed. Active status confirmed.",
+                "full_name": "MOHAMED ALI ABDI",
+                "gender": "Male",
+                "first_name": "MOHAMED",
+                "middle_name": "ALI",
+                "last_name": "ABDI",
+                "registration_id": "PUID-295436",
+                "external_reference_id": "7865",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 1
+            },
+            "licenses": 
+                {
+                    "id": "NC-KRCHN-2025-295437",
+                    "external_reference_id": "457342",
+                    "license_type": "KRCHN",
+                    "license_start": "2022-03-15",
+                    "license_end": "2023-03-15"
+                },
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "Pediatric Nursing",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "BSc in Nursing"
+            },
+            "contacts": {
+                "phone": "+254712345678",
+                "email": "mohamed.ali@email.com",
+                "postal_address": "P.O. Box 12345, Nairobi"
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "23456789",
+                "client_registry_id": "A12345",
+                "student_id": "S12345"
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0156239-3",
+                "status": "Not Licensed. Update requested from regulator. Check again after awhile.",
+                "full_name": "JULIET KATE WANJIKU",
+                "gender": "Female",
+                "first_name": "JULIET",
+                "middle_name": "KATE",
+                "last_name": "WANJIKU",
+                "registration_id": "PUID-156239",
+                "external_reference_id": "5421",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 0
+            },
+            "licenses": 
+                {
+                    "id": "NC-KRCHN-2025-156240",
+                    "external_reference_id": "986422",
+                    "license_type": "KRCHN",
+                    "license_start": "2023-05-10",
+                    "license_end": "2024-05-10"
+                },
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "Diploma in Nursing"
+            },
+            "contacts": {
+                "phone": "",
+                "email": "",
+                "postal_address": ""
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "34567890",
+                "client_registry_id": "",
+                "student_id": ""
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0321845-4",
+                "status": "Licensed. Active status confirmed.",
+                "full_name": "ALICE NDUTA MWANGI",
+                "gender": "Female",
+                "first_name": "ALICE",
+                "middle_name": "NDUTA",
+                "last_name": "MWANGI",
+                "registration_id": "PUID-321845",
+                "external_reference_id": "7812",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 1
+            },
+            "licenses": 
+                {
+                    "id": "NC-KRCHN-2025-321846",
+                    "external_reference_id": "234567",
+                    "license_type": "KRCHN",
+                    "license_start": "2022-09-10",
+                    "license_end": "2023-09-10"
+                },
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "Mental Health Nursing",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "BSc in Nursing"
+            },
+            "contacts": {
+                "phone": "+254722345678",
+                "email": "alice.mwangi@email.com",
+                "postal_address": "P.O. Box 67890, Nairobi"
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "45678901",
+                "client_registry_id": "C12345",
+                "student_id": "S67890"
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0143242-5",
+                "status": "Not Licensed. Update requested from regulator. Check again after awhile.",
+                "full_name": "RACHEL NYAMBURA NJIRU",
+                "gender": "Female",
+                "first_name": "RACHEL",
+                "middle_name": "NYAMBURA",
+                "last_name": "NJIRU",
+                "registration_id": "PUID-143242",
+                "external_reference_id": "6752",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 0
+            },
+            "licenses": [
+                {
+                    "id": "NC-KRCHN-2025-143243",
+                    "external_reference_id": "573948",
+                    "license_type": "KRCHN",
+                    "license_start": "2023-02-12",
+                    "license_end": "2024-02-12"
+                }
+            ],
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "",
+                "discipline_name": "Nursing",
+                "educational_qualifications": ""
+            },
+            "contacts": {
+                "phone": "",
+                "email": "",
+                "postal_address": ""
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "56789012",
+                "client_registry_id": "",
+                "student_id": ""
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0567389-6",
+                "status": "Licensed. Active status confirmed.",
+                "full_name": "JAMES ONYANGO OTIENO",
+                "gender": "Male",
+                "first_name": "JAMES",
+                "middle_name": "ONYANGO",
+                "last_name": "OTIENO",
+                "registration_id": "PUID-567389",
+                "external_reference_id": "8912",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 1
+            },
+            "licenses": [
+                {
+                    "id": "NC-KRCHN-2025-567390",
+                    "external_reference_id": "652371",
+                    "license_type": "KRCHN",
+                    "license_start": "2021-07-19",
+                    "license_end": "2022-07-19"
+                }
+            ],
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "Cardiac Nursing",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "Diploma in Nursing"
+            },
+            "contacts": {
+                "phone": "+254733234567",
+                "email": "james.otieno@email.com",
+                "postal_address": "P.O. Box 56789, Kisumu"
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "67890123",
+                "client_registry_id": "C23456",
+                "student_id": "S34567"
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0234567-7",
+                "status": "Not Licensed. Update requested from regulator. Check again after awhile.",
+                "full_name": "PATRICK MWANGI NJIRU",
+                "gender": "Male",
+                "first_name": "PATRICK",
+                "middle_name": "MWANGI",
+                "last_name": "NJIRU",
+                "registration_id": "PUID-234567",
+                "external_reference_id": "8123",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 0
+            },
+            "licenses": [
+                {
+                    "id": "NC-KRCHN-2025-234568",
+                    "external_reference_id": "927364",
+                    "license_type": "KRCHN",
+                    "license_start": "2023-01-01",
+                    "license_end": "2024-01-01"
+                }
+            ],
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "BSc in Nursing"
+            },
+            "contacts": {
+                "phone": "",
+                "email": "",
+                "postal_address": ""
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "78901234",
+                "client_registry_id": "",
+                "student_id": ""
+            }
+        }
+    },
+    {
+        "message": {
+            "membership": {
+                "id": "PUID-0395764-8",
+                "status": "Licensed. Active status confirmed.",
+                "full_name": "LINDA WANJIRU KIMANI",
+                "gender": "Female",
+                "first_name": "LINDA",
+                "middle_name": "WANJIRU",
+                "last_name": "KIMANI",
+                "registration_id": "PUID-395764",
+                "external_reference_id": "1234",
+                "licensing_body": "Nursing Council",
+                "specialty": "KRCHN",
+                "is_active": 1
+            },
+            "licenses": [
+                {
+                    "id": "NC-KRCHN-2025-395765",
+                    "external_reference_id": "258413",
+                    "license_type": "KRCHN",
+                    "license_start": "2022-11-25",
+                    "license_end": "2023-11-25"
+                }
+            ],
+            "professional_details": {
+                "professional_cadre": "KRCHN",
+                "practice_type": "Nursing",
+                "specialty": "KRCHN",
+                "subspecialty": "Midwifery",
+                "discipline_name": "Nursing",
+                "educational_qualifications": "BSc in Nursing"
+            },
+            "contacts": {
+                "phone": "+254715678910",
+                "email": "linda.kimani@email.com",
+                "postal_address": "P.O. Box 67890, Nairobi"
+            },
+            "identifiers": {
+                "identification_type": "National ID",
+                "identification_number": "89012345",
+                "client_registry_id": "C67890",
+                "student_id": "S78901"
+            }
+        }
+    }
+]

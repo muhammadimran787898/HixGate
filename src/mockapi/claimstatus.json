@@ -1,0 +1,42 @@
+[
+    {   
+        "claim_id": "f372d0fe-4e6b-46db-bb7a-7f53e95c3a1c-d5e3bc4b7",
+        "message": "draft"
+    },
+    {
+        "claim_id": "a5b23cc8-8a29-4c71-a7e9-cf87627a1d35-b0a2f5f04",
+        "message": "approved"
+    },
+    {
+        "claim_id": "e8c5be92-65fb-4024-9e76-3cfb72f34061-f2c2c8098",
+        "message": "cancelled"
+    },
+    {
+        "claim_id": "71a3306e-e6ad-40b6-86c4-08b9d82f9e3a-1b177f362",
+        "message": "draft"
+    },
+    {
+        "claim_id": "ec5d592f-b6e4-4455-bc5e-5b3571c7f13f-4a8c5fa09",
+        "message": "approved"
+    },
+    {
+        "claim_id": "f3a5bb8a-68c1-4977-8279-abe5f98e29ac-9edcb31e9",
+        "message": "cancelled"
+    },
+    {
+        "claim_id": "a8d61e78-cd68-42b9-804d-c6f3c79c0897-4a4b6b081",
+        "message": "draft"
+    },
+    {
+        "claim_id": "b70f6639-6a74-4693-8854-e968f5a29a91-b3bde4cb9",
+        "message": "approved"
+    },
+    {
+        "claim_id": "e4d7ac55-0d96-4e38-92bc-7a4ab4679a60-d5a39271c",
+        "message": "cancelled"
+    },
+    {
+        "claim_id": "f19d2ef7-3153-4735-a1b7-e6a3e9a129bb-bb402f941",
+        "message": "draft"
+    }
+]
