@@ -8,7 +8,6 @@ import { decryptRSA } from '@src/utils/Decrypt'
 import { formatDate, calculateDaysRemaining, calculateExpiryDate } from '@src/utils/FormatDate'
 import { extractUserError } from '@src/utils/ExractErrors'
 import PrivateKeyReveal from '@src/views/pages/boardingpass/components/PrivateKeyReveal'
-
 import { settingsAtoms } from '@src/state/atoms/index'
 import {
   Ticket,
@@ -59,7 +58,6 @@ const BoardingPassDetails = () => {
   const { register, handleSubmit, setValue } = useForm()
 
   const uatPrivateKey = import.meta.env.VITE_CONSORTIUM_AGENT_PRIVATE_KEY
-
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
       case 'draft':
@@ -300,7 +298,9 @@ const BoardingPassDetails = () => {
             <div className="flex items-start mb-3">
               <Globe className="mr-2 text-[#176BB1] mt-1" size={18} />
               <div className="flex-grow">
-                <strong>Base URL:<span className="text-red-600 text-md">*</span></strong>
+                <strong>
+                  Base URL:<span className="text-red-600 text-md">*</span>
+                </strong>
                 {isEditing ? (
                   <input {...register('base_url')} className="w-full mt-1 p-2 border rounded" />
                 ) : (
@@ -324,7 +324,9 @@ const BoardingPassDetails = () => {
             <div className="flex items-start mb-3">
               <Globe className="mr-2 text-[#176BB1] mt-1" size={18} />
               <div className="flex-grow">
-                <strong>Callback URL:<span className="text-red-600 text-md">*</span></strong>
+                <strong>
+                  Callback URL:<span className="text-red-600 text-md">*</span>
+                </strong>
                 {isEditing ? (
                   <input {...register('callback_url')} className="w-full mt-1 p-2 border rounded" />
                 ) : (

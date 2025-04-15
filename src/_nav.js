@@ -84,6 +84,12 @@ const _nav = [
       },
       // {
       //   component: CNavItem,
+      //   name: 'Simulation',
+      //   to: '/docs/simulation',
+      // },
+      
+      // {
+      //   component: CNavItem,
       //   name: 'Explore APIs',
       //   to: '/docs/apidog',
       // },

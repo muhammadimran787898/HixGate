@@ -91,18 +91,16 @@ const OTPVerificationOrganization = ({ currentStep, setCurrentStep, otp_record }
       if (response.message && response.message.status === 'Valid') {
         toastNotification('OTP Verification Successful', 'success')
         setIsVerified(true)
-        // setIsLoading(false)
       } else {
         const errorMessage = response.message || 'Invalid OTP'
         toastNotification(errorMessage, 'error')
         resetOtpDigits()
-        // setIsLoading(false)
       }
     } catch (error) {
       console.error('Failed to verify OTP:', error)
       const errorMessage = extractUserError(error)
       resetOtpDigits()
-      // setIsLoading(false)
+
     }
   }
 

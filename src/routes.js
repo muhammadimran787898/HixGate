@@ -93,6 +93,8 @@ const FacilityDetails = React.lazy(
   () => import('./views/pages/boardingpassApplication/FacilityDetails'),
 )
 
+const Simulation = React.lazy(() => import('./views/pages/simulation/Simulation'))
+
 const routes = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', element: Dashboard },
@@ -149,6 +151,7 @@ const routes = [
   { path: '/hangar', name: 'Hangar', element: Hangar },
   { path: '/docs/swagger', name: 'Swagger', element: Docs },
   { path: '/docs/apidog', name: 'Apidog', element: APIDog },
+  { path: '/docs/simulation', name: 'Simulation', element:Simulation},
   {
     path: '/docs/product-documentation',
     name: 'Product Documentation',

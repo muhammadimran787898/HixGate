@@ -1,0 +1,62 @@
+[
+    {
+        "message": {
+            "id": "86768e20-9148-4d9a-a5c2-346e67a69338",
+            "message": "Use this reference ID to use for Polling for the status of your Claim."
+        }
+    },
+    {
+        "message": {
+            "id": "a3f5d1c2-7896-43d0-b7e1-2c5a4f8d9e12",
+            "message": "Your claim submission is successful. Use the reference ID for status tracking."
+        }
+    },
+    {
+        "message": {
+            "id": "e5b2a8f4-62c1-411d-96b0-7d84e2f13a50",
+            "message": "Claim received. Please track the status using the provided reference ID."
+        }
+    },
+    {
+        "message": {
+            "id": "f9c1d7a3-54e6-481b-90df-3c7e8a1b2d34",
+            "message": "Your claim has been submitted successfully. Poll using the reference ID."
+        }
+    },
+    {
+        "message": {
+            "id": "b7e4c3d8-21f0-491a-a8b2-4d5e6c7f90a1",
+            "message": "Claim processing has started. Use this reference ID to track status."
+        }
+    },
+    {
+        "message": {
+            "id": "d3f7b9a2-8654-40e2-bc1d-2a8f5c6e7d90",
+            "message": "Your claim is under review. Poll for updates using the reference ID."
+        }
+    },
+    {
+        "message": {
+            "id": "c1e2b3d4-57f8-4a9b-bc0e-6d7a5f2e8d34",
+            "message": "Claim request acknowledged. Use the reference ID to check status."
+        }
+    },
+    {
+        "message": {
+            "id": "e8d5b3c2-41f7-4a9a-8d6e-5c7f2d3b90a1",
+            "message": "Your claim has been successfully logged. Track it using the reference ID."
+        }
+    },
+    {
+        "message": {
+            "id": "f2b1d3a8-76e4-491c-bc0f-9d7e5c4a2b30",
+            "message": "Claim accepted for processing. Use the reference ID to poll for status."
+        }
+    },
+    {
+        "message": {
+            "id": "a9c7d5e2-41b3-4f8a-b6d0-3e2f5c7a90b1",
+            "message": "Your claim reference ID is generated. Poll for further updates."
+        }
+    }
+]

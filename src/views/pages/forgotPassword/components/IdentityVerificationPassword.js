@@ -67,7 +67,6 @@ const IdentityVerificationPassword = ({
   const [idVerificationError, setIdVerificationError] = useState('')
   const [showUpdateDetailsRedirect, setShowhowUpdateDetailsRedirect] = useState(false)
   const [proceedToRegister, setProceedToRegister] = useState(false)
-
   const [url, setUrl] = useState(null)
   const navigate = useNavigate()
   const { checkIdentityMutation } = useCheckIdentity()

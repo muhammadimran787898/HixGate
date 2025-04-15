@@ -33,7 +33,7 @@ const OrganizationRegistrationStepper = () => {
   const showBackButton = currentStep > 0 && currentStep < 5
 
   return (
-    <div className="w-full sm:w-5/6 md:w-4/5 lg:w-3/4 xl:w-2/3 mx-auto mt-2">
+    <div className="w-full sm:w-5/6 md:w-5/6 lg:w-5/6 xl:w-5/6 mx-auto mt-2">
       <div className="flex items-center mb-4">
         <Stepper
           activeStep={currentStep}

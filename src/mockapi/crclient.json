@@ -1,0 +1,740 @@
+[{
+    "message": {
+      "total": 8,
+      "result": [
+        {
+          "_pii": "Morning hold hundred minute leave see. There enjoy turn east. Street million morning stop.\nSystem people article happy shake fish among. Detail name member program partner music help.",
+          "resourceType": "Patient",
+          "id": "CR001",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2023-08-12 03:44:40",
+            "lastUpdated": "2024-06-23 13:04:59",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Dr.",
+          "middle_name": "Jordan",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 0,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "birth_certificate",
+          "identification_number": "BC078234620",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH1"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA1"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH1-2"
+            }
+          ],
+
+          "dependants": [
+            {
+              "name": "Amina Yusuf",
+              "relation": "Daughter",
+              "identification_type": "birth_certificate",
+              "identification_number": "BC10293847"
+            },
+            {
+              "name": "Ali Yusuf",
+              "relation": "Son",
+              "identification_type": "birth_certificate",
+              "identification_number": "BC93847102"
+            }
+          ],
+
+
+
+          "is_alive": 1,
+          "deceased_datetime": "",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "30deg",
+          "longitude": "10deg",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Great current simple and help senior election senior. Skill foot worry bar morning adult race not.",
+          "resourceType": "Patient",
+          "id": "CR002",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2020-02-06 06:43:32",
+            "lastUpdated": "2024-04-01 19:59:59",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Mr.",
+          "middle_name": "Robert",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 1,
+          "citizenship": "KENYAN",
+          "kra_pin": "A123456789B",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "passport",
+          "identification_number": "PN-KE-183434",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH2"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA2"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH2-2"
+            }
+          ],
+      
+          "dependants": [
+        {
+          "name": "Fatma Abdi",
+          "relation": "Sister",
+          "identification_type": "national_id",
+          "identification_number": "25678901"
+        },
+        {
+          "name": "Hassan Abdi",
+          "relation": "Brother",
+          "identification_type": "national_id",
+          "identification_number": "26789012"
+        },
+        {
+          "name": "Khadija Abdi",
+          "relation": "Mother",
+          "identification_type": "passport",
+          "identification_number": "P12345678"
+        }
+      ],
+          "is_alive": 0,
+          "deceased_datetime": "2023-10-29 20:29:36",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Camera police hope spring data since American heavy. Loss couple half expert. Science house detail phone conference hospital hour summer.",
+          "resourceType": "Patient",
+          "id": "CR003",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2021-07-08 03:27:36",
+            "lastUpdated": "2023-07-06 06:39:31",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Dr.",
+          "middle_name": "Jody",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 1,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "national_id",
+          "identification_number": "2897399",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH3"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA3"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH3-2"
+            }
+          ],
+          "dependants": [
+            {
+              "name": "Ibrahim Noor",
+              "relation": "Nephew",
+              "identification_type": "alien_id",
+              "identification_number": "AL3322109"
+            }
+          ],
+          "is_alive": 1,
+          "deceased_datetime": "2023-06-10 07:24:52",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Through treat same smile produce. Quickly help piece bag character while impact.\nFour seat project cell opportunity contain. Do now relate sit half discover. Without election hospital pattern.",
+          "resourceType": "Patient",
+          "id": "CR004",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2020-09-22 08:38:40",
+            "lastUpdated": "2021-12-05 21:29:23",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Mr.",
+          "middle_name": "Leslie",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 0,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "kra_pin",
+          "identification_number": "A123456789B",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH4"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA4"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH4-2"
+            }
+          ],
+               
+        "dependants": [
+          {
+            "name": "Jamila Omar",
+            "relation": "Spouse",
+            "identification_type": "passport",
+            "identification_number": "P99887766"
+          },
+          {
+            "name": "Mohamed Omar",
+            "relation": "Son",
+            "identification_type": "birth_certificate",
+            "identification_number": "BC22334455"
+          }
+        ],
+          "is_alive": 1,
+          "deceased_datetime": "2021-10-24 17:03:24",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Civil light than save ten writer. Rock raise religious. Myself store now model product.\nRaise thought figure. Five sea bar human view all order.\nSeem fall position product leader.",
+          "resourceType": "Patient",
+          "id": "CR005",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2021-10-12 14:50:58",
+            "lastUpdated": "2021-09-18 10:58:31",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Mr.",
+          "middle_name": "Jennifer",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 0,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "mandate_number",
+          "identification_number": "MND-KCB-20250409-83927",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH5"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA5"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH5-2"
+            }
+          ],
+          "dependants": [
+            {
+              "name": "Salma Hussein",
+              "relation": "Mother",
+              "identification_type": "national_id",
+              "identification_number": "11880022"
+            },
+            {
+              "name": "Kassim Hussein",
+              "relation": "Father",
+              "identification_type": "national_id",
+              "identification_number": "11007766"
+            },
+            {
+              "name": "Latifa Hussein",
+              "relation": "Sister",
+              "identification_type": "passport",
+              "identification_number": "P66554433"
+            }
+          ],
+          "is_alive": 0,
+          "deceased_datetime": "2023-11-15 21:41:06",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Financial ability feel start. Rise realize stage citizen improve grow loss.\nEnvironment open surface. Only report must wish. Happen public mouth able.",
+          "resourceType": "Patient",
+          "id": "CR006",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2023-04-01 01:46:43",
+            "lastUpdated": "2020-01-09 17:47:53",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Miss",
+          "middle_name": "Lisa",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 1,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "temporary_id",
+          "identification_number": "TMP-2025-00129",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH6"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA6"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH6-2"
+            }
+          ],
+          "dependants": [
+            {
+              "name": "Zainab Mwangi",
+              "relation": "Cousin",
+              "identification_type": "kra_pin",
+              "identification_number": "A003425709Z"
+            },
+            {
+              "name": "Wanjiku Mwangi",
+              "relation": "Aunt",
+              "identification_type": "mandate_number",
+              "identification_number": "MN001234"
+            }
+          ],
+          "is_alive": 1,
+          "deceased_datetime": "2024-12-05 00:13:10",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "Son suggest gun lead.\nAnything onto go condition determine member. Car since role physical can area save. Letter particularly focus over.",
+          "resourceType": "Patient",
+          "id": "CR007",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2020-04-25 22:59:43",
+            "lastUpdated": "2023-02-05 16:31:05",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Dr.",
+          "middle_name": "William",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 1,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "alien_id",
+          "identification_number": "TMP-2022-02149",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH7"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA7"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH7-2"
+            }
+          ],
+          "dependants": [
+            {
+              "name": "Omar Said",
+              "relation": "Son",
+              "identification_type": "birth_certificate",
+              "identification_number": "BC00998877"
+            }
+          ],
+          "is_alive": 1,
+          "deceased_datetime": "2022-09-19 16:41:32",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        },
+        {
+          "_pii": "They growth chance. National player part economic brother. Strong democratic someone alone. Entire recently require begin number perhaps cultural discuss.",
+          "resourceType": "Patient",
+          "id": "CR008",
+          "meta": {
+            "versionId": "1",
+            "creationTime": "2020-06-10 07:58:49",
+            "lastUpdated": "2021-04-23 23:19:44",
+            "source": "http://cr-nrb.tiberbu.health"
+          },
+          "originSystem": {
+            "system": "SPIN MOBILE API",
+            "record_id": ""
+          },
+          "title": "Mrs.",
+          "middle_name": "Joe",
+          "place_of_birth": "MACHAKOS",
+          "person_with_disability": 1,
+          "citizenship": "KENYAN",
+          "kra_pin": "KRA001",
+          "preferred_primary_care_network": "pumwani",
+          "employment_type": "Employed",
+          "domestic_worker_type": "",
+          "civil_status": "",
+          "identification_type": "national_id",
+          "identification_number": "3478399",
+          "other_identifications": [
+            {
+              "identification_type": "House Hold Number",
+              "identification_number": "HH8"
+            },
+            {
+              "identification_type": "SHA Number",
+              "identification_number": "SHA8"
+            },
+            {
+              "identification_type": "Household Number",
+              "identification_number": "HH8-2"
+            }
+          ],
+          "dependants": [
+            {
+              "name": "Hawa Ali",
+              "relation": "Daughter",
+              "identification_type": "birth_certificate",
+              "identification_number": "BC77665544"
+            },
+            {
+              "name": "Ali Ali",
+              "relation": "Son",
+              "identification_type": "birth_certificate",
+              "identification_number": "BC44556677"
+            },
+            {
+              "name": "Saida Ali",
+              "relation": "Spouse",
+              "identification_type": "passport",
+              "identification_number": "P33445566"
+            }
+          ],
+          "is_alive": 0,
+          "deceased_datetime": "2024-07-02 14:12:53",
+          "biometrics_verified": 0,
+          "biometrics_score": 0,
+          "country": "Kenya",
+          "county": "Nairobi",
+          "sub_county": "Kasarani",
+          "ward": "kasarani",
+          "village_estate": "test",
+          "building_house_no": "test-house-number",
+          "latitude": "",
+          "longitude": "",
+          "province_state_country": "United States",
+          "zip_code": "",
+          "identification_residence": "",
+          "employer_name": "",
+          "employer_pin": "",
+          "disability_category": " physical",
+          "disability_subcategory": "handcapped",
+          "disability_cause": "accident",
+          "in_lawful_custody": "",
+          "admission_remand_number": "",
+          "document_uploads": [],
+          "alternative_contacts": [],
+          "gross_income": 0,
+          "gross_income_currency": "",
+          "postal_address": "",
+          "estimated_contribution": 0,
+          "city": "",
+          "id_serial": "",
+          "learning_institution_code": "",
+          "learning_institution_name": "",
+          "grade_level": "",
+          "is_agent": 0,
+          "agent_id": ""
+        }
+      ]
+    }
+  }
+]
