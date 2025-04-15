@@ -70,6 +70,9 @@ const DataFetcher = ({ children }) => {
   } = useFetchCertificationSystem(loggedInUserEmail)
 
   useEffect(() => {
+    if (settings) {
+      setCastleSettings(settings)
+    }
     if (currentUserEmail) {
       setIsLoading(orgLoading || passLoading || userDetailsLoading || systemLoading)
 
@@ -85,7 +88,7 @@ const DataFetcher = ({ children }) => {
       if (!userDetailsError && userDetails) {
         setLoggedInUserDetails(userDetails)
       }
-
+      
       // if (!settingsError && certificationSystem && certificationSystem.length > 0) {
       //   setSystemCertification(certificationSystem)
       // }
@@ -99,6 +102,7 @@ const DataFetcher = ({ children }) => {
     userDetailsLoading,
     settingsLoading,
     systemLoading,
+    settings
     // certificationSystem,
     // systemError,
     // setSystemCertification,
