@@ -26,7 +26,7 @@ const ProdRequestIntro = ({ currentStep, setCurrentStep }) => {
         <div className="text-center">
           <CButton
             color="primary w-full mt-4"
-            className="px-4 py-2"
+             className="w-full py-3 px-4 bg-[#176BB1] hover:bg-[#2d93e6] text-white font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out"
             onClick={handleProceed}
             style={{ backgroundColor: '#176BB1', border: '0px' }}
           >

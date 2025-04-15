@@ -4,6 +4,7 @@ import FacilityModal from '../../../components/simulation/FacilityModal'
 import PractitionerModal from '../../../components/simulation/PractitionerModal'
 import ClaimsModal from '../../../components/simulation/ClaimsModal'
 import EligibilityModal from '../../../components/simulation/EligibilityModal'
+
 const Simulation = () => {
   const [isModalOpen, setModalOpen] = useState(false)
   const [isFacilityModalOpen, setFacilityModalOpen] = useState(false)
