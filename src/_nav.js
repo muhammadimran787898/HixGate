@@ -82,11 +82,11 @@ const _nav = [
         name: 'API Explorer',
         to: '/docs/swagger',
       },
-      {
-        component: CNavItem,
-        name: 'Simulation',
-        to: '/docs/simulation',
-      },
+      // {
+      //   component: CNavItem,
+      //   name: 'Simulation',
+      //   to: '/docs/simulation',
+      // },
       
       // {
       //   component: CNavItem,
